@@ -1,4 +1,4 @@
-# v2ecoli-studies
+# viva-ecoli-studies
 
 Investigations and analyses for **v2ecoli**, the whole-cell *E. coli* model built
 on process-bigraph (partitioned architecture).
@@ -84,7 +84,7 @@ itself to `main`.
 ## Published dashboard
 
 A read-only, no-server snapshot of every investigation and study is published to
-**https://v2ecoli-studies.vivaworkbench.org** (hub mode) by
+**https://viva-ecoli-studies.vivaworkbench.org** (hub mode) by
 `.github/workflows/publish-dashboard.yml`, built from the committed
 `reports/frozen/` snapshot. Re-freeze the snapshot (on a host with engine access)
 after bumping the `v2ecoli` pin or changing composites:

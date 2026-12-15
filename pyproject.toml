@@ -1,5 +1,5 @@
 [project]
-name = "v2ecoli-studies"
+name = "viva-ecoli-studies"
 version = "0.1.0"
 description = "Investigations and studies for the v2ecoli whole-cell E. coli model (the simulator lives in the private vivarium-collective/v2ecoli repo)."
 readme = "README.md"
