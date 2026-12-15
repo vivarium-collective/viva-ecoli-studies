@@ -1,0 +1,17 @@
+{
+  "bulk_binding": {
+    "source": "viva-tellurium #26 (bulk species binding at the coupled-ODE update boundary)",
+    "speedup_x": 2.1, "range": "1.9-2.2x on update(), ~12% whole-arm",
+    "status": "now the shipped default",
+    "applies_to_v2ecoli": false,
+    "why_not": "v2ecoli has no external-simulator marshalling boundary; its processes are native."
+  },
+  "fba_solver_swap": {
+    "source": "GLPK -> HiGHS FBA backend",
+    "steady_state_speedup_x": 1.0, "cold_start_speedup_x": 4.0,
+    "gil_release": "HiGHS releases the GIL (3x on 4 threads)",
+    "divergence": "HiGHS diverges ~5% in cell mass by division vs GLPK (degenerate-LP alternative optima over ~2600 ticks)",
+    "decision": "GLPK stays default; HiGHS is opt-in / cold-start only",
+    "applies_to_v2ecoli": "cold-start only; steady-state parity"
+  }
+}

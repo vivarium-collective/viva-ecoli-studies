@@ -1,0 +1,326 @@
+# vecoli-v2ecoli-comparison/investigation.yaml — schema v2
+schema_version: 2
+name: vecoli-v2ecoli-comparison
+title: "vEcoli / v2ecoli multi-generation calibration comparison"
+created: '2026-11-02'
+status: in-progress
+
+question: |
+  Over a settled multi-generation lineage in glucose minimal, does v2ecoli reach the doubling
+  time its own parameter calibration declares, and does it match upstream vEcoli?
+
+hypothesis: |
+  Both engines declare nutrient_to_doubling_time['minimal'] = 44.0 min and are built from the
+  same ParCa pipeline, so a faithful v2ecoli should sit where vEcoli sits. If the two diverge,
+  the gap is an implementation difference rather than biology; if both miss 44.0 together, the
+  deficit is inherited from the shared calibration and predates anything v2ecoli added.
+
+lead: |
+  v2ecoli and vEcoli are two implementations of the same mechanistic whole-cell model of
+  E. coli. Both are fitted by the same parameter-calculation pipeline, and both declare that a
+  cell in glucose minimal medium should divide every 44 minutes. This investigation asks whether
+  either of them actually does, over a long settled lineage rather than a single generation.
+
+  The answer is that neither does, and that the shortfall is inherited rather than introduced.
+  vEcoli, which contains no DnaA code at all, already runs 20 % slow. v2ecoli runs slower still.
+  The question this reframes for any downstream initiation work is not how to drive the doubling
+  time down to 44 minutes, but how to stop generations being born with a single origin — because
+  those are the cells that cannot finish a replication cycle in time.
+
+# Member studies — the dashboard lists an investigation's studies from `members:`, so without
+# this the study dir on disk (carrying `investigation: vecoli-v2ecoli-comparison`) never
+# appears in the UI.
+members:
+- vecoli-cmp-01-calibration-baseline
+- vecoli-cmp-02-seed-count
+# Source-finding + correction arc (design docs/superpowers/specs/2026-11-02-vecoli-v2ecoli-divergence-source-design.md):
+# cmp-03 instruments the shared initiation trigger on both engines (existing infra, no wrapping);
+# cmp-04 localizes the first-divergence quantity to a named process; cmp-05 proves it causally by a
+# process-swap; cmp-06 corrects it in v2ecoli and gates on vEcoli parity within CI while leaving the
+# inherited 44-min deficit intact.
+- vecoli-cmp-03-trigger-instrumentation
+- vecoli-cmp-04-first-divergence
+- vecoli-cmp-05-process-swap
+- vecoli-cmp-06-correct-verify
+
+inputs:
+  datasets:
+  - name: calibration_series
+    path: inputs/datasets/calibration_series.json
+    supports_claims:
+    - "Per-generation doubling time and oriC path for all 9 lineages (3 arms x 3 seeds x 21
+       generations). Derived from each run's distilled per-tick series by
+       scripts/extract_calibration_series.py; 189 rows, 15 KB, standing in for 127 MB of
+       parquet. scripts/plot_calibration_baseline.py renders the figure from this file alone
+       and reproduces the pre-vendoring figure pixel-for-pixel."
+  references: []
+  expert_docs: []
+
+executive:
+  what_is_this: |
+    A three-arm, nine-lineage comparison of what the baseline whole-cell models do in glucose
+    minimal medium before any DnaA initiation mechanism is added. Each arm is 3 seeds x 21
+    mass-gated generations. The arms are upstream vEcoli (CovertLab master 7536d847, no DnaA
+    code at all), v2ecoli main 9d146009, and a second v2ecoli configuration with the
+    accidentally-merged DnaA hydrolysis commit reverted.
+  verdict: |
+    The two engines separate completely. Every one of the three vEcoli lineages divides faster
+    than every one of the six v2ecoli lineages, and every v2ecoli lineage cycles origins less
+    cleanly than every vEcoli lineage. What separates them is origin cycling, not bulk growth,
+    and the separation is insensitive to how DnaA nucleotide state is handled. Both engines
+    nonetheless miss the 44.0 min they each declare -- vEcoli by 20 %, v2ecoli by 35 % -- so the
+    shortfall from target is inherited from the shared calibration while the gap BETWEEN the
+    engines is v2ecoli's own.
+  verdict_status: in-progress
+  verdict_detail: |
+    THE ENGINE DIFFERENCE -- per-seed means over generations 4-21, with the two v2ecoli
+    configurations pooled (justified: they do not differ, p = 0.621):
+
+      doubling time        vEcoli 50.4 / 52.3 / 55.5 min
+                           v2ecoli 55.8 / 56.0 / 59.1 / 60.0 / 60.8 / 62.0 min
+                           complete separation, but by a 0.3 min MARGIN ONLY -- fragile
+                           p = 0.0119
+
+      clean 2 -> 4 oriC    vEcoli 77.8 / 77.8 / 100.0 %
+                           v2ecoli 22.2 / 33.3 / 33.3 / 38.9 / 50.0 / 72.2 %
+                           complete separation by 5.6 points -- the sturdier of the two
+                           p = 0.0134
+
+    Both p-values sit at or near the floor for a 3-versus-6 design (1 / C(9,3) = 0.0119), so they
+    establish that the ORDERING is unambiguous, not that the effect size is well estimated. The
+    nominal gap is +6.8 min. Births at a single origin do NOT separate per seed (vEcoli
+    0.0-16.7 %, v2ecoli 16.7-61.1 %, touching at 16.7 %), so clean 2 -> 4 is the robust cycling
+    statistic.
+
+    Doubling time over generations 4-21, pooled across seeds (54 generations per arm):
+
+      vEcoli, no DnaA code            52.8 +/- 6.0 min   +20 % vs 44.0   86 % clean oriC
+      v2ecoli WITH hydrolysis         59.5 +/- 7.2 min   +35 % vs 44.0   51 % clean oriC
+      v2ecoli hydrolysis reverted     58.4 +/- 6.7 min   +33 % vs 44.0   49 % clean oriC
+
+    Seed-level t-tests, the seed being the experimental unit (3 vs 3):
+
+      v2ecoli WITH vs vEcoli          +6.8 min   p = 0.047
+      v2ecoli reverted vs vEcoli      +5.6 min   p = 0.042
+      WITH vs reverted                +1.2 min   p = 0.621   not significant
+
+    The cost shows up as cycling rather than as uniform slowness. Clean 2 -> 4 origin doubling
+    falls from 86 % of vEcoli generations to about 50 % in both v2ecoli arms, and the share of
+    generations born at a single origin rises from 10 % to 34 %. Across all 126 v2ecoli
+    generations the split is exact: a cell born at 2 origins divides in 60.0 min or less, a
+    cell born at 1 takes 60.1 min or more. The same split holds across all 189 generations of
+    all three arms. A generation that skips initiation does so at normal length (50-59 min);
+    it is its daughters that are forced past C+D.
+  decisions_needed:
+  - question: |
+      Is a 3-seed contrast strong enough to carry the vEcoli-vs-v2ecoli gap as a causal claim?
+    context: |
+      Both engine contrasts sit just inside p = 0.05 (0.047 and 0.042) on 3 seeds per arm, with
+      seed means spanning 50.5-55.5 min in vEcoli and 55.9-62.0 min in v2ecoli. The direction is
+      consistent across every seed, but 3 is below the replication floor a causal claim normally
+      needs, so the gate on it is recorded as a regression pin rather than as acceptance. Raising
+      each arm to a larger seed count would settle it.
+  - question: |
+      Should the reverted-hydrolysis arm stay in this comparison, given its null is expected by
+      construction?
+    context: |
+      The arm was kept deliberately, with the caveat carried in the figure and in the study
+      record. It is not "WITH minus the hydrolysis": it reverts the whole accidental merge
+      c44e0132, which also drops a DnaA+ADP rate row that did not exist before that commit.
+      Without that row DnaA+ADP is solved to equilibrium every tick, pinning DnaA-ATP at
+      99.85 %, so the WITH-vs-reverted null (p = 0.621) cannot single out the hydrolysis. It is
+      retained as a second independent v2ecoli configuration showing the gap is not an artefact
+      of one build, which is a weaker but still useful role.
+
+scientific_argument:
+  main_claim: |
+    v2ecoli and vEcoli separate completely in glucose minimal -- no v2ecoli lineage is as fast,
+    or cycles origins as cleanly, as any vEcoli lineage -- and what separates them is origin
+    cycling rather than bulk growth rate. The separation is a property of v2ecoli rather than of
+    one build, and is insensitive to how DnaA nucleotide state is handled. The shortfall of BOTH
+    engines against the 44.0 min they each declare is a separate matter, inherited from the
+    shared parameter calibration.
+  evidence_for:
+  - "Complete rank separation on doubling time: vEcoli 50.4-55.5 min against v2ecoli
+     55.8-62.0 min across nine lineages, no overlap (Mann-Whitney p = 0.0119, the floor for a
+     3-versus-6 design)."
+  - "Complete rank separation on clean 2 -> 4 origin doubling: vEcoli 77.8-100.0 % against
+     v2ecoli 22.2-72.2 %, no overlap (p = 0.0134) -- so the engines differ in origin cycling,
+     not merely in growth rate."
+  - "All three arms declare nutrient_to_doubling_time['minimal'] = 44.0 min and none reaches it:
+     vEcoli +20 %, v2ecoli +35 % and +33 %."
+  - "vEcoli contains no DnaA code at all and already misses its own target by 20 %, so the
+     shortfall cannot originate in DnaA machinery."
+  - "Two independently built v2ecoli configurations overshoot vEcoli by a similar margin
+     (+6.8 min, p = 0.047 and +5.6 min, p = 0.042) and do not differ from each other
+     (+1.2 min, p = 0.621), so the gap is not an artefact of one build."
+  - "The tau distribution is bimodal by origin count, not shifted: across 126 v2ecoli
+     generations, born at 2 origins gives tau <= 60.0 min and born at 1 gives tau >= 60.1 min,
+     with no overlap. Clean 2 -> 4 doubling falls from 86 % to about 50 %."
+  evidence_against:
+  - "On tau the separation is complete but THE MARGIN IS 0.3 MIN (slowest vEcoli 55.5
+     against fastest v2ecoli 55.8), so one additional lineage either side could erase it.
+     The cycling separation has a 5.6-point margin and is the sturdier of the two; it
+     should carry the claim."
+  - "The separation is complete but rests on 3 vEcoli versus 6 v2ecoli lineages. Both p-values
+     are at or near the smallest value attainable at that design (1 / C(9,3) = 0.0119), so the
+     ordering is unambiguous while the magnitude is not well estimated. The rank test on pooled
+     v2ecoli was also chosen after seeing the data, so the gates are regression pins, not
+     acceptance criteria."
+  - "The share of generations born at a single origin does NOT separate per seed -- vEcoli
+     0.0-16.7 % overlaps v2ecoli 16.7-61.1 % at 16.7 % -- so only clean 2 -> 4 carries the
+     cycling claim."
+  - "The reverted-hydrolysis arm's null against the WITH arm is expected by construction and
+     therefore adds much less than a clean single-reaction deletion would."
+  - "Only one medium was tested. Whether the same inherited deficit appears in richer or poorer
+     media is untested here."
+  key_figures:
+  - "workspace/studies/vecoli-cmp-01-calibration-baseline/charts/00_calibration_baseline.pdf"
+  caveats:
+  - "The reverted arm is a whole-commit revert of c44e0132, not a one-reaction deletion: it also
+     removes a DnaA+ADP rate row absent before that commit, which pins DnaA-ATP at 99.85 % and
+     makes the WITH-vs-reverted null expected by construction. What the reaction is, and the two
+     defects it carries, are set out with file:line evidence in the member study's
+     mechanism_equations block."
+  - "3 seeds per arm. Seed is treated as the experimental unit and the direction is consistent
+     across all of them, but the contrast is under-powered for a causal claim."
+  - "Generation 1-3 are excluded from every statistic as lineage settling; all figures are
+     generations 4-21."
+  - "tau is taken from the distilled per-tick series on all three arms. The runner logs report a
+     division timestamp that runs ~0.5 min higher; mixing the two sources across arms inflated
+     an earlier version of this comparison and moved p from 0.047 to 0.037."
+
+biological_story: |
+  A growing E. coli cell has to solve a timing problem. It must copy a chromosome that takes a
+  fixed amount of time to replicate and segregate — call that C+D, about 60 minutes under these
+  conditions — while dividing on a schedule set by how fast it is accumulating mass. In rich
+  enough medium the two schedules conflict, and the cell resolves the conflict by starting the
+  next round of replication before the current one finishes, so that a newborn cell inherits a
+  chromosome that is already partly copied, with two origins rather than one.
+
+  That overlap is what lets a cell divide faster than it can copy its chromosome. A cell born
+  with two origins has a head start and can finish inside 60 minutes. A cell born with one has no
+  head start, and cannot.
+
+  This is where both models fall down, and they fall down in the same place. Neither reaches the
+  44-minute doubling time its own calibration asks for, and the reason is not that growth is
+  uniformly sluggish. It is that a substantial fraction of generations fail to start a second
+  round of replication at all. Those generations themselves look normal — they divide in 50 to 59
+  minutes — but their daughters are born with a single origin and are then mathematically forced
+  past C+D. In v2ecoli a third of all generations are born this way, against a tenth in vEcoli.
+
+  The practical consequence is a change of target. Judging a replacement initiation mechanism on
+  whether it drives the doubling time to 44 minutes is judging it on the wrong quantity, because
+  the upstream model misses that target too, with no DnaA code in it whatsoever. The quantity
+  that discriminates is whether generations keep being born with two origins.
+
+at_a_glance:
+- study: vecoli-cmp-01-calibration-baseline
+  role: |
+    The whole comparison: 3 arms x 3 seeds x 21 mass-gated generations in glucose minimal,
+    grading doubling time and origin cycling against the 44-60.1 min window.
+- study: vecoli-cmp-02-seed-count
+  role: |
+    Not yet run. Re-tests the engine difference at 20 seeds per arm to turn an ordering into a
+    measured effect size, and is the one study here whose acceptance criteria are genuinely
+    pre-registered — declared before any run, including an explicit prediction that complete
+    rank separation on tau will NOT survive.
+
+how_to_read: |
+  Read the seed means, not the pooled spread. Each arm is 3 lineages and the seed is the
+  experimental unit, so the three diamonds per arm in panel B are the data the t-tests use; the
+  pooled per-generation points behind them show within-lineage variability and are not
+  independent.
+
+  Then read panel D before panel A. Panel A shows that every arm sits above its declared target,
+  which is the headline, but panel D shows why: the arms differ in how often a generation
+  achieves a clean 2 -> 4 origin doubling, and that is the quantity a new initiation mechanism
+  should be graded on.
+
+  Treat the 44.0 line as an anchor the models themselves declare, not as a value this
+  investigation fitted anything to. Treat the 60.1 line as the C+D ceiling a cell born at one
+  origin cannot beat.
+
+glossary:
+- term: vEcoli
+  definition: |
+    The established CovertLab process-bigraph whole-cell E. coli model, used here as the upstream
+    reference. The arm in this comparison is master 7536d847 and contains no DnaA code at all.
+- term: v2ecoli
+  definition: |
+    The whole-cell E. coli model developed in this workspace, graded here against vEcoli.
+- term: C + D
+  definition: |
+    The time to replicate the chromosome (C) plus the time to segregate it and divide (D), about
+    60.1 min under these conditions. A cell born with a single origin cannot divide faster than
+    this, which is why 60.1 is the upper edge of the acceptance window.
+- term: Mass-gated
+  definition: |
+    A run in which division is triggered by accumulated mass rather than by a fixed timer, so
+    doubling time is an output of the simulation rather than an input to it.
+- term: oriC path
+  definition: |
+    The sequence of origin counts a cell passes through between birth and division, written
+    e.g. 2->4. A clean 2->4 means the cell was born with two origins and doubled them; a bare 2
+    means it never initiated; 1->2 means it was born a cycle behind.
+- term: DnaA-ATP intrinsic hydrolysis
+  definition: |
+    The reaction DNAA-INTRINSIC-HYDROLYSIS-RXN -- DnaA-ATP + H2O -> DnaA-ADP + Pi + H+ --
+    added to v2ecoli by accident in commit c44e0132 and present in the WITH arm. It carries
+    two defects, both verifiable on main and both documented with file:line in the member
+    study's mechanism_equations block: it is effectively irreversible (reverse_rate 1.0e-15)
+    yet lives inside a fast-equilibrium process, functioning only by bypassing that
+    process's solver via integrate_dt; and its Pi product is written to the PERIPLASM
+    because the equilibrium builder assigns any two-component-system ligand to [p], and Pi
+    is one of the seven 2CS ligands. Neither defect is implicated in the doubling-time
+    deficit this investigation reports -- that deficit is present in vEcoli, which has no
+    DnaA code at all.
+- term: Declared doubling time
+  definition: |
+    nutrient_to_doubling_time['minimal'] = 44.0 min, the value the parameter-calculation
+    pipeline fits the model to. All three arms declare it; none achieves it.
+
+guidelines:
+  literature_anchors:
+  - "44.0 min — nutrient_to_doubling_time['minimal'], declared by all three arms' own ParCa
+     input. An anchor the arms assert about themselves, not a value fitted here."
+  - "60.1 min — C + D under these conditions, the ceiling for a cell born at a single origin."
+  parameter_catalog: []
+  calibration_targets:
+  - "The 44-60.1 min window is used as a comparison band only. Nothing in this investigation was
+     tuned to land inside it, and no arm was selected for being closer to it."
+
+acceptance_criteria:
+# Pre-stated external anchors. These are properties the arms declare about themselves or that
+# follow from chromosome geometry, fixed independently of any result here.
+- kind: external_anchor
+  criterion: |
+    All three arms declare nutrient_to_doubling_time['minimal'] = 44.0 min, so 44.0 is the
+    target each arm sets itself, and 60.1 min (C + D) is the ceiling a generation born at a
+    single origin cannot beat. Observed doubling times are compared against this 44-60.1 min
+    window; no arm is tuned toward it.
+  study: vecoli-cmp-01-calibration-baseline
+  behavior: tau_window_compared_to_declared_target
+- kind: external_anchor
+  criterion: |
+    A cell born with one origin must exceed C + D, and a cell born with two need not. The
+    born-at-2 and born-at-1 tau populations should therefore separate at 60.1 min. This follows
+    from chromosome geometry, not from these runs.
+  study: vecoli-cmp-01-calibration-baseline
+  behavior: oric_at_birth_separates_tau_at_CD
+# Honest note on what is NOT here. The directional engine contrast (v2ecoli slower than vEcoli)
+# was first stated after these runs existed, so it is recorded as a regression pin on the member
+# study and is deliberately NOT listed as an acceptance criterion. See decisions_needed[0].
+
+competing_frameworks:
+- name: "Doubling time as the calibration target"
+  relation: |
+    The framing this investigation argues against. It reads a tau above 44 min as a calibration
+    failure to be closed by tuning growth parameters. The three-arm result undercuts it: vEcoli
+    misses 44 min by 20 % with no DnaA code at all, so tau is measuring an inherited property of
+    the shared pipeline rather than anything a downstream initiation mechanism controls.
+- name: "Origin cycling as the discriminating observable"
+  relation: |
+    The framing adopted here. It reads the tau distribution as bimodal by origin count rather
+    than shifted, and grades a mechanism on whether generations keep being born at two origins.
+    Supported by the exact 60.0 / 60.1 split across 126 v2ecoli generations.

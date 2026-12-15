@@ -1,0 +1,10 @@
+{
+  "title": "Calibration baseline: what the models do before any DnaA mechanism",
+  "caption": "Three arms x 3 seeds x 21 mass-gated generations in glucose minimal. vEcoli (CovertLab master 7536d847, no DnaA code) 52.8 +/- 6.0 min; v2ecoli main 9d146009 59.5 +/- 7.2 min; v2ecoli with commit c44e0132 reverted 58.4 +/- 6.7 min. All three declare nutrient_to_doubling_time['minimal'] = 44.0 and none reaches it.",
+  "interpretation": "The doubling-time deficit is inherited from the shared parameter calibration rather than introduced by v2ecoli: the upstream model already misses its own 44.0 min target by 20 %. v2ecoli is a further 6.8 min slower (p = 0.047, seed-level t-test, 3 seeds per arm), and the two v2ecoli configurations do not differ from each other (+1.2 min, p = 0.621). The deficit is bimodal by origin count rather than a uniform shift: across 126 v2ecoli generations a cell born at 2 origins divides in 60.0 min or less and a cell born at 1 takes 60.1 min or more, with no overlap. Clean 2->4 origin doubling falls from 86 % of generations in vEcoli to about 50 % in v2ecoli. Grade a replacement initiation mechanism on keeping generations born at two origins, not on driving tau to 44 min.",
+  "caveats": [
+    "3 seeds per arm; both engine contrasts sit just inside p = 0.05, so the gate on them is a regression pin, not an acceptance criterion.",
+    "The reverted arm is a whole-commit revert of c44e0132, not a one-reaction deletion: it also drops a DnaA+ADP rate row absent before that commit, pinning DnaA-ATP at 99.85 %, so the WITH-vs-reverted null is expected by construction."
+  ],
+  "provenance": "Rendered by scripts/plot_calibration_baseline.py from investigations/vecoli-v2ecoli-comparison/inputs/datasets/calibration_series.json alone. Reproduces the pre-vendoring figure pixel-for-pixel (0 of 3,090,528 pixels differ)."
+}

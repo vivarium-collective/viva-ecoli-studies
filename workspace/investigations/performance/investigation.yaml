@@ -1,0 +1,121 @@
+schema_version: 2
+name: performance
+title: "Performance — where does v2ecoli's runtime go, and what actually speeds it up?"
+created: '2026-10-26'
+status: closed
+closed_at: '2026-11-02T00:00:00'
+contributors:
+  - performance investigation (v2ecoli)
+report_url: investigations/performance/code/build_report.py
+
+question: |
+  Where does a v2ecoli simulation spend its wall-clock time, and which engineering
+  levers deliver a real speedup versus which are capped by Amdahl's law? We profile
+  the runtime breakdown of a cell doubling, then measure four candidate levers —
+  the multi-rate scheduler, closer simulator binding, the FBA solver backend, and
+  intra-tick parallelism — reporting honest before/after wall times and confirming
+  the biology is preserved.
+
+hypothesis: |
+  We expected the process-bigraph *framework* (scheduler, apply/reconcile, wiring)
+  to be a large, optimizable slice. It is not: on v2ecoli the framework is a flat
+  minority (~6%) and the run is compute-bound on already-optimized kernels (FBA LP
+  ~37%, polymer elongation ~26%). So framework-level wins — real and large where
+  they apply (multi-rate scheduling, coupled-simulator marshalling) — barely move
+  v2ecoli. Intra-tick parallelism (2.55x ceiling) looked like the one no-approximation
+  lever, but it does not materialize as-wired (~1.0x): the whole-cell step network is
+  cyclic, so the scheduler serializes it. v2ecoli has no easy single-cell speedup.
+
+executive:
+  what_is_this: |
+    A profiling + benchmarking investigation of v2ecoli runtime. One study measures
+    where the time goes in a cell doubling; the others measure four optimization
+    levers against honest, warmed, same-machine before/after baselines, each gated
+    on bit-identical (or within-FBA-tolerance) biology. Visualizations show the
+    runtime breakdown, the computational-cost profile, and the speedup achieved per
+    lever.
+  verdict: |
+    v2ecoli is compute-bound: framework overhead is only ~6% of runtime, so no
+    framework rewrite (or native/Rust core) can give more than ~6% — Amdahl caps it.
+    A cell doubling costs ~190 s wall for ~2527 s simulated (~2600 ticks, ~73 ms/tick)
+    and that is unchanged by this session's framework wins. Those wins are real but
+    REGIME-SPECIFIC: the multi-rate scheduler fix is 8.8x–135x on composites with
+    mismatched intervals (v2ecoli is single-rate, so it gains nothing); closer
+    simulator binding is ~2x on a coupled ODE's update boundary (v2ecoli has no
+    external-simulator boundary); swapping the FBA solver GLPK->HiGHS is steady-state
+    parity (only a ~4x faster cold-start). Intra-tick parallelism looked like the one
+    no-approximation lever (2.55x ceiling; HiGHS and the elongation kernel both verified
+    to release the GIL), but it does NOT materialize as-wired (~1.0x, PR #861): the
+    whole-cell step network is cyclic — requester/listener steps read the `bulk` store
+    the evolvers write — so determine_steps returns a ready layer of size 1 every tick
+    and parallel_steps never fans out. Net: no easy no-approximation single-cell speedup.
+    Live levers: (a) a process-bigraph scheduler feature (start-of-tick snapshot-read
+    annotations) to unlock the 2.55x ceiling, (b) solving FBA less often (science-gated),
+    (c) Ray across cells (ensembles). The nogil kernels (PR #861) are the shipped,
+    bit-identical prerequisite for (a).
+
+scientific_argument:
+  main_claim: |
+    v2ecoli is compute-bound: the process-bigraph framework is only ~6% of a
+    cell doubling's wall time, while the two biological kernels — FBA LP solve
+    (~37%) and polymer elongation (~26%) — dominate. Framework-level rewrites
+    (including a native/Rust core) are therefore Amdahl-capped at ~6% on
+    v2ecoli, and the framework wins that are real are regime-specific: multi-rate
+    scheduling (8.8x–135x) needs mismatched intervals v2ecoli does not have, and
+    closer simulator binding (~2x) needs an external-simulator boundary it does
+    not have. Intra-tick parallelism is the one no-approximation lever (2.55x
+    ceiling) but realizes ~1.0x as-wired, because the whole-cell step network is
+    cyclic; the nogil kernels (bit-identical, PR #861) are the shipped
+    prerequisite for a snapshot-read scheduler feature that would unlock it.
+  headline:
+  - "Runtime breakdown (warmed, one tick): compute ~94%, framework ~6%. FBA LP solve ~37%, polymer elongation ~26% — the two kernels dominate."
+  - "A v2ecoli doubling = ~190 s wall / ~2527 s simulated / ~2600 ticks (~73 ms/tick), seed 0, glucose basal."
+  - "Multi-rate scheduler (process-bigraph #270): 8.8x (200 procs) -> 135x (2000 procs), grows with scale (O(P^2) -> O(P log P)). Applies to mismatched-interval composites; v2ecoli is single-rate so it is unaffected."
+  - "Closer simulator binding (viva-tellurium bulk species): ~1.9-2.2x on a coupled ODE's update(), ~12% whole-arm. Now the SHIPPED DEFAULT (viva-tellurium #26, merged). v2ecoli has no external-simulator marshalling boundary, so it is unaffected. (Sibling viva-copasi was already CMetab-bound — ~500x faster than a naive basico per-name loop — so no change there; viva-copasi #32.)"
+  - "FBA solver GLPK->HiGHS: steady-state parity (~6.6 ms/solve both); ~4x faster cold-start only; whole-generation ~unchanged. HiGHS releases the GIL (3x on 4 threads)."
+  - "Intra-tick parallelism: 2.55x ceiling (472 ms tick / 185 ms FBA critical path) but ~1.0x REALIZED (PR #861) — the step network is cyclic so determine_steps returns size-1 ready layers and parallel_steps never fans out. nogil kernels + GIL-release are verified prerequisites; realizing it needs a pbg snapshot-read scheduler feature."
+  caveats:
+  - "Framework-optimization ceiling for v2ecoli is ~6% (measured framework share); this is why a native/Rust engine core does not help v2ecoli."
+  - "HiGHS diverges ~5% in cell mass by division vs GLPK (degenerate-LP alternative optima compounding over ~2600 ticks), so GLPK stays the default; HiGHS is opt-in."
+  - "All speedups are warmed, same-machine, fresh-cache measurements; cold/unwarmed runs inflate ratios (an early HiGHS '3x' was a warm-up artifact, retracted)."
+
+biological_story: |
+  A v2ecoli run simulates one E. coli cell through a full division cycle: it
+  solves metabolism as a flux-balance linear program each tick and elongates RNA
+  and protein polymers nucleotide-by-nucleotide and residue-by-residue,
+  alongside regulation, replication and division. This investigation times that
+  mechanistic work rather than reinterpreting it.
+
+  The biology is what sets the cost. The runtime breakdown shows the two
+  dominant slices are exactly the heaviest mechanistic kernels — the FBA LP
+  solve (~37%) and polymer elongation (~26%) — not the framework that wires them
+  together (~6%). That is the finding in biological terms: v2ecoli is slow
+  because the cell's chemistry is expensive to compute, so an honest speedup
+  must either compute that chemistry less often (science-gated) or across more
+  cells (ensembles), not reorganize the plumbing around it.
+
+at_a_glance:
+- study: perf-00-runtime-breakdown
+  role: "Where the time goes: a cell doubling is 94% compute / 6% framework, FBA 37% + elongation 26%. Sets every downstream Amdahl bound."
+- study: perf-01-scheduler-multirate
+  role: "The multi-rate scheduler fix (pb #270): 8.8x-135x before/after on mismatched-interval composites; grows with process count. Does not apply to single-rate v2ecoli."
+- study: perf-02-simulator-binding
+  role: "Closer simulator binding + FBA solver swap: ~2x on a coupled-ODE update boundary (now the shipped default, viva-tellurium #26); HiGHS is cold-start-only / steady-state parity on v2ecoli."
+- study: perf-03-intra-tick-parallelism
+  role: "Intra-tick parallelism: nogil kernels + GIL-release verified (bit-identical, PR #861), but realized ~1.0x — the cyclic step network serializes (size-1 ready layers), so the 2.55x ceiling needs a pbg snapshot-read scheduler feature to unlock."
+
+members:
+- perf-00-runtime-breakdown
+- perf-01-scheduler-multirate
+- perf-02-simulator-binding
+- perf-03-intra-tick-parallelism
+
+acceptance_criteria:
+- study: perf-00-runtime-breakdown
+  behavior: v2ecoli-runtime-is-compute-bound-framework-is-a-minority
+- study: perf-01-scheduler-multirate
+  behavior: multirate-scheduler-is-superlinear-speedup-on-mismatched-intervals
+- study: perf-02-simulator-binding
+  behavior: bulk-binding-speeds-coupled-update-higgs-is-cold-start-only
+- study: perf-03-intra-tick-parallelism
+  behavior: nogil-kernels-bit-identical-but-cyclic-step-network-serializes-as-wired

@@ -1,0 +1,78 @@
+[project]
+name = "v2ecoli-studies"
+version = "0.1.0"
+description = "Investigations and studies for the v2ecoli whole-cell E. coli model (the simulator lives in the private vivarium-collective/v2ecoli repo)."
+readme = "README.md"
+# Match the engine's exact interpreter: v2ecoli pins ==3.12.12 (pickled ParCa
+# blobs + SciPy compat shims are sensitive to the minor), so the studies
+# workspace resolves against the same Python to avoid resolver conflicts.
+requires-python = "==3.12.12"
+dependencies = [
+    # The whole-cell E. coli engine. This is a PRIVATE repo — installing it (and
+    # therefore re-running / reproducing any study) requires access to
+    # vivarium-collective/v2ecoli. Pinned to main via [tool.uv.sources] below.
+    # The studies cite composites by its dotted paths (v2ecoli.composites.*), and
+    # it carries the rest of the composite dependency tree (vEcoli, viva-munk,
+    # viva-copasi, viva-bioreactordesign, viva-ketchup, spatio-flux, …) transitively.
+    "v2ecoli",
+
+    # Study/investigation framework + dashboard. Resolved via [tool.uv.sources].
+    # [chat]: the chat panel. [compose-api-signin]: Sign in for compose-api runs.
+    "vivarium-workbench[chat,compose-api-signin]>=0.6",
+    # Investigation-spine modules (study_outcomes, finding_observations,
+    # study_verdict, report_linter, linkage_index, composite_spec loader, …) + the
+    # Visualization base class the workspace's viz Steps subclass.
+    "viva-superpowers",
+    "viva-discovery-engine>=0.7.2",
+
+    "process-bigraph",
+    "bigraph-schema",
+
+    # Report/figure rendering used by the published dashboard + per-investigation
+    # reports (figures are committed under reports/figures/ and workspace/studies/*/viz/).
+    "pyyaml>=6.0",
+    "jsonschema[format-nongpl]>=4.21",
+    "jinja2>=3.1",
+    "pypdf>=4.0",
+    "matplotlib",
+    "plotly",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Git pins do NOT propagate transitively through a git dependency, so the
+# engine's own [tool.uv.sources] are replicated here (kept in sync with
+# vivarium-collective/v2ecoli/pyproject.toml) and v2ecoli itself is added. All
+# track `main` except the SHA/rev pins the engine fixes for API stability.
+[tool.uv.sources]
+v2ecoli = { git = "https://github.com/vivarium-collective/v2ecoli.git", branch = "main" }
+process-bigraph = { git = "https://github.com/vivarium-collective/process-bigraph.git", branch = "main" }
+bigraph-schema = { git = "https://github.com/vivarium-collective/bigraph-schema.git", branch = "main" }
+viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
+viva-workspace = { git = "https://github.com/vivarium-collective/viva-workspace.git", branch = "main" }
+pbg-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main", subdirectory = "shim" }
+viva-copasi = { git = "https://github.com/vivarium-collective/viva-copasi.git", branch = "main" }
+pbg-parsimony = { git = "https://github.com/vivarium-collective/pbg-parsimony.git", rev = "a1a99014c0a8bae0962a493828b03eb09ac117f5" }
+viva-openmm = { git = "https://github.com/vivarium-collective/viva-openmm.git", branch = "main" }
+viva-bioreactordesign = { git = "https://github.com/vivarium-collective/viva-bioreactordesign.git", branch = "main" }
+viva-ketchup = { git = "https://github.com/vivarium-collective/viva-ketchup.git", branch = "main" }
+viva-torch = { git = "https://github.com/vivarium-collective/viva-torch.git", branch = "main" }
+investigation-contracts = { git = "https://github.com/vivarium-collective/investigation-contracts.git", branch = "main" }
+viva-munk = { git = "https://github.com/vivarium-collective/Viva-munk.git", branch = "main" }
+spatio-flux = { git = "https://github.com/vivarium-collective/spatio-flux.git", branch = "main" }
+ecoli-sources = { git = "https://github.com/vivarium-collective/ecoli-sources.git", rev = "86607c4dff73f56a33844bf4941804827d14a190" }
+vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
+
+# Allow the PEP 508 direct git URLs above.
+[tool.hatch.metadata]
+allow-direct-references = true
+
+# This repo is a studies workspace — it ships NO Python package (the engine is a
+# pip dependency), so bypass hatchling's package selection.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true

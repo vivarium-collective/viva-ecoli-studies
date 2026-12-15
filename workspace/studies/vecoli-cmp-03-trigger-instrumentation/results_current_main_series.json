@@ -1,0 +1,902 @@
+{
+ "meta": {
+  "source": "current main (fresh ParCa; ecoli-sources@86607c4d)",
+  "run": "vecoli-cmp-03-trigger-instrumentation",
+  "arms": [
+   "v2ecoli",
+   "vecoli"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "design": "3 arms x 3 seeds x 21 mass-gated gens, glucose minimal basal",
+  "settled_window": "generations>=4 and tau>=25 min",
+  "n_rows": 126
+ },
+ "series": [
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 1,
+   "tau_min": 41.016,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 2,
+   "tau_min": 44.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 3,
+   "tau_min": 46.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 4,
+   "tau_min": 54.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 5,
+   "tau_min": 58.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 6,
+   "tau_min": 60.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 7,
+   "tau_min": 72.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 8,
+   "tau_min": 54.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 9,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 10,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 11,
+   "tau_min": 52.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 12,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 13,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 14,
+   "tau_min": 52.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 15,
+   "tau_min": 54.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 16,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 17,
+   "tau_min": 52.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 18,
+   "tau_min": 50.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 19,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 20,
+   "tau_min": 60.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 0,
+   "generation": 21,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 1,
+   "tau_min": 41.016,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 2,
+   "tau_min": 47.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 3,
+   "tau_min": 60.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 4,
+   "tau_min": 54.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 5,
+   "tau_min": 51.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 6,
+   "tau_min": 57.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 7,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 8,
+   "tau_min": 54.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 9,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 10,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 11,
+   "tau_min": 60.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 12,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 13,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 14,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 15,
+   "tau_min": 68.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 16,
+   "tau_min": 71.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 17,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 18,
+   "tau_min": 62.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 19,
+   "tau_min": 74.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 20,
+   "tau_min": 71.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 1,
+   "generation": 21,
+   "tau_min": 67.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 1,
+   "tau_min": 54.016,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 2,
+   "tau_min": 48.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 3,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 4,
+   "tau_min": 47.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 5,
+   "tau_min": 48.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 6,
+   "tau_min": 45.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 7,
+   "tau_min": 52.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 8,
+   "tau_min": 49.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 9,
+   "tau_min": 58.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 10,
+   "tau_min": 66.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 11,
+   "tau_min": 55.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 12,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 13,
+   "tau_min": 62.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 14,
+   "tau_min": 58.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 15,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 16,
+   "tau_min": 52.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 17,
+   "tau_min": 51.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 18,
+   "tau_min": 51.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 19,
+   "tau_min": 58.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 20,
+   "tau_min": 63.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "v2ecoli",
+   "seed": 2,
+   "generation": 21,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 1,
+   "tau_min": 42.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 2,
+   "tau_min": 47.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 3,
+   "tau_min": 41.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 4,
+   "tau_min": 44.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 5,
+   "tau_min": 45.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 6,
+   "tau_min": 47.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 7,
+   "tau_min": 54.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 8,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 9,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 10,
+   "tau_min": 66.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 11,
+   "tau_min": 66.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 12,
+   "tau_min": 63.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 13,
+   "tau_min": 63.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 14,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 15,
+   "tau_min": 45.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 16,
+   "tau_min": 48.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 17,
+   "tau_min": 49.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 18,
+   "tau_min": 46.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 19,
+   "tau_min": 48.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 20,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 0,
+   "generation": 21,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 1,
+   "tau_min": 42.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 2,
+   "tau_min": 44.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 3,
+   "tau_min": 43.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 4,
+   "tau_min": 48.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 5,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 6,
+   "tau_min": 58.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 7,
+   "tau_min": 60.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 8,
+   "tau_min": 67.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 9,
+   "tau_min": 71.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 10,
+   "tau_min": 65.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 11,
+   "tau_min": 62.0,
+   "oric_at_birth": 1.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 12,
+   "tau_min": 50.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 13,
+   "tau_min": 51.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 14,
+   "tau_min": 54.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 15,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 16,
+   "tau_min": 55.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 17,
+   "tau_min": 59.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 18,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 19,
+   "tau_min": 49.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 20,
+   "tau_min": 51.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 1,
+   "generation": 21,
+   "tau_min": 51.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 1,
+   "tau_min": 55.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 2,
+   "tau_min": 41.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 3,
+   "tau_min": 38.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 4,
+   "tau_min": 40.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 5,
+   "tau_min": 46.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 6,
+   "tau_min": 49.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 7,
+   "tau_min": 49.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 8,
+   "tau_min": 43.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 9,
+   "tau_min": 41.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 10,
+   "tau_min": 42.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 11,
+   "tau_min": 42.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 12,
+   "tau_min": 47.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 13,
+   "tau_min": 50.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 14,
+   "tau_min": 52.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 15,
+   "tau_min": 56.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 16,
+   "tau_min": 50.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 17,
+   "tau_min": 52.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 18,
+   "tau_min": 53.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 19,
+   "tau_min": 50.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 20,
+   "tau_min": 46.0,
+   "oric_at_birth": 2.0
+  },
+  {
+   "arm": "vecoli",
+   "seed": 2,
+   "generation": 21,
+   "tau_min": 49.0,
+   "oric_at_birth": 2.0
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+  "s03_ribosome_density": {
+    "n_active_70S": 13022,
+    "cytoplasm_vol_um3": 0.9221,
+    "number_density_per_um3": 14122.4,
+    "concentration_uM": 23.45,
+    "cryoet_band_per_um3": [
+      1500,
+      4500
+    ]
+  },
+  "s04_nucleoid_exclusion": {
+    "grid": 24,
+    "dna_ribo_density_corr": 0.568,
+    "ribo_density_dna_poor": 12.14,
+    "ribo_density_dna_rich": 26.92,
+    "exclusion_ratio_poor_over_rich": 0.45,
+    "n_dna": 680018,
+    "n_70S": 13022
+  },
+  "s04_nucleoid_exclusion_refined": {
+    "grid48": {
+      "voxel_edge_A": 721.0,
+      "nucleoid_voxels": 1008,
+      "cyto_only_voxels": 3637,
+      "ribo_density_in_nucleoid_per_um3": 15690.0,
+      "ribo_density_outside_nucleoid_per_um3": 13684.0,
+      "exclusion_ratio_out_over_in": 0.872,
+      "dna_ribo_corr": 0.054
+    },
+    "grid64": {
+      "voxel_edge_A": 541.0,
+      "nucleoid_voxels": 1817,
+      "cyto_only_voxels": 9140,
+      "ribo_density_in_nucleoid_per_um3": 15792.0,
+      "ribo_density_outside_nucleoid_per_um3": 13887.0,
+      "exclusion_ratio_out_over_in": 0.879,
+      "dna_ribo_corr": 0.042
+    }
+  },
+  "s05_surface_budget": {
+    "method": "class-based literature footprints (nm^2): Lpp/lipoprotein 1.5, OM \u03b2-barrel 4, porin 8, transporter 10, assembly/channel 18; fimbriae 0 (external)",
+    "om_area_um2": 5.658,
+    "im_area_um2": 4.876,
+    "om_protein_area_um2": 0.5929,
+    "im_protein_area_um2": 0.0,
+    "om_occupancy_fraction": 0.105,
+    "im_occupancy_fraction": 0.0,
+    "n_envelope_proteins": 290356,
+    "dominant": [
+      {
+        "name": "murein lipoprotein",
+        "count": 197311,
+        "footprint_nm2": 1.5,
+        "loc": "OM",
+        "area_um2": 0.296
+      },
+      {
+        "name": "Fe-catecholate outer membrane transporter CirA",
+        "count": 6499,
+        "footprint_nm2": 10.0,
+        "loc": "OM",
+        "area_um2": 0.065
+      },
+      {
+        "name": "outer membrane protein X",
+        "count": 15821,
+        "footprint_nm2": 4.0,
+        "loc": "OM",
+        "area_um2": 0.0633
+      },
+      {
+        "name": "outer membrane protein A",
+        "count": 14432,
+        "footprint_nm2": 4.0,
+        "loc": "OM",
+        "area_um2": 0.0577
+      },
+      {
+        "name": "cystine ABC transporter periplasmic binding protein",
+        "count": 5415,
+        "footprint_nm2": 10.0,
+        "loc": "other",
+        "area_um2": 0.0541
+      },
+      {
+        "name": "Fe catecholate outer membrane transporter Fiu",
+        "count": 4592,
+        "footprint_nm2": 10.0,
+        "loc": "OM",
+        "area_um2": 0.0459
+      },
+      {
+        "name": "peptidoglycan-associated outer membrane lipoprotein Pal",
+        "count": 12713,
+        "footprint_nm2": 1.5,
+        "loc": "OM",
+        "area_um2": 0.0191
+      },
+      {
+        "name": "outer membrane porin F",
+        "count": 1894,
+        "footprint_nm2": 8.0,
+        "loc": "OM",
+        "area_um2": 0.0152
+      }
+    ],
+    "measured_OM_protein_area_fraction": [
+      0.4,
+      0.6
+    ],
+    "im_proteome_placed": [
+      {
+        "name": "Inner membrane phospholipid (outer leaflet)",
+        "count": 120000
+      },
+      {
+        "name": "Inner membrane phospholipid (inner leaflet)",
+        "count": 120000
+      },
+      {
+        "name": "putative tagatose-1,6-bisphosphate aldolase 2 chaperone",
+        "count": 6755
+      },
+      {
+        "name": "putative oxidoreductase YfgD",
+        "count": 3881
+      },
+      {
+        "name": "putative monooxygenase YdhR",
+        "count": 2414
+      },
+      {
+        "name": "putative nucleoid-associated protein YbaB",
+        "count": 1822
+      },
+      {
+        "name": "putative quinol monooxygenase YgiN",
+        "count": 720
+      },
+      {
+        "name": "putative oxidoreductase YdjA",
+        "count": 367
+      },
+      {
+        "name": "FMN dependent NADH:quinone oxidoreductase",
+        "count": 337
+      }
+    ]
+  },
+  "s05_landmarks": {
+    "replisome": {
+      "n": 2,
+      "mean_x_A": -1793.0,
+      "mean_radial_A": 3498.0
+    },
+    "terminus": {
+      "n": 1,
+      "mean_x_A": 3358.0,
+      "mean_radial_A": 884.0
+    },
+    "oriC": {
+      "n": 2,
+      "mean_x_A": -1437.0,
+      "mean_radial_A": 3253.0
+    },
+    "replication_category": {
+      "n": 5,
+      "names": [
+        "replisome",
+        "oriC",
+        "terminus"
+      ],
+      "mean_x_A": -620.0,
+      "mean_radial_A": 2877.0
+    }
+  },
+  "s06_free_volume_diffusion": {
+    "free_volume_fraction": 0.699,
+    "occupied_fraction": 0.301,
+    "pore_radius_A_median": 26.4,
+    "pore_radius_A_p90": 56.9,
+    "n_probes": 200000,
+    "Drel_free_volume_estimate": 0.699,
+    "measured_Drel_band_small_metabolite": [
+      0.4,
+      0.7
+    ],
+    "measured_Drel_band_protein": [
+      0.05,
+      0.25
+    ]
+  }
+}

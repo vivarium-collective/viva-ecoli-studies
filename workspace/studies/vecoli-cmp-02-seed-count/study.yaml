@@ -1,0 +1,282 @@
+# vecoli-cmp-02-seed-count/study.yaml
+schema_version: 4
+name: vecoli-cmp-02-seed-count
+title: "Does the vEcoli / v2ecoli separation survive a seed count that can measure it?"
+investigation: vecoli-v2ecoli-comparison
+created: '2026-11-02'
+topic: calibration
+tags: [calibration, replication, doubling-time, oric, vecoli-parity]
+
+question: |
+  At a seed count large enough to estimate an effect size, does v2ecoli still run slower than
+  vEcoli and still cycle origins worse — and by how much?
+
+purpose:
+  question: |
+    At a seed count large enough to estimate an effect size, does v2ecoli still run slower than
+    vEcoli and still cycle origins worse, and by how much?
+  mechanism: |
+    The same three-arm design as vecoli-cmp-01 (upstream vEcoli against v2ecoli main), run at a
+    higher seed count in the same glucose-minimal, mass-gated configuration. Nothing about the
+    model changes; only the number of independent lineages per arm.
+  expected_outcome: |
+    The direction is expected to hold. Complete rank separation on doubling time is NOT expected
+    to hold — see the pre-registered priors, which say so explicitly before any run.
+  rationale: |
+    vecoli-cmp-01 established the direction but could not measure it. Both of its p-values sit
+    at or near 1/C(9,3) = 0.0119, the smallest value attainable at 3 vEcoli versus 6 v2ecoli
+    lineages, so they evidence perfect ordering and nothing about magnitude. Its tau separation
+    also has a margin of only 0.3 min, which one additional lineage either side could erase.
+    This study exists to settle both.
+
+description: |
+  Seeded from vecoli-cmp-01 findings F-01 and F-03, which name the same follow-up: raise the
+  seed count. Design and acceptance criteria are declared here BEFORE any run — this is the one
+  study in the investigation whose gates are genuinely pre-registered rather than transcribed
+  after the fact.
+
+parent_studies:
+- study: vecoli-cmp-01-calibration-baseline
+  condition: tests-passed
+  # canonical enum is builds-on|tests|motivates|alternative-to; `leads-to` is a legacy alias the
+  # dashboard maps but the schema rejects. `tests` is the accurate one: this study evaluates
+  # vecoli-cmp-01's F-01/F-03 claims at a seed count that can measure them.
+  relation: tests
+
+confidence: Planned
+
+design_status: complete
+implementation_status: not_started
+simulation_status: not_run
+evaluation_status: not_evaluated
+expert_review_status: pending
+gate_status: pending
+phase: Design
+execution_status: planned
+
+units_and_time:
+  tick: "1 tick = 1 s of simulated time; doubling time reported in minutes."
+  quantities:
+    tau: "minutes, (last tick - first tick) of the followed agent within a generation"
+    oric_count: "origins of replication per cell (integer count)"
+
+# Same two engines as vecoli-cmp-01. The reverted-hydrolysis arm is deliberately NOT repeated:
+# its job was to show the gap is not an artefact of one build, which vecoli-cmp-01 already did
+# (p = 0.621), and repeating it would double the compute for no new information.
+conditions:
+  baseline:
+    name: v2ecoli
+    composite: v2ecoli.composites.ecoli_baseline
+    description: "v2ecoli main, fresh ParCa cache, glucose minimal, mass-gated, 21 generations."
+    params:
+      match_condition: basal
+      n_generations: 21
+      n_seeds: 20
+  model_settings:
+  - name: condition
+    value: basal
+    description: "glucose minimal — identical to vecoli-cmp-01"
+  - name: n_seeds
+    value: 20
+    description: "per arm, up from 3 (vEcoli) and 3 (v2ecoli main) in vecoli-cmp-01"
+  - name: settling_window
+    value: "generations 1-3 excluded"
+    description: "every statistic over generations 4-21, as in vecoli-cmp-01"
+
+baseline:
+- name: vecoli
+  composite: v2ecoli.composites.vecoli
+  params:
+    condition: basal
+  description: "Upstream vEcoli reference arm (CovertLab master 7536d847), 20 seeds."
+- name: v2ecoli
+  composite: v2ecoli.composites.ecoli_baseline
+  params:
+    match_condition: basal
+    n_generations: 21
+    n_seeds: 20
+  description: "v2ecoli main, fresh ParCa cache, 20 seeds. The candidate arm."
+
+variants:
+- name: reference
+  composite: v2ecoli.composites.ecoli_baseline
+  description: "The published configuration; no parameter is perturbed. Only the seed count differs from vecoli-cmp-01."
+  params:
+    match_condition: basal
+    n_generations: 21
+    n_seeds: 20
+
+key_assumptions:
+- "The seed remains the experimental unit; all statistics are over per-seed means."
+- "Generations 1-3 remain lineage settling and are excluded."
+- "tau and the oriC path are read from the distilled per-tick series through one loader on both
+   arms, as in vecoli-cmp-01 — the runner logs report a division timestamp ~0.5 min higher and
+   must not be mixed in."
+
+# DECLARED BEFORE ANY RUN. This is what makes these acceptance criteria rather than regression
+# pins: nothing here has been observed at n = 20. The point estimates come from vecoli-cmp-01
+# (3 vs 6) and are stated as predictions that can fail.
+preregistered:
+  declared_before_runs: true
+  date: '2026-11-02'
+  registered_at: '2026-11-02T20:00:00Z'
+  thresholds:
+    v2ecoli_slower_than_vecoli_at_scale: "v2ecoli mean tau exceeds vEcoli mean tau, Mann-Whitney one-sided p < 0.01"
+    tau_gap_magnitude_is_estimated: "the 95 % CI on the tau difference excludes 0 and has a width below 6 min"
+    cycling_gap_holds_at_scale: "v2ecoli clean 2->4 origin doubling is below vEcoli, Mann-Whitney one-sided p < 0.01"
+  criteria:
+  - test: v2ecoli_slower_than_vecoli_at_scale
+    prior: |
+      v2ecoli runs slower. Expected to HOLD: the direction was consistent across all nine
+      lineages in vecoli-cmp-01.
+  - test: tau_gap_magnitude_is_estimated
+    prior: |
+      The gap is around +6.8 min (the vecoli-cmp-01 point estimate) and n = 20 per arm should
+      bound it to within a few minutes. This is the quantity vecoli-cmp-01 could not deliver.
+  - test: cycling_gap_holds_at_scale
+    prior: |
+      v2ecoli cycles origins worse. Expected to HOLD, and expected to be the STURDIER of the two
+      contrasts, as it was at 5.6 points versus 0.3 min in vecoli-cmp-01.
+  falsifiable_predictions:
+  - |
+    COMPLETE rank separation on tau is NOT expected to survive. At 3 vs 6 it held by a 0.3 min
+    margin; at n = 20 per arm the distributions are expected to overlap while the means stay
+    apart. Recorded here so that a loss of complete separation reads as the predicted outcome
+    rather than as a refutation, and so that its SURVIVAL would be the surprising result.
+  - |
+    The share of generations born at a single origin is expected to stay non-separating
+    (vEcoli 0.0-16.7 % overlapped v2ecoli 16.7-61.1 % at 3 vs 6). If it separates cleanly at
+    n = 20, vecoli-cmp-01's refusal to claim it was too conservative.
+
+readouts:
+- name: tau
+  description: "Per-generation doubling time of the followed cell, in minutes."
+  source: "distilled per-tick series: (last tick - first tick) / 60 for the followed agent"
+- name: oric_path
+  description: "Sequence of origin counts between birth and division, e.g. 2->4."
+  source: "distilled per-tick series: number_of_oric at birth plus each increase"
+
+tests:
+- name: v2ecoli_slower_than_vecoli_at_scale
+  covers: direction
+  asserts: "v2ecoli mean tau exceeds vEcoli, Mann-Whitney one-sided p < 0.01 on per-seed means"
+  result: pending
+- name: tau_gap_magnitude_is_estimated
+  covers: magnitude
+  asserts: "95 % CI on the tau difference excludes 0 and is narrower than 6 min"
+  result: pending
+- name: cycling_gap_holds_at_scale
+  covers: mechanism
+  asserts: "v2ecoli clean 2->4 below vEcoli, Mann-Whitney one-sided p < 0.01"
+  result: pending
+
+behavior_tests:
+- name: v2ecoli_slower_than_vecoli_at_scale
+  description: |
+    The direction, re-tested at a seed count that is not floored. Mann-Whitney on per-seed mean
+    tau, generations 4-21, 20 seeds per arm.
+  measure:
+    kind: derived
+    statistic: delta_tau_rank_test
+    description: "per-seed mean tau, generations 4-21, Mann-Whitney one-sided"
+    source: "distilled per-tick series, one loader per arm"
+  units: minutes
+  pass_if: "v2ecoli mean tau exceeds vEcoli mean tau, Mann-Whitney one-sided p < 0.01"
+  gate_class: acceptance_criterion
+  classification: hard
+  result: pending
+
+- name: tau_gap_magnitude_is_estimated
+  description: |
+    The quantity vecoli-cmp-01 could not deliver: a bounded estimate of the gap rather than an
+    ordering. At 3 vs 6 the p-value sat on the design floor, so no effect size was recoverable.
+  measure:
+    kind: derived
+    statistic: delta_tau_confidence_interval
+    description: "95 % CI on the difference in per-seed mean tau (bootstrap over seeds)"
+    source: "distilled per-tick series, one loader per arm"
+  units: minutes
+  pass_if: "the 95 % CI on the tau difference excludes 0 and has a width below 6 min"
+  gate_class: acceptance_criterion
+  classification: hard
+  result: pending
+
+- name: cycling_gap_holds_at_scale
+  description: |
+    The sturdier of vecoli-cmp-01's two contrasts, re-tested at scale: clean 2->4 origin
+    doubling, which is the observable that study concluded should carry the claim.
+  measure:
+    kind: derived
+    statistic: clean_oric_rank_test
+    description: "per-seed clean 2->4 share, generations 4-21, Mann-Whitney one-sided"
+    source: "distilled per-tick series, one loader per arm"
+  units: percent
+  pass_if: "v2ecoli clean 2->4 origin doubling is below vEcoli, Mann-Whitney one-sided p < 0.01"
+  gate_class: acceptance_criterion
+  classification: hard
+  result: pending
+
+# The Simulations tab renders from this list. Two arms (the reverted-hydrolysis arm is
+# deliberately not repeated — see the note above conditions:), both still PLANNED: nothing
+# here is run yet, so every status is `planned` and every applied test is `pending`.
+simulation_set:
+- name: vecoli-basal-21gen-20seed
+  base_model: v2ecoli.composites.vecoli
+  perturbation: null
+  condition: "glucose minimal (basal), mass-gated, 21 generations, upstream vEcoli master 7536d847"
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  readouts: [tau, oric_path]
+  applies_tests: [v2ecoli_slower_than_vecoli_at_scale, tau_gap_magnitude_is_estimated,
+                  cycling_gap_holds_at_scale]
+  status: planned
+- name: v2ecoli-basal-21gen-20seed
+  base_model: v2ecoli.composites.ecoli_baseline
+  perturbation: null
+  condition: "glucose minimal (basal), mass-gated, 21 generations, main, fresh ParCa cache"
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  readouts: [tau, oric_path]
+  applies_tests: [v2ecoli_slower_than_vecoli_at_scale, tau_gap_magnitude_is_estimated,
+                  cycling_gap_holds_at_scale]
+  status: planned
+
+planned_runs:
+- name: vecoli-basal-21gen-20seed
+  arm: vecoli
+  seeds: 20
+  generations: 21
+  condition: basal
+  status: planned
+- name: v2ecoli-basal-21gen-20seed
+  arm: v2ecoli
+  seeds: 20
+  generations: 21
+  condition: basal
+  status: planned
+
+limitations:
+- "Not yet run. Everything here is design; no number in this study is measured."
+- "20 seeds per arm is the replication floor for a causal claim, not a generous one. It is
+   chosen to bound the effect size, not to detect a smaller effect than vecoli-cmp-01 saw."
+- "The reverted-hydrolysis arm is not repeated, so this study cannot re-test build-independence;
+   it relies on vecoli-cmp-01 having shown it (p = 0.621)."
+- "Compute: 2 arms x 20 seeds x 21 mass-gated generations is roughly seven times the lineage
+   count of vecoli-cmp-01 and should be scheduled accordingly."
+
+conclusion_logic:
+  if_pass: |
+    The engine difference is established with a measured effect size, and vecoli-cmp-01's F-03
+    moves from `partial` to confirmed with a bounded magnitude.
+  if_fail: |
+    If the direction does not survive at n = 20, vecoli-cmp-01's complete separation was a
+    small-sample artefact and F-01 must be retracted — which is precisely why its gate is a
+    regression pin there and an acceptance criterion here.
+
+visualizations:
+# PLANNED mockup — this study is pre-registered and not yet run, so the figure describes what
+# the n = 20 comparison WILL show rather than being rendered from data. Replace with a real
+# chart (run_id + address: image:…) once the two arms have run.
+- name: PLANNED — vEcoli vs v2ecoli at n = 20 (mockup)
+  status: planned
+  address: "planned:vecoli-v2ecoli-effect-size-n20"  # no rendered chart yet — study still in design
+  config:
+    title: "PLANNED: per-seed mean tau and clean 2->4 oriC share, vEcoli vs v2ecoli, 20 seeds per arm, with the bootstrap 95% CI on each gap"

@@ -1,0 +1,185 @@
+schema_version: 4
+name: perf-03-intra-tick-parallelism
+title: "Intra-tick parallelism — bit-identical kernels, serialized as wired"
+investigation: performance
+created: '2026-11-01'
+status: completed
+execution_status: completed
+verdict: supported
+phase: Decide
+study_type: diagnostic
+
+report:
+  confidence: high
+  evidence_quality: calibrated
+  caveat: >
+    The 2.55x ceiling is real and the nogil prerequisite is shipped and
+    bit-identical, but the realized speedup is ~1.0x as-wired: the whole-cell step
+    network is cyclic, so the scheduler never fans out. Realizing it needs a
+    process-bigraph snapshot-read scheduler feature — a separate project.
+
+question: |
+  Intra-tick parallelism looked like the one no-approximation single-cell lever:
+  the FBA and elongation kernels release the GIL (PR #861, nogil, bit-identical).
+  What speedup does it actually realize when the whole-cell composite runs with
+  parallel_steps, and if not the 2.55x ceiling, why not?
+
+claim: |
+  Intra-tick parallelism has a 2.55x ceiling but realizes ~1.0x as-wired: the
+  whole-cell step network is cyclic (requesters/listeners read the `bulk` store the
+  evolvers write), so determine_steps returns size-1 ready layers and parallel_steps
+  never fans out. The bit-identical nogil kernels are the shipped prerequisite for a
+  pbg snapshot-read scheduler feature that would unlock it.
+
+biological_summary: |
+  Within one tick, v2ecoli solves FBA and elongates polymers; those kernels are the
+  heavy work (perf-00) and, since PR #861, release the GIL, so in principle several
+  could run on separate threads for up to a 2.55x speedup (472 ms tick / 185 ms FBA
+  critical path). In practice the 55-process whole-cell network is a dependency cycle
+  — requester and listener steps read the same `bulk` store the evolver steps write —
+  so the scheduler can only ever find one ready step at a time. The parallelism is
+  correct and available at the kernel level but structurally unreachable as the
+  network is wired.
+
+
+behavior_tests:
+- name: nogil-prerequisites-shipped
+  classification: primary
+  question: "Are the nogil kernels bit-identical and GIL-releasing (the shipped prerequisite)?"
+  status: passed
+- name: realized-speedup-is-one
+  classification: primary
+  question: "Is the realized intra-tick speedup ~1.0x against a >2x ceiling, because ready layers are size-1?"
+  status: passed
+
+visualizations:
+- name: perf-03-intra-tick-parallelism
+  address: image:charts/perf-03-intra-tick-parallelism.svg
+  chart: charts/perf-03-intra-tick-parallelism.svg
+  render: "python ../../investigations/performance/code/render_study_charts.py perf-03-intra-tick-parallelism --out {chart}"
+  description: "Intra-tick parallelism: 2.55x ceiling vs ~1.0x realized (cyclic step network serializes)."
+
+robustness:
+  n_replicates: 1
+  seeds: [0]
+  parameter_sweep: false
+  note: >
+    The ~1.0x realized result and the serial step walk are structural (deterministic
+    given the wiring); corroborated live by the perf-00 warmed profile.
+
+findings:
+- id: F-01
+  tier: observation
+  statement: >
+    The nogil kernels (PR #861) are bit-identical to the GIL versions, and both
+    HiGHS and the elongation kernel are verified to release the GIL — the
+    prerequisites for intra-tick parallelism are shipped and correct.
+  claim_scope: mechanism
+  evidence:
+    from_test: nogil-prerequisites-shipped
+    observed: "bit-identical; GIL released by FBA + elongation"
+    artifact: evidence/intratick.json
+  provenance:
+    run_ids:
+    - intratick-parallel-bench
+    model_commit_hash: 9d1460093
+    raw_data_artifact: evidence/intratick.json
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+- id: F-02
+  tier: observation
+  statement: >
+    Realized intra-tick speedup is ~1.0x against a 2.55x ceiling. The warmed
+    perf-00 profile shows ~38 step invocations per tick walked serially through
+    run_steps with no fan-out, corroborating that parallel_steps never engages.
+  claim_scope: mechanism
+  evidence:
+    from_test: realized-speedup-is-one
+    observed: "realized 1.0x vs 2.55x ceiling; serial run_steps walk"
+    artifact: evidence/intratick.json
+  provenance:
+    run_ids:
+    - intratick-parallel-bench
+    model_commit_hash: 9d1460093
+    raw_data_artifact: evidence/intratick.json
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+- id: F-03
+  tier: interpretation
+  mechanism_origin: emergent
+  statement: >
+    The cause is structural: the whole-cell step network is cyclic (requesters/
+    listeners read the `bulk` store evolvers write), so determine_steps returns a
+    ready layer of size 1 every tick. Unlocking the 2.55x needs a process-bigraph
+    snapshot-read scheduler feature (start-of-tick snapshot-read annotations), for
+    which the bit-identical nogil kernels are the shipped prerequisite.
+  claim_scope: theoretical
+  generality:
+    axes_tested: [parameter_regime]
+    level: mechanism
+  next_action: >
+    Propose the snapshot-read scheduler feature to process-bigraph as the
+    follow-on; it is the only lever here that is both no-approximation and unrealized.
+  evidence:
+    from_test: realized-speedup-is-one
+
+  next_action_type: escalate_model
+  provenance:
+    run_ids:
+    - intratick-parallel-bench
+    model_commit_hash: 9d1460093
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+conclusion_verdicts:
+  regression_compatibility:
+    basis: "nogil kernels merged (PR #861), bit-identical; v2ecoli runs unchanged."
+  biological_validation:
+    basis: "Bit-identical outputs — parallelism is a timing change, not a biological one."
+  explanatory_gain:
+    basis: "Identifies the exact structural blocker (cyclic step network) and the specific pbg feature that would unlock the 2.55x."
+
+falsifiability: >
+  Overturned if parallel_steps realized a speedup >~1.3x on the current wiring
+  (which would mean the ready layers are not size-1), or if the nogil kernels were
+  shown NOT to be bit-identical.
+
+limitations:
+- "The 2.55x ceiling is a warmed single-machine figure; the realized ~1.0x is the portable structural result."
+- "A snapshot-read scheduler feature is correctness-sensitive and unbuilt; this study scopes it, does not deliver it."
+
+discovery_implications:
+  resolved_uncertainties:
+  - "Intra-tick parallelism does not materialize on the current (cyclic) wiring."
+  remaining_uncertainties:
+  - "Whether start-of-tick snapshot-read annotations can break the cycle without changing results."
+  followup_study_proposals:
+  - id: snapshot-read-scheduler
+    title: "process-bigraph snapshot-read scheduler feature"
+    motivation: >
+      The only no-approximation single-cell lever left; needs a pbg scheduler
+      annotation so requester/listener reads see the start-of-tick snapshot,
+      breaking the cycle so parallel_steps can fan out toward the 2.55x ceiling.
+design_status: complete
+implementation_status: complete
+simulation_status: ran
+evaluation_status: evaluated
+gate_status: passed
+expert_review_status: not_requested
+simulation_set:
+- name: intratick-parallel-bench
+  kind: benchmark
+  status: ran
+  base_model: 'v2ecoli PR #861 (nogil kernels) + parallel_steps'
+  details: Realized intra-tick speedup vs the 2.55x ceiling on the whole-cell step network; corroborated by the perf-00 warmed profile's serial run_steps walk.
+  artifacts:
+  - evidence/intratick.json
+  run_id: intratick-parallel-bench
+conclusion_logic:
+  if_primary_tests_pass:
+    summary: nogil kernels are bit-identical and GIL-releasing, yet realized intra-tick speedup is ~1.0x vs a 2.55x ceiling because the cyclic step network yields size-1 ready layers.
+    biological_validation: Bit-identical outputs — parallelism is a timing change, not a biological one.
+  if_primary_tests_fail:
+    summary: If parallel_steps realized >~1.3x on the current wiring, the size-1-ready-layer (cyclic-network) explanation would be wrong.
+    block_downstream: true
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_baseline
+    params: {}
+  variants: []

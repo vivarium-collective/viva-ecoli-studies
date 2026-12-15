@@ -1,0 +1,84 @@
+# Known-accepted L0–L5 audit hard failures (the audit gate's allowlist).
+#
+# Format: one "slug:check-name" per line; "#" starts a comment; blanks ignored.
+# The `audit-gate` CI job (viva_superpowers.study_audit --gate --allowlist)
+# SUPPRESSES these hard failures but STILL FAILS on any entry here that no
+# longer occurs — so this list may only SHRINK (a ratchet). When a study is
+# fixed, its line must be deleted or CI goes red.
+#
+# Each entry is real debt, tracked so a hard gate can enforce "no NEW
+# violations" while these are worked down. Do NOT add new lines to silence a
+# fresh failure — fix the study instead.
+
+# --- params: undeclared generator params (4) ---
+# 3 of these were explicitly accepted by #393's _PARAM_CONTRACT_EXCEPTIONS
+# (study owners' call: swap / mode / features are legitimate for these studies).
+# metabolism_redux was renamed into 5 per-condition studies (#396); same
+# #393-accepted `swap`/`condition` comparison-harness carve-out, one per study.
+metabolism_redux_basal:params-are-generator-accepted      # `swap`/`condition` (accepted #393, renamed #396)
+metabolism_redux_with_aa:params-are-generator-accepted    # `swap`/`condition` (accepted #393, renamed #396)
+metabolism_redux_succinate:params-are-generator-accepted  # `swap`/`condition` (accepted #393, renamed #396)
+metabolism_redux_no_oxygen:params-are-generator-accepted  # `swap`/`condition` (accepted #393, renamed #396)
+metabolism_redux_acetate:params-are-generator-accepted    # `swap`/`condition` (accepted #393, renamed #396)
+showcase-1-parca:params-are-generator-accepted           # `mode` (accepted #393)
+
+# --- schema: multi-baseline needs a human decision (1) ---
+
+# --- whole-cell-model-comparison two-arm (candidate ecoli_baseline + vecoli reference); user decision ---
+acetate:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+basal:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+no_oxygen:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+succinate:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+with_aa:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+metabolism_redux_acetate:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+metabolism_redux_basal:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+metabolism_redux_no_oxygen:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+metabolism_redux_succinate:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+metabolism_redux_with_aa:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+statistical:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+parca:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
+
+# --- vecoli-v2ecoli-comparison three-arm (vEcoli reference + two v2ecoli builds) ---
+# Same pattern as the WCM-comparison entries above: a cross-engine comparison declares one
+# baseline per arm, which the schema check flags for a human decision. Here the arms are
+# upstream vEcoli, v2ecoli main, and v2ecoli with commit c44e0132 reverted; collapsing them to
+# a single baseline would destroy the comparison the study exists to make.
+vecoli-cmp-01-calibration-baseline:canonical-model-schema  # multi_baseline_needs_human (three-arm cross-engine comparison; user decision)
+vecoli-cmp-02-seed-count:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
+# The divergence source-finding arc (cmp-03..cmp-06) is the same cross-engine comparison as
+# cmp-01/02: each declares a v2ecoli arm and a vEcoli reference arm (cmp-05 additionally a
+# v2ecoli-with-vEcoli-replication swap arm), one baseline per arm. Planned; user decision.
+vecoli-cmp-03-trigger-instrumentation:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
+vecoli-cmp-04-first-divergence:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
+vecoli-cmp-05-process-swap:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
+vecoli-cmp-06-correct-verify:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
+
+# --- composites: WIP investigations referencing absent packages (6) ---
+# The pdmp investigation is WIP (de-slopped; no study met gate). Its composites
+# come from packages not installed in CI (v2ecoli_pdmp.*, pbg_copasi) or that
+# do not yet exist (v2ecoli.composites.diagnostic). Remove each line when the
+# study's composite resolves.
+pdmp-00-characterization:composite-resolves
+pdmp-01-metabolism-ode:composite-resolves
+pdmp-02-jump-processes:composite-resolves
+pdmp-03-inference:composite-resolves
+pdmp-04-compilation:composite-resolves
+pdmp-05-causal-discovery:composite-resolves
+
+# --- supporting-provenance: findings with no wireable test/run (4) ---
+# New L2 hard check: an Accepted study's supporting findings must each name a
+# resolvable `evidence.from_test` AND a non-empty `provenance.run_ids`. The four
+# below cannot be wired truthfully (doing so would fabricate a test link or a
+# run), so they are parked as accepted debt for the study owner to resolve:
+#   - colonies-01's three profiling findings WERE wired (they had real run_ids +
+#     a matching perf/memory test), so colonies-01 is NOT listed here.
+#   - colonies-02:F-07 is a build-task physics-jitter diagnostic with no matching
+#     behavior_test (its from_test points at a build task, not a test).
+#   - colonies-03's six findings are colima-glibc profiling results; the study
+#     records no runs (runs: []), so there are no run_ids to cite.
+#   - parca / statistical each carry a single auto-named finding with no real
+#     recorded run. Wire real provenance (or reclassify the finding) to remove.
+colonies-02-parallel-multigen-perf:supporting-provenance  # F-07 build-task diagnostic; no matching behavior_test
+colonies-03-wcm-rss-leak:supporting-provenance            # 6 profiling findings; study records no runs
+parca:supporting-provenance                               # single auto-named finding; no recorded run
+statistical:supporting-provenance                         # single auto-named finding; no recorded run

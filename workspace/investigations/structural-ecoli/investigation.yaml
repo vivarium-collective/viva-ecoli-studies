@@ -1,0 +1,259 @@
+schema_version: 2
+name: structural-ecoli
+title: "Structural E. coli — does the simulated cell physically fit?"
+created: '2026-07-25'
+status: closed
+closed_at: '2026-11-01'
+closure_summary: |
+  CLOSED — question answered. The simulated census PHYSICALLY FITS a real gram-negative
+  envelope at physiological crowding with no steric over-fill (s03), the trusted packing
+  method is random sequential packing (s02, clash-free, conservation 1.000), and the
+  boundaries of what count-level geometric packing can reproduce are mapped: nucleoid-
+  ribosome exclusion does NOT emerge (s04), the membrane fits but is under-populated and
+  landmarks are not canonically localized (s05), and free volume supports metabolite but
+  not protein diffusion (s06). All six studies evaluated; 3D packs viewable in the Explore
+  tab; report at reports/figures/structural-ecoli/structural_report.html. Deferred followups
+  (not blockers): s02 relaxation clash-reduction sweep + cross-seed determinism (staged
+  compute), gradient/lattice packers (rust-engine work), polymer/depletion physics for
+  emergent organization, fuller membrane proteome, crowding-aware protein diffusion.
+
+question: |
+  Does v2ecoli's simulated molecular census physically fit inside a real E. coli
+  envelope at measured macromolecular crowding — and which packing method makes it
+  fit like a real cell? If the counts the whole-cell model produces cannot be
+  packed into the cell's actual volume without steric clashes, that is a structural
+  falsification of the model; if they can, the method that reproduces physiological
+  crowding and the known spatial organization (nucleoid–ribosome exclusion,
+  membrane budget, mid-cell divisome) tells us how to read the model in 3D.
+
+description: |
+  Spatializes the whole-cell model: it packs the molecular counts from a live
+  baseline run into an explicit gram-negative envelope (capsule geometry +
+  pbg-parsimony packing engine), at declared cell-cycle times, and treats the
+  result as a test of the model rather than only a picture of it. Three axes:
+  (A) packing METHOD — which algorithm reproduces physiological crowding with the
+  fewest clashes and the highest placed-vs-requested fraction; (B) PLACEMENT —
+  whether realistic spatial organization emerges from counts alone; (C) ASSESSMENT
+  — whether the packed structure matches measured crowding and cryo-ET ultrastructure.
+
+executive:
+  what_is_this: |
+    A structural read of the whole-cell model. The model tracks how many of each
+    molecule exist but not where; this investigation gives those counts a body by
+    packing them into a real cell envelope, and asks a falsifiable question: does
+    the simulated cell physically fit, and which packing method makes it fit like a
+    real one? Six studies span the method axis (s02), the validation axis (s03),
+    the emergent-organization axis (s04–s05), and the structure→function bridge (s06),
+    anchored by the birth→pre-division baseline pack (s01).
+  verdict: |
+    THE SIMULATED CENSUS PHYSICALLY FITS. Packed into a real gram-negative envelope at
+    declared cell-cycle times, v2ecoli's molecular inventory occupies the cell at
+    physiological crowding with NO steric over-fill — so the whole-cell model's abundances
+    are structurally honest and are NOT falsified by geometry (this investigation's central
+    falsifiable claim).
+
+    What FITS (the model is physiological where it must be):
+    - s01 baseline packs REPRODUCE in the pinned toolchain (pbg-parsimony a1a99014 + the
+      parsimony rust engine): birth 2,122,997 placed / pre-division 3,306,169 placed,
+      count conservation 1.000, no over-pack. The repro block in the prior verdict is
+      RESOLVED.
+    - s03 crowding: MW-based cytoplasmic occupancy ~0.18 v/v, ~258 mg/mL — ~65-85% of the
+      measured 300-400 mg/mL band; the census FITS (nowhere near over-unity), modestly
+      UNDER-crowded. Ribosome number density PASSES: 13,022 active 70S = 23.4 µM / 14,122
+      per µm^3, in the physiological 17-30 µM band. Dry-mass split (protein/RNA/DNA ~55/20/3%)
+      is correct.
+    - s02 method: the random sequential packer places the whole census clash-free at the
+      proxy level (conservation 1.000); relaxation refinement settles residual stage-boundary
+      clashes. Gradient and lattice packers are schema-recognized but engine-blocked (rust
+      work), so the trusted method today is random (+ optional relaxation).
+
+    What does NOT emerge from counts + geometry alone (informative boundaries):
+    - s04 nucleoid-ribosome exclusion does NOT emerge: ribosomes distribute ~uniformly
+      through the cytoplasm including the chromosome volume (exclusion ratio 0.88, DNA-ribosome
+      correlation ~0.05 at ~500 Å) — the opposite of the ~2-4x in-vivo exclusion. Count-level
+      geometric packing omits the polymer self-avoidance + entropic depletion that drive real
+      nucleoid-ribosome phase separation.
+    - s05 envelope: placed membrane proteins FIT the surface with large margin (OM occupancy
+      10.5%, no over-fill) but the envelope is under-populated vs the measured ~40-60% (porins
+      ~2k vs ~10^5 in vivo; the IM protein proteome largely absent — a build-scope limit).
+      Landmarks (replisome/oriC/terminus) are present but peripherally placed, not at canonical
+      positions, and no FtsZ ring forms — the species exist but the spatial regulation does not.
+    - s06 structure->diffusion: the pack's free volume (0.70, median pore 2.6 nm) supports
+      realistic SMALL-METABOLITE diffusion (D/D0 ~0.70, top of the measured 0.4-0.7 band) but a
+      free-volume model over-predicts PROTEIN diffusion (measured D/D0 0.05-0.25) — the gap
+      quantifies the crowding/hydrodynamic physics beyond geometry.
+
+    NET: the model is spatially PACKABLE and physiologically PROPORTIONED — a real structural
+    confirmation, not a drawing. The emergent spatial organization (nucleoid exclusion, landmark
+    localization, protein mobility) requires physics the count-level model omits; mapping that
+    boundary precisely is the investigation's lasting result.
+  verdict_status: evaluated_census_fits_organization_needs_added_physics
+  confidence: medium
+
+scientific_argument: |
+  The whole-cell model is spatially implicit: it is a census, not a cell. That makes
+  one structural question unusually powerful as a check on the model — does the census
+  physically fit? A real E. coli cytoplasm runs at ~0.3–0.4 macromolecular volume
+  fraction (~300–400 mg/mL). If the simulated counts, placed into the cell's measured
+  volume, cannot reach that occupancy without overlapping, the model is mis-counting
+  some class of molecule; if they overshoot it, likewise. Packing therefore converts
+  an abstract state vector into a falsifiable geometric claim, independent of the
+  dynamics that produced it.
+
+  The argument has three linked parts:
+
+  1. METHOD (s02). "Fits" is not method-independent. Random sequential addition,
+     force/collision relaxation, Brownian/gradient packing, and lattice packing reach
+     different occupancies and clash rates from the same census. The right method is
+     the one that reaches physiological crowding with the fewest clashes and the
+     highest placed-vs-requested ratio, reproducibly across seeds. Choosing it is a
+     prerequisite for any structural claim — so the method bake-off comes first.
+
+  2. ORGANIZATION (s04–s05). Spatial structure in E. coli is not imposed by hand: the
+     nucleoid condenses and excludes ribosomes, membrane proteins occupy a finite
+     surface, the divisome assembles at mid-cell before division. A strong result is
+     that this organization EMERGES from placing the right counts with the right
+     method — nucleoid–ribosome exclusion without hard-coding it, membrane proteins
+     that fit the surface budget, landmarks in their canonical positions. Failure to
+     emerge is itself informative about what the count-level model omits.
+
+  3. ASSESSMENT (s03, s06). The packed structure is validated against measured
+     crowding and against cryo-electron-tomography observables (ribosome number
+     density, nucleoid volume, polysome spacing), and then pushed one step toward
+     function: does the free-volume / pore-size distribution the pack leaves support
+     realistic metabolite diffusion? That closes the loop back to the FBA/kinetic layers.
+
+  The baseline pack (s01) ties it together by packing the same census at two
+  cell-cycle times — just after birth and just before division — so the structural
+  trajectory (volume ~2×, one nucleoid → two, ribosome/protein scaling) can be read
+  directly. The investigation's honesty constraint: a pack is only evidence once it is
+  reproducible in the pinned environment and its artifacts are committed; until then
+  placed-instance numbers are reported as unverified.
+
+biological_story: |-
+  An E. coli cell is not a well-mixed bag: its molecules occupy an ~2 µm rod with
+  distinct spatial organization. The chromosome condenses into a nucleoid that excludes
+  ribosomes toward the poles and periphery; ribosomes and most translation crowd the
+  cytoplasm around it; membrane proteins and transporters sit in the inner membrane; and
+  the arrangement changes over the cell cycle as the chromosome replicates and segregates
+  and the cell elongates toward division.
+
+  The whole-cell model tracks molecular counts but is spatially implicit — it knows how
+  many of each molecule exist, not where. This investigation gives those counts a body:
+  it packs the simulated molecular inventory into a 3D cell envelope and then asks whether
+  the result is physically honest. Does the census fit the real cell volume at the
+  crowding a real cytoplasm runs at? Does the nucleoid push the ribosomes aside on its
+  own? Do the membrane proteins fit the surface they have to share? Which way of placing
+  the molecules — which packing method — gives a cell that looks and measures like a real
+  one? A cell that cannot be packed without clashing, or that only fits under an
+  unphysical method, is telling us something real about the model, not just about the
+  drawing.
+
+how_to_read: |-
+  Start with s01 (what a packed cell looks like at birth vs. pre-division) for intuition,
+  then s02 for which packing method we trust and why. s03 is the validation gate — the
+  crowding and cryo-ET numbers that decide whether the pack is "like a real cell." s04–s05
+  ask whether spatial organization emerged on its own, and s06 asks what the structure
+  implies for diffusion. Any placed-instance count is provisional until its study is
+  marked reproducible (pinned toolchain + committed artifacts).
+
+decisions_needed:
+  - id: pin-pack-toolchain-for-reproducibility
+    status: resolved
+    question: |
+      The 3D pack pipeline was not reproducible in the pinned environment (pbg-parsimony on
+      a moving branch without the compartment/envelope Chromosome API; parsimony binary not
+      provisioned). RESOLVED: pbg-parsimony is pinned to a1a99014 (has Ingredient.compartment/
+      surface_offset + build_pack envelope), and the parsimony rust engine is provisioned
+      (PARSIMONY_HOME=~/code/parsimony, target/release/parsimony). s01 packs reproduce
+      end-to-end (birth 2,122,997 / pre-division 3,306,169 placed, conservation 1.000), and
+      s02-s06 all ran against the pinned pack.
+
+followups:
+  - id: migrate-ecoli3d-into-v2ecoli-structural
+    rationale: |
+      Port the ecoli_3d package (build.py packing engine, pack_step.py EcoliPackStep,
+      ecoli_structural composite, acceptance.py, viewers, publish) from the 3d-ecoli
+      workspace into v2ecoli/structural/, registering v2ecoli.composites.ecoli_structural,
+      so this investigation is native to v2ecoli and 3d-ecoli can be archived. Keep it
+      OUT of sms-ecoli's imported_investigations allow-list.
+  - id: commit-golden-pack-fixture
+    rationale: |
+      Commit a SMALL golden pack fixture (one snapshot, small top_n, no relax) so the
+      placed-vs-requested and occupancy numbers are inspectable from disk and the gate has
+      a committed regression anchor instead of a >90 MB per-run artifact.
+
+acceptance_criteria:
+  # s01 — baseline birth→pre-division pack (reproducible core green; pack gate skips until pinned)
+  - study: s01-birth-and-division
+    behavior: snapshot-scheduling-fires-once-at-declared-times
+  - study: s01-birth-and-division
+    behavior: selection-layer-conserves-counts
+  - study: s01-birth-and-division
+    behavior: both-snapshots-written
+  - study: s01-birth-and-division
+    behavior: count-conservation-placed-vs-requested
+  - study: s01-birth-and-division
+    behavior: no-overpack
+  - study: s01-birth-and-division
+    behavior: growth-direction-birth-to-division
+  # s02 — packing-method bake-off (the method axis)
+  - study: s02-packing-method-bakeoff
+    behavior: a-method-reaches-physiological-crowding
+  - study: s02-packing-method-bakeoff
+    behavior: placed-vs-requested-reported-per-method
+  - study: s02-packing-method-bakeoff
+    behavior: clash-rate-below-threshold-for-chosen-method
+  - study: s02-packing-method-bakeoff
+    behavior: chosen-method-deterministic-across-seeds
+  # s03 — crowding & ultrastructure validation (the assessment axis)
+  - study: s03-crowding-clash-validation
+    behavior: packed-volume-fraction-matches-measured
+  - study: s03-crowding-clash-validation
+    behavior: clash-free-at-physiological-crowding
+  - study: s03-crowding-clash-validation
+    behavior: ribosome-number-density-in-cryoet-band
+  # s04 — emergent nucleoid–ribosome organization
+  - study: s04-nucleoid-ribosome-organization
+    behavior: nucleoid-excludes-ribosomes-emergently
+  # s05 — envelope surface budget + landmark localization
+  - study: s05-envelope-surface-budget
+    behavior: membrane-proteins-fit-surface-budget
+  - study: s05-envelope-surface-budget
+    behavior: landmark-localization-consistent
+  # s06 — structure → diffusion bridge
+  - study: s06-structure-diffusion-bridge
+    behavior: free-volume-supports-realistic-diffusion
+
+members:
+- s01-birth-and-division
+- s02-packing-method-bakeoff
+- s03-crowding-clash-validation
+- s04-nucleoid-ribosome-organization
+- s05-envelope-surface-budget
+- s06-structure-diffusion-bridge
+
+glossary:
+- term: Macromolecular crowding
+  definition: |-
+    The high occupied-volume fraction (~0.3–0.4; ~300–400 mg/mL) of the E. coli
+    cytoplasm. The central quantity the pack must reach without steric clashes.
+- term: Placed-vs-requested
+  definition: |-
+    The fraction of the census a packing run actually fits into the envelope. A method
+    that drops instances at physiological crowding is failing the fit test.
+- term: Nucleoid
+  definition: |-
+    The condensed, membrane-less region occupied by the chromosome; it excludes
+    ribosomes and sets much of the cell's internal spatial structure.
+- term: Packing method
+  definition: |-
+    The algorithm that places molecules into the envelope (e.g. random sequential
+    addition, force/collision relaxation, Brownian/gradient, lattice). Different methods
+    reach different occupancy and clash rates from the same counts.
+- term: Cryo-ET observables
+  definition: |-
+    Cryo-electron-tomography measurements (ribosome number density, nucleoid volume,
+    polysome spacing) used to validate the packed structure against real ultrastructure.
+- term: Parsimony Viewer
+  definition: The 3D viewer in which the packed declared-time snapshots are rendered and explored.

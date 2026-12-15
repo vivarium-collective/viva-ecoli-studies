@@ -1,0 +1,15 @@
+{
+  "reproduced": "2026-11-01",
+  "toolchain": {"pbg_parsimony_rev": "a1a99014c0a8bae0962a493828b03eb09ac117f5",
+                "parsimony_binary": "PARSIMONY_HOME target/release/parsimony",
+                "config": {"top_n": 40, "scale": 1.0}},
+  "state_fixtures": ["v2ecoli/structural/data/v2ecoli_state.npz",
+                     "v2ecoli/structural/data/v2ecoli_state_division.npz"],
+  "snapshots": {
+    "birth":        {"placed": 2122997, "requested": 2122997, "conservation": 1.000, "n_ingredients": 208},
+    "pre-division": {"placed": 3306169, "requested": 3306169, "conservation": 1.000, "n_ingredients": 209}
+  },
+  "growth_ratio_birth_to_predivision": 1.557,
+  "gate": {"both_snapshots_written": true, "count_conservation": true, "no_overpack": true, "growth_direction": true},
+  "artifacts_note": "~0.7 GB / ~1.0 GB packs NOT committed; regenerate from fixtures + pinned toolchain via v2ecoli/structural/publish/REPRODUCE.md"
+}

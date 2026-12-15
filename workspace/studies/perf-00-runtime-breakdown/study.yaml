@@ -1,0 +1,206 @@
+schema_version: 4
+name: perf-00-runtime-breakdown
+title: "Runtime breakdown — where a doubling spends its time"
+investigation: performance
+created: '2026-11-01'
+status: completed
+execution_status: completed
+verdict: supported
+phase: Decide
+study_type: diagnostic
+
+report:
+  confidence: high
+  evidence_quality: calibrated
+  caveat: >
+    Shares are warmed, same-machine, fresh schema-4 cache. The self-time split
+    (framework 6.0%) and the caller-inclusive cumulative split (FBA ~37%,
+    elongation ~26%) are two views of the same profile; both agree the two
+    biological kernels dominate and the framework is a flat minority.
+
+question: |
+  Where does a v2ecoli cell doubling spend its wall-clock time — is the
+  process-bigraph framework (scheduler, apply/reconcile, wiring) a large,
+  optimizable slice, or a minority behind compute-bound biological kernels?
+  Concretely: is the framework share small enough that an engine/native-core
+  rewrite is Amdahl-capped?
+
+claim: |
+  v2ecoli is compute-bound: the process-bigraph framework is ~6% of a warmed
+  tick, while the two biological kernels — FBA LP solve and polymer elongation —
+  dominate. A framework/native-core rewrite is therefore Amdahl-capped at ~6%.
+
+biological_summary: |
+  A v2ecoli run simulates one E. coli cell through a division cycle: each tick it
+  solves metabolism as a flux-balance linear program and elongates RNA and protein
+  polymers residue-by-residue, alongside regulation, replication and division. This
+  study times that mechanistic work rather than reinterpreting it.
+
+  The biology sets the cost. A warmed profile of the real 55-process baseline shows
+  the two dominant slices are exactly the heaviest mechanistic kernels — the FBA LP
+  solve and polypeptide elongation — not the framework that wires them together. In
+  biological terms: v2ecoli is slow because the cell's chemistry is expensive to
+  compute, so an honest speedup must compute that chemistry less often
+  (science-gated) or across more cells (ensembles), not reorganize the plumbing.
+
+
+behavior_tests:
+- name: framework-share-is-a-minority
+  classification: primary
+  question: "Is the process-bigraph framework a flat minority (<10%) of a warmed tick, with compute >85%?"
+  status: passed
+- name: kernels-dominate
+  classification: primary
+  question: "Are FBA LP solve and polypeptide elongation each larger than the whole framework share?"
+  status: passed
+- name: per-tick-cost-in-band
+  classification: supporting
+  question: "Is the warmed per-tick cost in the 60-100 ms band (consistent with the committed 83.8 ms/step doubling)?"
+  status: passed
+
+visualizations:
+- name: perf-00-runtime-breakdown
+  address: image:charts/perf-00-runtime-breakdown.svg
+  chart: charts/perf-00-runtime-breakdown.svg
+  render: "python ../../investigations/performance/code/render_study_charts.py perf-00-runtime-breakdown --out {chart}"
+  description: "Self-time split of a warmed tick: compute 92.8% / framework 6.0% / emitter 1.2% (live cProfile, 120-tick chunk)."
+
+robustness:
+  n_replicates: 1
+  seeds: [0]
+  parameter_sweep: false
+  note: >
+    Profiling is deterministic given the cache + seed; the compute/framework
+    split is a structural property of the step network, not a stochastic metric.
+    The doubling headline is corroborated by an independent committed Ray
+    multiseed run (docs/perf/perf_results.json, 2 seeds x 2 generations).
+
+findings:
+- id: F-01
+  tier: observation
+  statement: >
+    A warmed tick of the real 55-process ecoli_baseline is 92.8% biological
+    compute, 6.0% process-bigraph framework (engine + schema + in-place
+    realize), and 1.2% emitter I/O (live cProfile, 120-tick chunk, 86.4 ms/tick
+    wall). The framework share lands within 0.2 pp of the investigation's ~6.2%
+    claim.
+  claim_scope: mechanism
+  generality:
+    axes_tested: [parameter_regime]
+    level: mechanism
+  evidence:
+    from_test: framework-share-is-a-minority
+    observed: "framework 6.0% self-time; compute 92.8%; emitter 1.2%"
+    artifact: evidence/breakdown.json
+  provenance:
+    run_ids:
+    - warmed-tick-profile
+    model_commit_hash: 9d1460093
+    raw_data_artifact: evidence/breakdown.json
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+- id: F-02
+  tier: observation
+  statement: >
+    The two biological kernels dominate: FBA LP solve and polypeptide elongation
+    are the two largest slices (each ~15% self-time; ~37% and ~26% caller-inclusive
+    cumulative). The GLPK simplex call alone is 0.83 s of self time over 120 ticks.
+  claim_scope: mechanism
+  evidence:
+    from_test: kernels-dominate
+    observed: "elongation 15.1% + FBA 15.1% self; FBA 37% / elongation 26% cumulative"
+    artifact: evidence/live_profile_top45.txt
+  provenance:
+    run_ids:
+    - warmed-tick-profile
+    model_commit_hash: 9d1460093
+    raw_data_artifact: evidence/live_profile_top45.txt
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+- id: F-03
+  tier: interpretation
+  mechanism_origin: emergent
+  statement: >
+    Because the framework is ~6%, every framework-level or native/Rust-core rewrite
+    is Amdahl-capped at ~6% on v2ecoli. Honest single-cell speedups must come from
+    the kernels (solve FBA less often, science-gated) or from parallelism across
+    cells (ensembles), not from the plumbing.
+  claim_scope: theoretical
+  generality:
+    axes_tested: [parameter_regime]
+    level: mechanism
+  next_action: >
+    Sets the Amdahl ceiling every downstream study (perf-01..03) is measured
+    against.
+  evidence:
+    from_test: framework-share-is-a-minority
+
+  next_action_type: escalate_model
+  provenance:
+    run_ids:
+    - warmed-tick-profile
+    model_commit_hash: 9d1460093
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+conclusion_verdicts:
+  regression_compatibility:
+    basis: "ecoli_baseline builds from the schema-4 cache and runs cleanly; profiler exits 0."
+  biological_validation:
+    basis: >
+      Doubling cost (~197-223 s/generation, 83.8 ms/step) matches the committed
+      Ray multiseed measurement in docs/perf/perf_results.json; warmed per-tick
+      cost 86.4 ms/tick.
+  explanatory_gain:
+    basis: "Three findings: the compute/framework split, the dominant kernels, and the Amdahl ceiling."
+
+falsifiability: >
+  The claim is overturned if a warmed profile ever attributes >~15% of a tick to
+  the process-bigraph framework (engine/schema/realize), i.e. if the framework —
+  not the kernels — were the optimizable slice.
+
+limitations:
+- "Single machine, single seed, warmed; cold/unwarmed ticks shift absolute ms but not the compute/framework ratio."
+- "'Other compute' (numpy/builtins self-time) is real compute but not attributed to a single named process."
+- "Shares are for the glucose-basal condition; a different medium shifts kernel weights but not the compute-bound conclusion."
+
+discovery_implications:
+  resolved_uncertainties:
+  - "The framework is NOT a large optimizable slice on v2ecoli (~6%)."
+  remaining_uncertainties:
+  - "Whether solving FBA less often (coarser metabolic cadence) is science-safe — a separate study."
+  followup_study_proposals:
+  - id: fba-cadence
+    title: "Science-gated FBA cadence"
+    motivation: >
+      FBA is the single largest kernel; solving it every tick may be more often
+      than the biology requires. Measure the accuracy cost of a coarser cadence.
+design_status: complete
+implementation_status: complete
+simulation_status: ran
+evaluation_status: evaluated
+gate_status: passed
+expert_review_status: not_requested
+simulation_set:
+- name: warmed-tick-profile
+  kind: profile
+  status: ran
+  base_model: v2ecoli.composites.ecoli_baseline
+  details: cProfile of a 120-tick warmed chunk (60-tick warm-up discarded) built from the schema-4 ParCa cache; scripts/profile_baseline.py --composite ecoli_baseline --warm 60 --chunk 120.
+  artifacts:
+  - evidence/breakdown.json
+  - evidence/live_profile_top45.txt
+  run_id: warmed-tick-profile
+conclusion_logic:
+  if_primary_tests_pass:
+    summary: Framework share <10% and the kernels dominate → v2ecoli is compute-bound; a framework/native-core rewrite is Amdahl-capped at ~6%.
+    biological_validation: Warmed per-tick cost (86 ms) and doubling cost match the committed Ray multiseed measurement — biologically faithful timing.
+  if_primary_tests_fail:
+    summary: If the framework were >~15% of a tick, the plumbing — not the kernels — would be the optimizable slice and the Amdahl argument would fail.
+    block_downstream: true
+units_and_time:
+  tick: 1 tick = 1 s simulated time (v2ecoli fixed 1 s step).
+  wall_time_unit: ms wall-clock per tick, measured by cProfile/perf_counter; 86.4 ms/tick wall (85.0 ms/tick self) over a 120-tick warmed chunk.
+  calibration_source: Live scripts/profile_baseline.py run (this session) + committed docs/perf/perf_results.json (83.8 ms/step Ray multiseed, commit 813f32e).
+  note: All 'ms' labels are wall-clock measurements, not a calibrated biological rate; the tick->time map is the fixed 1 s v2ecoli step.
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_baseline
+    params: {}
+  variants: []

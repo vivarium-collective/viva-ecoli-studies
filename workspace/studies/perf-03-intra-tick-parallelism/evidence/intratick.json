@@ -1,0 +1,10 @@
+{
+  "source": "v2ecoli PR #861 (nogil kernels) + intra-tick parallel_steps",
+  "ceiling_x": 2.55, "realized_x": 1.0,
+  "ceiling_basis": "472 ms tick / 185 ms FBA critical path",
+  "nogil": "HiGHS and the elongation kernel both verified to release the GIL; nogil kernels are bit-identical to the GIL versions",
+  "why_realized_is_one": "the whole-cell step network is cyclic (requester/listener steps read the `bulk` store the evolvers write), so determine_steps returns a ready layer of size 1 every tick and parallel_steps never fans out",
+  "live_corroboration": "the warmed perf-00 profile shows ~38 ecoli_step.invoke calls per tick walked serially through run_steps (no fan-out)",
+  "unlock": "needs a process-bigraph scheduler feature: start-of-tick snapshot-read annotations",
+  "shipped_prerequisite": "the bit-identical nogil kernels (PR #861) are the shipped prerequisite for that feature"
+}

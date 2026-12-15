@@ -1,0 +1,298 @@
+# vecoli-cmp-03-trigger-instrumentation/study.yaml
+schema_version: 4
+name: vecoli-cmp-03-trigger-instrumentation
+title: "Instrument the replication-initiation trigger on both engines"
+investigation: vecoli-v2ecoli-comparison
+created: '2026-11-02'
+topic: calibration
+tags: [calibration, replication, oric, instrumentation, vecoli-parity, tooling]
+
+# --- Runnable comparison spec (consumed by scripts/_compare runner) ---
+# cmp-01's published config re-read with the replication-initiation path selected
+# on BOTH engines — the instrument. Scalars only; fork_coordinates (array) stays
+# out of the compact scalar view and is read from distilled if cmp-04 needs it.
+# On vEcoli the leaves it does not emit zero-fill and trigger_adapter derives them
+# (critical_mass_per_oriC, critical_initiation_mass) per scripts/_compare/trigger_adapter.py.
+condition: basal
+comparison:
+  seeds: 3
+  generations: 21
+  config: basal   # bare condition name -> plain baseline comparison, no process swap
+  observables:
+  - listeners.replication_data.number_of_oric
+  - listeners.replication_data.critical_mass_per_oriC
+  - listeners.replication_data.critical_initiation_mass
+
+question: |
+  Can we read the replication-initiation trigger's inputs and outputs — M_cell, M_critical,
+  mass-per-origin, origin count, replisome and dNTP availability, fork position — from BOTH
+  engines over a cell cycle, using the existing comparison harness rather than new wrapping?
+
+purpose:
+  question: |
+    Expose, on both vEcoli and v2ecoli, the per-tick quantities that drive the shared initiation
+    rule M_cell / n_oriC >= M_critical(tau), so the next study can find where they first diverge.
+  mechanism: |
+    Both engines already emit the replication listeners; the comparison harness
+    (scripts/_compare, VivariumEcoliProcess._select_observables) simply never selected them. This
+    study extends the captured observable set to the replication path and supplies a pinned
+    vEcoli<->v2ecoli listener-name adapter. No process is wrapped and no mechanism is changed:
+    this is the instrument, built from existing infrastructure.
+  expected_outcome: |
+    Aligned per-cell-cycle time series of the trigger inputs/outputs from both engines over the
+    vecoli-cmp-01 configuration, with the cmp-01 tau and clean-2->4 numbers reproduced
+    byte-for-byte (adding observables must not perturb the simulation).
+  rationale: |
+    vecoli-cmp-01 showed v2ecoli births more single-origin cells (clean 2->4 falls 86% -> ~50%),
+    the signature of initiation firing late relative to division. To find WHY, the trigger's
+    inputs must be observable on both engines on the same footing. whole-cell-model-comparison
+    confirms the engines start from byte-identical t=0 states, so the divergence is dynamic and
+    must be read from the cycle, not the initial condition.
+
+description: |
+  Extend scripts/_compare's captured observables (today: 5 mass + 2 count leaves) to the
+  replication-initiation path on both arms, and ship the listener-name adapter so the two
+  engines' leaves line up. This is a tooling/instrumentation study: it produces the aligned
+  dataset vecoli-cmp-04 analyzes. It makes no scientific claim of its own.
+
+  Pinned listener-name map (verified against local sources):
+    quantity              vEcoli leaf                              v2ecoli leaf
+    origin count          replication_data.number_of_oric          (oriCs unique _entryState)
+    fork position         replication_data.fork_coordinates        active_replisomes coordinates
+    mass per origin       derived M_cell / number_of_oric / M_crit replication_data.critical_mass_per_oriC
+    critical init mass    derived get_dna_critical_mass(tau)       replication_data.critical_initiation_mass
+    cell mass             listeners.mass.cell_mass                 listeners.mass.cell_mass
+
+# Reuses vecoli-cmp-01's three-arm runs (no new simulations); instrumentation reads the same
+# distilled series plus the newly-selected replication listeners.
+conditions:
+  baseline:
+    name: v2ecoli
+    composite: v2ecoli.composites.ecoli_baseline
+    description: "v2ecoli main, glucose minimal (basal), mass-gated, 21 generations — the cmp-01 config."
+    params:
+      match_condition: basal
+      n_generations: 21
+      n_seeds: 3
+  model_settings:
+  - name: observable_set
+    value: replication-initiation path (both engines)
+    description: "M_cell, M_critical, critical_mass_per_oriC, n_oriC, active_replisome, fork_coordinates, dNTP counts, C/D period, division tick, oriC-at-birth"
+
+baseline:
+- name: vecoli
+  composite: v2ecoli.composites.vecoli
+  params:
+    condition: basal
+  description: "Upstream vEcoli reference arm (CovertLab master 7536d847), replication listeners selected."
+- name: v2ecoli
+  composite: v2ecoli.composites.ecoli_baseline
+  params:
+    match_condition: basal
+    n_generations: 21
+    n_seeds: 3
+  description: "v2ecoli main, replication listeners selected."
+
+variants:
+- name: reference
+  composite: v2ecoli.composites.ecoli_baseline
+  description: "No perturbation — the cmp-01 published configuration, re-read with the expanded replication observable set. This study instruments; it does not perturb."
+  params:
+    match_condition: basal
+    n_generations: 21
+    n_seeds: 3
+
+parent_studies:
+- study: vecoli-cmp-01-calibration-baseline
+  condition: tests-passed
+  relation: builds-on
+
+key_assumptions:
+- "Both engines already emit the replication listeners; selecting them does not change dynamics."
+- "The listener-name adapter is pinned against local vEcoli / v2ecoli sources, not inferred at runtime."
+- "tau and the oriC path are read from the distilled per-tick series on both arms, one loader — as in vecoli-cmp-01."
+
+readouts:
+- name: trigger_timeseries
+  description: "Per-tick M_cell, M_critical, critical_mass_per_oriC, n_oriC, active_replisome, fork_coordinates, dNTP counts, on both engines."
+  source: "distilled per-tick series + newly-selected replication listeners"
+- name: cycle_aligned_frame
+  description: "The above resampled to normalized cell-cycle age so the two engines are comparable per-phase."
+  source: "derived from trigger_timeseries"
+
+tests:
+- name: observables_do_not_perturb_the_sim
+  covers: fidelity
+  asserts: "cmp-01 tau and clean-2->4 shares reproduce byte-for-byte with the expanded observable set"
+  result: n/a
+  note: |
+    Not assessed as byte-equality: cmp-01's original runs were not available to re-read, so this
+    was a FRESH run on current main (new ParCa), not an instrumented re-read of the same runs.
+    The expanded observable set therefore cannot be compared tick-for-tick against cmp-01; tau and
+    oriC land in the expected regime (see findings), which is the weaker available check.
+- name: trigger_internals_captured_on_both_engines
+  covers: coverage
+  asserts: "every quantity in the pinned map is present and non-degenerate on both arms across 3 seeds"
+  result: pass
+  note: |
+    First pass: number_of_oric + mass present, but critical_mass_per_oriC / critical_initiation_mass
+    did NOT emit (ChromosomeReplication, a partitioned process, kept them in private _outputs).
+    After the deriver fix (commit 89f643a7) + re-run, ALL mapped quantities are present and
+    non-degenerate on both engines across 3 seeds. Coverage gap closed.
+
+behavior_tests:
+- name: observables_do_not_perturb_the_sim
+  description: |
+    Selecting the replication listeners must be read-only. Re-run the cmp-01 config with the
+    expanded observable set and confirm tau and clean-2->4 are byte-identical to cmp-01.
+  measure:
+    kind: derived
+    statistic: trajectory_equality
+    description: "cmp-01 observables with vs without the expanded selection"
+    source: "distilled per-tick series"
+  units: dimensionless
+  pass_if: "tau and clean-2->4 shares are byte-identical to vecoli-cmp-01"
+  gate_class: acceptance_criterion
+  classification: hard
+  result: n/a   # fresh current-main run, not a re-read of cmp-01's runs — byte-equality not assessable
+- name: trigger_internals_captured_on_both_engines
+  description: |
+    Every quantity in the pinned listener map is present, non-degenerate, and unit-consistent on
+    both arms across all 3 seeds.
+  measure:
+    kind: derived
+    statistic: coverage_check
+    description: "presence + sanity of each selected leaf on both engines"
+    source: "newly-selected replication listeners"
+  units: dimensionless
+  pass_if: "all mapped quantities present and non-degenerate on both engines, 3 seeds"
+  gate_class: acceptance_criterion
+  classification: hard
+  result: pass   # after the deriver fix (89f643a7) + re-run: all mapped quantities present on both engines, 3 seeds
+
+design_status: complete
+implementation_status: complete
+simulation_status: ran          # fresh current-main run (NOT a re-read of cmp-01; see findings)
+evaluation_status: evaluated
+expert_review_status: pending
+gate_status: passed             # after the deriver fix (89f643a7) + re-run: trigger quantities emit on both engines
+execution_status: completed
+
+# Reuses cmp-01's runs; no new simulations. One entry per arm records the instrumented read.
+simulation_set:
+- name: vecoli-basal-21gen-instrumented
+  base_model: v2ecoli.composites.vecoli
+  perturbation: null
+  condition: "glucose minimal (basal), mass-gated, cmp-01 runs re-read with the replication observable set"
+  seeds: [0, 1, 2]
+  readouts: [trigger_timeseries, cycle_aligned_frame]
+  applies_tests: [observables_do_not_perturb_the_sim, trigger_internals_captured_on_both_engines]
+  status: planned
+- name: v2ecoli-basal-21gen-instrumented
+  base_model: v2ecoli.composites.ecoli_baseline
+  perturbation: null
+  condition: "glucose minimal (basal), mass-gated, cmp-01 runs re-read with the replication observable set"
+  seeds: [0, 1, 2]
+  readouts: [trigger_timeseries, cycle_aligned_frame]
+  applies_tests: [observables_do_not_perturb_the_sim, trigger_internals_captured_on_both_engines]
+  status: planned
+
+planned_runs:
+- name: vecoli-basal-21gen-instrumented
+  arm: vecoli
+  seeds: 3
+  generations: 21
+  n_steps: 3600
+  condition: basal
+  details: "Re-read vEcoli's cmp-01 runs with the replication observable set selected (read-only; no new simulation)."
+  status: planned
+- name: v2ecoli-basal-21gen-instrumented
+  arm: v2ecoli
+  seeds: 3
+  generations: 21
+  n_steps: 3600
+  condition: basal
+  details: "Re-read v2ecoli's cmp-01 runs with the replication observable set selected (read-only; no new simulation)."
+  status: planned
+
+limitations:
+- "Not yet built. This is instrumentation; it makes no claim about the source of divergence — vecoli-cmp-04 does."
+- "vEcoli's critical_mass_per_oriC is derived from M_cell / number_of_oric / M_crit when not emitted directly."
+
+# --- Results of running the instrument (2026-11-03) ---
+# Raw per-generation series vendored at results_current_main_series.json (126 rows:
+# 2 arms x 3 seeds x 21 generations; tau_min + oric_at_birth per generation).
+results:
+  run_context: |
+    Ran on CURRENT main (merge commit 160714ca, PR #894 investigation on main) with a FRESH
+    full-mode ParCa built on-box (ecoli-sources@86607c4d, the finite-TRP recipe) — NOT a re-read
+    of cmp-01's June runs, which were unavailable. 3 seeds x 21 mass-gated generations, glucose
+    minimal (basal), both engines, via scripts/_compare runner (Ray). Render/report-card did not
+    materialize (the renderer loads the whole investigation and the sibling stub studies lack a
+    `condition` key); the series here was extracted directly from the per-seed zarr via
+    scripts/compare_matched_trajectories.read_pbg_local.
+  data_file: results_current_main_series.json
+
+findings:
+- id: instrument-captures-n_oric-and-mass
+  status: confirms
+  evidence:
+    from_test: trigger_internals_captured_on_both_engines
+  provenance:
+    run_ids: [cmp-v2ecoli-basal-seed00, cmp-v2ecoli-basal-seed01, cmp-v2ecoli-basal-seed02,
+              cmp-vecoli-basal-seed00, cmp-vecoli-basal-seed01, cmp-vecoli-basal-seed02]
+  statement: |
+    The instrument is wired (study now carries a runnable comparison spec) and ran end-to-end on
+    both engines. number_of_oric and the five mass leaves (cell_mass, dry_mass, protein_mass,
+    rna_mass, instantaneous_growth_rate) are captured on both arms across all 3 seeds and 21
+    generations. Per-generation tau and oriC-at-birth are recoverable for both engines.
+- id: critical-mass-channels-now-emitted
+  status: confirms
+  evidence:
+    from_test: trigger_internals_captured_on_both_engines
+  provenance:
+    run_ids: [cmp-v2ecoli-basal-seed00, cmp-v2ecoli-basal-seed01, cmp-v2ecoli-basal-seed02,
+              cmp-vecoli-basal-seed00, cmp-vecoli-basal-seed01, cmp-vecoli-basal-seed02]
+  statement: |
+    FIRST PASS found the two trigger quantities (critical_mass_per_oriC, critical_initiation_mass)
+    did NOT emit: ChromosomeReplication is a partitioned process, so it wrote them only to its
+    private _outputs, and the one it did surface (number_of_oric) actually comes from the
+    ReplicationData deriver. FIX (commit 89f643a7): the ReplicationData deriver (a plain Step
+    already wired to the shared listeners store) now computes M_critical (per-media
+    get_dna_critical_mass, injected from the ParCa config) and critical_mass_per_oriC =
+    cell_mass/n_oriC/M_critical, emitted as PLAIN FLOATS so the emitter's plain-numeric listener
+    filter keeps them (the process emitted a unit-bearing fg Quantity, which the filter drops).
+    After the fix + re-run, BOTH arms emit critical_initiation_mass + critical_mass_per_oriC +
+    number_of_oric. Coverage gap closed; vecoli-cmp-04 can run the mass-per-origin / M_critical
+    first-divergence analysis on real data.
+- id: origin-cycling-gap-narrowed-byproduct
+  status: partial   # provisional byproduct, adjudicated by cmp-04/cmp-01 — not an accepted claim of this instrument study
+  statement: |
+    Byproduct for provenance (the adjudication is cmp-04/cmp-01's, not this instrument's): on
+    current main the v2ecoli-vs-vEcoli origin-cycling separation has NARROWED vs cmp-01's June
+    baseline. Settled window (generations >=4, tau >=25 min), 54 generations/arm:
+      v2ecoli:  mean tau 57.1 min, born-single-origin 24.1%
+      vEcoli :  mean tau 52.4 min, born-single-origin 14.8%
+    Gap: tau +4.7 min; single-origin-birth +9.3 pts (v2ecoli 24% vs vEcoli 15%). cmp-01's June
+    baseline reported ~34% vs ~10% (gap ~+24 pts) and a larger tau separation — so v2ecoli's
+    born-single-origin fell ~34%->24% and the gap roughly halved. Neither engine reaches the
+    declared 44 min (the inherited ParCa deficit persists, as cmp-01 framed). Caveat: June figures
+    are cmp-01's reported findings, not recomputed with this loader, and vEcoli's own single-origin
+    moved 10%->15% (3-seed / minor-method variation), so treat the deltas as directional.
+
+conclusion_logic:
+  if_pass: |
+    Both engines' trigger internals are observable on the same footing with no perturbation to the
+    cmp-01 result, and vecoli-cmp-04 can run the first-divergence analysis on real data.
+  if_fail: |
+    If selecting the listeners perturbs the sim, the observable path is not read-only and must be
+    fixed before any divergence analysis; if a quantity is missing on one engine, that engine
+    needs the listener emitted (a wrapping task) before cmp-04 can compare it.
+
+visualizations:
+# PLANNED mockup — built once the instrumented runs exist.
+- name: PLANNED — trigger internals over the cell cycle, both engines (mockup)
+  status: planned
+  address: "planned:trigger-internals-cycle-overlay"
+  config:
+    title: "PLANNED: M_cell, critical_mass_per_oriC, n_oriC and fork position vs normalized cycle age, vEcoli vs v2ecoli overlaid"

@@ -1,0 +1,117 @@
+build: 6.13s
+Warning: GLP_NOFEAS: no feasible error while solving FBA - repeating FBA solve
+warm 60s: 7.08s
+profiled chunk: sim=120s wall=10.37s
+dumped: /private/tmp/claude-502/-Users-eranagmon-code/09ed25d3-4be3-4654-859e-35802b7b6a81/scratchpad/perf00_baseline.prof
+
+=== top 45 by cumulative ===
+
+         19444966 function calls (19083748 primitive calls) in 10.194 seconds
+
+   Ordered by: cumulative time
+   List reduced from 942 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   10.366   10.366 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/process_bigraph/composite.py:2769(run)
+        1    0.000    0.000   10.366   10.366 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/process_bigraph/orchestration.py:54(advance)
+      120    0.001    0.000   10.366    0.086 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/process_bigraph/composite.py:2909(advance_tick)
+      120    0.001    0.000   10.358    0.086 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/process_bigraph/composite.py:2651(trigger_steps)
+ 5161/121    0.040    0.000   10.348    0.086 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/process_bigraph/composite.py:2682(run_steps)
+     5401    0.009    0.000    9.475    0.002 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/process_bigraph/composite.py:3351(process_update)
+     4560    0.025    0.000    9.091    0.002 /Users/eranagmon/code/v2ecoli/v2ecoli/library/ecoli_step.py:171(invoke)
+      120    0.001    0.000    2.278    0.019 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/metabolism.py:525(update)
+      120    0.015    0.000    2.278    0.019 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/metabolism.py:656(_do_update)
+      480    0.022    0.000    2.011    0.004 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py:160(solve_ivp)
+      360    0.002    0.000    1.766    0.005 /Users/eranagmon/code/v2ecoli/v2ecoli/steps/partition.py:129(update)
+    16130    0.037    0.000    1.645    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py:179(step)
+      120    0.103    0.001    1.576    0.013 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide_elongation.py:467(calculate_request)
+      360    0.016    0.000    1.467    0.004 /Users/eranagmon/code/v2ecoli/v2ecoli/steps/partition.py:213(update)
+      120    0.006    0.000    1.377    0.011 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide_elongation.py:1326(request)
+      120    0.152    0.001    1.318    0.011 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide_elongation.py:566(evolve_state)
+      120    0.004    0.000    1.265    0.011 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide/kinetics.py:254(calculate_trna_charging)
+     8249    0.113    0.000    1.249    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/bdf.py:309(_step_impl)
+      360    0.003    0.000    1.041    0.003 /Users/eranagmon/code/v2ecoli/v2ecoli/library/polymerize.py:320(__init__)
+      360    0.003    0.000    0.935    0.003 /Users/eranagmon/code/v2ecoli/v2ecoli/library/polymerize.py:397(_elongate)
+      120    0.485    0.004    0.884    0.007 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide_initiation.py:299(update)
+    41640    0.020    0.000    0.881    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/wholecell/utils/_netflow/nf_glpk.py:485(_solve)
+      120    0.000    0.000    0.879    0.007 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/wholecell/utils/modular_fba.py:1593(solve)
+      120    0.000    0.000    0.828    0.007 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:479(glp_simplex)
+      120    0.828    0.007    0.828    0.007 {built-in method swiglpk._swiglpk.glp_simplex}
+     5281    0.005    0.000    0.755    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/viva_munk/__init__.py:52(apply_updates_with_realize)
+     5281    0.031    0.000    0.750    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/process_bigraph/composite.py:3497(apply_updates)
+      599    0.687    0.001    0.689    0.001 /Users/eranagmon/code/v2ecoli/v2ecoli/library/polymerize.py:409(_elongate_to_limit)
+    44723    0.020    0.000    0.669    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py:23(fun_wrapped)
+      120    0.211    0.002    0.623    0.005 /Users/eranagmon/code/v2ecoli/v2ecoli/steps/derivers/mass_deriver.py:222(update)
+     8385    0.070    0.000    0.541    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/bdf.py:36(solve_bdf_system)
+89400/4680    0.080    0.000    0.508    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/bigraph_schema/fastdispatch.py:78(__call__)
+     4560    0.004    0.000    0.504    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/bigraph_schema/core.py:1724(apply)
+      120    0.002    0.000    0.498    0.004 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/metabolism.py:1264(set_reaction_targets)
+16080/4560    0.035    0.000    0.486    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:634(apply)
+9840/4560    0.022    0.000    0.475    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:376(apply)
+    23921    0.125    0.000    0.454    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide/kinetics.py:330(dcdt)
+      120    0.003    0.000    0.434    0.004 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/equilibrium.py:381(update)
+    31347    0.007    0.000    0.430    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py:156(fun)
+      209    0.000    0.000    0.426    0.002 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/bdf.py:269(jac_wrapped)
+      209    0.002    0.000    0.421    0.002 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:268(num_jac)
+      209    0.030    0.000    0.417    0.002 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:385(_sparse_num_jac)
+      120    0.004    0.000    0.414    0.003 /Users/eranagmon/code/v2ecoli/v2ecoli/library/function_registry.py:365(fluxes_and_molecules_to_SS)
+      120    0.001    0.000    0.371    0.003 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/two_component_system.py:255(update)
+     8400    0.006    0.000    0.363    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/pint/facets/plain/registry.py:374(__getattr__)
+
+
+
+=== top 45 by tottime (self) ===
+
+         19444966 function calls (19083748 primitive calls) in 10.194 seconds
+
+   Ordered by: internal time
+   List reduced from 942 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      120    0.828    0.007    0.828    0.007 {built-in method swiglpk._swiglpk.glp_simplex}
+      599    0.687    0.001    0.689    0.001 /Users/eranagmon/code/v2ecoli/v2ecoli/library/polymerize.py:409(_elongate_to_limit)
+      120    0.485    0.004    0.884    0.007 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide_initiation.py:299(update)
+   124639    0.264    0.000    0.268    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      239    0.230    0.001    0.242    0.001 /Users/eranagmon/code/v2ecoli/v2ecoli/library/polymerize.py:514(_finalize_resource_limited_elongations)
+      120    0.211    0.002    0.623    0.005 /Users/eranagmon/code/v2ecoli/v2ecoli/steps/derivers/mass_deriver.py:222(update)
+     6961    0.160    0.000    0.171    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/library/schema.py:398(attrs)
+      120    0.152    0.001    1.318    0.011 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide_elongation.py:566(evolve_state)
+      840    0.145    0.000    0.145    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:135(apply)
+     7881    0.141    0.000    0.348    0.000 {built-in method scipy.integrate._odepack.lsoda}
+  2070150    0.129    0.000    0.155    0.000 {built-in method builtins.isinstance}
+    23921    0.125    0.000    0.454    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide/kinetics.py:330(dcdt)
+     8249    0.113    0.000    1.249    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/bdf.py:309(_step_impl)
+      120    0.103    0.001    1.576    0.013 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/polypeptide_elongation.py:467(calculate_request)
+    16081    0.101    0.000    0.141    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/library/schema.py:485(updater)
+     1877    0.098    0.000    0.098    0.000 {built-in method scipy.sparse.linalg._dsolve._superlu.gstrf}
+      120    0.095    0.001    0.274    0.002 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/wholecell/utils/modular_fba.py:1441(setKineticTarget)
+    14079    0.088    0.000    0.089    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/library/schema.py:227(counts)
+    22800    0.085    0.000    0.175    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/pint/facets/plain/registry.py:1201(_yield_unit_triplets)
+  1504972    0.083    0.000    0.083    0.000 {method 'startswith' of 'str' objects}
+89400/4680    0.080    0.000    0.508    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/bigraph_schema/fastdispatch.py:78(__call__)
+      960    0.076    0.000    0.077    0.000 {method 'argsort' of 'numpy.ndarray' objects}
+      120    0.076    0.001    0.341    0.003 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/viva_emitters/parquet_emitter.py:1187(update)
+    70324    0.075    0.000    0.182    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/wholecell/utils/_netflow/nf_glpk.py:271(setFlowMaterialCoeff)
+212789/212069    0.075    0.000    0.076    0.000 {built-in method numpy.asarray}
+   523818    0.075    0.000    0.100    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/library/schema.py:137(__array_finalize__)
+    57360    0.073    0.000    0.296    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/pint/facets/plain/quantity.py:186(__new__)
+    70324    0.073    0.000    0.073    0.000 {built-in method swiglpk._swiglpk.glp_set_mat_row}
+      360    0.072    0.000    0.088    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/library/polymerize.py:363(_gather_sequence_data)
+   172440    0.070    0.000    0.140    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/pint/util.py:959(__new__)
+     8385    0.070    0.000    0.541    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/scipy/integrate/_ivp/bdf.py:36(solve_bdf_system)
+     4440    0.067    0.000    0.100    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py:806(_isin)
+    24041    0.065    0.000    0.075    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/parca/reconstruction/ecoli/dataclasses/process/metabolism.py:2001(amino_acid_synthesis)
+    59227    0.064    0.000    0.064    0.000 {method 'dot' of 'numpy.ndarray' objects}
+      862    0.059    0.000    0.066    0.000 /Users/eranagmon/code/v2ecoli/v2ecoli/library/polymerize.py:99(buildSequences)
+   327256    0.054    0.000    0.054    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/wholecell/utils/_netflow/nf_glpk.py:247(_getVar)
+   512052    0.053    0.000    0.053    0.000 {method 'get' of 'dict' objects}
+   858030    0.052    0.000    0.052    0.000 {built-in method builtins.getattr}
+      120    0.052    0.000    0.210    0.002 /Users/eranagmon/code/v2ecoli/v2ecoli/processes/tf_binding.py:315(update)
+   195769    0.051    0.000    0.243    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:48(_wrapfunc)
+46278/5041    0.051    0.000    0.080    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/bigraph_schema/methods/events.py:175(emit_to_reconcile_sink)
+   147087    0.050    0.000    0.057    0.000 {method 'repeat' of 'numpy.ndarray' objects}
+   150580    0.046    0.000    0.052    0.000 {built-in method numpy.array}
+   128520    0.045    0.000    0.111    0.000 /Users/eranagmon/code/v2ecoli/.venv/lib/python3.12/site-packages/wholecell/utils/_netflow/nf_glpk.py:291(setFlowBounds)
+      120    0.043    0.000    0.109    0.001 /Users/eranagmon/code/v2ecoli/v2ecoli/steps/derivers/rnap_data.py:111(update)
+
+

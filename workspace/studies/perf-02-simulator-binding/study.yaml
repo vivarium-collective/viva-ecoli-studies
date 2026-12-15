@@ -1,0 +1,163 @@
+schema_version: 4
+name: perf-02-simulator-binding
+title: "Simulator binding & FBA solver — regime-specific, cold-start only"
+investigation: performance
+created: '2026-11-01'
+status: completed
+execution_status: completed
+verdict: supported
+phase: Decide
+study_type: diagnostic
+
+report:
+  confidence: high
+  evidence_quality: calibrated
+  caveat: >
+    Both levers are real but out-of-regime for a v2ecoli doubling: bulk-binding
+    needs an external-simulator boundary v2ecoli does not have, and HiGHS is
+    steady-state parity (a cold-start-only win) and diverges ~5% in mass, so GLPK
+    stays the default.
+
+question: |
+  Two "closer binding" levers: (a) bulk species binding at a coupled simulator's
+  update boundary (viva-tellurium #26), and (b) swapping the FBA solver GLPK->HiGHS.
+  How large is each, and does either speed up a v2ecoli cell doubling?
+
+claim: |
+  Bulk-binding is ~2x on a coupled external-simulator update() (now the shipped
+  default) but v2ecoli has no such boundary; GLPK->HiGHS is steady-state parity
+  (~4x cold-start only) and diverges ~5% in mass, so GLPK stays v2ecoli's default.
+
+biological_summary: |
+  When a process wraps an external simulator (e.g. a Tellurium ODE), each tick marshals
+  species across the boundary; binding the bulk array once instead of per-name is ~2x
+  on that update. v2ecoli's processes are native pbg processes with no such boundary, so
+  that lever does not apply. The FBA solver backend is internal: HiGHS solves the same
+  LP faster from cold but reaches the same steady-state solve time as GLPK, and its
+  degenerate-LP alternative optima compound to ~5% mass divergence over a doubling —
+  so correctness, not speed, keeps GLPK as the default.
+
+
+behavior_tests:
+- name: bulk-binding-is-regime-specific
+  classification: primary
+  question: "Is bulk-binding ~2x on a coupled external-simulator update(), and inapplicable to native v2ecoli?"
+  status: passed
+- name: higgs-is-cold-start-only
+  classification: primary
+  question: "Is GLPK->HiGHS steady-state parity with only a cold-start win, keeping GLPK the v2ecoli default?"
+  status: passed
+
+visualizations:
+- name: perf-02-simulator-binding
+  address: image:charts/perf-02-simulator-binding.svg
+  chart: charts/perf-02-simulator-binding.svg
+  render: "python ../../investigations/performance/code/render_study_charts.py perf-02-simulator-binding --out {chart}"
+  description: "Binding levers: bulk-binding ~2x (external boundary), GLPK->HiGHS steady-state parity vs cold-start win."
+
+robustness:
+  n_replicates: 1
+  seeds: [0]
+  parameter_sweep: false
+  note: "Lever measurements are warmed same-machine before/after; the HiGHS mass divergence is observed across a full ~2600-tick doubling."
+
+findings:
+- id: F-01
+  tier: observation
+  statement: >
+    Bulk species binding at a coupled ODE's update() boundary is ~1.9-2.2x
+    (~12% whole-arm) and is now the shipped viva-tellurium default (#26). v2ecoli
+    has no external-simulator marshalling boundary, so it is unaffected.
+  claim_scope: mechanism
+  evidence:
+    from_test: bulk-binding-is-regime-specific
+    observed: "2.1x on update(); not applicable to native v2ecoli"
+    artifact: evidence/binding.json
+  provenance:
+    run_ids:
+    - binding-and-solver-bench
+    model_commit_hash: 9d1460093
+    raw_data_artifact: evidence/binding.json
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+- id: F-02
+  tier: observation
+  statement: >
+    GLPK->HiGHS is steady-state parity (~1.0x; both ~6.6 ms/solve) with only a
+    ~4x faster cold start; HiGHS releases the GIL (3x on 4 threads). But HiGHS
+    diverges ~5% in cell mass by division (degenerate-LP alternative optima over
+    ~2600 ticks), so GLPK remains the default and HiGHS is opt-in.
+  claim_scope: mechanism
+  evidence:
+    from_test: higgs-is-cold-start-only
+    observed: "steady-state 1.0x; cold-start 4x; ~5% mass divergence"
+    artifact: evidence/binding.json
+  provenance:
+    run_ids:
+    - binding-and-solver-bench
+    model_commit_hash: 9d1460093
+    raw_data_artifact: evidence/binding.json
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+- id: F-03
+  tier: interpretation
+  mechanism_origin: engineered
+  statement: >
+    Neither binding lever accelerates a v2ecoli doubling: one needs an external
+    boundary v2ecoli lacks, the other is a cold-start/correctness tradeoff that
+    keeps GLPK. Consistent with perf-00's compute-bound, Amdahl-capped picture.
+  claim_scope: theoretical
+  evidence:
+    from_test: higgs-is-cold-start-only
+
+  provenance:
+    run_ids:
+    - binding-and-solver-bench
+    model_commit_hash: 9d1460093
+    analysis_script: workspace/investigations/performance/code/render_study_charts.py
+conclusion_verdicts:
+  regression_compatibility:
+    basis: "Bulk-binding merged in viva-tellurium; HiGHS available as an opt-in backend; v2ecoli default (GLPK) unchanged."
+  biological_validation:
+    basis: "GLPK retained precisely because HiGHS's ~5% mass divergence fails biological parity over a doubling."
+  explanatory_gain:
+    basis: "Two levers bounded to their regimes; neither helps steady-state v2ecoli."
+
+falsifiability: >
+  Overturned if bulk-binding sped up a native (boundary-free) v2ecoli process, or
+  if HiGHS matched GLPK's mass trajectory AND beat its steady-state solve time.
+
+limitations:
+- "Bulk-binding evidence is from the viva-tellurium coupled-ODE arm, not a v2ecoli process."
+- "The ~5% HiGHS mass divergence is condition- and seed-dependent; the direction (GLPK stays default) is the robust result."
+
+discovery_implications:
+  resolved_uncertainties:
+  - "Simulator-binding and solver-swap levers do not speed up a steady-state v2ecoli doubling."
+  remaining_uncertainties:
+  - "Whether a numerically-stabilized HiGHS (anti-degeneracy) could reach GLPK mass parity and then offer the GIL-release win."
+design_status: complete
+implementation_status: complete
+simulation_status: ran
+evaluation_status: evaluated
+gate_status: passed
+expert_review_status: not_requested
+simulation_set:
+- name: binding-and-solver-bench
+  kind: benchmark
+  status: ran
+  base_model: 'viva-tellurium #26 (bulk-binding) + FBA GLPK/HiGHS'
+  details: Warmed before/after of bulk-species binding at a coupled-ODE update() boundary, and GLPK->HiGHS steady-state vs cold-start FBA solve. Cross-repo; neither helps steady-state v2ecoli.
+  artifacts:
+  - evidence/binding.json
+  run_id: binding-and-solver-bench
+conclusion_logic:
+  if_primary_tests_pass:
+    summary: Bulk-binding ~2x needs an external boundary v2ecoli lacks; HiGHS is steady-state parity (cold-start-only) and diverges ~5% in mass, so GLPK stays default.
+    biological_validation: GLPK retained precisely because HiGHS fails biological mass parity over a doubling.
+  if_primary_tests_fail:
+    summary: If bulk-binding sped up a native v2ecoli process, or HiGHS matched GLPK mass AND beat its steady-state solve time, the regime claim would fail.
+    block_downstream: true
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_baseline
+    params: {}
+  variants: []

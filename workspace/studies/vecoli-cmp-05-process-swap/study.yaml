@@ -1,0 +1,193 @@
+# vecoli-cmp-05-process-swap/study.yaml
+schema_version: 4
+name: vecoli-cmp-05-process-swap
+title: "Does swapping the implicated process close the origin-cycling gap?"
+investigation: vecoli-v2ecoli-comparison
+created: '2026-11-02'
+topic: calibration
+tags: [calibration, replication, oric, process-swap, causal-isolation, vecoli-parity]
+
+question: |
+  Is the process vecoli-cmp-04 implicates the CAUSAL source of the divergence? If v2ecoli runs
+  with that process replaced by vEcoli's behavior, does the clean 2->4 origin-cycling gap close —
+  and does the reverse swap open it?
+
+purpose:
+  question: |
+    Turn vecoli-cmp-04's correlational attribution into a causal claim by a controlled swap of the
+    single implicated process, holding everything else fixed.
+  mechanism: |
+    Build two hybrids. (a) v2ecoli with the implicated process replaced by vEcoli's — if the gap
+    closes, that process carries the divergence. (b) vEcoli (or v2ecoli) with the reverse change —
+    if the gap opens, the attribution is confirmed from both directions. Everything else (cache,
+    seed, environment, every other process) is held fixed.
+  expected_outcome: |
+    If vecoli-cmp-04 implicates H1 (PartitionedProcess->Step), the swap is: run v2ecoli's own
+    ChromosomeReplication as a PartitionedProcess (restore the request/allocate path) — the
+    CHEAPER first cut, no vEcoli wrapping needed. If that closes the gap, H1 is confirmed. If it
+    does not, wrap vEcoli's ChromosomeReplication via /viva-expert (vEcoli is local) and swap the
+    whole process in.
+  rationale: |
+    First-divergence localization (cmp-04) shows which quantity leads, but only a controlled swap
+    proves that changing the owning process REMOVES the phenotype. Correlation in a coupled
+    whole-cell model is not causation; the swap is the decisive test.
+
+description: |
+  Conditional on vecoli-cmp-04's attribution. Implement the minimal swap of the implicated
+  process and measure clean 2->4 origin doubling and single-origin birth share against the two
+  unmodified arms, same cmp-01 config. Prefer re-partitioning v2ecoli's own process over wrapping
+  vEcoli's when H1 is implicated (test before wrapping).
+
+conditions:
+  baseline:
+    name: v2ecoli
+    composite: v2ecoli.composites.ecoli_baseline
+    description: "v2ecoli main, glucose minimal (basal), mass-gated, 21 generations."
+    params:
+      match_condition: basal
+      n_generations: 21
+      n_seeds: 3
+
+baseline:
+- name: v2ecoli
+  composite: v2ecoli.composites.ecoli_baseline
+  params: {match_condition: basal, n_generations: 21, n_seeds: 3}
+  description: "Unmodified v2ecoli (gap present) — the control."
+- name: vecoli
+  composite: v2ecoli.composites.vecoli
+  params: {condition: basal}
+  description: "Unmodified vEcoli (no gap) — the reference."
+
+variants:
+- name: v2ecoli-with-vecoli-replication
+  composite: v2ecoli.composites.ecoli_baseline
+  description: |
+    v2ecoli with the implicated process replaced by vEcoli's behavior. If cmp-04 implicates H1,
+    the minimal form is v2ecoli's ChromosomeReplication restored to a PartitionedProcess
+    (request/allocate path re-enabled) rather than a wrapped vEcoli process.
+  params:
+    match_condition: basal
+    n_generations: 21
+    n_seeds: 3
+
+parent_studies:
+- study: vecoli-cmp-04-first-divergence
+  condition: tests-passed
+  relation: tests
+
+key_assumptions:
+- "The swap is minimal: only the implicated process changes; cache, seed, environment, and every other process are held fixed."
+- "Re-partitioning v2ecoli's own process (if H1) is a faithful proxy for vEcoli's behavior and avoids wrapping unless it fails."
+- "Clean 2->4 origin doubling is the divergence metric (the sturdier of cmp-01's two, 5.6-point margin)."
+
+readouts:
+- name: clean_oric_share_swapped
+  description: "Clean 2->4 origin-doubling share, generations 4-21, for the swapped hybrid."
+  source: "distilled per-tick series through the cmp-01 loader"
+- name: single_origin_birth_share_swapped
+  description: "Share of generations born at a single origin, swapped hybrid vs the two controls."
+  source: "distilled per-tick series"
+
+tests:
+- name: swap_closes_the_gap
+  covers: causation
+  asserts: "v2ecoli-with-vecoli-replication clean 2->4 share rises to the vEcoli range"
+  result: pending
+- name: reverse_swap_opens_the_gap
+  covers: causation
+  asserts: "the reverse change reproduces the v2ecoli-level gap, confirming attribution from both directions"
+  result: pending
+
+behavior_tests:
+- name: swap_closes_the_gap
+  description: |
+    Replacing the implicated process with vEcoli's behavior raises v2ecoli's clean 2->4 share into
+    the vEcoli range — the causal signature that this process owns the divergence.
+  measure:
+    kind: derived
+    statistic: clean_oric_rank_test
+    description: "clean 2->4 share, swapped hybrid vs unmodified vEcoli and v2ecoli, gens 4-21"
+    source: "distilled per-tick series"
+  units: percent
+  pass_if: "swapped-hybrid clean 2->4 share enters the vEcoli range and separates from unmodified v2ecoli"
+  gate_class: acceptance_criterion
+  classification: hard
+  result: pending
+- name: reverse_swap_opens_the_gap
+  description: |
+    The reverse change reproduces the v2ecoli-level gap, confirming the attribution is not a
+    one-directional artefact.
+  measure:
+    kind: derived
+    statistic: clean_oric_rank_test
+    description: "clean 2->4 share under the reverse swap"
+    source: "distilled per-tick series"
+  units: percent
+  pass_if: "the reverse swap reproduces the v2ecoli-level clean 2->4 gap"
+  gate_class: acceptance_criterion
+  classification: hard
+  result: pending
+
+design_status: complete
+implementation_status: not_started
+simulation_status: not_run
+evaluation_status: not_evaluated
+expert_review_status: pending
+gate_status: pending
+execution_status: planned
+
+simulation_set:
+- name: v2ecoli-control-basal-21gen
+  base_model: v2ecoli.composites.ecoli_baseline
+  perturbation: null
+  condition: "glucose minimal (basal), mass-gated, 21 generations — unmodified v2ecoli control"
+  seeds: [0, 1, 2]
+  readouts: [clean_oric_share_swapped, single_origin_birth_share_swapped]
+  applies_tests: [swap_closes_the_gap, reverse_swap_opens_the_gap]
+  status: planned
+- name: v2ecoli-with-vecoli-replication-basal-21gen
+  base_model: v2ecoli.composites.ecoli_baseline
+  perturbation: "implicated process swapped to vEcoli behavior (if H1: ChromosomeReplication restored to PartitionedProcess)"
+  condition: "glucose minimal (basal), mass-gated, 21 generations"
+  seeds: [0, 1, 2]
+  readouts: [clean_oric_share_swapped, single_origin_birth_share_swapped]
+  applies_tests: [swap_closes_the_gap, reverse_swap_opens_the_gap]
+  status: planned
+
+planned_runs:
+- name: v2ecoli-control-basal-21gen
+  arm: v2ecoli
+  seeds: 3
+  generations: 21
+  n_steps: 3600
+  condition: basal
+  details: "Unmodified v2ecoli control (gap present), mass-gated 21 generations, glucose minimal."
+  status: planned
+- name: v2ecoli-with-vecoli-replication-basal-21gen
+  arm: v2ecoli-with-vecoli-replication
+  seeds: 3
+  generations: 21
+  n_steps: 3600
+  condition: basal
+  details: "v2ecoli with the implicated process swapped to vEcoli behavior (if H1: ChromosomeReplication restored to a PartitionedProcess)."
+  status: planned
+
+limitations:
+- "Conditional on vecoli-cmp-04 implicating a single swappable process; a distributed cause needs a joint swap."
+- "If re-partitioning v2ecoli's own process does not close the gap, wrapping vEcoli's process via /viva-expert is the fallback."
+- "3 seeds establishes direction; the CI-grade claim is deferred to vecoli-cmp-06."
+
+conclusion_logic:
+  if_pass: |
+    The implicated process is the confirmed causal source of the origin-cycling divergence, and
+    vecoli-cmp-06 can implement and gate the correction.
+  if_fail: |
+    If the swap does not close the gap, cmp-04's attribution was wrong or the cause is distributed;
+    return to cmp-04 with the swap as new evidence.
+
+visualizations:
+- name: "PLANNED — clean 2->4 share, controls vs swapped hybrid (mockup)"
+  status: planned
+  address: "planned:swap-clean-oric-comparison"
+  config:
+    title: "PLANNED: clean 2->4 origin-doubling share — unmodified vEcoli, unmodified v2ecoli, and the swapped hybrid, with seed means"

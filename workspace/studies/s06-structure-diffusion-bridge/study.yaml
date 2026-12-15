@@ -1,0 +1,92 @@
+schema_version: 4
+name: s06-structure-diffusion-bridge
+investigation: structural-ecoli
+title: "Structure -> diffusion bridge"
+topic: structural
+phase: Evaluate
+status: completed
+question: |
+  Does the free-volume / pore-size distribution left by the trusted pack support realistic
+  metabolite diffusion and accessibility? This pushes the structural result one step toward
+  function and closes the loop back to the FBA / kinetic layers.
+
+findings:
+- id: F-01
+  kind: biological
+  status: partial
+  statement: |
+    EVALUATED 2026-11-01 over the s01 birth pack. Monte-Carlo free-volume probe: 200,000 random
+    points inside the cytoplasm capsule; for each, nearest-molecule-surface clearance via a
+    KD-tree over all 2,122,997 placement centers minus each ingredient's enclosing radius.
+
+    RESULT:
+      - Union (non-overlapping) occupancy = 0.30 v/v; free volume = 0.70.
+      - Pore-radius distribution (clearance to nearest surface in void): median 26.4 Å (2.6 nm),
+        90th percentile 56.9 Å (5.7 nm) — a mesh comparable to the measured E. coli cytoplasmic
+        pore scale (~few nm).
+      - Free-volume diffusion estimate D/D0 ~ 0.70.
+
+    VERDICT — the pore structure supports realistic SMALL-METABOLITE diffusion, but geometry
+    alone over-predicts PROTEIN diffusion:
+      * Small metabolites: measured cytoplasmic D/D0 ~ 0.4-0.7. The pack's free-volume estimate
+        (0.70) lands at the TOP of that band -> the structure is consistent with (slightly
+        under-crowded for) small-solute diffusion. Consistent with s03's "modestly under-crowded"
+        crowding verdict.
+      * Proteins: measured D/D0 ~ 0.05-0.25. A free-volume estimate (0.70) massively OVER-predicts
+        this. Protein mobility is limited by macromolecular crowding + transient interactions +
+        hydrodynamic coupling, none of which are geometric free volume. The gap (0.70 geometric vs
+        0.05-0.25 measured) QUANTIFIES the non-geometric physics the structural layer omits —
+        exactly the kind of bridge-to-function the study set out to draw.
+
+    RECONCILIATION with s03: the MC union-occupancy (0.30 v/v) is the fraction of cytoplasm inside
+    >=1 proxy — far below s03's SUMMED-proxy over-unity (1.66-1.86 v/v) because summed proxy volumes
+    double-count the overlaps between interpenetrating collision proxies. The union measure confirms
+    s03's proxy-inflation finding from the other direction.
+method: |
+  1. Load the s01 birth pack; positions + per-ingredient enclosing radii.
+  2. Reject-sample 200k points uniformly inside the cytoplasm capsule.
+  3. cKDTree nearest-neighbor: clearance = dist_to_center - enclosing_radius(nearest).
+     clearance <= 0 -> point inside a molecule (occupied); > 0 -> void, clearance = local pore radius.
+  4. free-volume fraction = mean(clearance > 0); pore-radius percentiles over void points.
+  5. D/D0 ~ free-volume (accessible-volume model); compare to measured small-metabolite and
+     protein bands. (analysis: investigations/structural-ecoli/code/analyze_structural.py)
+
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_structural.ecoli_structural
+    params: {}
+
+acceptance_criteria:
+- name: free-volume-supports-realistic-diffusion
+  classification: primary
+  status: qualified   # free-volume 0.70 matches small-metabolite D/D0 (0.4-0.7); over-predicts protein D/D0 (0.05-0.25) -> geometry insufficient for proteins
+
+followups:
+- id: crowding-aware-protein-diffusion
+  rationale: |
+    Closing the protein-diffusion gap needs a crowding/hydrodynamic model (e.g. Stokes-Einstein
+    with a crowding-dependent viscosity, or BD/LD over the placed assembly), not free volume.
+    The 0.70-vs-0.05-0.25 gap is the quantitative target for that model.
+
+visualizations:
+- name: free volume & diffusion bridge
+  address: image:charts/01_free_volume_diffusion.png
+  chart: bar
+  config:
+    title: "Free volume (0.70) supports metabolite diffusion; over-predicts protein D/D0"
+  render: "free-volume fraction, occupancy, and model vs measured relative diffusion for metabolites/proteins"
+
+conclusion_logic:
+  if_primary_tests_pass:
+    summary: >-
+      The pore structure left by the pack (free volume 0.70, median pore 2.6 nm) supports realistic
+      SMALL-METABOLITE diffusion (D/D0 ~0.70, top of the measured 0.4-0.7 band), closing the
+      structure->function loop back to the FBA/kinetic layers for small solutes.
+    block_downstream: false
+  if_primary_tests_fail:
+    summary: >-
+      For PROTEINS a free-volume model over-predicts mobility (0.70 vs measured D/D0 0.05-0.25):
+      geometry alone is insufficient, because protein diffusion is set by crowding + transient
+      interactions + hydrodynamics. The gap QUANTIFIES that non-geometric physics - the target for a
+      crowding/hydrodynamic diffusion followup - rather than a failure of the pack.
+    block_downstream: false

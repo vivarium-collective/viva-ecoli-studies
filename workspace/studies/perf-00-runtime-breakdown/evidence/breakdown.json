@@ -1,0 +1,27 @@
+{
+  "source": "scripts/profile_baseline.py --composite ecoli_baseline --warm 60 --chunk 120",
+  "run": "live, this session (2026-11-02), warmed 60 ticks, cProfile over a 120-tick chunk",
+  "host": "LT (macOS, mini-class)",
+  "cache": "out/cache schema-4 (simData.cPickle + initial_state.json)",
+  "ms_per_tick_wall": 86.4,
+  "ms_per_tick_self": 85.0,
+  "ticks_profiled": 120,
+  "split_self_time_pct": {"compute": 92.8, "framework": 6.0, "emitter_io": 1.2},
+  "framework_components": "process_bigraph (engine) + bigraph_schema + viva_munk realize",
+  "top_kernels_self_pct": {
+    "polypeptide_elongation": 15.1,
+    "metabolism_fba_lp": 15.1,
+    "scipy_ode_integration": 7.0,
+    "pint_units": 8.5,
+    "polypeptide_initiation": 4.8,
+    "listeners_derivers_partition": 3.8
+  },
+  "fba_lp_solve_self_s": 0.828,
+  "note_cumulative": "Cumulative (caller-inclusive) shares put FBA ~37% and elongation ~26% (docs/perf + build_report.py); self-time split above avoids double-counting the numpy/scipy/pint each kernel calls. Both views agree the two biological kernels dominate and the framework is ~6%.",
+  "doubling_committed": {
+    "source": "docs/perf/perf_results.json (committed, provenance v2ecoli_commit 813f32e)",
+    "per_generation_wall_s": [197.38, 223.09],
+    "ms_per_step": 83.8,
+    "mode": "Ray multiseed (2 seeds x 2 generations)"
+  }
+}

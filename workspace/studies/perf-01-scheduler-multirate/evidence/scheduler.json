@@ -1,0 +1,13 @@
+{
+  "source": "process-bigraph #270 (multi-rate scheduler: scan O(P^2) -> heap O(P log P))",
+  "benchmark": "K processes on distinct intervals, horizon=20, wall ms",
+  "rows": [
+    {"P": 200,  "scan_ms": 145.0,  "heap_ms": 16.0, "speedup": 9.1},
+    {"P": 500,  "scan_ms": 563.0,  "heap_ms": 26.0, "speedup": 21.7},
+    {"P": 1000, "scan_ms": 1700.0, "heap_ms": 36.0, "speedup": 47.2},
+    {"P": 2000, "scan_ms": 5422.0, "heap_ms": 40.0, "speedup": 135.6}
+  ],
+  "regime": "mismatched-interval composites; speedup grows with process count",
+  "applies_to_v2ecoli": false,
+  "why_not": "v2ecoli is single-rate (every process steps on the same 1 s interval), so the scan/heap distinction collapses and the lever gives nothing."
+}
