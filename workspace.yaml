@@ -1,5 +1,5 @@
 schema_version: 2
-name: v2ecoli
+name: v2ecoli studies
 created: '2026-05-16'
 plugin_version: 0.6.1
 package_path: v2ecoli
@@ -24,6 +24,16 @@ observables: []
 visualizations: []
 simulations: []
 datasets: []
+# Workbench plugins this workspace turns on (the workbench loads none unless a
+# workspace lists it) — mirrors the engine repo's set (v2ecoli PR #1080):
+#   viewers-bridge           each viewer the workspace contributes (the Explorer,
+#                            the 3D E. coli structural viewer from pbg-parsimony,
+#                            Pathway Tools, …) surfaced under Extensions.
+#   viva-wholecell-explorer  the Whole-Cell Explorer's read-only tools for the
+#                            workbench chat (routes /api/plugins/viva-wholecell-explorer/*).
+plugins:
+  - viewers-bridge
+  - viva-wholecell-explorer
 expert_docs:
   - name: multiscale_bioprocess_roadmap
     title: Multiscale bioprocess upstream roadmap

@@ -2751,6 +2751,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pbg-parsimony"
+version = "0.1.0"
+source = { git = "https://github.com/vivarium-collective/pbg-parsimony.git?rev=a1a99014c0a8bae0962a493828b03eb09ac117f5#a1a99014c0a8bae0962a493828b03eb09ac117f5" }
+dependencies = [
+    { name = "bigraph-schema" },
+    { name = "process-bigraph" },
+]
+
+[[package]]
 name = "pbg-superpowers"
 version = "0.31.0"
 source = { git = "https://github.com/vivarium-collective/viva-superpowers.git?subdirectory=shim&branch=main#c53cd5165a6ebd7022f5a1e4a17c717b97dbde2f" }
@@ -4316,12 +4325,14 @@ dependencies = [
     { name = "jinja2" },
     { name = "jsonschema", extra = ["format-nongpl"] },
     { name = "matplotlib" },
+    { name = "pbg-parsimony" },
     { name = "plotly" },
     { name = "process-bigraph" },
     { name = "pypdf" },
     { name = "pyyaml" },
     { name = "viva-discovery-engine" },
     { name = "viva-superpowers" },
+    { name = "viva-wholecell-explorer" },
     { name = "vivarium-workbench", extra = ["chat", "compose-api-signin"] },
 ]
 
@@ -4339,6 +4350,7 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3.1" },
     { name = "jsonschema", extras = ["format-nongpl"], specifier = ">=4.21" },
     { name = "matplotlib" },
+    { name = "pbg-parsimony", git = "https://github.com/vivarium-collective/pbg-parsimony.git?rev=a1a99014c0a8bae0962a493828b03eb09ac117f5" },
     { name = "plotly" },
     { name = "process-bigraph", git = "https://github.com/vivarium-collective/process-bigraph.git" },
     { name = "pypdf", specifier = ">=4.0" },
@@ -4347,6 +4359,7 @@ requires-dist = [
     { name = "v2ecoli", marker = "extra == 'engine'", git = "https://github.com/vivarium-collective/v2ecoli.git" },
     { name = "viva-discovery-engine", specifier = ">=0.7.2" },
     { name = "viva-superpowers", git = "https://github.com/vivarium-collective/viva-superpowers.git" },
+    { name = "viva-wholecell-explorer", git = "https://github.com/vivarium-collective/viva-wholecell-explorer.git?tag=v0.2.1" },
     { name = "vivarium-workbench", extras = ["chat", "compose-api-signin"], git = "https://github.com/vivarium-collective/vivarium-workbench.git" },
 ]
 provides-extras = ["dev", "engine"]

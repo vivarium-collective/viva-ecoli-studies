@@ -28,6 +28,19 @@ dependencies = [
     "pypdf>=4.0",
     "matplotlib",
     "plotly",
+
+    # Dashboard plugins this workspace turns on (workspace.yaml `plugins:`). They
+    # are PUBLIC and engine-free, and must be installed when the dashboard is
+    # PUBLISHED so the read-only bundle bakes the plugin + its contributed
+    # viewers (vivarium_workbench.publish._export_plugins loads the plugin;
+    # contributed-viewer bundles are copied from the installed package), so they
+    # belong in the core deps, not the [engine] extra.
+    # Whole-Cell Explorer plugin (chat tools + model browser). Decoupled from the
+    # engine: it reads a model from its own checkout, deps are numpy/pyarrow/pyyaml/scipy.
+    "viva-wholecell-explorer",
+    # 3D structural packing viewer (pbg_parsimony/viewer/) — the "3D E. coli"
+    # contributed viewer the workbench auto-discovers from this pbg-* dist.
+    "pbg-parsimony",
 ]
 
 [project.optional-dependencies]
@@ -75,6 +88,7 @@ viva-munk = { git = "https://github.com/vivarium-collective/Viva-munk.git" }
 spatio-flux = { git = "https://github.com/vivarium-collective/spatio-flux.git" }
 ecoli-sources = { git = "https://github.com/vivarium-collective/ecoli-sources.git", rev = "86607c4dff73f56a33844bf4941804827d14a190" }
 vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git" }
+viva-wholecell-explorer = { git = "https://github.com/vivarium-collective/viva-wholecell-explorer.git", tag = "v0.2.1" }
 
 # override-dependencies is applied BEFORE the resolver fetches any URL, so it
 # forces every requirement for these git-sourced shared packages to one
