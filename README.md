@@ -39,15 +39,38 @@ Studies cite composites by the engine's dotted paths (`v2ecoli.composites.*`,
 plus imported packages such as `pbg_copasi.*` and `viva_munk.*`). The imported
 packages and their git pins are declared in `workspace.yaml` and `pyproject.toml`.
 
-## Install (requires access to the private engine)
+## Install
+
+Two modes, because the engine is private but the results are public:
 
 ```bash
-uv sync          # resolves v2ecoli @ git main + the full composite dependency tree
+# Browse + re-publish the read-only dashboard (public deps only; no engine).
+# The dashboard is published from a frozen snapshot (reports/frozen/), so this
+# never imports the private engine.
+uv sync
+
+# Re-run / reproduce a study (requires access to the private v2ecoli repo).
+uv sync --extra engine
 ```
 
-The `pyproject.toml` replicates the engine's `[tool.uv.sources]` git pins
-(git pins do not propagate transitively through a git dependency) and adds
-`v2ecoli` itself, tracking `main`.
+`v2ecoli` is declared as the optional `engine` extra for exactly this reason:
+the public publish path must not try to clone the private engine. The
+`pyproject.toml` replicates the engine's `[tool.uv.sources]` git pins (git pins
+do not propagate transitively through a git dependency) and pins `v2ecoli`
+itself to `main`.
+
+## Published dashboard
+
+A read-only, no-server snapshot of every investigation and study is published to
+**https://v2ecoli-studies.vivaworkbench.org** (hub mode) by
+`.github/workflows/publish-dashboard.yml`, built from the committed
+`reports/frozen/` snapshot. Re-freeze the snapshot (on a host with engine access)
+after bumping the `v2ecoli` pin or changing composites:
+
+```bash
+uv sync --extra engine
+vivarium-workbench freeze --workspace .   # rewrites reports/frozen/
+```
 
 ## Relationship to the engine repo
 

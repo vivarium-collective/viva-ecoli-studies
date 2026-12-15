@@ -8,14 +8,6 @@ readme = "README.md"
 # workspace resolves against the same Python to avoid resolver conflicts.
 requires-python = "==3.12.12"
 dependencies = [
-    # The whole-cell E. coli engine. This is a PRIVATE repo — installing it (and
-    # therefore re-running / reproducing any study) requires access to
-    # vivarium-collective/v2ecoli. Pinned to main via [tool.uv.sources] below.
-    # The studies cite composites by its dotted paths (v2ecoli.composites.*), and
-    # it carries the rest of the composite dependency tree (vEcoli, viva-munk,
-    # viva-copasi, viva-bioreactordesign, viva-ketchup, spatio-flux, …) transitively.
-    "v2ecoli",
-
     # Study/investigation framework + dashboard. Resolved via [tool.uv.sources].
     # [chat]: the chat panel. [compose-api-signin]: Sign in for compose-api runs.
     "vivarium-workbench[chat,compose-api-signin]>=0.6",
@@ -40,33 +32,63 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
+# The whole-cell E. coli engine — PRIVATE repo (vivarium-collective/v2ecoli).
+# It is OPTIONAL on purpose: browsing the published results and re-publishing the
+# read-only dashboard use a frozen snapshot (reports/frozen/) and never import the
+# engine, so the public CI's `uv sync` must NOT try to clone it. Installing this
+# extra (`uv sync --extra engine`) is required only to RE-RUN or reproduce a study,
+# and needs access to the private engine repo. Studies cite its composites by
+# dotted path (v2ecoli.composites.*); it carries the rest of the composite
+# dependency tree (vEcoli, viva-munk, viva-copasi, viva-bioreactordesign,
+# viva-ketchup, spatio-flux, …) transitively. Pinned via [tool.uv.sources] below.
+engine = ["v2ecoli"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-# Git pins do NOT propagate transitively through a git dependency, so the
-# engine's own [tool.uv.sources] are replicated here (kept in sync with
-# vivarium-collective/v2ecoli/pyproject.toml) and v2ecoli itself is added. All
-# track `main` except the SHA/rev pins the engine fixes for API stability.
+# A git dependency's own [tool.uv.sources] do NOT propagate transitively, so the
+# engine's sources are replicated here (kept in sync with
+# vivarium-collective/v2ecoli/pyproject.toml) and v2ecoli itself is added.
+#
+# URLs are UNQUALIFIED (no `branch = "main"`) on purpose: adding the dashboard
+# (vivarium-workbench, viva-discovery-engine) brings its own pins of shared
+# packages (viva-superpowers, …) at specific revs, which collide with the
+# engine tree's `?branch=main` form as "conflicting URLs". Dropping the branch
+# qualifier here + the [tool.uv] override block below collapse each shared
+# package to a single canonical default-branch URL so uv can resolve one tree.
 [tool.uv.sources]
-v2ecoli = { git = "https://github.com/vivarium-collective/v2ecoli.git", branch = "main" }
-process-bigraph = { git = "https://github.com/vivarium-collective/process-bigraph.git", branch = "main" }
-bigraph-schema = { git = "https://github.com/vivarium-collective/bigraph-schema.git", branch = "main" }
-viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
-viva-workspace = { git = "https://github.com/vivarium-collective/viva-workspace.git", branch = "main" }
-pbg-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main", subdirectory = "shim" }
-viva-copasi = { git = "https://github.com/vivarium-collective/viva-copasi.git", branch = "main" }
+v2ecoli = { git = "https://github.com/vivarium-collective/v2ecoli.git" }
+process-bigraph = { git = "https://github.com/vivarium-collective/process-bigraph.git" }
+bigraph-schema = { git = "https://github.com/vivarium-collective/bigraph-schema.git" }
+viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git" }
+viva-workspace = { git = "https://github.com/vivarium-collective/viva-workspace.git" }
+pbg-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", subdirectory = "shim" }
+viva-copasi = { git = "https://github.com/vivarium-collective/viva-copasi.git" }
 pbg-parsimony = { git = "https://github.com/vivarium-collective/pbg-parsimony.git", rev = "a1a99014c0a8bae0962a493828b03eb09ac117f5" }
-viva-openmm = { git = "https://github.com/vivarium-collective/viva-openmm.git", branch = "main" }
-viva-bioreactordesign = { git = "https://github.com/vivarium-collective/viva-bioreactordesign.git", branch = "main" }
-viva-ketchup = { git = "https://github.com/vivarium-collective/viva-ketchup.git", branch = "main" }
-viva-torch = { git = "https://github.com/vivarium-collective/viva-torch.git", branch = "main" }
-investigation-contracts = { git = "https://github.com/vivarium-collective/investigation-contracts.git", branch = "main" }
-viva-munk = { git = "https://github.com/vivarium-collective/Viva-munk.git", branch = "main" }
-spatio-flux = { git = "https://github.com/vivarium-collective/spatio-flux.git", branch = "main" }
+viva-openmm = { git = "https://github.com/vivarium-collective/viva-openmm.git" }
+viva-bioreactordesign = { git = "https://github.com/vivarium-collective/viva-bioreactordesign.git" }
+viva-ketchup = { git = "https://github.com/vivarium-collective/viva-ketchup.git" }
+viva-torch = { git = "https://github.com/vivarium-collective/viva-torch.git" }
+investigation-contracts = { git = "https://github.com/vivarium-collective/investigation-contracts.git" }
+viva-munk = { git = "https://github.com/vivarium-collective/Viva-munk.git" }
+spatio-flux = { git = "https://github.com/vivarium-collective/spatio-flux.git" }
 ecoli-sources = { git = "https://github.com/vivarium-collective/ecoli-sources.git", rev = "86607c4dff73f56a33844bf4941804827d14a190" }
-vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
+vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git" }
+
+# override-dependencies is applied BEFORE the resolver fetches any URL, so it
+# forces every requirement for these git-sourced shared packages to one
+# unqualified git URL regardless of how a transitive dep pinned it (branch/rev)
+# — the fix for "conflicting URLs" when the dashboard stack and the engine tree
+# pin the same package differently. Kept to the packages that actually appear
+# with a git source in both trees; extend only if `uv lock` reports another.
+[tool.uv]
+override-dependencies = [
+    "viva-superpowers @ git+https://github.com/vivarium-collective/viva-superpowers.git",
+    "viva-workspace @ git+https://github.com/vivarium-collective/viva-workspace.git",
+    "process-bigraph @ git+https://github.com/vivarium-collective/process-bigraph.git",
+    "bigraph-schema @ git+https://github.com/vivarium-collective/bigraph-schema.git",
+]
 
 # Allow the PEP 508 direct git URLs above.
 [tool.hatch.metadata]
