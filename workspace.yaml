@@ -1,5 +1,12 @@
 schema_version: 2
 name: E. coli studies
+# Owner-authored metadata for the vivaworkbench.org directory card. hub.name is
+# the highest-priority name source for the registry (above the catalog ledger's
+# repo-slug name), so this is what pins the directory tile to "E. coli studies".
+hub:
+  name: "E. coli studies"
+  blurb: "Public investigations & analyses of the v2ecoli whole-cell E. coli model (simulator in the private vivarium-collective/v2ecoli)."
+  tags: [e-coli, whole-cell, studies]
 created: '2026-05-16'
 plugin_version: 0.6.1
 package_path: v2ecoli
