@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# (Re-publish trigger: project renamed to viva-ecoli-studies.)
 # Build the read-only workbench snapshot — a self-contained static SPA bundle
 # (every investigation + study + assets) that anyone can browse with no server.
 # Built by `vivarium-workbench-publish`; the same build is used locally (to
