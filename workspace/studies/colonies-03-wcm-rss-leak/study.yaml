@@ -1,5 +1,6 @@
 schema_version: 4
 name: colonies-03-wcm-rss-leak
+investigation: colonies
 title: "Inner EcoliWCM RSS leak — localize and fix"
 description: |
   Part A enabling-infrastructure study. colonies-02 recorded a single EcoliWCM

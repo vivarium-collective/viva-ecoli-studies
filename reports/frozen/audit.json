@@ -2780,12 +2780,12 @@
       "unavailable": true,
       "checks": [],
       "grade": {
-        "level": 1,
-        "label": "L1",
-        "n_members": 11,
+        "level": 2,
+        "label": "L2",
+        "n_members": 10,
         "blocked_by": {
-          "level": "L1",
-          "name": "weakest member: mcs-09-ppgpp-decoupling-control"
+          "level": "L2",
+          "name": "weakest member: mcs-01-ppgpp-replication-coupling"
         }
       }
     },
@@ -2857,10 +2857,10 @@
       "grade": {
         "level": 1,
         "label": "L1",
-        "n_members": 6,
+        "n_members": 2,
         "blocked_by": {
           "level": "L1",
-          "name": "weakest member: vecoli-cmp-02-seed-count"
+          "name": "weakest member: vecoli-cmp-03-trigger-instrumentation"
         }
       }
     },
