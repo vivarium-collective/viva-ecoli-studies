@@ -4317,54 +4317,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "v2ecoli-studies"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "bigraph-schema" },
-    { name = "jinja2" },
-    { name = "jsonschema", extra = ["format-nongpl"] },
-    { name = "matplotlib" },
-    { name = "pbg-parsimony" },
-    { name = "plotly" },
-    { name = "process-bigraph" },
-    { name = "pypdf" },
-    { name = "pyyaml" },
-    { name = "viva-discovery-engine" },
-    { name = "viva-superpowers" },
-    { name = "viva-wholecell-explorer" },
-    { name = "vivarium-workbench", extra = ["chat", "compose-api-signin"] },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "pytest" },
-]
-engine = [
-    { name = "v2ecoli" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "bigraph-schema", git = "https://github.com/vivarium-collective/bigraph-schema.git" },
-    { name = "jinja2", specifier = ">=3.1" },
-    { name = "jsonschema", extras = ["format-nongpl"], specifier = ">=4.21" },
-    { name = "matplotlib" },
-    { name = "pbg-parsimony", git = "https://github.com/vivarium-collective/pbg-parsimony.git?rev=a1a99014c0a8bae0962a493828b03eb09ac117f5" },
-    { name = "plotly" },
-    { name = "process-bigraph", git = "https://github.com/vivarium-collective/process-bigraph.git" },
-    { name = "pypdf", specifier = ">=4.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.4" },
-    { name = "pyyaml", specifier = ">=6.0" },
-    { name = "v2ecoli", marker = "extra == 'engine'", git = "https://github.com/vivarium-collective/v2ecoli.git" },
-    { name = "viva-discovery-engine", specifier = ">=0.7.2" },
-    { name = "viva-superpowers", git = "https://github.com/vivarium-collective/viva-superpowers.git" },
-    { name = "viva-wholecell-explorer", git = "https://github.com/vivarium-collective/viva-wholecell-explorer.git?tag=v0.2.1" },
-    { name = "vivarium-workbench", extras = ["chat", "compose-api-signin"], git = "https://github.com/vivarium-collective/vivarium-workbench.git" },
-]
-provides-extras = ["dev", "engine"]
-
-[[package]]
 name = "vecoli"
 version = "1.1.2.post4"
 source = { registry = "https://pypi.org/simple" }
@@ -4498,6 +4450,54 @@ sdist = { url = "https://files.pythonhosted.org/packages/27/19/908cd5d6b5d097993
 wheels = [
     { url = "https://files.pythonhosted.org/packages/55/98/8bedcaae9e8692354b85d3098b3126095a358bd0609e6294aa766a871606/viva_discovery_engine-0.9.9-py3-none-any.whl", hash = "sha256:3a4cada9cacc8586f74416b9e54ac83232c210b320ead12349864eb82d909849", size = 924909, upload-time = "2026-12-14T17:32:31.501Z" },
 ]
+
+[[package]]
+name = "viva-ecoli-studies"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "bigraph-schema" },
+    { name = "jinja2" },
+    { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "matplotlib" },
+    { name = "pbg-parsimony" },
+    { name = "plotly" },
+    { name = "process-bigraph" },
+    { name = "pypdf" },
+    { name = "pyyaml" },
+    { name = "viva-discovery-engine" },
+    { name = "viva-superpowers" },
+    { name = "viva-wholecell-explorer" },
+    { name = "vivarium-workbench", extra = ["chat", "compose-api-signin"] },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "pytest" },
+]
+engine = [
+    { name = "v2ecoli" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bigraph-schema", git = "https://github.com/vivarium-collective/bigraph-schema.git" },
+    { name = "jinja2", specifier = ">=3.1" },
+    { name = "jsonschema", extras = ["format-nongpl"], specifier = ">=4.21" },
+    { name = "matplotlib" },
+    { name = "pbg-parsimony", git = "https://github.com/vivarium-collective/pbg-parsimony.git?rev=a1a99014c0a8bae0962a493828b03eb09ac117f5" },
+    { name = "plotly" },
+    { name = "process-bigraph", git = "https://github.com/vivarium-collective/process-bigraph.git" },
+    { name = "pypdf", specifier = ">=4.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.4" },
+    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "v2ecoli", marker = "extra == 'engine'", git = "https://github.com/vivarium-collective/v2ecoli.git" },
+    { name = "viva-discovery-engine", specifier = ">=0.7.2" },
+    { name = "viva-superpowers", git = "https://github.com/vivarium-collective/viva-superpowers.git" },
+    { name = "viva-wholecell-explorer", git = "https://github.com/vivarium-collective/viva-wholecell-explorer.git?tag=v0.2.1" },
+    { name = "vivarium-workbench", extras = ["chat", "compose-api-signin"], git = "https://github.com/vivarium-collective/vivarium-workbench.git" },
+]
+provides-extras = ["dev", "engine"]
 
 [[package]]
 name = "viva-emitters"
