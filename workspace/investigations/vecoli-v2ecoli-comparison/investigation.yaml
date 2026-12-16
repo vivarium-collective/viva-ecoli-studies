@@ -1,7 +1,7 @@
 # vecoli-v2ecoli-comparison/investigation.yaml — schema v2
 schema_version: 2
 name: vecoli-v2ecoli-comparison
-title: "vEcoli / v2ecoli multi-generation calibration comparison"
+title: "v2ecoli vs vEcoli: multi-generation doubling-time calibration"
 created: '2026-11-02'
 status: in-progress
 

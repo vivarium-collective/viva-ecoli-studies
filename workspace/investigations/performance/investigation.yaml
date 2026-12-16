@@ -1,6 +1,6 @@
 schema_version: 2
 name: performance
-title: "Performance — where does v2ecoli's runtime go, and what actually speeds it up?"
+title: "Performance: where v2ecoli's runtime goes, and what speeds it up"
 created: '2026-10-26'
 status: closed
 closed_at: '2026-11-02T00:00:00'

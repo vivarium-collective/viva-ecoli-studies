@@ -1,6 +1,6 @@
 schema_version: 2
 name: whole-cell-model-comparison
-title: "Whole-Cell Model Comparison"
+title: "v2ecoli vs vEcoli: baseline reproduction across media"
 question: Does v2ecoli reproduce vEcoli across nutrient conditions and metabolism process swaps?
 # Member studies (one per comparison config) — the dashboard/linkage lists an
 # investigation's studies from `members:`, so without this the study dirs on disk

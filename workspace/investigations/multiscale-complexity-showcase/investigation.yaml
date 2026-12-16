@@ -1,6 +1,6 @@
 schema_version: 2
 name: multiscale-complexity-showcase
-title: "Multiscale Complexity in a Whole-Cell E. coli"
+title: "Multiscale complexity in a whole-cell E. coli"
 created: '2026-09-03'
 status: planning
 object_of_evaluation: model
