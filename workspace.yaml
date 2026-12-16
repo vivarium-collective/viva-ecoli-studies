@@ -194,6 +194,12 @@ dashboard:
 # template override is needed. Run the container, then the card launches the
 # Omics Viewer with a study's ptools TSVs overlaid on the E. coli metabolic map.
 ui:
+  # Whole-Cell Explorer: name the model package(s) the Explorer reads, so its
+  # viewer is offered in the workbench sidebar (it opens/searches this model and
+  # its recorded runs). The first opens; any others are offered to compare.
+  explorer:
+    models:
+      - package: v2ecoli
   # Hosted 3D parsimony viewer: maps a saved 3D pack (viz/3d/<name>.pack.json) to
   # the external viewer the "3D E. coli viewer" launcher opens. The full pack +
   # LOD meshes are served from Cloudflare R2 (archived in the private v2ecoli repo),
