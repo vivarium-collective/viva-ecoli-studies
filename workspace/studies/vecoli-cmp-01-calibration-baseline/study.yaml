@@ -613,7 +613,6 @@ findings:
               main_newparca_21gen_s0, main_newparca_21gen_s1, main_newparca_21gen_s2,
               main_prednaa_21gen_s0, main_prednaa_21gen_s1, main_prednaa_21gen_s2]
   next_action_type: replicate
-  seeded_study: vecoli-cmp-02-seed-count
   next_action: |
     The DIRECTION is confirmed -- perfect rank separation on two independent observables, across
     two independently built v2ecoli configurations that do not differ from each other
@@ -664,7 +663,6 @@ findings:
               main_newparca_21gen_s0, main_newparca_21gen_s1, main_newparca_21gen_s2,
               main_prednaa_21gen_s0, main_prednaa_21gen_s1, main_prednaa_21gen_s2]
   next_action_type: replicate
-  seeded_study: vecoli-cmp-02-seed-count
   next_action: |
     Status is partial, not confirms: 3 seeds per arm with p just inside 0.05 is under-powered,
     and the same contrast on generations 4-12 gives p = 0.058. Raise the seed count before this

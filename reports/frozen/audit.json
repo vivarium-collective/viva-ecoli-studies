@@ -938,58 +938,6 @@
       }
     },
     {
-      "slug": "mcs-09-ppgpp-decoupling-control",
-      "worst": "unknown",
-      "unavailable": true,
-      "checks": [],
-      "grade": {
-        "level": 1,
-        "label": "L1",
-        "checks": [
-          {
-            "level": "L0",
-            "name": "Declared",
-            "status": "pass",
-            "detail": "spec declares a composite"
-          },
-          {
-            "level": "L1",
-            "name": "Keyable",
-            "status": "pass",
-            "detail": "content-addressable \u2014 every input resolves"
-          },
-          {
-            "level": "L2",
-            "name": "Run recorded",
-            "status": "fail",
-            "detail": "a run is recorded with provenance"
-          },
-          {
-            "level": "L3",
-            "name": "Content-addressed output",
-            "status": "fail",
-            "detail": "output stored in the artifact cache"
-          },
-          {
-            "level": "L4",
-            "name": "Environment pinned",
-            "status": "fail",
-            "detail": "git commit + lockfile recorded"
-          },
-          {
-            "level": "L5",
-            "name": "Rebuildable from sources",
-            "status": "fail",
-            "detail": "the full input chain is content-addressed"
-          }
-        ],
-        "blocked_by": {
-          "level": "L2",
-          "name": "Run recorded"
-        }
-      }
-    },
-    {
       "slug": "mcs-10-multiseed-robustness",
       "worst": "unknown",
       "unavailable": true,
@@ -1667,58 +1615,6 @@
     },
     {
       "slug": "pdmp-04-compilation",
-      "worst": "unknown",
-      "unavailable": true,
-      "checks": [],
-      "grade": {
-        "level": 1,
-        "label": "L1",
-        "checks": [
-          {
-            "level": "L0",
-            "name": "Declared",
-            "status": "pass",
-            "detail": "spec declares a composite"
-          },
-          {
-            "level": "L1",
-            "name": "Keyable",
-            "status": "pass",
-            "detail": "content-addressable \u2014 every input resolves"
-          },
-          {
-            "level": "L2",
-            "name": "Run recorded",
-            "status": "fail",
-            "detail": "a run is recorded with provenance"
-          },
-          {
-            "level": "L3",
-            "name": "Content-addressed output",
-            "status": "fail",
-            "detail": "output stored in the artifact cache"
-          },
-          {
-            "level": "L4",
-            "name": "Environment pinned",
-            "status": "fail",
-            "detail": "git commit + lockfile recorded"
-          },
-          {
-            "level": "L5",
-            "name": "Rebuildable from sources",
-            "status": "fail",
-            "detail": "the full input chain is content-addressed"
-          }
-        ],
-        "blocked_by": {
-          "level": "L2",
-          "name": "Run recorded"
-        }
-      }
-    },
-    {
-      "slug": "pdmp-05-causal-discovery",
       "worst": "unknown",
       "unavailable": true,
       "checks": [],
@@ -2758,215 +2654,7 @@
       }
     },
     {
-      "slug": "vecoli-cmp-02-seed-count",
-      "worst": "unknown",
-      "unavailable": true,
-      "checks": [],
-      "grade": {
-        "level": 1,
-        "label": "L1",
-        "checks": [
-          {
-            "level": "L0",
-            "name": "Declared",
-            "status": "pass",
-            "detail": "spec declares a composite"
-          },
-          {
-            "level": "L1",
-            "name": "Keyable",
-            "status": "pass",
-            "detail": "content-addressable \u2014 every input resolves"
-          },
-          {
-            "level": "L2",
-            "name": "Run recorded",
-            "status": "fail",
-            "detail": "a run is recorded with provenance"
-          },
-          {
-            "level": "L3",
-            "name": "Content-addressed output",
-            "status": "fail",
-            "detail": "output stored in the artifact cache"
-          },
-          {
-            "level": "L4",
-            "name": "Environment pinned",
-            "status": "fail",
-            "detail": "git commit + lockfile recorded"
-          },
-          {
-            "level": "L5",
-            "name": "Rebuildable from sources",
-            "status": "fail",
-            "detail": "the full input chain is content-addressed"
-          }
-        ],
-        "blocked_by": {
-          "level": "L2",
-          "name": "Run recorded"
-        }
-      }
-    },
-    {
       "slug": "vecoli-cmp-03-trigger-instrumentation",
-      "worst": "unknown",
-      "unavailable": true,
-      "checks": [],
-      "grade": {
-        "level": 1,
-        "label": "L1",
-        "checks": [
-          {
-            "level": "L0",
-            "name": "Declared",
-            "status": "pass",
-            "detail": "spec declares a composite"
-          },
-          {
-            "level": "L1",
-            "name": "Keyable",
-            "status": "pass",
-            "detail": "content-addressable \u2014 every input resolves"
-          },
-          {
-            "level": "L2",
-            "name": "Run recorded",
-            "status": "fail",
-            "detail": "a run is recorded with provenance"
-          },
-          {
-            "level": "L3",
-            "name": "Content-addressed output",
-            "status": "fail",
-            "detail": "output stored in the artifact cache"
-          },
-          {
-            "level": "L4",
-            "name": "Environment pinned",
-            "status": "fail",
-            "detail": "git commit + lockfile recorded"
-          },
-          {
-            "level": "L5",
-            "name": "Rebuildable from sources",
-            "status": "fail",
-            "detail": "the full input chain is content-addressed"
-          }
-        ],
-        "blocked_by": {
-          "level": "L2",
-          "name": "Run recorded"
-        }
-      }
-    },
-    {
-      "slug": "vecoli-cmp-04-first-divergence",
-      "worst": "unknown",
-      "unavailable": true,
-      "checks": [],
-      "grade": {
-        "level": 1,
-        "label": "L1",
-        "checks": [
-          {
-            "level": "L0",
-            "name": "Declared",
-            "status": "pass",
-            "detail": "spec declares a composite"
-          },
-          {
-            "level": "L1",
-            "name": "Keyable",
-            "status": "pass",
-            "detail": "content-addressable \u2014 every input resolves"
-          },
-          {
-            "level": "L2",
-            "name": "Run recorded",
-            "status": "fail",
-            "detail": "a run is recorded with provenance"
-          },
-          {
-            "level": "L3",
-            "name": "Content-addressed output",
-            "status": "fail",
-            "detail": "output stored in the artifact cache"
-          },
-          {
-            "level": "L4",
-            "name": "Environment pinned",
-            "status": "fail",
-            "detail": "git commit + lockfile recorded"
-          },
-          {
-            "level": "L5",
-            "name": "Rebuildable from sources",
-            "status": "fail",
-            "detail": "the full input chain is content-addressed"
-          }
-        ],
-        "blocked_by": {
-          "level": "L2",
-          "name": "Run recorded"
-        }
-      }
-    },
-    {
-      "slug": "vecoli-cmp-05-process-swap",
-      "worst": "unknown",
-      "unavailable": true,
-      "checks": [],
-      "grade": {
-        "level": 1,
-        "label": "L1",
-        "checks": [
-          {
-            "level": "L0",
-            "name": "Declared",
-            "status": "pass",
-            "detail": "spec declares a composite"
-          },
-          {
-            "level": "L1",
-            "name": "Keyable",
-            "status": "pass",
-            "detail": "content-addressable \u2014 every input resolves"
-          },
-          {
-            "level": "L2",
-            "name": "Run recorded",
-            "status": "fail",
-            "detail": "a run is recorded with provenance"
-          },
-          {
-            "level": "L3",
-            "name": "Content-addressed output",
-            "status": "fail",
-            "detail": "output stored in the artifact cache"
-          },
-          {
-            "level": "L4",
-            "name": "Environment pinned",
-            "status": "fail",
-            "detail": "git commit + lockfile recorded"
-          },
-          {
-            "level": "L5",
-            "name": "Rebuildable from sources",
-            "status": "fail",
-            "detail": "the full input chain is content-addressed"
-          }
-        ],
-        "blocked_by": {
-          "level": "L2",
-          "name": "Run recorded"
-        }
-      }
-    },
-    {
-      "slug": "vecoli-cmp-06-correct-verify",
       "worst": "unknown",
       "unavailable": true,
       "checks": [],
@@ -3193,13 +2881,13 @@
     }
   ],
   "summary": {
-    "n_studies": 59,
+    "n_studies": 53,
     "n_investigations": 9,
     "hard_failures": 0,
     "unavailable": true,
     "grade_distribution": {
       "L2": 30,
-      "L1": 37,
+      "L1": 31,
       "\u2014": 1
     }
   }

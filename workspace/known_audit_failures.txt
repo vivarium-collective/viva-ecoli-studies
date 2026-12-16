@@ -44,14 +44,10 @@ parca:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-a
 # upstream vEcoli, v2ecoli main, and v2ecoli with commit c44e0132 reverted; collapsing them to
 # a single baseline would destroy the comparison the study exists to make.
 vecoli-cmp-01-calibration-baseline:canonical-model-schema  # multi_baseline_needs_human (three-arm cross-engine comparison; user decision)
-vecoli-cmp-02-seed-count:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
 # The divergence source-finding arc (cmp-03..cmp-06) is the same cross-engine comparison as
 # cmp-01/02: each declares a v2ecoli arm and a vEcoli reference arm (cmp-05 additionally a
 # v2ecoli-with-vEcoli-replication swap arm), one baseline per arm. Planned; user decision.
 vecoli-cmp-03-trigger-instrumentation:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
-vecoli-cmp-04-first-divergence:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
-vecoli-cmp-05-process-swap:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
-vecoli-cmp-06-correct-verify:canonical-model-schema  # multi_baseline_needs_human (two-arm cross-engine comparison, planned; user decision)
 
 # --- composites: WIP investigations referencing absent packages (6) ---
 # The pdmp investigation is WIP (de-slopped; no study met gate). Its composites
@@ -63,7 +59,6 @@ pdmp-01-metabolism-ode:composite-resolves
 pdmp-02-jump-processes:composite-resolves
 pdmp-03-inference:composite-resolves
 pdmp-04-compilation:composite-resolves
-pdmp-05-causal-discovery:composite-resolves
 
 # --- supporting-provenance: findings with no wireable test/run (4) ---
 # New L2 hard check: an Accepted study's supporting findings must each name a

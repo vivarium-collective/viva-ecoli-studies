@@ -75,11 +75,9 @@ executive:
     \ isinstance + 4,213 __array_finalize__ + 52 process_update calls/tick); the earlier\
     \ \"~1500x\" speedup was corrected to an illustrative projection (a compiled column-centric\
     \ runtime was never built or timed). Building that runtime is the planned Phase-4\
-    \ deliverable and the unblock for full-WCM-in-the-loop inference. PHASE 5 (pdmp-05):\
-    \ Bayesian gene-function annotation is a design-stage roadmap that depends on\
-    \ Phases 3-4. Net: the kinetic-model->WCM integration and the inference methodology\
+    \ deliverable and the unblock for full-WCM-in-the-loop inference. Net: the kinetic-model->WCM integration and the inference methodology\
     \ are demonstrated and validated; the remaining work (compiled runtime, multi-modal\
-    \ full-WCM inference, gene-function recovery) is scoped, not yet built.\n"
+    \ full-WCM inference) is scoped, not yet built.\n"
   verdict_status: in-progress
   decisions_needed:
   - question: Should Phase-3+ inference anchor on count-level listeners or on aggregate
@@ -385,10 +383,7 @@ at_a_glance:
   role: "Compiled column-centric runtime for \u226510\xB3 parallel trajectories; per-tick\
     \ profiling is real and building the runtime is the planned Design-stage deliverable\
     \ and the unblock for full-WCM-in-loop inference."
-- study: pdmp-05-causal-discovery
-  role: Bayesian gene-function annotation via marginal likelihood + active causal
-    inference; a design-stage roadmap depending on Phases 3-4, not yet built.
-how_to_read: "Read the studies in order, pdmp-00 \u2192 pdmp-05: each later study\
+how_to_read: "Read the studies in order, pdmp-00 \u2192 pdmp-04: each later study\
   \ presumes the deliverables of the previous one (typed interfaces, ODE metabolism,\
   \ PDMP runner, likelihood accumulator, compiled runtime), and the tests on each\
   \ study card are the contract. The Phase 0 Markov-blanket interface datasets are\
@@ -520,12 +515,9 @@ acceptance_criteria:
   behavior: abc-posterior-recovery-on-synthetic
 - study: pdmp-04-compilation
   behavior: 10cubed-parallel-trajectories
-- study: pdmp-05-causal-discovery
-  behavior: benchmark-recovery-with-credible-intervals
 members:
 - pdmp-00-characterization
 - pdmp-01-metabolism-ode
 - pdmp-02-jump-processes
 - pdmp-03-inference
 - pdmp-04-compilation
-- pdmp-05-causal-discovery

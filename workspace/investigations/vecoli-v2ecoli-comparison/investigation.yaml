@@ -32,16 +32,8 @@ lead: |
 # appears in the UI.
 members:
 - vecoli-cmp-01-calibration-baseline
-- vecoli-cmp-02-seed-count
-# Source-finding + correction arc (design docs/superpowers/specs/2026-11-02-vecoli-v2ecoli-divergence-source-design.md):
-# cmp-03 instruments the shared initiation trigger on both engines (existing infra, no wrapping);
-# cmp-04 localizes the first-divergence quantity to a named process; cmp-05 proves it causally by a
-# process-swap; cmp-06 corrects it in v2ecoli and gates on vEcoli parity within CI while leaving the
-# inherited 44-min deficit intact.
+# cmp-03 instruments the shared initiation trigger on both engines (existing infra, no wrapping).
 - vecoli-cmp-03-trigger-instrumentation
-- vecoli-cmp-04-first-divergence
-- vecoli-cmp-05-process-swap
-- vecoli-cmp-06-correct-verify
 
 inputs:
   datasets:
@@ -219,13 +211,6 @@ at_a_glance:
   role: |
     The whole comparison: 3 arms x 3 seeds x 21 mass-gated generations in glucose minimal,
     grading doubling time and origin cycling against the 44-60.1 min window.
-- study: vecoli-cmp-02-seed-count
-  role: |
-    Not yet run. Re-tests the engine difference at 20 seeds per arm to turn an ordering into a
-    measured effect size, and is the one study here whose acceptance criteria are genuinely
-    pre-registered — declared before any run, including an explicit prediction that complete
-    rank separation on tau will NOT survive.
-
 how_to_read: |
   Read the seed means, not the pooled spread. Each arm is 3 lineages and the seed is the
   experimental unit, so the three diamonds per arm in panel B are the data the t-tests use; the

@@ -94,9 +94,8 @@ executive:
     strikingly, the loop caught its OWN over-claim: mcs-11's held-out control, run on
     re-execution, falsified the ETC fix that an earlier pass had reported as landed. That
     is the strongest possible evidence that the method is doing real epistemic work rather
-    than rubber-stamping its own results. The follow-up program closes the skeptic's three
-    gaps: mcs-09 designs the causal ppGpp-knockout control (execution deferred), mcs-10
-    replaces single-seed point estimates with multi-seed confidence bands (headline effects
+    than rubber-stamping its own results. The follow-up program closes two of the skeptic's three
+    gaps: mcs-10 replaces single-seed point estimates with multi-seed confidence bands (headline effects
     survive resampling), and mcs-11 supplies the ETC fix's held-out check (acetate-overflow
     onset, an observable the fix was NOT tuned to — which is what exposed the
     non-reproducibility).
@@ -160,8 +159,9 @@ biological_story: |
   v2ecoli reproduces that scaling natively — and, as a pillar running through the whole
   investigation, two further growth laws besides: the Scott-Hwa ribosome-allocation law
   (mcs-07) and the Bremer-Dennis RNA/protein law (mcs-08). The causal question — is the
-  coordination emergent or hard-wired? — is settled by mcs-09, which knocks down ppGpp
-  and asks whether the scaling collapses.
+  coordination emergent or hard-wired? — is not settled by a ppGpp knockout here; the
+  emergent reading rests on the native Cooper-Helmstetter scaling and the capstone, where
+  one nutrient axis moves every scale together.
 
   Arc 2 follows carbon and energy through central metabolism, and it is where the method
   proves itself. The baseline builds ~1.5x more biomass per gram of glucose than carbon
@@ -188,8 +188,8 @@ biological_story: |
   replication response (population). At steady state, one axis moves every scale together
   — the payoff that the model integrates its scales. mcs-11 runs the matched temporal
   rich->minimal downshift so the coordination is shown dynamically, not only across
-  conditions; mcs-09's decoupling knockout is the adversarial control that confirms the
-  coordination is causal, not coincidental.
+  conditions. A ppGpp-knockout control that would test causality directly is not included
+  here, so the coordination is shown as tight and reproducible rather than proven causal.
 at_a_glance:
   # Arc 1 + the growth-laws pillar (three independent laws)
 - {study: mcs-01-ppgpp-replication-coupling, role: "Arc 1 — ppGpp coordinates growth & replication; Cooper-Helmstetter/Donachie origins-scaling law (native)"}
@@ -203,7 +203,6 @@ at_a_glance:
 - {study: mcs-06-stochastic-heterogeneity, role: "Arc 3 fix — route the bypassed division noise into the active trigger; re-measure CV into band"}
   # Capstone + the controls a skeptic demands
 - {study: mcs-04-capstone-downshift, role: "Capstone — one nutrient axis moves every scale together (steady state)"}
-- {study: mcs-09-ppgpp-decoupling-control, role: "Causal control — knock down ppGpp; does the growth-replication coordination collapse?"}
 - {study: mcs-10-multiseed-robustness, role: "Statistical control — headline claims across a seed ensemble with confidence bands"}
 - {study: mcs-11-etc-heldout-and-downshift, role: "Held-out + dynamics — acetate-overflow-onset check of the ETC fix; the real temporal downshift"}
 
@@ -212,8 +211,7 @@ how_to_read: |
   (mcs-04 viz/investigation_scorecard.html) for the proven/refuted/structural/open map,
   then the growth-laws triptych (mcs-08) for the native biology, then Arc 2 (mcs-02 ->
   mcs-05) for the refute->localize->fix->hold-out loop that is the real contribution.
-  mcs-09 is the falsification control — if the cross-scale coordination survives knocking
-  down ppGpp, the emergent-coordination thesis is wrong. mcs-10 tells you whether any
+  mcs-10 tells you whether any
   headline number survives resampling; mcs-11 tells you whether the ETC fix survives a
   check it was not tuned to.
 glossary:
@@ -230,9 +228,9 @@ competing_frameworks:
   prediction: "Cross-scale correlations are hard-wired constants that do not depend on the ppGpp level."
   discriminated_by: >-
     mcs-01 shows origins scale CONTINUOUSLY with growth while ppGpp and RelA move
-    oppositely at constant initiation mass; mcs-09 (the causal control) knocks down
-    ppGpp and predicts the scaling collapses — if the coordination persists with the
-    signal removed, it was imposed, not emergent.
+    oppositely at constant initiation mass — a continuous, signal-tracking dependence
+    rather than a hard-wired constant. A direct ppGpp-knockout control is not performed
+    here, so this discrimination rests on the correlational scaling, not a causal knockout.
 - name: "Pure bookkeeping defect (mass non-conservation)"
   prediction: "The biomass-yield violation is a mass-accounting bug that breaks carbon conservation everywhere."
   discriminated_by: "mcs-02 — carbon conserves at baseline and the defect is INSENSITIVE to maintenance ATP, localizing it to ATP-supply stoichiometry (not bookkeeping)."
@@ -251,10 +249,8 @@ hypotheses:
     expected: "increases with growth_rate at ~constant initiation mass"
   - observable: ppgpp_conc
     expected: "rises under nutrient downshift, anti-correlated with growth_rate"
-  - observable: origins_per_cell
-    expected: "growth-scaling COLLAPSES when ppGpp is knocked down (mcs-09 causal control)"
-  required_controls: [ppgpp-knockdown-mcs-09]
-  failure_modes: ["origins_per_cell flat across growth rates", "coordination persists when ppGpp is knocked down"]
+  required_controls: []
+  failure_modes: ["origins_per_cell flat across growth rates"]
   status: supported
 - id: H2
   statement: "The baseline biomass-yield violation is energetic (unpaid ATP / no respiration), not mass bookkeeping. DIAGNOSIS supported; the claim that it is FIXABLE by the one-parameter reverse-cap is NOT supported on re-execution (the fix is not robust)."
@@ -315,7 +311,6 @@ members:
 - mcs-06-stochastic-heterogeneity       # route the bypassed division noise; re-measure CV
   # Capstone + the controls a skeptic demands
 - mcs-04-capstone-downshift
-- mcs-09-ppgpp-decoupling-control       # causal control: knock down ppGpp, watch coordination collapse
 - mcs-10-multiseed-robustness           # statistical control: seed ensembles + confidence bands
 - mcs-11-etc-heldout-and-downshift      # held-out acetate-overflow check + the real temporal downshift
 
@@ -329,6 +324,5 @@ acceptance_criteria:
 - {study: mcs-06-stochastic-heterogeneity, behavior: cv-restored-to-band}
 - {study: mcs-07-ribosome-allocation-law, behavior: ribosome-fraction-rises-with-growth}
 - {study: mcs-08-rna-protein-composition, behavior: rna-protein-rises-with-growth}
-- {study: mcs-09-ppgpp-decoupling-control, behavior: coordination-collapses-without-ppgpp}
 - {study: mcs-10-multiseed-robustness, behavior: headline-claims-survive-resampling}
 - {study: mcs-11-etc-heldout-and-downshift, behavior: acetate-overflow-onset-held-out}
