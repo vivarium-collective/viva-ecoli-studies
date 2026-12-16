@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # vEcoli / v2ecoli multi-generation calibration comparison
+# # v2ecoli vs vEcoli: multi-generation doubling-time calibration
 #
 # _Investigation `vecoli-v2ecoli-comparison` — coder reproduction notebook._
 #

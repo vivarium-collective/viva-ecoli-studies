@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Performance — where does v2ecoli's runtime go, and what actually speeds it up?
+# # Performance: where v2ecoli's runtime goes, and what speeds it up
 #
 # _Investigation `performance` — coder reproduction notebook._
 #

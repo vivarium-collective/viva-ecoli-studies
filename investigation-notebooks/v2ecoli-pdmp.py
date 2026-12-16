@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # v2ecoli → PDMP Whole-Cell Model Reformulation
+# # v2ecoli → PDMP: reformulating the whole-cell model
 #
 # _Investigation `v2ecoli-pdmp` — coder reproduction notebook._
 #

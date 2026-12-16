@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Whole-Cell Model Comparison
+# # v2ecoli vs vEcoli: baseline reproduction across media
 #
 # _Investigation `whole-cell-model-comparison` — coder reproduction notebook._
 #

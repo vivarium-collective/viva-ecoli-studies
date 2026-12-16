@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Colony & Microfluidic Phenotype Quantification
+# # Colony & microfluidic-device phenotypes
 #
 # _Investigation `colonies` — coder reproduction notebook._
 #

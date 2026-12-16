@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # v2ecoli Baseline Showcase: from ecoli-sources to a calibrated whole cell
+# # v2ecoli baseline showcase: from ecoli-sources to a calibrated whole cell
 #
 # _Investigation `v2ecoli-baseline-showcase` — coder reproduction notebook._
 #
