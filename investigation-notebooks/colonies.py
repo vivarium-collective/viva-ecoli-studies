@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Colony & microfluidic-device phenotypes
+# # From single cell to colony and microfluidic device
 #
 # _Investigation `colonies` — coder reproduction notebook._
 #
@@ -34,7 +34,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
 # a shared phenotype panel (growth rate, size-at-division, added length,
 # inter-division time). Part A (colonies-01..03) is the enabling compute
 # foundation — correct division, characterised cost, bounded memory on Linux;
-# Part B (colonies-04..09) is the phenotype science.
+# Part B (colonies-05..09) is the phenotype science.
 #
 # ---
 #
@@ -255,7 +255,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: HPC scaling readiness for the colony composite (`colonies-01-hpc-readiness`)
+# ## Study: Can the colony model scale on HPC? (`colonies-01-hpc-readiness`)
 #
 # **Question.** Is the pure whole-cell colony composite ready to scale on HPC? Can N
 # parallel EcoliWCMs grow and divide cleanly for ≥2 generations inside one
@@ -374,7 +374,7 @@ _save_viz('colonies-01-hpc-readiness', 'percell-rss-budget', _render_one('image:
 # | reference-perf-recorded _(supporting)_ | kind=harness_row_present table=runs sim_name=nsweep-n1 | op row_exists |
 # | per-cell-cost-within-2x-reference _(primary)_ | kind=per_cell_wall_ratio reference_sim=nsweep-n1 window=full | op ratio_at_most ratio 2.0 |
 
-# ## Study: Parallel multi-generation colony — natural-division perf & Ray scaling (`colonies-02-parallel-multigen-perf`)
+# ## Study: Parallel multi-generation colony growth at scale (`colonies-02-parallel-multigen-perf`)
 #
 # **Question.** Starting from one whole-cell E. coli agent dividing naturally through 3-4
 # generations (1 → 2 → 4 → 8), does per-cell compute cost (wall + RSS) stay
@@ -481,7 +481,7 @@ _save_viz('colonies-02-parallel-multigen-perf', 'memory-decomposition', _render_
 # | ray-lifts-gil-ceiling _(primary)_ |  |  |
 # | ray-biology-consistency _(secondary)_ |  |  |
 
-# ## Study: Inner EcoliWCM RSS leak — localize and fix (`colonies-03-wcm-rss-leak`)
+# ## Study: Find and fix a memory leak in the whole-cell agent (`colonies-03-wcm-rss-leak`)
 #
 # **Question.** Where does the RSS growth in a single EcoliWCM come from, and is it bounded
 # on the Linux HPC target so per-cell RSS budgets are trustworthy? (Answered:
@@ -574,73 +574,7 @@ else:
 # | per-cell-rss-bounded-after-fix _(primary)_ |  |  |
 # | biology-unchanged-by-fix _(primary)_ |  |  |
 
-# ## Study: Device harness + simple-agent phenotype baseline (`colonies-04-device-phenotype-harness`)
-#
-# **Question.** Does the shared harness — cell-tier factory, geometry builders, and
-# tier-agnostic phenotype extractor — recover a correct, uniform single-cell
-# phenotype panel (growth rate, size-at-division, added length, inter-division
-# time, adder size-homeostasis) across the three device geometries, validated
-# first with cheap simple viva-munk agents before spending WCM compute?
-#
-# **Purpose.** The factory instantiates any cell tier (simple / surrogate / wcm) into a
-# device built by the geometry builders; the tier-agnostic extractor reads the
-# same phenotype panel regardless of tier, and the ColonyPhenotypeRecorder
-# process streams that panel per cell to zarr as a bounded stream (a cheap
-# view of the cells map rather than an emitter deep-copy).
-
-# ### Parameters
-#
-# | simulation | composite | steps | params |
-# | --- | --- | --- | --- |
-# | `free-colony-simple` | `v2ecoli.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=2, env_size=30 |
-
-# ### The model & its parameters
-#
-# Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
-
-# **Composite `v2ecoli.composites.ecoli_colony.ecoli_colony`** — `spec_v2ecoli_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
-
-spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony')
-describe_spec(spec_v2ecoli_composites_ecoli_colony_ecoli_colony)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_colony_ecoli_colony = dict(spec_v2ecoli_composites_ecoli_colony_ecoli_colony['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
-
-# ### Run
-#
-# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
-
-# === Study: colonies-04-device-phenotype-harness ===
-STUDY = 'colonies-04-device-phenotype-harness'
-STUDY_DIR = REPO / 'workspace/studies' / STUDY
-STUDY_YAML = str(STUDY_DIR / "study.yaml")
-RUNS_DB = str(STUDY_DIR / "runs.db")
-
-# This study has no *recorded* runs yet. RERUN builds its declared
-# composite(s) live and runs them; a composite whose module processes
-# are not implemented yet reports the error instead of crashing.
-STEPS_free_colony_simple = 100
-INTERVAL_free_colony_simple = 1.0
-
-if RERUN:
-    from process_bigraph import Composite
-    try:
-        with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_colony_ecoli_colony if 'ov_v2ecoli_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_colony_ecoli_colony['state']}, core=core)
-            _comp.run(STEPS_free_colony_simple)
-        print('ran', 'free-colony-simple', f'(v2ecoli.composites.ecoli_colony.ecoli_colony) for', STEPS_free_colony_simple, 'steps')
-    except Exception as _e:
-        print(f"free-colony-simple not runnable yet: {type(_e).__name__}: {_e}")
-else:
-    print("RERUN=False — not re-simulating.")
-
-# ## Study: Mother machine (viva-munk) — device run + phenotype distributions (`colonies-05-mother-machine`)
+# ## Study: Mother machine: growth and phenotype distributions (`colonies-05-mother-machine`)
 #
 # **Question.** Do the core emergent single-cell phenotypes — size-at-division,
 # inter-division time, added length, the adder size-homeostasis relation, and
@@ -704,7 +638,7 @@ if RERUN:
 else:
     print("RERUN=False — not re-simulating.")
 
-# ## Study: Daughter machine (viva-munk) — device run + phenotype distributions (`colonies-06-daughter-machine`)
+# ## Study: Daughter machine: growth and phenotype distributions (`colonies-06-daughter-machine`)
 #
 # **Question.** Do the core emergent single-cell phenotypes — size-at-division,
 # inter-division time, added length, the adder size-homeostasis relation, and
@@ -768,7 +702,7 @@ if RERUN:
 else:
     print("RERUN=False — not re-simulating.")
 
-# ## Study: Whole-cell baseline (v2ecoli) in a daughter machine — device run (`colonies-08-wcm-daughter-machine`)
+# ## Study: Whole-cell agents in a daughter machine (`colonies-08-wcm-daughter-machine`)
 #
 # **Question.** Run the REAL v2ecoli whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
 # single cell inside the daughter-machine device geometry (chamber + absorbing
@@ -848,7 +782,7 @@ if RERUN:
 else:
     print("RERUN=False — not re-simulating.")
 
-# ## Study: Whole-cell baseline (v2ecoli) in a mother machine — device run (`colonies-09-wcm-mother-machine`)
+# ## Study: Whole-cell agents in a mother machine (`colonies-09-wcm-mother-machine`)
 #
 # **Question.** Run the REAL v2ecoli whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as
 # one whole cell per channel inside the mother-machine device geometry (narrow

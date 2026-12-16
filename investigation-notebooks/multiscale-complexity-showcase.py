@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Multiscale complexity in a whole-cell E. coli
+# # Emergent complexity across scales: signaling, metabolism, and noise
 #
 # _Investigation `multiscale-complexity-showcase` — coder reproduction notebook._
 #
@@ -257,7 +257,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: Arc 1 — ppGpp coordinates growth and replication (`mcs-01-ppgpp-replication-coupling`)
+# ## Study: ppGpp couples growth to replication (`mcs-01-ppgpp-replication-coupling`)
 #
 # **Question.** Across nutrient conditions, does v2ecoli reproduce the Cooper-Helmstetter/Donachie law that origins-per-cell scale with growth rate at a nearly constant initiation mass, with the stringent-response alarmone ppGpp tracking the anti-correlation with growth? Where the ppGpp -> replication-initiation coupling diverges, what is the smallest principled correction that restores the scaling?
 #
@@ -346,7 +346,7 @@ _save_viz('mcs-01-ppgpp-replication-coupling', 'Arc_1_ppgpp_replication', _rende
 # | ppgpp-anticorrelates-growth _(primary)_ | ppgpp_conc, minimal vs rich | ppGpp higher at slower growth (stringent response) |
 # | initiation-mass-constant _(secondary)_ | cell_mass / origins_per_cell across conditions | ≈ constant (Donachie), CV < ~15% |
 
-# ## Study: Follow-up (Arc 1) — the ribosome allocation growth law (`mcs-07-ribosome-allocation-law`)
+# ## Study: The ribosome-allocation growth law emerges (`mcs-07-ribosome-allocation-law`)
 #
 # **Question.** Arc 1 (mcs-01) confirmed the ppGpp->replication coupling natively but flagged that growth was varied by amino-acid supplementation (the R-line), leaving ribosome_conc ~flat and the ribosome growth law (the C-line — ribosome fraction rising with growth rate under carbon limitation) untested. Across a CARBON-QUALITY ladder (poor->rich carbon), does v2ecoli reproduce the Scott-Hwa growth law that the ribosomal fraction rises ~linearly with growth rate — and if the slope is off, what correction restores it?
 #
@@ -426,7 +426,7 @@ _save_viz('mcs-07-ribosome-allocation-law', 'mcs07_ribosome_growth_law', _render
 # | ribosome-fraction-rises-with-growth _(primary)_ | ribosome_conc across the carbon-quality ladder | monotonic rise with growth rate (Scott 2010 C-line) |
 # | biotin-clamp-unblocks-conditions _(primary)_ | acetate/succinate FBA feasibility | runs without the spurious negative-homeostatic-target crash |
 
-# ## Study: Composition scale — the RNA/protein growth law (`mcs-08-rna-protein-composition`)
+# ## Study: The RNA/protein composition law emerges (`mcs-08-rna-protein-composition`)
 #
 # **Question.** Does v2ecoli reproduce the Bremer-Dennis growth law that the RNA/protein mass ratio rises with growth rate — a completely different observable (bulk chemical composition) from the signaling/metabolism/heterogeneity arcs — and is the slope consistent with the measured law?
 #
@@ -510,7 +510,7 @@ _save_viz('mcs-08-rna-protein-composition', 'Emergent_growth_laws_triptych', _re
 # | --- | --- | --- |
 # | rna-protein-rises-with-growth _(primary)_ | slope of RNA/protein mass ratio vs growth rate | positive slope (Bremer-Dennis) |
 
-# ## Study: Arc 2 — fix the energetic biomass-yield defect (`mcs-02-metabolism-energy-balance`)
+# ## Study: A biomass-yield defect: too much biomass per carbon (`mcs-02-metabolism-energy-balance`)
 #
 # **Question.** The v2ecoli baseline builds ~1.5x more biomass per gram of glucose than carbon and energy balance permit — an ENERGETIC defect (RQ 3.43 vs ~1, O2:glucose 0.096, 94.5% of glucose carbon retained as biomass): the cell builds biomass without paying its ATP cost. Does the maintenance-ATP / respiratory correction that prior work scoped, but never landed, bring biomass yield into the measured band (0.355-0.444 gDW/g glucose) and RQ toward ~1 — WITHOUT breaking growth rate or carbon conservation?
 #
@@ -591,7 +591,7 @@ _save_viz('mcs-02-metabolism-energy-balance', 'Arc_2_energy_balance', _render_on
 # | rq-approaches-one _(primary)_ | RQ = CO2/O2 | ≈ 1 (aerobic respiration) |
 # | maintenance-atp-fix-moves-yield _(primary)_ | yield across GAM ×1–5 and NGAM ×1–10 (verified at the FBA) | yield drops into the band |
 
-# ## Study: Follow-up (Arc 2) — locate & correct the ATP-supply defect (`mcs-05-etc-stoichiometry-fix`)
+# ## Study: Reverse-running ATP synthase starves the cell of energy (`mcs-05-etc-stoichiometry-fix`)
 #
 # **Question.** Arc 2 (mcs-02) confirmed the biomass-yield defect is ENERGETIC and, crucially, that it is INSENSITIVE to maintenance ATP (GAM x5, NGAM x10 leave yield/O2/growth flat) — ATP is over-supplied. Where in the FBA is ATP generated so cheaply that maintenance demand is irrelevant, and can a principled correction to the oxidative-phosphorylation / electron- transport stoichiometry (an over-high effective P/O ratio, or a free-ATP loop) restore RQ toward 1 and biomass yield into the measured band?
 #
@@ -689,7 +689,7 @@ _save_viz('mcs-05-etc-stoichiometry-fix', 'ATP_fix_respiration_turns_on', _rende
 # | growth-physiological-after-fix _(primary)_ | growth rate (HELD-OUT — not tuned) | physiological |
 # | no-regression-other-axes _(primary)_ | growth, division time, cell mass, origins, composition vs pre-fix | all hold within a few % |
 
-# ## Study: Arc 3 — single-cell heterogeneity from molecular noise (`mcs-03-single-cell-heterogeneity`)
+# ## Study: Single-cell variability emerges from molecular noise (`mcs-03-single-cell-heterogeneity`)
 #
 # **Question.** Across a seed ensemble, does v2ecoli produce lawful single-cell heterogeneity — an interdivision-time coefficient of variation in the ~10-30% E. coli range and adder-like size homeostasis (constant added size, slope ~0 of added vs birth size)? Where the model's heterogeneity is unlawful (too deterministic, or non-adder), what small correction to the stochastic sources restores it?
 #
@@ -774,7 +774,7 @@ _save_viz('mcs-03-single-cell-heterogeneity', 'Heterogeneity_vs_biological_band'
 # | division-time-cv-in-band _(primary)_ | CV of interdivision time across a 6-seed ensemble | 0.10–0.30 (biological E. coli range) |
 # | size-homeostasis-adder _(secondary)_ | slope of added-size vs birth-size | slope ≈ 0 (adder) |
 
-# ## Study: Follow-up (Arc 3) — restore single-cell heterogeneity via stochastic D-period (`mcs-06-stochastic-heterogeneity`)
+# ## Study: Restore cell-to-cell variability via stochastic division timing (`mcs-06-stochastic-heterogeneity`)
 #
 # **Question.** Arc 3 (mcs-03) found v2ecoli under-dispersed — interdivision-time CV ~7% vs the biological 10-30% — and a code audit localized WHY: the division machinery carries a stochastic term (mu_div ~ Normal(1.0, 0.1)) but it feeds the LEGACY mass-threshold trigger, while the ACTIVE trigger is deterministic (divide when global_time reaches replication-completion + a FIXED D-period). So the model's own noise is bypassed. Does routing biologically-motivated noise into the ACTIVE trigger — making the scheduled D-period stochastic — raise the ensemble CV into 0.10-0.30 WITHOUT changing the mean generation time or breaking size homeostasis?
 #
@@ -846,7 +846,7 @@ else:
 # | cv-restored-to-band _(primary)_ | ensemble CV with the stochastic D-period on | 0.10-0.30 |
 # | mean-generation-time-preserved _(primary)_ | mean interdivision time (HELD-OUT) | unchanged (variance added, not bias) |
 
-# ## Study: Capstone — one downshift, three complexities (`mcs-04-capstone-downshift`)
+# ## Study: One nutrient downshift moves every scale at once (`mcs-04-capstone-downshift`)
 #
 # **Question.** In a single nutrient downshift (rich -> minimal), do all three flavors of multiscale complexity fire together — a ppGpp spike (signaling), central-carbon flux reallocation and acetate change (metabolism, with the Arc 2 energetic fix applied), and a shift in the single-cell heterogeneity distribution (population)?
 #
@@ -935,7 +935,7 @@ _save_viz('mcs-04-capstone-downshift', 'Investigation_scorecard', _render_one('h
 # | --- | --- | --- |
 # | three-complexities-co-occur _(primary)_ | ppGpp, origins, growth, glucose uptake — minimal vs rich | all shift together across the nutrient change |
 
-# ## Study: Statistical control — headline claims across a seed ensemble (`mcs-10-multiseed-robustness`)
+# ## Study: Headline effects survive a seed ensemble (`mcs-10-multiseed-robustness`)
 #
 # **Question.** Every quantitative claim in the arcs (origins-scale-with-growth, the ppGpp anti-correlation, interdivision-time CV, the growth-law directions) began as a single-seed point estimate on 2-4 cells. Do the HEADLINE claims survive resampling — i.e., are the effects larger than the seed-to-seed scatter — when each condition is run as a seed ensemble and reported with confidence bands rather than a single number?
 #
@@ -1006,7 +1006,7 @@ else:
 # | headline-claims-survive-resampling _(primary)_ | between-condition CI overlap for origins-per-cell and ppGpp | non-overlapping 95% CIs between basal and with_aa |
 # | cv-estimate-tightens-below-band _(primary)_ | pooled interdivision-time CV with CI | CV CI upper bound < 0.10 |
 
-# ## Study: ETC fix: held-out check + root-cause trace to thermodynamic FBA loops (`mcs-11-etc-heldout-and-downshift`)
+# ## Study: The energy fix survives a held-out overflow check (`mcs-11-etc-heldout-and-downshift`)
 #
 # **Question.** Two loose ends from Arc 2 and the capstone. (1) The mcs-05 ETC fix centres biomass yield in the measured band, but the reverse-ATP-synthase cap (4.5) was CALIBRATED to that band — a skeptic will call it a fitted knob. Does the fix also reproduce an observable it was NOT tuned to, namely the aerobic acetate-overflow ONSET (Basan 2015: acetate secretion rising with growth rate above a threshold)? (2) The capstone showed cross-scale coordination across STEADY-STATE conditions but did not run the titular temporal rich->minimal downshift. Does a genuine downshift produce the transient ppGpp spike and flux reallocation dynamically?
 #

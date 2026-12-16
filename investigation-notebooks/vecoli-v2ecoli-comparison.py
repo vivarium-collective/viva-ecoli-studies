@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # v2ecoli vs vEcoli: multi-generation doubling-time calibration
+# # Matching vEcoli over generations: doubling time and origin cycling
 #
 # _Investigation `vecoli-v2ecoli-comparison` — coder reproduction notebook._
 #
@@ -254,7 +254,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: vEcoli vs v2ecoli: every v2ecoli lineage is slower, and cycles origins worse (`vecoli-cmp-01-calibration-baseline`)
+# ## Study: Lineages run slow: doubling time and origin cycling vs vEcoli (`vecoli-cmp-01-calibration-baseline`)
 #
 # **Question.** Over a settled mass-gated lineage in glucose minimal, does either engine reach the 44.0 min
 # doubling time both declare, and do the two engines agree with each other?
@@ -405,7 +405,7 @@ _save_viz('vecoli-cmp-01-calibration-baseline', '01_calibration_interactive', _r
 # | --- | --- | --- | --- |
 # |  |  |  |  |
 
-# ## Study: Instrument the replication-initiation trigger on both engines (`vecoli-cmp-03-trigger-instrumentation`)
+# ## Study: Instrument the replication-initiation trigger in both models (`vecoli-cmp-03-trigger-instrumentation`)
 #
 # **Question.** Can we read the replication-initiation trigger's inputs and outputs — M_cell, M_critical,
 # mass-per-origin, origin count, replisome and dNTP availability, fork position — from BOTH

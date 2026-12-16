@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # v2ecoli vs vEcoli: baseline reproduction across media
+# # Matching vEcoli across growth media
 #
 # _Investigation `whole-cell-model-comparison` — coder reproduction notebook._
 #
@@ -255,7 +255,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: ParCa initial-state agreement — v2ecoli vs vEcoli (`parca`)
+# ## Study: Initial state matches vEcoli (ParCa) (`parca`)
 #
 # **Question.** Do v2ecoli and vEcoli start from the same ParCa-fit initial state (basal)?
 
@@ -343,7 +343,7 @@ else:
 # | --- | --- | --- |
 # | parca-vs-vecoli _(primary)_ | kind=report_card_axis card=docs/report_cards/whole-cell-model-comparison/parca group=parca |  |
 
-# ## Study: v2ecoli reproduces vEcoli on basal (`basal`)
+# ## Study: Basal-medium growth matches vEcoli (`basal`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on the basal condition?
 
@@ -438,7 +438,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli on with_aa (`with_aa`)
+# ## Study: Amino-acid-rich growth matches vEcoli (`with_aa`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on the with_aa condition?
 
@@ -533,7 +533,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli on acetate (`acetate`)
+# ## Study: Acetate growth matches vEcoli (`acetate`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on the acetate condition?
 
@@ -628,7 +628,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli on succinate (`succinate`)
+# ## Study: Succinate growth matches vEcoli (`succinate`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on the succinate condition?
 
@@ -723,7 +723,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli on no_oxygen (`no_oxygen`)
+# ## Study: Anaerobic growth matches vEcoli (`no_oxygen`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on the no_oxygen condition?
 
@@ -818,7 +818,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli with MetabolismRedux (basal) (`metabolism_redux_basal`)
+# ## Study: Basal medium matches vEcoli (MetabolismRedux) (`metabolism_redux_basal`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on basal when both engines swap FBA Metabolism for MetabolismRedux?
 
@@ -913,7 +913,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli with MetabolismRedux (with_aa) (`metabolism_redux_with_aa`)
+# ## Study: Amino-acid-rich matches vEcoli (MetabolismRedux) (`metabolism_redux_with_aa`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on with_aa when both engines swap FBA Metabolism for MetabolismRedux?
 
@@ -1008,7 +1008,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli with MetabolismRedux (acetate) (`metabolism_redux_acetate`)
+# ## Study: Acetate matches vEcoli (MetabolismRedux) (`metabolism_redux_acetate`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on acetate when both engines swap FBA Metabolism for MetabolismRedux?
 
@@ -1103,7 +1103,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli with MetabolismRedux (succinate) (`metabolism_redux_succinate`)
+# ## Study: Succinate matches vEcoli (MetabolismRedux) (`metabolism_redux_succinate`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on succinate when both engines swap FBA Metabolism for MetabolismRedux?
 
@@ -1198,7 +1198,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: v2ecoli reproduces vEcoli with MetabolismRedux (no_oxygen) (`metabolism_redux_no_oxygen`)
+# ## Study: Anaerobic matches vEcoli (MetabolismRedux) (`metabolism_redux_no_oxygen`)
 #
 # **Question.** Does v2ecoli reproduce vEcoli on no_oxygen when both engines swap FBA Metabolism for MetabolismRedux?
 
@@ -1293,7 +1293,7 @@ else:
 # | metabolism-vs-vecoli _(primary)_ |  |  |
 # | composition-vs-vecoli _(primary)_ |  |  |
 
-# ## Study: Statistical equivalence — v2ecoli baseline vs vEcoli (basal, 4 seeds) (`statistical`)
+# ## Study: Statistical equivalence to vEcoli (basal, 4 seeds) (`statistical`)
 #
 # **Question.** Is v2ecoli statistically equivalent to vEcoli on basal across 4 seeds?
 

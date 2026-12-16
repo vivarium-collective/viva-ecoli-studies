@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # v2ecoli baseline showcase: from ecoli-sources to a calibrated whole cell
+# # Building a wild-type whole cell that reproduces E. coli physiology
 #
 # _Investigation `v2ecoli-baseline-showcase` — coder reproduction notebook._
 #
@@ -251,7 +251,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: Rebuild the ParCa in full from the ecoli-sources flat files (`showcase-1-parca`)
+# ## Study: Build the cell's parameters from raw E. coli data (`showcase-1-parca`)
 #
 # **Question.** Can v2ecoli rebuild the ParCa in full from the ~133 ecoli-sources flat
 # files? Running the ParCa pipeline with --mode full should fit all 51 TF
@@ -354,7 +354,7 @@ _save_viz('showcase-1-parca', 'cache-bundle_contents', _render_one('image:charts
 # | --- | --- | --- | --- |
 # |  |  |  |  |
 
-# ## Study: Wild-type baseline single-cell→division ensemble reproduces E. coli properties (`showcase-2-baseline-figures`)
+# ## Study: The wild-type cell reproduces measured physiology (`showcase-2-baseline-figures`)
 #
 # **Question.** Does the baseline single-cell→division sim reproduce wild-type E. coli
 # properties across a multiseed/multigen ensemble? The wild-type baseline
@@ -495,94 +495,7 @@ _save_viz('showcase-2-baseline-figures', 'tRNA_charged_fraction_trace', _render_
 # | --- | --- | --- | --- |
 # |  |  |  |  |
 
-# ## Study: Which perturbation best demonstrates v2ecoli's response — reviewers to choose (`showcase-3-variant-decide`)
-#
-# **Question.** Which perturbation best demonstrates v2ecoli's response — reviewers to
-# choose? Building on the wild-type baseline (showcase-2), this study stops at
-# a DECISION: it commits no variant. Four candidate perturbations are proposed;
-# reviewers pick which one (or more) best demonstrates v2ecoli's perturbation
-# response. No simulation runs until a variant is chosen.
-
-# ### Parameters
-#
-# | simulation | composite | steps | params |
-# | --- | --- | --- | --- |
-# | `ecoli_baseline` | `v2ecoli.composites.ecoli_baseline.ecoli_baseline` | 0 | — |
-
-# ### The model & its parameters
-#
-# Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
-
-# **Composite `v2ecoli.composites.ecoli_baseline.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline` (materialized from its `@composite_generator`)
-
-spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline.ecoli_baseline')
-describe_spec(spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline['<parameter>'] = <value>
-
-# ### Run
-#
-# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
-
-# === Study: showcase-3-variant-decide ===
-STUDY = 'showcase-3-variant-decide'
-STUDY_DIR = REPO / 'workspace/studies' / STUDY
-STUDY_YAML = str(STUDY_DIR / "study.yaml")
-RUNS_DB = str(STUDY_DIR / "runs.db")
-
-# This study has no *recorded* runs yet. RERUN builds its declared
-# composite(s) live and runs them; a composite whose module processes
-# are not implemented yet reports the error instead of crashing.
-STEPS_ecoli_baseline = 100
-INTERVAL_ecoli_baseline = 1.0
-
-if RERUN:
-    from process_bigraph import Composite
-    try:
-        with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline.ecoli_baseline', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline['state']}, core=core)
-            _comp.run(STEPS_ecoli_baseline)
-        print('ran', 'ecoli_baseline', f'(v2ecoli.composites.ecoli_baseline.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
-    except Exception as _e:
-        print(f"ecoli_baseline not runnable yet: {type(_e).__name__}: {_e}")
-else:
-    print("RERUN=False — not re-simulating.")
-
-# ### Visualizations
-#
-# _Results are shown by the figures below, produced by the run above._
-
-# **PLANNED — perturbation-vs-baseline delta (mockup)**
-
-# PLANNED — perturbation-vs-baseline delta (mockup)
-_save_viz('showcase-3-variant-decide', 'PLANNED_perturbation-vs-baseline_delta_mockup', _render_one('planned:perturbation-vs-baseline-delta', {'title': 'PLANNED: chosen perturbation vs wild-type baseline — the readout the reviewer selects (growth / expression / flux / DnaA pool)', 'caption': "Placeholder for the chosen-perturbation figure. Once a reviewer selects one (or more) of the four candidates (ppGpp-off / linspace sweep / media change / dnaA knob), this becomes a delta-vs-baseline chart on the reviewer's chosen primary readout. No data yet — the study is intentionally un-run."}, RUNS_DB, STUDY_YAML))
-
-# ### Acceptance criteria
-#
-# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
-#
-# | test | measures | passes if |
-# | --- | --- | --- |
-# | reviewer-selects-perturbation-variant _(decision)_ | kind=reviewer_decision detail=Placeholder decision gate. Resolves when a reviewer picks one (or more) of
-# the four candidate perturbations (ppGpp-off, linspace parameter sweep,
-# media/condition change, dnaA expression knob). No quantitative pass/fail —
-# the outcome is the chosen variant, which then becomes a committed run.
-#  | op reviewer_selected_variant |
-
-# ### Literature anchors
-#
-# | expectation | model observable | source | status |
-# | --- | --- | --- | --- |
-# |  |  |  |  |
-
-# ## Study: Five-variant perturbation sweep — which perturbation most clearly moves v2ecoli off baseline (`showcase-4-variant-comparison`)
+# ## Study: Five perturbations: which moves the cell farthest off baseline (`showcase-4-variant-comparison`)
 #
 # **Question.** Of the four perturbations proposed in showcase-3 (ppGpp regulation OFF, a
 # dnaA 2x expression knob, a slower ribosome elongation rate, and a media /
@@ -705,97 +618,7 @@ _save_viz('showcase-4-variant-comparison', 'proteome_delta_vs_baseline_validatio
 # | --- | --- | --- | --- |
 # |  |  |  |  |
 
-# ## Study: Which direction next — deepen the strongest perturbation contrast (reviewers to choose) (`showcase-5-next-direction-decide`)
-#
-# **Question.** Given the showcase-4 5-variant sweep, which direction should the showcase
-# take next? The sweep produced a clear ranking — media / growth-condition
-# change was the strongest, most interpretable contrast; the ppGpp-off
-# de-repression was the most informative surprise; elong-down was a near-null.
-# This study stops at a DECISION: it commits no variant. Candidate next
-# directions are seeded from those results; reviewers pick which one (or more)
-# to pursue. No simulation runs until a direction is chosen.
-
-# ### Parameters
-#
-# | simulation | composite | steps | params |
-# | --- | --- | --- | --- |
-# | `ecoli_baseline` | `v2ecoli.composites.ecoli_baseline.ecoli_baseline` | 0 | — |
-
-# ### The model & its parameters
-#
-# Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
-
-# **Composite `v2ecoli.composites.ecoli_baseline.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline` (materialized from its `@composite_generator`)
-
-spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline.ecoli_baseline')
-describe_spec(spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline['<parameter>'] = <value>
-
-# ### Run
-#
-# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
-
-# === Study: showcase-5-next-direction-decide ===
-STUDY = 'showcase-5-next-direction-decide'
-STUDY_DIR = REPO / 'workspace/studies' / STUDY
-STUDY_YAML = str(STUDY_DIR / "study.yaml")
-RUNS_DB = str(STUDY_DIR / "runs.db")
-
-# This study has no *recorded* runs yet. RERUN builds its declared
-# composite(s) live and runs them; a composite whose module processes
-# are not implemented yet reports the error instead of crashing.
-STEPS_ecoli_baseline = 100
-INTERVAL_ecoli_baseline = 1.0
-
-if RERUN:
-    from process_bigraph import Composite
-    try:
-        with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline.ecoli_baseline', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline['state']}, core=core)
-            _comp.run(STEPS_ecoli_baseline)
-        print('ran', 'ecoli_baseline', f'(v2ecoli.composites.ecoli_baseline.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
-    except Exception as _e:
-        print(f"ecoli_baseline not runnable yet: {type(_e).__name__}: {_e}")
-else:
-    print("RERUN=False — not re-simulating.")
-
-# ### Visualizations
-#
-# _Results are shown by the figures below, produced by the run above._
-
-# **PLANNED — chosen next-direction response (mockup)**
-
-# PLANNED — chosen next-direction response (mockup)
-_save_viz('showcase-5-next-direction-decide', 'PLANNED_chosen_next-direction_response_mockup', _render_one('planned:chosen-next-direction-response', {'title': "PLANNED: chosen direction's response curve — carbon-source panel / ppGpp 2×2 / dnaA sweep / translation dose-response", 'caption': "Placeholder for the chosen-direction figure. Once a reviewer selects one (or more) of the four candidates (A growth-condition panel / B ppGpp synthesis-vs-regulation 2×2 / C dnaA knob sweep / D graded translation dose-response), this becomes the corresponding response chart on the reviewer's chosen readout. No data yet — the study is intentionally un-run."}, RUNS_DB, STUDY_YAML))
-
-# ### Acceptance criteria
-#
-# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
-#
-# | test | measures | passes if |
-# | --- | --- | --- |
-# | reviewer-selects-next-direction _(decision)_ | kind=reviewer_decision detail=Placeholder decision gate. Resolves when a reviewer picks one (or more) of
-# the four candidate directions (A growth-condition panel, B ppGpp
-# synthesis-vs-regulation 2x2, C dnaA knob deepening, D graded translation
-# dose-response). No quantitative pass/fail — the outcome is the chosen
-# direction, which then becomes a committed follow-up study.
-#  | op reviewer_selected_variant |
-
-# ### Literature anchors
-#
-# | expectation | model observable | source | status |
-# | --- | --- | --- | --- |
-# |  |  |  |  |
-
-# ## Study: v1↔v2 equivalence at scale: a large (16×16) baseline ensemble graded against vEcoli (`showcase-6-equivalence-large`)
+# ## Study: Large-ensemble equivalence to vEcoli (16×16) (`showcase-6-equivalence-large`)
 #
 # **Question.** Is the v2ecoli wild-type baseline still "the same E. coli" as vEcoli (v1) when
 # measured at LARGE ensemble scale? This study applies the PR #134 behavioral
@@ -885,7 +708,3 @@ _save_viz('showcase-6-equivalence-large', 'v1_v2_equivalence_report_card_16_16',
 # | expectation | model observable | source | status |
 # | --- | --- | --- | --- |
 # |  |  |  |  |
-
-# ## Open decisions
-# - Which variant should we run to demonstrate v2ecoli's perturbation response?
-# - Which direction should the showcase take next, given the showcase-4 ranking?

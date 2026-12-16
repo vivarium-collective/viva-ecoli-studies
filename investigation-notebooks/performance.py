@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Performance: where v2ecoli's runtime goes, and what speeds it up
+# # Runtime performance: where the compute goes, and what speeds it up
 #
 # _Investigation `performance` — coder reproduction notebook._
 #
@@ -254,7 +254,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: Runtime breakdown — where a doubling spends its time (`perf-00-runtime-breakdown`)
+# ## Study: Where a doubling spends its compute (`perf-00-runtime-breakdown`)
 #
 # **Question.** Where does a v2ecoli cell doubling spend its wall-clock time — is the
 # process-bigraph framework (scheduler, apply/reconcile, wiring) a large,
@@ -345,7 +345,7 @@ _save_viz('perf-00-runtime-breakdown', 'perf-00-runtime-breakdown', _render_one(
 # | kernels-dominate _(primary)_ |  |  |
 # | per-tick-cost-in-band _(supporting)_ |  |  |
 
-# ## Study: Multi-rate scheduler — superlinear, but not for v2ecoli (`perf-01-scheduler-multirate`)
+# ## Study: Multi-rate scheduling: superlinear in theory, not here (`perf-01-scheduler-multirate`)
 #
 # **Question.** The process-bigraph multi-rate scheduler fix (#270) replaces an O(P^2) per-step
 # scan with an O(P log P) heap. How large is the before/after speedup, how does it
@@ -425,7 +425,7 @@ _save_viz('perf-01-scheduler-multirate', 'perf-01-scheduler-multirate', _render_
 # | scheduler-speedup-grows-with-P _(primary)_ |  |  |
 # | single-rate-v2ecoli-unaffected _(primary)_ |  |  |
 
-# ## Study: Simulator binding & FBA solver — regime-specific, cold-start only (`perf-02-simulator-binding`)
+# ## Study: Simulator binding and the FBA solver: cold-start costs (`perf-02-simulator-binding`)
 #
 # **Question.** Two "closer binding" levers: (a) bulk species binding at a coupled simulator's
 # update boundary (viva-tellurium #26), and (b) swapping the FBA solver GLPK->HiGHS.
@@ -505,7 +505,7 @@ _save_viz('perf-02-simulator-binding', 'perf-02-simulator-binding', _render_one(
 # | bulk-binding-is-regime-specific _(primary)_ |  |  |
 # | higgs-is-cold-start-only _(primary)_ |  |  |
 
-# ## Study: Intra-tick parallelism — bit-identical kernels, serialized as wired (`perf-03-intra-tick-parallelism`)
+# ## Study: Intra-tick parallelism: identical kernels, serialized as wired (`perf-03-intra-tick-parallelism`)
 #
 # **Question.** Intra-tick parallelism looked like the one no-approximation single-cell lever:
 # the FBA and elongation kernels release the GIL (PR #861, nogil, bit-identical).

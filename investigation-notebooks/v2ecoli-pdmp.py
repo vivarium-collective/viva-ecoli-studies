@@ -17,7 +17,7 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # v2ecoli → PDMP: reformulating the whole-cell model
+# # Reformulating the whole cell as a continuous-time stochastic model
 #
 # _Investigation `v2ecoli-pdmp` — coder reproduction notebook._
 #
@@ -248,7 +248,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
 
-# ## Study: Phase 0 — Characterization and Interface Extraction (`pdmp-00-characterization`)
+# ## Study: Phase 0 — characterize the model and extract interfaces (`pdmp-00-characterization`)
 #
 # **Question.** What is the Markov blanket of every major v2ecoli subprocess (metabolism, transcription, translation, replication, division, membrane), and how should every WCM state variable be categorized (ODE-amenable, stochastic discrete, teleonomic, or coupling artifact) so that subsequent phases have a typed interface contract to validate against?
 #
@@ -422,7 +422,7 @@ _save_viz('pdmp-00-characterization', 'phase0-with-aa-endpoint-atp-auto', _rende
 # |  |  |  |  |
 # |  |  |  |  |
 
-# ## Study: Phase 1 — Metabolism: multi-objective FBA → Kinetic ODE (`pdmp-01-metabolism-ode`)
+# ## Study: Phase 1 — metabolism: multi-objective FBA to a kinetic ODE (`pdmp-01-metabolism-ode`)
 #
 # **Question.** Can the Millard et al. 2017 kinetic ODE of E. coli central carbon
 # and energy metabolism, wrapped in a linear-quadratic regulator
@@ -570,7 +570,7 @@ _save_viz('pdmp-01-metabolism-ode', 'millard-atp-drain-v2', _render_one('file:re
 # |  |  |  |  |
 # |  |  |  |  |
 
-# ## Study: Phase 2 — Jump Process Layer: Discrete-Time → Continuous-Time Stochastic (`pdmp-02-jump-processes`)
+# ## Study: Phase 2 — jump processes: discrete to continuous-time stochastic (`pdmp-02-jump-processes`)
 #
 # **Question.** Can v2ecoli's discrete-time stochastic layer (Poisson gene-expression draws scaled by
 # timestep/doubling time, the teleonomic division trigger, and the globally-acting resource
@@ -684,7 +684,7 @@ _save_viz('pdmp-02-jump-processes', 'jump-initiation-per-tu-distribution-real', 
 # | --- | --- | --- | --- |
 # |  |  |  |  |
 
-# ## Study: Phase 3 — Inference Infrastructure: Likelihoods and Bayesian Interface (`pdmp-03-inference`)
+# ## Study: Phase 3 — inference: likelihoods and a Bayesian interface (`pdmp-03-inference`)
 #
 # **Question.** Can the Phase 2 PDMP support well-formed observation likelihoods for the dominant cell-biology
 # measurement modalities (RNA-seq, proteomics, growth rate, metabolomics) and recover posteriors via
@@ -808,7 +808,7 @@ _save_viz('pdmp-03-inference', 'sbc-workflow', _render_one('file:reports/figures
 # |  |  |  |  |
 # |  |  |  |  |
 
-# ## Study: Phase 4 — Compilation and Performance (`pdmp-04-compilation`)
+# ## Study: Phase 4 — compilation and performance (`pdmp-04-compilation`)
 #
 # **Question.** Can the Phase 2 PDMP be exported to a high-performance compiled representation (Catalyst.jl /
 # ModelingToolkit with symbolic Jacobians and automatic sensitivity equations) on a column-centric
