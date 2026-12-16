@@ -1,7 +1,7 @@
 schema_version: 4
 name: pdmp-04-compilation
 investigation: v2ecoli-pdmp
-title: "Phase 4 — Compilation and Performance"
+title: "Phase 4 — compilation and performance"
 claim: "Profiling shows ~76% of per-tick time is spent outside process_update, but that bucket includes real\nnumpy/scipy numeric work (e.g. Poisson logpmf), so it is not all marshalling overhead. The headline\n\"total speedup at N=10³\" is an illustrative projection (a hand-picked toy factor × N), not a measurement\n— the column-centric vectorized runtime was never built or timed, only the pbg side was measured (at\nN=1,2,4), and the per-Process Catalyst.jl JIT ≤10% figure is an unvalidated extrapolation.\n"
 confidence: Investigating
 execution_status: running

@@ -1,7 +1,7 @@
 schema_version: 4
 name: s01-birth-and-division
 investigation: structural-ecoli
-title: "Birth & division — pack the whole-cell state into 3D at both lifecycle endpoints"
+title: "Pack the cell in 3D at birth and before division"
 created: '2026-07-25'
 
 # --- canonical lifecycle axes (reproducible 2026-11-01) ---

@@ -1,7 +1,7 @@
 schema_version: 4
 name: s06-structure-diffusion-bridge
 investigation: structural-ecoli
-title: "Structure -> diffusion bridge"
+title: "From 3D structure to molecular diffusion"
 topic: structural
 phase: Evaluate
 status: completed

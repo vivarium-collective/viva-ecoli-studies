@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-10-multiseed-robustness
 investigation: multiscale-complexity-showcase
-title: "Statistical control — headline claims across a seed ensemble"
+title: "Headline effects survive a seed ensemble"
 created: '2026-09-04'
 execution_status: completed
 confidence: Accepted

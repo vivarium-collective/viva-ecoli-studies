@@ -1,6 +1,6 @@
 schema_version: 4
 name: perf-00-runtime-breakdown
-title: "Runtime breakdown — where a doubling spends its time"
+title: "Where a doubling spends its compute"
 investigation: performance
 created: '2026-11-01'
 status: completed

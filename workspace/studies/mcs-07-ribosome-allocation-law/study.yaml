@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-07-ribosome-allocation-law
 investigation: multiscale-complexity-showcase
-title: "Follow-up (Arc 1) — the ribosome allocation growth law"
+title: "The ribosome-allocation growth law emerges"
 created: '2026-09-03'
 execution_status: completed
 confidence: Accepted

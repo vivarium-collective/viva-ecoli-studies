@@ -1,7 +1,7 @@
 schema_version: 4
 name: showcase-2-baseline-figures
 investigation: v2ecoli-baseline-showcase   # owning investigation (back-reference)
-title: Wild-type baseline single-cell→division ensemble reproduces E. coli properties
+title: "The wild-type cell reproduces measured physiology"
 created: '2026-06-09'
 execution_status: completed # legacy back-compat; canonical axes below
 report_card_refs:
@@ -174,9 +174,9 @@ conclusion_verdicts:
 
 conclusion_logic:
   if_primary_tests_pass:
-    summary: "The wild-type baseline ensemble reproduces measured E. coli properties (doubling time in-band, physiological mass fractions, Toya-2010 FBA flux correlation, Schmidt/Wisniewski proteome correlation), so it is a trusted reference and showcase-3 (the reviewer variant decision) is unblocked."
+    summary: "The wild-type baseline ensemble reproduces measured E. coli properties (doubling time in-band, physiological mass fractions, Toya-2010 FBA flux correlation, Schmidt/Wisniewski proteome correlation), so it is a trusted reference for the perturbation sweep that follows."
     block_downstream: false
-    pipeline_unblocks: [showcase-3-variant-decide]
+    pipeline_unblocks: []
     biological_validation: "All four property classes land in their physiological ranges with no calibration trade-off among them, consistent with the upstream WCM baseline (macklin2020)."
   if_primary_tests_fail:
     summary: "If any property class falls out of band (e.g. doubling time off-band, non-physiological mass fractions, FBA fluxes uncorrelated with Toya 2010, or proteome decorrelated), the baseline is not a trustworthy reference and the perturbation studies (showcase-3/4) must wait for re-calibration."

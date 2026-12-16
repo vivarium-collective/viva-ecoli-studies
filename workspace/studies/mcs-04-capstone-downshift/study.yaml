@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-04-capstone-downshift
 investigation: multiscale-complexity-showcase
-title: "Capstone — one downshift, three complexities"
+title: "One nutrient downshift moves every scale at once"
 created: '2026-09-03'
 execution_status: completed
 confidence: Accepted

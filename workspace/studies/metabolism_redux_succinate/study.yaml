@@ -1,7 +1,7 @@
 schema_version: 4
 name: metabolism_redux_succinate
 investigation: whole-cell-model-comparison
-title: v2ecoli reproduces vEcoli with MetabolismRedux (succinate)
+title: "Succinate matches vEcoli (MetabolismRedux)"
 condition: succinate
 question: Does v2ecoli reproduce vEcoli on succinate when both engines swap FBA Metabolism for MetabolismRedux?
 baseline:

@@ -1,7 +1,7 @@
 schema_version: 4
 name: statistical
 investigation: whole-cell-model-comparison
-title: "Statistical equivalence — v2ecoli baseline vs vEcoli (basal, 4 seeds)"
+title: "Statistical equivalence to vEcoli (basal, 4 seeds)"
 condition: basal
 question: Is v2ecoli statistically equivalent to vEcoli on basal across 4 seeds?
 baseline:

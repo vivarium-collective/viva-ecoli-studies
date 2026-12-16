@@ -1,7 +1,7 @@
 schema_version: 4
 name: pdmp-00-characterization
 investigation: v2ecoli-pdmp
-title: "Phase 0 — Characterization and Interface Extraction"
+title: "Phase 0 — characterize the model and extract interfaces"
 claim: "Fixing per-process RNG seeding (crc32(process_name, master_seed)) makes multi-seed ensembles genuinely\ndiverge — v2ecoli's bare `seed` only seeded the allocator, so ensembles were bit-identical (confirmed on\nan N=6 × 250 model-second M9-glucose pilot, .pbg/runs/phase0-traj/, ATP[c] CV ≈ 0.029%;\ntests/test_seed_diversity.py passes). The canonical 192-run reference ensemble (3 conditions × N=64, 600 s)\nis not committed in this checkout and is being re-run.\n"
 confidence: Investigating
 execution_status: running

@@ -1,7 +1,7 @@
 schema_version: 4
 name: parca
 investigation: whole-cell-model-comparison
-title: ParCa initial-state agreement — v2ecoli vs vEcoli
+title: "Initial state matches vEcoli (ParCa)"
 condition: basal
 question: Do v2ecoli and vEcoli start from the same ParCa-fit initial state (basal)?
 baseline:

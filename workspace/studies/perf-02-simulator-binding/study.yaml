@@ -1,6 +1,6 @@
 schema_version: 4
 name: perf-02-simulator-binding
-title: "Simulator binding & FBA solver — regime-specific, cold-start only"
+title: "Simulator binding and the FBA solver: cold-start costs"
 investigation: performance
 created: '2026-11-01'
 status: completed

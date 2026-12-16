@@ -1,7 +1,7 @@
 schema_version: 4
 name: no_oxygen
 investigation: whole-cell-model-comparison
-title: v2ecoli reproduces vEcoli on no_oxygen
+title: "Anaerobic growth matches vEcoli"
 condition: no_oxygen
 question: Does v2ecoli reproduce vEcoli on the no_oxygen condition?
 baseline:

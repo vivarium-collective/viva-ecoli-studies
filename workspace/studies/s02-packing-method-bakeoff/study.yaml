@@ -1,7 +1,7 @@
 schema_version: 4
 name: s02-packing-method-bakeoff
 investigation: structural-ecoli
-title: "Packing-method bake-off — which method fits the census like a real cell"
+title: "Which packing method fits the census like a real cell"
 topic: structural
 phase: Evaluate
 status: completed

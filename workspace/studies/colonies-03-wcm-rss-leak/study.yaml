@@ -1,7 +1,7 @@
 schema_version: 4
 name: colonies-03-wcm-rss-leak
 investigation: colonies
-title: "Inner EcoliWCM RSS leak — localize and fix"
+title: "Find and fix a memory leak in the whole-cell agent"
 description: |
   Part A enabling-infrastructure study. colonies-02 recorded a single EcoliWCM
   growing RSS ~7.7 MB/sim-s on the macOS mini, reaching ~19 GB before first

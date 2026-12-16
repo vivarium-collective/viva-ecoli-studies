@@ -1,7 +1,7 @@
 schema_version: 4
 name: pdmp-03-inference
 investigation: v2ecoli-pdmp
-title: "Phase 3 — Inference Infrastructure: Likelihoods and Bayesian Interface"
+title: "Phase 3 — inference: likelihoods and a Bayesian interface"
 claim: "A likelihood → emission → XArrayEmitter(zarr) → rejection-ABC pipeline runs on a self-generated toy\nparameter grid. On a 3×3 (Ts, Ps) grid (N=4 replicates, 60 s) the combined count vector\nsqrt(d_rna² + d_ribosome²) separates truth from its next-nearest cell better (3.06×) than aggregate\nlog-likelihood (2.39×) — a grid-separation diagnostic, not a posterior or credible interval.\n"
 confidence: Investigating
 execution_status: running

@@ -1,6 +1,6 @@
 schema_version: 2
 name: structural-ecoli
-title: "Structural E. coli — does the simulated cell physically fit?"
+title: "The cell in 3D: does the molecular census physically fit?"
 created: '2026-07-25'
 status: closed
 closed_at: '2026-11-01'

@@ -1,7 +1,7 @@
 schema_version: 4
 name: colonies-05-mother-machine
 investigation: colonies
-title: "Mother machine (viva-munk) — device run + phenotype distributions"
+title: "Mother machine: growth and phenotype distributions"
 description: |
   Part B (phenotype tier) \u2014 run the canonical viva-munk MOTHER MACHINE (narrow
   dead-end channels with a flow channel that washes out cells crossing the top),
@@ -67,8 +67,6 @@ inputs:
   - artifact: sim_data
     from: parca
     into: cache_dir
-  - artifact: colonies-04-device-phenotype-harness
-    from: colonies-04-device-phenotype-harness
 conditions:
   baseline:
     name: mother-machine-simple

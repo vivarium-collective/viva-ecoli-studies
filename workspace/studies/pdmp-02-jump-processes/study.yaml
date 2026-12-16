@@ -1,7 +1,7 @@
 schema_version: 4
 name: pdmp-02-jump-processes
 investigation: v2ecoli-pdmp
-title: "Phase 2 — Jump Process Layer: Discrete-Time → Continuous-Time Stochastic"
+title: "Phase 2 — jump processes: discrete to continuous-time stochastic"
 claim: "The `pdmp-trajectory-distribution-match` gate FAILED on cell_mass: the Poisson tau-leap Wasserstein-2\ngrows monotonically 9.73 → 15.35 → 49.46. This is a legitimate negative result — cell_mass is the\nwrong observable because the consumption_matched homeostat washes per-tick variance out, so Phase-3\ninference must anchor on count-level listeners, not mass.\n"
 confidence: Investigating
 execution_status: running

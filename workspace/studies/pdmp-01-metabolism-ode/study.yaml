@@ -1,7 +1,7 @@
 schema_version: 4
 name: pdmp-01-metabolism-ode
 investigation: v2ecoli-pdmp
-title: "Phase 1 — Metabolism: multi-objective FBA → Kinetic ODE"
+title: "Phase 1 — metabolism: multi-objective FBA to a kinetic ODE"
 claim: "On M9-glucose the PDMP metabolism (Millard 2017 kinetic ODE via pbg-copasi + consumption_matched driver with\nthe closed-loop WATER[c] fix, commit 6a764fc) meets the ±σ W₂ acceptance gate against the N=32 Phase-0\nensemble: cell_mass W₂/σ = 1.00, dry_mass W₂/σ = 1.09 (N=12 replicates, seeds 1000–1011). The FBA-bridge\nflux-pin integrates the kinetic ODE into the WCM FBA (24 active pins) so glycolysis + pentose-phosphate hold\nexactly while the TCA relaxes (growth-coupled); the multi-condition (acetate / +aa) W₂ and the LQR Sobol/FIM\naudit remain pending.\n"
 confidence: Investigating
 execution_status: running

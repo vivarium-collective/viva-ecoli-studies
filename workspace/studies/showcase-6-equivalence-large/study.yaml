@@ -1,7 +1,7 @@
 schema_version: 4
 name: showcase-6-equivalence-large
 investigation: v2ecoli-baseline-showcase   # owning investigation (back-reference)
-title: "v1↔v2 equivalence at scale: a large (16×16) baseline ensemble graded against vEcoli"
+title: "Large-ensemble equivalence to vEcoli (16×16)"
 created: '2026-06-12'
 execution_status: running # legacy back-compat; canonical axes below
 report_card_refs:

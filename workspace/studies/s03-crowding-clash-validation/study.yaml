@@ -1,7 +1,7 @@
 schema_version: 4
 name: s03-crowding-clash-validation
 investigation: structural-ecoli
-title: "Crowding & ultrastructure validation — is the pack like a real cell?"
+title: "Is the crowding and ultrastructure like a real cell?"
 topic: structural
 phase: Evaluate
 status: completed

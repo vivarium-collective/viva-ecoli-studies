@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-06-stochastic-heterogeneity
 investigation: multiscale-complexity-showcase
-title: "Follow-up (Arc 3) — restore single-cell heterogeneity via stochastic D-period"
+title: "Restore cell-to-cell variability via stochastic division timing"
 created: '2026-09-03'
 execution_status: completed
 confidence: Accepted

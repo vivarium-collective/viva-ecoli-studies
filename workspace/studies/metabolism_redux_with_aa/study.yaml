@@ -1,7 +1,7 @@
 schema_version: 4
 name: metabolism_redux_with_aa
 investigation: whole-cell-model-comparison
-title: v2ecoli reproduces vEcoli with MetabolismRedux (with_aa)
+title: "Amino-acid-rich matches vEcoli (MetabolismRedux)"
 condition: with_aa
 question: Does v2ecoli reproduce vEcoli on with_aa when both engines swap FBA Metabolism for MetabolismRedux?
 baseline:

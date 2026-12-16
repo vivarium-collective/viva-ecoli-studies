@@ -1,6 +1,6 @@
 schema_version: 4
 name: perf-03-intra-tick-parallelism
-title: "Intra-tick parallelism — bit-identical kernels, serialized as wired"
+title: "Intra-tick parallelism: identical kernels, serialized as wired"
 investigation: performance
 created: '2026-11-01'
 status: completed

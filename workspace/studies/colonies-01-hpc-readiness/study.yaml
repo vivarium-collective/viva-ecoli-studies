@@ -1,7 +1,7 @@
 schema_version: 4
 name: colonies-01-hpc-readiness
 investigation: colonies
-title: HPC scaling readiness for the colony composite
+title: "Can the colony model scale on HPC?"
 description: "Build phase fixed daughter-process hydration so structural _add instantiates\ndaughter EcoliWCMs through the engine. Decide-phase N-sweep (N ∈ {1,2,4,8}) on\none machine measured per-tick wall, per-cell cost, peak RSS, and pymunk step,\nextrapolated to a cells-per-HPC-node budget, and identified the GIL as the\ndominant bottleneck. Output: 384 cells/node at 450 MB/cell (commit 2f950d9);\nthe 2026-07-27 hardening re-measurement on current main (bounded phenotype\nrecorder) gives ~291 MB/cell → ~700 cells/node (F-03).\n"
 topic: scaling
 tags:

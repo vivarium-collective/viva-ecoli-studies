@@ -1,7 +1,7 @@
 schema_version: 4
 name: metabolism_redux_no_oxygen
 investigation: whole-cell-model-comparison
-title: v2ecoli reproduces vEcoli with MetabolismRedux (no_oxygen)
+title: "Anaerobic matches vEcoli (MetabolismRedux)"
 condition: no_oxygen
 question: Does v2ecoli reproduce vEcoli on no_oxygen when both engines swap FBA Metabolism for MetabolismRedux?
 baseline:

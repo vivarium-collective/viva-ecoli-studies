@@ -1,7 +1,7 @@
 schema_version: 4
 name: s05-envelope-surface-budget
 investigation: structural-ecoli
-title: "Envelope surface budget + landmark localization"
+title: "Envelope surface budget and landmark localization"
 topic: structural
 phase: Evaluate
 status: completed

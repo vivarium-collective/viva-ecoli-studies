@@ -1,7 +1,7 @@
 schema_version: 4
 name: basal
 investigation: whole-cell-model-comparison
-title: v2ecoli reproduces vEcoli on basal
+title: "Basal-medium growth matches vEcoli"
 condition: basal
 question: Does v2ecoli reproduce vEcoli on the basal condition?
 baseline:

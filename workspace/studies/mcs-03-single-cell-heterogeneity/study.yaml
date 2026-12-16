@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-03-single-cell-heterogeneity
 investigation: multiscale-complexity-showcase
-title: "Arc 3 — single-cell heterogeneity from molecular noise"
+title: "Single-cell variability emerges from molecular noise"
 created: '2026-09-03'
 execution_status: completed
 confidence: Investigating

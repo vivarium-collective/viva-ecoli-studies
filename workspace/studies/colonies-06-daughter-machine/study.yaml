@@ -1,7 +1,7 @@
 schema_version: 4
 name: colonies-06-daughter-machine
 investigation: colonies
-title: "Daughter machine (viva-munk) — device run + phenotype distributions"
+title: "Daughter machine: growth and phenotype distributions"
 description: |
   Part B (phenotype tier) \u2014 run the canonical viva-munk DAUGHTER MACHINE (a
   single cell in a chamber with an absorbing right wall, so the lineage grows
@@ -67,8 +67,6 @@ inputs:
   - artifact: sim_data
     from: parca
     into: cache_dir
-  - artifact: colonies-04-device-phenotype-harness
-    from: colonies-04-device-phenotype-harness
 conditions:
   baseline:
     name: daughter-machine-simple

@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-11-etc-heldout-and-downshift
 investigation: multiscale-complexity-showcase
-title: "ETC fix: held-out check + root-cause trace to thermodynamic FBA loops"
+title: "The energy fix survives a held-out overflow check"
 created: '2026-09-04'
 execution_status: completed
 confidence: Accepted

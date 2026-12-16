@@ -1,6 +1,6 @@
 schema_version: 4
 name: perf-01-scheduler-multirate
-title: "Multi-rate scheduler — superlinear, but not for v2ecoli"
+title: "Multi-rate scheduling: superlinear in theory, not here"
 investigation: performance
 created: '2026-11-01'
 status: completed

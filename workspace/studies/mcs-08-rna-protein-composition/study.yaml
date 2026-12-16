@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-08-rna-protein-composition
 investigation: multiscale-complexity-showcase
-title: "Composition scale — the RNA/protein growth law"
+title: "The RNA/protein composition law emerges"
 created: '2026-09-03'
 execution_status: completed
 confidence: Accepted

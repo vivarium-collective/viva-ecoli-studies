@@ -1,7 +1,7 @@
 # vecoli-cmp-01-calibration-baseline/study.yaml
 schema_version: 4
 name: vecoli-cmp-01-calibration-baseline
-title: "vEcoli vs v2ecoli: every v2ecoli lineage is slower, and cycles origins worse"
+title: "Lineages run slow: doubling time and origin cycling vs vEcoli"
 investigation: vecoli-v2ecoli-comparison
 created: '2026-11-02'
 topic: calibration

@@ -1,7 +1,7 @@
 schema_version: 4
 name: succinate
 investigation: whole-cell-model-comparison
-title: v2ecoli reproduces vEcoli on succinate
+title: "Succinate growth matches vEcoli"
 condition: succinate
 question: Does v2ecoli reproduce vEcoli on the succinate condition?
 baseline:

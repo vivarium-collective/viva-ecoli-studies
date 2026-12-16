@@ -1,6 +1,6 @@
 schema_version: 2
 name: multiscale-complexity-showcase
-title: "Multiscale complexity in a whole-cell E. coli"
+title: "Emergent complexity across scales: signaling, metabolism, and noise"
 created: '2026-09-03'
 status: planning
 object_of_evaluation: model

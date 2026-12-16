@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-01-ppgpp-replication-coupling
 investigation: multiscale-complexity-showcase
-title: "Arc 1 — ppGpp coordinates growth and replication"
+title: "ppGpp couples growth to replication"
 created: '2026-09-03'
 execution_status: completed
 confidence: Accepted

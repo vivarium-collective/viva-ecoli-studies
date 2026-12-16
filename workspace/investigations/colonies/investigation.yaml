@@ -1,6 +1,6 @@
 schema_version: 2
 name: colonies
-title: Colony & microfluidic-device phenotypes
+title: "From single cell to colony and microfluidic device"
 created: '2026-05-16'
 status: in_progress
 
@@ -71,9 +71,8 @@ description: |
   Part B reuses Part A's device geometries (mother machine, daughter machine,
   free colony) and runs them across three cell-model tiers — a cheap simple
   viva-munk agent, a growth-only surrogate, and the full EcoliWCM — all measured
-  through one shared phenotype panel. colonies-04 stands up the shared factory,
-  geometry builders, and phenotype extractor and validates it with simple agents.
-  colonies-05/06 run the two canonical viva-munk devices with simple agents
+  through one shared phenotype panel. colonies-05/06 run the two canonical
+  viva-munk devices with simple agents
   (running animation + size-at-division / birth->division-time / added-size
   distributions; conclusions held for experimental data). colonies-08/09 run the
   full whole-cell tier inside the device geometries. The surrogate tier and real
@@ -89,7 +88,7 @@ executive:
     a shared phenotype panel (growth rate, size-at-division, added length,
     inter-division time). Part A (colonies-01..03) is the enabling compute
     foundation — correct division, characterised cost, bounded memory on Linux;
-    Part B (colonies-04..09) is the phenotype science.
+    Part B (colonies-05..09) is the phenotype science.
   verdict: |
     Compute foundation built and HPC-deployable; phenotype quantification
     underway. The colony grows and divides correctly (natural division 1->2->4),
@@ -197,14 +196,6 @@ acceptance_criteria:
   behavior: ray-lifts-gil-ceiling
 - study: colonies-03-wcm-rss-leak
   behavior: leak-localized
-- study: colonies-04-device-phenotype-harness
-  behavior: factory-yields-runnable-cell-per-tier
-- study: colonies-04-device-phenotype-harness
-  behavior: geometry-builders-run-with-simple-agents
-- study: colonies-04-device-phenotype-harness
-  behavior: extractor-recovers-known-division-stats
-- study: colonies-04-device-phenotype-harness
-  behavior: harness-produces-phenotype-panel
 - study: colonies-05-mother-machine
   behavior: mother-machine-runs-and-divides
 - study: colonies-05-mother-machine
@@ -242,7 +233,6 @@ members:
 - colonies-01-hpc-readiness
 - colonies-02-parallel-multigen-perf
 - colonies-03-wcm-rss-leak
-- colonies-04-device-phenotype-harness
 - colonies-05-mother-machine
 - colonies-06-daughter-machine
 - colonies-08-wcm-daughter-machine

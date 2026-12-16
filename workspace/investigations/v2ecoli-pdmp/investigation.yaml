@@ -1,6 +1,6 @@
 schema_version: 2
 name: v2ecoli-pdmp
-title: "v2ecoli \u2192 PDMP: reformulating the whole-cell model"
+title: "Reformulating the whole cell as a continuous-time stochastic model"
 created: '2026-05-24'
 status: in_progress
 phase: 2

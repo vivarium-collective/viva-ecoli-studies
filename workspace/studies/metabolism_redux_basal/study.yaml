@@ -1,7 +1,7 @@
 schema_version: 4
 name: metabolism_redux_basal
 investigation: whole-cell-model-comparison
-title: v2ecoli reproduces vEcoli with MetabolismRedux (basal)
+title: "Basal medium matches vEcoli (MetabolismRedux)"
 condition: basal
 question: Does v2ecoli reproduce vEcoli on basal when both engines swap FBA Metabolism for MetabolismRedux?
 baseline:

@@ -1,7 +1,7 @@
 # vecoli-cmp-03-trigger-instrumentation/study.yaml
 schema_version: 4
 name: vecoli-cmp-03-trigger-instrumentation
-title: "Instrument the replication-initiation trigger on both engines"
+title: "Instrument the replication-initiation trigger in both models"
 investigation: vecoli-v2ecoli-comparison
 created: '2026-11-02'
 topic: calibration

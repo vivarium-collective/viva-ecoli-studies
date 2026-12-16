@@ -1,7 +1,7 @@
 schema_version: 4
 name: colonies-08-wcm-daughter-machine
 investigation: colonies
-title: "Whole-cell baseline (v2ecoli) in a daughter machine — device run"
+title: "Whole-cell agents in a daughter machine"
 description: |
   Run the REAL v2ecoli whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
   single cell inside the daughter-machine device geometry (chamber + absorbing

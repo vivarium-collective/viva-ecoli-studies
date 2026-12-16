@@ -1,7 +1,7 @@
 schema_version: 4
 name: mcs-02-metabolism-energy-balance
 investigation: multiscale-complexity-showcase
-title: "Arc 2 — fix the energetic biomass-yield defect"
+title: "A biomass-yield defect: too much biomass per carbon"
 created: '2026-09-03'
 execution_status: completed
 confidence: Investigating

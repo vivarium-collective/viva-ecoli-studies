@@ -1,7 +1,7 @@
 schema_version: 4
 name: colonies-02-parallel-multigen-perf
 investigation: colonies
-title: "Parallel multi-generation colony — natural-division perf & Ray scaling"
+title: "Parallel multi-generation colony growth at scale"
 description: "Rerun the colony from one whole-cell agent, dividing naturally (no forced\nsame-tick division), keeping both daughters, as it doubles 1 → 2 → 4 → 8.\nTrack the per-cell compute hit (wall, RSS) generation-by-generation to resolve\ncolonies-01's open F-06 anomaly (RSS climbing ~5 MB/sim-s in long runs) and its\nPASS-narrow caveat (only forced division was validated). Run the same growing\ncolony under the process-bigraph Ray protocol (sharded RayProtocol / actor\npool) to test whether process-level parallelism lifts the single-process\n~13-cells GIL ceiling. Produce a compute-requirements profile seeding\ncolonies-03-hpc-deployment.\n"
 topic: scaling
 tags:
