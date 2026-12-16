@@ -1,0 +1,7 @@
+{
+  "_hosted": true,
+  "note": "Workbench 3D-viewer launcher trigger. The full parsimony pack (~110 MB) and LOD meshes are served from the hosted Cloudflare R2 viewer and archived in the private v2ecoli repo (git a933b88c, structural/publish/). This file only marks that a 3D pack exists so the '3D E. coli viewer' launcher card appears; the card opens the hosted viewer, which renders the real data. Molecule counts are in ecoli_3d.meta.json.",
+  "viewer_url": "https://pub-eb913fbbdc584bd7add047c823570b13.r2.dev/viewer/index.html",
+  "pack_url": "https://pub-eb913fbbdc584bd7add047c823570b13.r2.dev/ecoli-3d/viz/3d/ecoli_3d.pack.json",
+  "state": "birth"
+}

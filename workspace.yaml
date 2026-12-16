@@ -187,6 +187,12 @@ dashboard:
 # template override is needed. Run the container, then the card launches the
 # Omics Viewer with a study's ptools TSVs overlaid on the E. coli metabolic map.
 ui:
+  # Hosted 3D parsimony viewer: maps a saved 3D pack (viz/3d/<name>.pack.json) to
+  # the external viewer the "3D E. coli viewer" launcher opens. The full pack +
+  # LOD meshes are served from Cloudflare R2 (archived in the private v2ecoli repo),
+  # so this public workspace keeps only a lightweight pack trigger + the real meta.
+  viz_viewer_urls:
+    ecoli_3d: "https://pub-eb913fbbdc584bd7add047c823570b13.r2.dev/viewer/index.html"
   ptools_server_url: "http://localhost:1555"
   # When launching with data, the PTools container fetches the TSV from this
   # dashboard over HTTP, so it must point at a host the *container* can reach —
