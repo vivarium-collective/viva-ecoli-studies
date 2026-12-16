@@ -43,6 +43,10 @@ on:
       - 'workspace.yaml'
       - 'pyproject.toml'
       - 'uv.lock'
+      # The committed frozen snapshot (reports/frozen/*.json) IS what the
+      # engine-less public publish serves for catalog/audit/analysis-viewers,
+      # so a change to it must republish too.
+      - 'reports/frozen/**'
   workflow_dispatch:
 
 concurrency:
