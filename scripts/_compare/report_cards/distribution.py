@@ -58,7 +58,7 @@ def pooled_per_cell(state: dict) -> dict:
     n_seeds = max(int(state.get("seeds") or 1), 1)
     pooled = {obs: {"v2": [], "ve": []} for obs in OBSERVABLES}
     for seed in range(n_seeds):
-        v2 = _per_cell_values(state["v2_dir"], "v2ecoli", seed, OBSERVABLES)
+        v2 = _per_cell_values(state["v2_dir"], (state.get("candidate_label") or "v2ecoli"), seed, OBSERVABLES)
         ve = _per_cell_values(state["ve_dir"], "vecoli", seed, OBSERVABLES)
         for obs in OBSERVABLES:
             pooled[obs]["v2"].extend(v2.get(obs, []))

@@ -8,6 +8,9 @@ baseline:
 - name: ecoli_baseline
   composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
   description: v2-native candidate arm (fork-free) — the model under test.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm — the SECOND model under test, graded pairwise against the SAME vEcoli reference and rendered in the unified 3-column cards. Runs in its own venv ($VIVA_CORE_PYTHON) off its own native ParCa cache (out/cache_vivacore); it reads the vEcoli matched-state anchor the v2ecoli arm exports (it cannot import vEcoli).
 - name: vecoli
   composite: v2ecoli.composites.vecoli.vecoli
   params:

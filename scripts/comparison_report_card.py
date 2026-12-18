@@ -304,35 +304,67 @@ def overview_section(cond_data: dict) -> dict:
             "html": hdr + table}
 
 
-def parca_section(cond_data: dict) -> dict:
-    """Per-condition t~0 initial masses for both engines = same-initial-state
-    evidence (each sim starts from its engine's ParCa fit)."""
+def _parca_cell(sts: list) -> dict:
+    """Per-candidate ParCa t~0 cell: init value + init-Δ-vs-vEcoli + verdict."""
+    if not sts:
+        return {"value": "—", "rel": "", "verdict": "not_compared",
+                "median_rel": None, "reason": "no paired trajectory"}
+    ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+    rel = abs((iv2 - ive) / ive) if ive else float("nan")
+    return {"value": f"{iv2:.4g}", "rel": f"{(iv2-ive)/ive*100:+.2f}%" if ive else "",
+            "verdict": _grade(rel), "median_rel": rel,
+            "reason": f"t~{sts[0]['init_t']:.0f}s (median of {len(sts)} seed(s))"}
+
+
+def parca_section(cond_data: dict, extra_by_cond: dict | None = None,
+                  primary_label: str = "v2ecoli") -> dict:
+    """Per-condition t~0 initial masses = same-initial-state evidence (each sim
+    starts from its engine's ParCa fit).
+
+    `extra_by_cond` ({cond: {candidate_id: per_obs}}) adds unified candidate
+    columns, each graded pairwise against vEcoli. Empty/None → the classic
+    2-column rows, byte-for-byte unchanged."""
+    extra_by_cond = extra_by_cond or {}
+    multi = any(extra_by_cond.values())
+    cand_ids = None
     rows = []
     for cond, (per_obs, *_rest) in cond_data.items():
+        extra = extra_by_cond.get(cond) or {}
+        series = {primary_label: per_obs, **extra}
+        if multi and cand_ids is None:
+            cand_ids = list(series.keys())
         rows.append({"label": f"── {cond} ──", "left": "vEcoli init",
                      "right": "v2ecoli init", "verdict": "not_compared",
                      "group": cond, "reason": "first matched emit (t~0), median over seeds"})
         for obs in MASS_OBS:
             sts = per_obs.get(obs, [])
             if not sts:
-                rows.append({"label": OBS_LABEL.get(obs, obs), "left": "—",
-                             "right": "—", "verdict": "not_compared",
-                             "group": cond, "reason": "no paired trajectory"})
-                continue
-            ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
-            rel = abs((iv2 - ive) / ive) if ive else float("nan")
-            rows.append({
-                "label": OBS_LABEL.get(obs, obs), "group": cond,
-                "left": f"{ive:.4g}", "right": f"{iv2:.4g}",
-                "verdict": _grade(rel), "median_rel": rel,
-                "reason": f"t~{sts[0]['init_t']:.0f}s · init Δ={(iv2-ive)/ive*100:+.2f}% "
-                          f"(median of {len(sts)} seed(s))",
-            })
-    return {"title": "ParCa / initial-state match (per condition)",
-            "desc": "Both engines build their initial cell from their ParCa fit, so "
-                    "the t~0 emitted masses ARE the same-initial-state evidence. "
-                    "Matched per condition; graded 5%/10%, vEcoli = reference.",
-            "rows": rows}
+                row = {"label": OBS_LABEL.get(obs, obs), "left": "—",
+                       "right": "—", "verdict": "not_compared",
+                       "group": cond, "reason": "no paired trajectory"}
+            else:
+                ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+                rel = abs((iv2 - ive) / ive) if ive else float("nan")
+                row = {
+                    "label": OBS_LABEL.get(obs, obs), "group": cond,
+                    "left": f"{ive:.4g}", "right": f"{iv2:.4g}",
+                    "verdict": _grade(rel), "median_rel": rel,
+                    "reason": f"t~{sts[0]['init_t']:.0f}s · init Δ={(iv2-ive)/ive*100:+.2f}% "
+                              f"(median of {len(sts)} seed(s))",
+                }
+            if multi:
+                row["ve"] = (f"{_med(sts, 'init_ve'):.4g}" if sts else "—")
+                row["cells"] = [_parca_cell(series[cid].get(obs, []))
+                                for cid in (cand_ids or [primary_label])]
+            rows.append(row)
+    sec = {"title": "ParCa / initial-state match (per condition)",
+           "desc": "Both engines build their initial cell from their ParCa fit, so "
+                   "the t~0 emitted masses ARE the same-initial-state evidence. "
+                   "Matched per condition; graded 5%/10%, vEcoli = reference.",
+           "rows": rows}
+    if multi:
+        sec["candidate_ids"] = cand_ids or [primary_label]
+    return sec
 
 
 def report_card(cond_data: dict, *, conditions) -> tuple[dict, str, dict]:
@@ -998,34 +1030,69 @@ def runs_section(cond: str, per_obs: dict, plot_trajs: dict,
         "html": '<div style="padding:8px 18px 14px">' + "".join(plots) + "</div>"}
 
 
-def eval_section(cond: str, per_obs: dict) -> dict:
+def _candidate_cell(sts: list) -> dict:
+    """Per-candidate eval cell (value + rel-Δ-vs-vEcoli + pairwise verdict).
+
+    One candidate's matched stats graded PAIRWISE against the shared vEcoli
+    reference — reuses `_matched`/`_grade`, exactly as the 2-column path does."""
+    if not sts:
+        return {"value": "—", "rel": "", "verdict": "not_compared",
+                "median_rel": None, "max_rel": None, "reason": "no paired trajectory"}
+    med = _med(sts, "median_rel")
+    ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+    irel = (iv2 - ive) / ive if ive else float("nan")
+    return {"value": f"{iv2:.4g}", "rel": f"{irel*100:+.2f}%",
+            "verdict": _grade(med), "median_rel": med, "max_rel": _med(sts, "max_rel"),
+            "reason": f"init Δ={irel*100:+.2f}%; gen-1 median |Δ|={med*100:.2f}% "
+                      f"(median of {len(sts)} seed)"}
+
+
+def eval_section(cond: str, per_obs: dict, extra: dict | None = None,
+                 primary_label: str = "v2ecoli") -> dict:
     """Comparison-evaluation block for ONE condition: per-observable matched
-    verdict rows (median |Δ| over the matched gen-1 window, ALL seeds)."""
+    verdict rows (median |Δ| over the matched gen-1 window, ALL seeds).
+
+    `extra` ({candidate_id: per_obs}) adds UNIFIED candidate columns, each graded
+    pairwise against the SAME vEcoli reference. Empty/None → the classic 2-column
+    (vEcoli vs v2ecoli) rows, byte-for-byte unchanged."""
+    extra = extra or {}
+    series = {primary_label: per_obs, **extra}          # primary first, then extras
+    cand_ids = list(series.keys())
     rows = []
     for obs in OBSERVABLES:
         sts = per_obs.get(obs, [])
         if not sts:
-            rows.append({"label": OBS_LABEL.get(obs, obs), "left": "—",
-                         "right": "—", "verdict": "not_compared",
-                         "reason": "no paired trajectory (observable absent in "
-                                   "one engine's emitter)"})
-            continue
-        med = _med(sts, "median_rel")
-        ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
-        irel = (iv2 - ive) / ive if ive else float("nan")
-        rows.append({
-            "label": OBS_LABEL.get(obs, obs), "left": f"{ive:.4g}",
-            "right": f"{iv2:.4g}", "verdict": _grade(med),
-            "median_rel": med, "max_rel": _med(sts, "max_rel"),
-            "reason": f"t~{sts[0]['init_t']:.0f}s init Δ={irel*100:+.2f}%; gen-1 "
-                      f"matched median |Δ|={med*100:.2f}% (median of {len(sts)} seed)",
-        })
-    return {
-        "title": f"{cond} — evaluation",
-        "desc": "vEcoli (left) vs v2ecoli (right) initial values; verdict from the "
-                "gen-1 matched-time median |Δ| over ALL seeds. Graded 5% within / "
-                "10% drift; vEcoli = reference.",
-        "rows": rows}
+            row = {"label": OBS_LABEL.get(obs, obs), "left": "—",
+                   "right": "—", "verdict": "not_compared",
+                   "reason": "no paired trajectory (observable absent in "
+                             "one engine's emitter)"}
+        else:
+            med = _med(sts, "median_rel")
+            ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+            irel = (iv2 - ive) / ive if ive else float("nan")
+            row = {
+                "label": OBS_LABEL.get(obs, obs), "left": f"{ive:.4g}",
+                "right": f"{iv2:.4g}", "verdict": _grade(med),
+                "median_rel": med, "max_rel": _med(sts, "max_rel"),
+                "reason": f"t~{sts[0]['init_t']:.0f}s init Δ={irel*100:+.2f}%; gen-1 "
+                          f"matched median |Δ|={med*100:.2f}% (median of {len(sts)} seed)",
+            }
+        if extra:
+            # vEcoli column = the primary's init_ve (one shared reference); one
+            # cell per candidate (primary + extras), each pairwise-graded.
+            row["ve"] = (f"{_med(sts, 'init_ve'):.4g}" if sts else "—")
+            row["cells"] = [_candidate_cell(series[cid].get(obs, [])) for cid in cand_ids]
+        rows.append(row)
+    desc = ("vEcoli (reference) vs each candidate's initial values; verdict from "
+            "the gen-1 matched-time median |Δ| over ALL seeds, graded PAIRWISE "
+            "vs vEcoli (5% within / 10% drift)." if extra else
+            "vEcoli (left) vs v2ecoli (right) initial values; verdict from the "
+            "gen-1 matched-time median |Δ| over ALL seeds. Graded 5% within / "
+            "10% drift; vEcoli = reference.")
+    sec = {"title": f"{cond} — evaluation", "desc": desc, "rows": rows}
+    if extra:
+        sec["candidate_ids"] = cand_ids
+    return sec
 
 
 def _find_new_genes(obj):
@@ -1120,8 +1187,24 @@ def _condition_banner(name, summary):
             "desc": "", "html": html}
 
 
+def _scoped_extra_and_primary(spec, extra_series, name, candidate_ids):
+    """Resolve a study's PRIMARY candidate id and its scoped extra-candidate series.
+
+    Two filters (both required — see the long note at the call site): keep only
+    candidates in the STUDY'S OWN `candidate_ids[1:]`, and drop any whose per_obs
+    carries no data (an absent candidate's `build()` output is a present-but-empty
+    {obs: []} dict, which is truthy). Returns (primary_id, {cand_id: per_obs})."""
+    spec_ids = getattr(spec, "candidate_ids", None) or (candidate_ids or ["v2ecoli"])
+    primary = spec_ids[0]
+    extra_ids = set(spec_ids[1:])
+    extra = {cid: po for cid, po in ((extra_series or {}).get(name) or {}).items()
+             if cid in extra_ids and any(po.values())}
+    return primary, extra
+
+
 def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
-                          studies_root=None):
+                          studies_root=None, extra_series=None,
+                          candidate_ids=None):
     """Overview + per-study assigned-card sections, driven by study specs (the
     study-YAML-only model — no manifest). Each StudySpec carries name (store key),
     condition, seeds/gens and cards; the `config` card renders the study's run
@@ -1158,10 +1241,23 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
             continue
         per_obs, plot_trajs, v2_bounds = cond_data[name]
         v2_dir, ve_dir = conds.get(name, ("", ""))
-        # Prominent divider so each condition's block is obvious while scrolling.
+        # Extra (non-primary) candidate series for the unified N-column cards,
+        # scoped to THIS study's own candidate set. Two filters, both required:
+        #   * membership — only candidates in `spec.candidate_ids[1:]`, so a
+        #     2-arm study in a mixed investigation never inherits another study's
+        #     extra candidate;
+        #   * non-empty — `build()` inserts a present-but-EMPTY per_obs ({obs: []})
+        #     for a candidate whose zarr is absent, which is truthy; drop those so
+        #     a missing candidate does not flip the card into the multi-column path
+        #     with an all-"—" phantom column (and churned axis ids).
+        # When nothing survives, the study renders EXACTLY the legacy 2-column card
+        # with legacy axis ids (`standard.<label>`).
+        _primary, _extra = _scoped_extra_and_primary(
+            spec, extra_series, name, candidate_ids)
         sections.append(_condition_banner(name, summaries[name]))
         state = {"name": name, "condition": spec.condition, "seeds": spec.seeds,
                  "generations": spec.gens, "variant": 0, "observables": per_obs,
+                 "extra_candidates": _extra, "candidate_label": _primary,
                  "plot_trajs": plot_trajs, "v2_bounds": v2_bounds,
                  # config-specific bulk KPIs the study declared (for the bulk_kpi card)
                  "observable_bulk_ids": list(getattr(spec, "observable_bulk_ids", []) or []),
@@ -1318,15 +1414,41 @@ def main(argv=None):
         raise SystemExit("no conditions selected")
     print(f"Conditions: {list(conds)}\n")
 
+    # Candidate ids, PRIMARY first — the per-candidate zarr prefix is the id, so
+    # the primary reader points at `{primary}_seed<NN>.zarr`. For a legacy
+    # single-candidate investigation this is exactly ["v2ecoli"], so the readers
+    # below are byte-for-byte what they were. extra_series holds every NON-primary
+    # candidate, graded pairwise vs vEcoli in the unified N-column cards.
+    cand_ids, extra_series = ["v2ecoli"], {}
+    if investigation_mode:
+        _ids = []
+        for s in _specs:
+            for cid in getattr(s, "candidate_ids", ["v2ecoli"]):
+                if cid not in _ids:
+                    _ids.append(cid)
+        cand_ids = _ids or ["v2ecoli"]
+    primary_id = cand_ids[0]
+
+    def _prefix_reader(prefix):
+        return lambda d, s: read_pbg_local(f"{d}/{prefix}_seed{s:02d}.zarr", OBSERVABLES)
+
     if local_pbg_dir or investigation_mode:
         # MULTI-SEED local: each cond maps to [v2_dir, ve_dir]; read per-seed
-        # v2ecoli-format zarr (v2ecoli_seed<NN>.zarr / vecoli_seed<NN>.zarr) for
+        # v2ecoli-format zarr ({prefix}_seed<NN>.zarr / vecoli_seed<NN>.zarr) for
         # seeds 0..N-1 through the same local reader. Enables the local 4x4x5
         # and manifest-driven runs whose per-config dirs live under args.out.
+        _seeds = list(range(args.local_pbg_seeds))
         cond_data = build(
-            conds, seeds=list(range(args.local_pbg_seeds)),
-            read_v2=lambda d, s: read_pbg_local(f"{d}/v2ecoli_seed{s:02d}.zarr", OBSERVABLES),
+            conds, seeds=_seeds,
+            read_v2=_prefix_reader(primary_id),
             read_ve=lambda d, s: read_pbg_local(f"{d}/vecoli_seed{s:02d}.zarr", OBSERVABLES))
+        # Each additional candidate: a pairwise read vs the SAME vEcoli reference.
+        for cid in cand_ids[1:]:
+            cd = build(
+                conds, seeds=_seeds, read_v2=_prefix_reader(cid),
+                read_ve=lambda d, s: read_pbg_local(f"{d}/vecoli_seed{s:02d}.zarr", OBSERVABLES))
+            for cond, (po, _pt, _b) in cd.items():
+                extra_series.setdefault(cond, {})[cid] = po
     elif local_pbg:
         # Both engines as process-bigraph composites → both read v2ecoli-format
         # zarr from a LOCAL path; the json maps each cond to a single seed's
@@ -1360,7 +1482,9 @@ def main(argv=None):
     vjson, card_html, _card_section = report_card(cond_data, conditions=graded)
     if investigation_mode:
         # Study-YAML-only: per-study card assignment via assemble_from_studies.
-        sections = assemble_from_studies(_specs, cond_data, conds)
+        sections = assemble_from_studies(_specs, cond_data, conds,
+                                         extra_series=extra_series,
+                                         candidate_ids=cand_ids)
     else:
         overview = overview_section(cond_data)
         overview["nav_group"] = "Overall"

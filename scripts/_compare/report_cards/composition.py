@@ -51,7 +51,7 @@ def _collect(state: dict) -> dict:
     n_seeds = max(int(state.get("seeds") or 1), 1)
     per_obs = {obs: {"v2": [], "ve": []} for obs in MASS_OBS}
     for seed in range(n_seeds):
-        v2 = _read_seed(state["v2_dir"], "v2ecoli", seed, OBSERVABLES)
+        v2 = _read_seed(state["v2_dir"], (state.get("candidate_label") or "v2ecoli"), seed, OBSERVABLES)
         ve = _read_seed(state["ve_dir"], "vecoli", seed, OBSERVABLES)
         for obs in MASS_OBS:
             if obs in v2:
