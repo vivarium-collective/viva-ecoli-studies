@@ -43,10 +43,10 @@ CONDS=(basal with_aa succinate no_oxygen acetate)
 #
 #   bash scripts/build_comparison_caches.sh viva-ecoli-core-parca --mode full
 #
-# viva-ecoli-core mirrors v2ecoli's packaging, so its ParCa entry points mirror
-# v2ecoli's (parca_run → parca_state, then build_cache → simData.cPickle +
-# initial_state.json). Confirm the exact module/script names against the installed
-# viva_ecoli_core on the remote box and adjust the two invocations below if they differ.
+# Provisioning: the $VIVA_CORE_PYTHON venv needs viva_ecoli_core installed, vEcoli
+# ABSENT, and does NOT need v2ecoli (the arms resolve their own engine package).
+# Entry points: viva_ecoli_core.cli.parca (parca_state) then
+# viva_ecoli_core.cli.build_cache (simData.cPickle + initial_state.json).
 if [ "${1:-}" = "viva-ecoli-core-parca" ]; then
   shift
   MODE="full"
@@ -64,11 +64,11 @@ if [ "${1:-}" = "viva-ecoli-core-parca" ]; then
   fi
   VPSTATE=out/sim_data_vivacore/parca_state.pkl
   if [ ! -f "$VPSTATE" ]; then
-    "$VIVA_CORE_PYTHON" -m viva_ecoli_core.scripts.parca_run \
+    "$VIVA_CORE_PYTHON" -m viva_ecoli_core.cli.parca \
       --mode "$MODE" -o out/sim_data_vivacore --cpus "$V2_PARCA_CPUS"
   fi
   gzip -kf "$VPSTATE"
-  "$VIVA_CORE_PYTHON" -m viva_ecoli_core.scripts.build_cache \
+  "$VIVA_CORE_PYTHON" -m viva_ecoli_core.cli.build_cache \
     --fixture "$VPSTATE.gz" --cache "$VIVA_CACHE"
   echo "[build-caches] viva-ecoli-core cache ready (NATIVE fit): $VIVA_CACHE"
   echo "  Run the 3-arm basal comparison with --cache-dir $VIVA_CACHE for the viva arm."

@@ -1187,6 +1187,21 @@ def _condition_banner(name, summary):
             "desc": "", "html": html}
 
 
+def _scoped_extra_and_primary(spec, extra_series, name, candidate_ids):
+    """Resolve a study's PRIMARY candidate id and its scoped extra-candidate series.
+
+    Two filters (both required — see the long note at the call site): keep only
+    candidates in the STUDY'S OWN `candidate_ids[1:]`, and drop any whose per_obs
+    carries no data (an absent candidate's `build()` output is a present-but-empty
+    {obs: []} dict, which is truthy). Returns (primary_id, {cand_id: per_obs})."""
+    spec_ids = getattr(spec, "candidate_ids", None) or (candidate_ids or ["v2ecoli"])
+    primary = spec_ids[0]
+    extra_ids = set(spec_ids[1:])
+    extra = {cid: po for cid, po in ((extra_series or {}).get(name) or {}).items()
+             if cid in extra_ids and any(po.values())}
+    return primary, extra
+
+
 def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
                           studies_root=None, extra_series=None,
                           candidate_ids=None):
@@ -1226,13 +1241,19 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
             continue
         per_obs, plot_trajs, v2_bounds = cond_data[name]
         v2_dir, ve_dir = conds.get(name, ("", ""))
-        # Extra (non-primary) candidate series for the unified N-column cards.
-        # Empty for a single-candidate study → the cards render 2 columns exactly
-        # as before. `candidate_label` is the PRIMARY candidate id (the id of the
-        # `per_obs` above); prefer the study's own first candidate so a per-study
-        # candidate set is honoured.
-        _extra = (extra_series or {}).get(name) or {}
-        _primary = (getattr(spec, "candidate_ids", None) or (candidate_ids or ["v2ecoli"]))[0]
+        # Extra (non-primary) candidate series for the unified N-column cards,
+        # scoped to THIS study's own candidate set. Two filters, both required:
+        #   * membership — only candidates in `spec.candidate_ids[1:]`, so a
+        #     2-arm study in a mixed investigation never inherits another study's
+        #     extra candidate;
+        #   * non-empty — `build()` inserts a present-but-EMPTY per_obs ({obs: []})
+        #     for a candidate whose zarr is absent, which is truthy; drop those so
+        #     a missing candidate does not flip the card into the multi-column path
+        #     with an all-"—" phantom column (and churned axis ids).
+        # When nothing survives, the study renders EXACTLY the legacy 2-column card
+        # with legacy axis ids (`standard.<label>`).
+        _primary, _extra = _scoped_extra_and_primary(
+            spec, extra_series, name, candidate_ids)
         sections.append(_condition_banner(name, summaries[name]))
         state = {"name": name, "condition": spec.condition, "seeds": spec.seeds,
                  "generations": spec.gens, "variant": 0, "observables": per_obs,

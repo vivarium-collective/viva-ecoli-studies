@@ -60,6 +60,20 @@ _UPSTREAM_SIMDATA_FALLBACK = (
     "kb/simData.cPickle")
 
 
+def _engine_pkg(composite_kind: str) -> str:
+    """Which engine package supplies the SHARED harness (xarray_run, parallel_seeds,
+    composites) for a given arm.
+
+    ⛔ The viva_ecoli_core arm runs in a venv where ``v2ecoli`` is ABSENT (co-install
+    is forbidden — v2ecoli and viva_ecoli_core collide on the process-bigraph global
+    registry and must never be importable together). So that arm resolves the shared
+    harness from ``viva_ecoli_core``. The ``vecoli`` REFERENCE arm legitimately runs
+    in the v2ecoli-aware harness venv (it wraps genuine vEcoli via v2ecoli's
+    vivarium_ecoli_engine), so it keeps ``v2ecoli`` — only the native viva candidate
+    switches."""
+    return "viva_ecoli_core" if composite_kind == "viva_ecoli_core" else "v2ecoli"
+
+
 def _declared_variants(from_vecoli_config: str | None, vecoli_dir: str) -> list[str]:
     """Names in the driving config's ``variants`` block, or ``[]``.
 
@@ -719,9 +733,14 @@ def _write_json_sidecar(path: str, obj: dict) -> None:
 # cannot destabilize the working runs; when on it applies only the safely
 # name-matched subset and records the full translation in the sidecar.
 # --------------------------------------------------------------------------- #
-def _baseline_param_names() -> set:
-    """The declared ``baseline`` generator parameter names (for override filtering)."""
-    import v2ecoli.composites  # noqa: F401  (register generators)
+def _baseline_param_names(pkg: str = "v2ecoli") -> set:
+    """The declared ``baseline`` generator parameter names (for override filtering).
+
+    ``pkg`` selects the engine package whose composites register the generators;
+    defaults to v2ecoli (the only arm that reaches this — the override-translation
+    path is gated to composite_kind=="v2ecoli"). Parameterised so the viva arm
+    never imports v2ecoli if the path is ever widened."""
+    importlib.import_module(f"{pkg}.composites")  # register generators
     from viva_superpowers.composite_generator import _REGISTRY
     for e in _REGISTRY.values():
         if e.name in ("ecoli_baseline", "baseline"):
@@ -876,7 +895,12 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
     candidate and reference expose the same leaves to the report cards.
     ``observables`` (arbitrary ``group.leaf`` listener paths) are likewise emitted
     on both arms as declared measurements."""
-    from v2ecoli.library.xarray_run import run_multigen_xarray, view_from_emit_paths
+    # Resolve the shared XArray-run harness from THIS arm's engine package: the
+    # viva_ecoli_core arm must not import v2ecoli (absent from its venv; registry
+    # collision). viva_ecoli_core.library.xarray_run is a verified drop-in.
+    _xr = importlib.import_module(f"{_engine_pkg(composite_kind)}.library.xarray_run")
+    run_multigen_xarray = _xr.run_multigen_xarray
+    view_from_emit_paths = _xr.view_from_emit_paths
 
     exchange_fluxes = dict(exchange_fluxes or {})
     observables = list(observables or [])
@@ -1487,7 +1511,10 @@ def main(argv=None):
                 f"any induction schedule absent. Pass --variant 1 for the first "
                 f"grid point, or --variant 0 to run baseline deliberately.")
 
-    from v2ecoli.library.parallel_seeds import run_seeds_parallel
+    # Same engine-package switch as the harness import above: the viva_ecoli_core
+    # arm resolves run_seeds_parallel from its OWN package (v2ecoli is absent there).
+    run_seeds_parallel = importlib.import_module(
+        f"{_engine_pkg(args.composite)}.library.parallel_seeds").run_seeds_parallel
     seeds = list(range(args.seed_start, args.seed_start + args.n_seeds))
     run_one = make_run_one(
         composite_kind=args.composite, condition=args.condition,
