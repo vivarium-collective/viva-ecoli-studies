@@ -9,6 +9,7 @@ report_cards/behavior_tests from its cards.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 
 from scripts._compare.study_spec import (REPO, is_reference_config,
@@ -20,10 +21,25 @@ PY = str(REPO / ".venv/bin/python")
 
 
 def _run_engines(spec, out: str, mode: str) -> None:
-    """Run both engines for one study into out/<name>. v2ecoli interprets
-    --max-steps as a TOTAL across gens; vEcoli interprets it PER-generation."""
+    """Run every arm for one study into out/<name>, then the vEcoli reference.
+
+    ARMS & ORDERING (the cross-venv matched-state contract):
+      * Each CANDIDATE (spec.candidates) runs through run_comparison_ensemble with
+        its own --composite, --cache-dir, --store-prefix (= candidate id → the
+        per-candidate `{id}_seed{NN}.zarr`), and, when it has one, its own --python
+        (the viva_ecoli_core arm runs in a venv that must NOT import vEcoli).
+      * The matched t=0 anchor is genuine vEcoli's state. The v2ecoli arm builds it
+        in-process and WRITES it to {out}/<name>/match_state/{cond}_seed{NN}.npz;
+        the viva_ecoli_core arm READS that file (--require-match-state-file) since
+        it cannot build vEcoli. We therefore order WRITER arms (anything that is
+        not viva_ecoli_core) BEFORE reader arms, so the anchor exists when the
+        reader runs. Both arms overlay the IDENTICAL vEcoli state → apples-to-apples.
+      * v2ecoli/viva_ecoli_core interpret --max-steps as a TOTAL across gens;
+        vEcoli interprets it PER-generation.
+    """
     out_c = f"{out}/{spec.name}"
     ref_sd = f"{spec.ve_cache}/simData.cPickle"
+    match_state_dir = f"{out_c}/match_state"
     per_gen = spec.max_steps_per_gen        # study-overridable (default 15000)
     v2_cap = str(spec.gens * per_gen)
     # config is the unit: a path drives a process swap on BOTH engines; a bare
@@ -79,14 +95,34 @@ def _run_engines(spec, out: str, mode: str) -> None:
     # listeners.observable_bulk.<id> for the bulk-aware comparison cards.
     obs_bulk_flags = [f for i in (spec.observable_bulk_ids or [])
                       for f in ("--observable-bulk", str(i))]
-    subprocess.run([PY, "scripts/run_comparison_ensemble.py",
-                    "--composite", "v2ecoli", "--condition", spec.condition,
-                    "--cache-dir", spec.v2_cache, "--n-seeds", str(spec.seeds),
-                    "--max-generations", str(spec.gens), "--max-steps", v2_cap,
-                    "--chunk", "60", "--mode", mode,
-                    "--match-initial-state", "--match-vecoli-simdata", ref_sd,
-                    *swap_flags, *flux_flags, *obs_flags, *obs_bulk_flags,
-                    "--out-root", out_c], cwd=REPO, check=True)
+
+    # Candidate arms, WRITERS (non-viva, which build+export the vEcoli anchor)
+    # FIRST so the reader arm finds the file. Stable sort preserves declared order
+    # within each group, keeping v2ecoli the primary/first column.
+    candidates = sorted(spec.candidates,
+                        key=lambda c: c.composite == "viva_ecoli_core")
+    for cand in candidates:
+        is_viva = cand.composite == "viva_ecoli_core"
+        # Per-candidate interpreter: explicit spec.python > $VIVA_CORE_PYTHON (for
+        # the viva arm) > the harness python. The viva arm MUST run in a venv with
+        # viva_ecoli_core installed and vEcoli ABSENT (co-install is forbidden).
+        cand_py = cand.python or (
+            os.environ.get("VIVA_CORE_PYTHON", PY) if is_viva else PY)
+        # Writer arm computes the anchor in-process (needs the vEcoli simData);
+        # reader arm (viva) must find the pre-exported file.
+        match_flags = (["--require-match-state-file"] if is_viva
+                       else ["--match-vecoli-simdata", ref_sd])
+        subprocess.run([cand_py, "scripts/run_comparison_ensemble.py",
+                        "--composite", cand.composite, "--condition", spec.condition,
+                        "--cache-dir", cand.cache, "--n-seeds", str(spec.seeds),
+                        "--max-generations", str(spec.gens), "--max-steps", v2_cap,
+                        "--chunk", "60", "--mode", mode,
+                        "--store-prefix", cand.id,
+                        "--match-initial-state", "--match-state-dir", match_state_dir,
+                        *match_flags,
+                        *swap_flags, *flux_flags, *obs_flags, *obs_bulk_flags,
+                        "--out-root", out_c], cwd=REPO, check=True)
+    # vEcoli reference arm (shared reference for every candidate) — unchanged.
     subprocess.run([PY, "scripts/run_comparison_ensemble.py",
                     "--composite", "vecoli", "--condition", spec.condition,
                     "--cache-dir", spec.ve_cache, "--n-seeds", str(spec.seeds),

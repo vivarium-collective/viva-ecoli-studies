@@ -35,6 +35,31 @@ _DEFAULT_VE_CACHE = "out/compare_harness/vecoli_parca"
 
 
 @dataclass
+class CandidateSpec:
+    """One candidate arm of the comparison — a model graded PAIRWISE against the
+    shared vEcoli reference. The harness compared exactly one candidate (v2ecoli)
+    historically; a comparison now carries a LIST of these so a second candidate
+    (viva_ecoli_core) can be graded against the SAME reference and rendered
+    side-by-side.
+
+    - ``id``       : the per-candidate zarr/report-card prefix (`{id}_seed{N}.zarr`)
+                     and the column label. For the legacy single candidate this is
+                     ``v2ecoli``, so the stores/columns are byte-for-byte unchanged.
+    - ``composite``: the ``--composite`` choice in run_comparison_ensemble.py
+                     (``v2ecoli`` | ``viva_ecoli_core``).
+    - ``cache``    : this candidate's OWN ParCa cache (viva_ecoli_core fits its own
+                     ParCa → a NATIVE cache, never a v2ecoli-aliased pickle).
+    - ``python``   : optional path to the interpreter the arm runs in. The
+                     viva_ecoli_core arm runs in ITS OWN venv (it must NOT import
+                     vEcoli); None = the harness's own python.
+    """
+    id: str
+    composite: str
+    cache: str
+    python: "str | None" = None
+
+
+@dataclass
 class StudySpec:
     name: str                 # store/verdict/card key (study identity)
     condition: str            # biological vEcoli condition (--condition)
@@ -94,10 +119,33 @@ class StudySpec:
                                     # to grade as config-specific KPIs, emitted on
                                     # BOTH arms under listeners.observable_bulk.<id>
                                     # (a secreted-product titer, an antibiotic drug-target complex)
+    candidates: "list | None" = None  # list[CandidateSpec]; None/empty means the
+                                    # legacy single v2ecoli candidate, derived from
+                                    # `v2_cache` in __post_init__ so a pure-2-arm
+                                    # spec behaves exactly as before.
+
+    def __post_init__(self):
+        # A spec always has at least ONE candidate. When none were declared (every
+        # legacy investigation/study), synthesise the single v2ecoli candidate from
+        # `v2_cache` — so the store prefix stays `v2ecoli`, the column stays
+        # `v2ecoli`, and nothing about the pure-2-arm path changes.
+        if not self.candidates:
+            self.candidates = [CandidateSpec(id="v2ecoli", composite="v2ecoli",
+                                             cache=self.v2_cache, python=None)]
 
     @property
     def graded_cards(self) -> list:
         return [c for c in self.cards if c in GRADED]
+
+    @property
+    def candidate_ids(self) -> list:
+        return [c.id for c in self.candidates]
+
+    @property
+    def primary_candidate(self) -> "CandidateSpec":
+        """The first candidate — the one that writes the matched-state anchor and
+        populates the existing single-candidate render structures."""
+        return self.candidates[0]
 
 
 def studies_root_for(inv_dir) -> Path:
@@ -364,6 +412,42 @@ def _invest_dir(ref: str) -> Path:
     return INVEST_ROOT / ref
 
 
+def _parse_candidates(comp: dict) -> "list | None":
+    """Resolve `comparison.candidates` into a list[CandidateSpec].
+
+    Supports the LIST form (one `{id, composite, cache, python?}` entry per
+    candidate) AND the legacy shorthand (`candidate: v2ecoli` + `v2_cache`), which
+    is the one-element list `[v2ecoli]`. Returns None when neither is present, so
+    `StudySpec.__post_init__` derives the single v2ecoli candidate from `v2_cache`
+    (the pure-2-arm default) — a legacy investigation.yaml therefore parses
+    exactly as before.
+    """
+    raw = comp.get("candidates")
+    if raw:
+        out = []
+        for e in raw:
+            if not isinstance(e, dict) or "id" not in e:
+                raise ValueError(
+                    f"comparison.candidates entry must be a map with an `id` "
+                    f"(got {e!r})")
+            out.append(CandidateSpec(
+                id=str(e["id"]),
+                composite=str(e.get("composite", e["id"])),
+                cache=str(e.get("cache") or e.get("v2_cache") or _DEFAULT_V2_CACHE),
+                python=(str(e["python"]) if e.get("python") else None)))
+        return out
+    # Legacy single-candidate shorthand: `candidate:` names the composite, the
+    # cache is the investigation-level `v2_cache`. Returning None also covers the
+    # case where `candidate` itself is absent (older files) — the __post_init__
+    # default then supplies v2ecoli + v2_cache.
+    cand = comp.get("candidate")
+    if cand:
+        return [CandidateSpec(id=str(cand), composite=str(cand),
+                              cache=str(comp.get("v2_cache", _DEFAULT_V2_CACHE)),
+                              python=None)]
+    return None
+
+
 def _context(inv_dir: Path) -> dict:
     """Shared execution context from an investigation.yaml's `comparison` block."""
     path = inv_dir / "investigation.yaml"
@@ -383,6 +467,7 @@ def _context(inv_dir: Path) -> dict:
         "configs": comp.get("configs") or [],
         "v2_cache": comp.get("v2_cache", _DEFAULT_V2_CACHE),
         "ve_cache": comp.get("ve_cache", _DEFAULT_VE_CACHE),
+        "candidates": _parse_candidates(comp),
         "defaults": defaults,
         "default_cards": defaults.get("cards") or list(_DEFAULT_CARDS),
         "inv_dir": inv_dir,
@@ -460,6 +545,11 @@ def specs_from_configs(ctx: dict) -> list:
             generation_lower_bound=_glb,
             observable_bulk_ids=list(entry.get("observable_bulk_ids")
                                      or defaults.get("observable_bulk_ids") or []),
+            # Per-config `candidates:` override wins; else the investigation-level
+            # list; else None (→ the single v2ecoli default). A config can thus
+            # opt a single study into the extra candidate without touching others.
+            candidates=(_parse_candidates(entry) if entry.get("candidates")
+                        else ctx.get("candidates")),
         ))
     return out
 
@@ -529,6 +619,10 @@ def _spec_from_study(study_path: Path, ctx: dict) -> StudySpec:
             source=f"{study_path} / investigation defaults"),
         observable_bulk_ids=list(comp.get("observable_bulk_ids")
                                  or (ctx.get("defaults") or {}).get("observable_bulk_ids") or []),
+        # A study.yaml may declare its own `comparison.candidates`; else inherit
+        # the investigation-level list (ctx), else None → single v2ecoli default.
+        candidates=(_parse_candidates(comp) if comp.get("candidates")
+                    else ctx.get("candidates")),
     )
 
 

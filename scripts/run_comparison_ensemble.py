@@ -28,6 +28,7 @@ report-card axes + a few diagnostics.
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import shutil
@@ -128,35 +129,34 @@ def _spec_from_vecoli_config() -> str | None:
     return spec.get("from_vecoli_config") or None
 
 
-def _build_v2ecoli(seed: int, condition: str, cache_dir: str,
-                   overrides: dict | None = None,
-                   exchange_fluxes: dict | None = None,
-                   exchange_flux_basis: str | None = None):
-    """v2ecoli ported composite (baseline) for the given media condition.
+def _build_native(pkg: str, seed: int, condition: str, cache_dir: str,
+                  overrides: dict | None = None,
+                  exchange_fluxes: dict | None = None,
+                  exchange_flux_basis: str | None = None):
+    """Build a NATIVE candidate composite (v2ecoli OR viva_ecoli_core).
 
-    The condition MUST be threaded through: the v2ecoli builder selects the
-    condition-specific initial state (growth rate / doubling time / saved media
-    from the ParCa state's condition_to_doubling_time — no refit) exactly as
-    the vEcoli side does via sim.config["condition"]. Omitting it (the old bug)
-    silently ran BASAL for every condition, so non-basal v2ecoli↔vEcoli rows
-    compared a basal v2ecoli cell against a condition-specific vEcoli cell.
+    ``pkg`` selects the candidate module. viva-ecoli-core is an API-level mirror of
+    v2ecoli (``build_composite``, ``core.save_sim_input``,
+    ``composites.ecoli_baseline.baseline``), so the condition-regen + media-guard +
+    fail-loud logic below is IDENTICAL for both — only the imported module name
+    changes. Keeping one body (rather than a copy) means the matched-state anchor
+    and media handling cannot drift between the two candidate arms.
 
-    ``overrides`` (PART 3, opt-in) supplies extra ``baseline`` generator
-    parameters translated from the vEcoli config (see ``_translated_v2_overrides``).
-    Default None keeps the working runs on the baseline defaults.
-
-    NOTE: ``condition`` is NOT a ``build_composite`` parameter (that raises
-    "unknown parameter(s) for ...baseline: ['condition']"). It is applied at
-    CACHE-BUILD time — ``save_sim_input(sim_data, condition=...)`` →
-    ``LoadSimData(condition=...)`` selects the condition-specific initial state
-    (growth rate / doubling time / saved media from the ParCa state's
-    ``condition_to_doubling_time`` — no refit). The sms-api ParCa builds a BASAL
-    cache, so for non-basal we regenerate a condition+seed-specific bundle from
-    the raw SimulationData (``simData.cPickle``, also dumped into the cache) into
-    a per-condition subdir and build from that. Validated: basal 1267 /
-    with_aa 2687 / acetate 350 fg initial cell_mass (vEcoli 1272 / 3013 / 346).
+    ⛔ The viva_ecoli_core arm runs in ITS OWN interpreter (see runner / --python):
+    this module is imported there, NOT in the vEcoli-aware harness venv, and it
+    reads its OWN native ParCa cache — never a v2ecoli-aliased pickle.
     """
-    from v2ecoli import build_composite
+    build_composite = importlib.import_module(pkg).build_composite
+    # The condition MUST be threaded through: the builder selects the
+    # condition-specific initial state (growth rate / doubling time / saved media
+    # from the ParCa state's condition_to_doubling_time — no refit) exactly as
+    # the vEcoli side does via sim.config["condition"]. Omitting it (the old bug)
+    # silently ran BASAL for every condition. ``overrides`` (PART 3, opt-in)
+    # supplies extra ``baseline`` generator parameters translated from the vEcoli
+    # config. ``condition`` is NOT a ``build_composite`` parameter — it is applied
+    # at CACHE-BUILD time via ``save_sim_input(sim_data, condition=...)``; the
+    # per-condition regen below materialises a condition+seed-specific bundle from
+    # the raw SimulationData (``simData.cPickle`` dumped into the cache).
     eff_cache = cache_dir
     # Guaranteed-defined default: the block below (which normally sets this from
     # sim_data) is skipped when `condition` is falsy or ("basal" and no simData
@@ -173,7 +173,7 @@ def _build_v2ecoli(seed: int, condition: str, cache_dir: str,
     _sd_probe = os.path.abspath(os.path.join(cache_dir, "simData.cPickle"))
     if condition and (condition != "basal" or os.path.exists(_sd_probe)):
         import pickle
-        from v2ecoli.core import save_sim_input
+        save_sim_input = importlib.import_module(f"{pkg}.core").save_sim_input
         # ABSOLUTE paths: the regen below does os.chdir(_iso) for emitter isolation,
         # so a RELATIVE bundle_dir would be written nested under the changed cwd
         # (".regen_.../out/cache_full/cond_X") and the marker check — back at the
@@ -292,12 +292,35 @@ def _build_v2ecoli(seed: int, condition: str, cache_dir: str,
         _got = (_ag.get("environment", {}) or {}).get("media_id")
         if _got is not None and _got != expected_media:
             raise RuntimeError(
-                f"v2ecoli {condition} seed{seed:02d} built on media {_got!r} but "
+                f"{pkg} {condition} seed{seed:02d} built on media {_got!r} but "
                 f"the condition requires {expected_media!r}. The per-condition "
                 f"bundle at {eff_cache} is stale/mislabelled — delete it and "
                 f"rebuild (the media-guard should have regenerated it)."
             )
     return comp
+
+
+def _build_v2ecoli(seed: int, condition: str, cache_dir: str,
+                   overrides: dict | None = None,
+                   exchange_fluxes: dict | None = None,
+                   exchange_flux_basis: str | None = None):
+    """v2ecoli ported composite (baseline) — the original candidate arm.
+    Thin wrapper over :func:`_build_native` pinned to the ``v2ecoli`` module, so
+    its behaviour is byte-for-byte what it always was."""
+    return _build_native("v2ecoli", seed, condition, cache_dir, overrides,
+                         exchange_fluxes, exchange_flux_basis)
+
+
+def _build_viva_ecoli_core(seed: int, condition: str, cache_dir: str,
+                           overrides: dict | None = None,
+                           exchange_fluxes: dict | None = None,
+                           exchange_flux_basis: str | None = None):
+    """viva-ecoli-core composite (baseline) — the SECOND candidate arm. Mirrors
+    :func:`_build_v2ecoli` exactly but imports ``viva_ecoli_core`` and builds off
+    its OWN native ParCa cache. Runs only in the viva_ecoli_core interpreter (it
+    must NOT import vEcoli)."""
+    return _build_native("viva_ecoli_core", seed, condition, cache_dir, overrides,
+                         exchange_fluxes, exchange_flux_basis)
 
 
 # --------------------------------------------------------------------------- #
@@ -315,19 +338,93 @@ def _build_v2ecoli(seed: int, condition: str, cache_dir: str,
 # (Unique molecules — ribosomes/RNAP/chromosome — are NOT overlaid; they are
 # higher-copy and their initial counts already agree to a few percent.)
 # --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# CROSS-VENV matched-state export (the 3rd-arm crux).
+#
+# The matched anchor is genuine vEcoli's PRE-run t=0 state. The v2ecoli arm can
+# build it in-process (it imports vEcoli); the viva_ecoli_core arm CANNOT (vEcoli
+# is forbidden in its venv). So the state is persisted to a NEUTRAL npz file the
+# viva arm reads — the two candidate arms then overlay the IDENTICAL vEcoli
+# anchor, keeping the match apples-to-apples across the venv boundary.
+#
+# File (one per condition+seed): {match_state_dir}/{condition}_seed{NN}.npz with
+#   bulk_ids[str], bulk_counts[int64]          — the bulk overlay map
+#   u__<name>  (structured ndarray) per unique type
+#   _unique_names (json list), _unique_meta (json {name: int|null})
+# No Python objects are pickled (allow_pickle=False), only arrays + JSON strings,
+# so the file loads safely in either venv with just numpy.
+# --------------------------------------------------------------------------- #
+def _match_state_path(match_state_dir: str, condition: str, seed: int) -> str:
+    return os.path.join(match_state_dir, f"{condition}_seed{seed:02d}.npz")
+
+
+def _write_match_state(path: str, ref_bulk: dict, ref_unique: dict) -> None:
+    """Persist (ref_bulk, ref_unique) to ``path`` atomically (write-then-rename)."""
+    import numpy as np
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    ids = list(ref_bulk.keys())
+    arrays: dict = {
+        "bulk_ids": np.array([str(i) for i in ids]),
+        "bulk_counts": np.array([int(ref_bulk[i]) for i in ids], dtype=np.int64),
+    }
+    names, meta = [], {}
+    for nm, (data, m) in (ref_unique or {}).items():
+        names.append(nm)
+        arrays[f"u__{nm}"] = np.asarray(data)
+        meta[nm] = (None if m is None else int(m))
+    arrays["_unique_names"] = np.array(json.dumps(names))
+    arrays["_unique_meta"] = np.array(json.dumps(meta))
+    tmp = f"{path}.tmp-{os.getpid()}.npz"
+    np.savez(tmp, **arrays)
+    # np.savez appends .npz if absent; normalise before the rename.
+    if not os.path.exists(tmp) and os.path.exists(tmp + ".npz"):
+        tmp = tmp + ".npz"
+    os.replace(tmp, path)
+
+
+def _read_match_state(path: str):
+    """Load (ref_bulk, ref_unique) written by :func:`_write_match_state`."""
+    import numpy as np
+    z = np.load(path, allow_pickle=False)
+    ref_bulk = {str(i): int(c) for i, c in zip(z["bulk_ids"], z["bulk_counts"])}
+    names = json.loads(str(z["_unique_names"]))
+    meta = json.loads(str(z["_unique_meta"]))
+    ref_unique = {}
+    for nm in names:
+        m = meta.get(nm)
+        ref_unique[nm] = (np.asarray(z[f"u__{nm}"]),
+                          None if m is None else int(m))
+    return ref_bulk, ref_unique
+
+
 def _vecoli_reference_state(sim_data_path: str, condition: str, seed: int,
-                            fork_dir: str | None):
+                            fork_dir: str | None, *,
+                            match_state_file: str | None = None,
+                            allow_compute: bool = True):
     """Genuine vEcoli PRE-run initial state for (condition, seed):
     ``(ref_bulk {molecule_id: count}, ref_unique {name: structured_array})``.
 
-    Builds the real upstream vEcoli vivarium Engine and reads its pre-run bulk
-    AND unique-molecule state — the reference the v2ecoli run is seeded from.
+    Resolution order (the cross-venv seam):
+      1. If ``match_state_file`` exists → LOAD it (the viva_ecoli_core arm's only
+         path; also reused by a re-run of the v2ecoli arm).
+      2. Else if ``allow_compute`` → build the real upstream vEcoli vivarium Engine
+         in-process, read its pre-run bulk + unique state, and — when a
+         ``match_state_file`` was given — WRITE it for the other arm to consume.
+      3. Else (viva_ecoli_core arm, no file) → RAISE: it has no vEcoli to fall back
+         on, so a missing anchor is a hard ordering error, not a silent degrade.
+
     The unique block is captured so a matched run can equalise the UNIQUE initial
-    state (active_RNAP/active_ribosome/RNA/chromosome) too, not just bulk: v2's
-    initial APORNAP-CPLX proteome is compressed toward basal off-condition, so
-    the derived unique active_RNAP starts wrong even after a bulk-only overlay.
+    state (active_RNAP/active_ribosome/RNA/chromosome) too, not just bulk.
     """
     import numpy as np
+    if match_state_file and os.path.exists(match_state_file):
+        return _read_match_state(match_state_file)
+    if not allow_compute:
+        raise RuntimeError(
+            f"matched-state file {match_state_file!r} not found and in-process "
+            f"vEcoli build is disabled — the viva_ecoli_core arm cannot import "
+            f"vEcoli. The v2ecoli/reference arm must run FIRST (same "
+            f"--match-state-dir) so it writes the anchor this arm reads.")
     from v2ecoli.library.vivarium_ecoli_engine import build_vivarium_ecoli
     h = build_vivarium_ecoli(
         sim_data_path=sim_data_path, condition=condition, seed=seed,
@@ -340,6 +437,13 @@ def _vecoli_reference_state(sim_data_path: str, condition: str, seed: int,
     # without losing the free-index bookkeeping the UniqueNumpyUpdater relies on.
     ref_unique = {k: (np.asarray(v).copy(), getattr(v, "metadata", None))
                   for k, v in (sv.get("unique") or {}).items()}
+    if match_state_file:
+        try:
+            _write_match_state(match_state_file, ref_bulk, ref_unique)
+            print(f"[match-state] wrote {match_state_file} "
+                  f"(bulk {len(ref_bulk)}, unique {len(ref_unique)})", flush=True)
+        except Exception as e:  # noqa: BLE001 — never block a built reference
+            print(f"[warn] match-state write failed: {type(e).__name__} {e}")
     return ref_bulk, ref_unique
 
 
@@ -745,7 +849,10 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
                  initial_generation: int = 1,
                  initial_carry_state: str = "",
                  daughter_state_out: str = "",
-                 append_store: bool = False):
+                 append_store: bool = False,
+                 store_prefix: str | None = None,
+                 match_state_dir: str | None = None,
+                 require_match_state_file: bool = False):
     """Return a ``run_one(seed)`` closure for ``run_seeds_parallel``.
 
     ``vecoli_whole_config`` controls the genuine-vEcoli (``--composite vecoli``)
@@ -902,7 +1009,10 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
 
     def run_one(seed: int) -> dict:
         t0 = time.time()
-        store_path = f"{out_root.rstrip('/')}/{composite_kind}_seed{seed:02d}.zarr"
+        # Store prefix = the candidate id (per-candidate column), defaulting to the
+        # composite name so existing v2ecoli/vecoli invocations are unchanged.
+        _prefix = store_prefix or composite_kind
+        store_path = f"{out_root.rstrip('/')}/{_prefix}_seed{seed:02d}.zarr"
         # local stores: clear stale — UNLESS this is a later stage of a chain,
         # which must APPEND to the store its predecessor wrote.
         # ⛔⛔ THIS IS A SECOND DELETION SITE, upstream of the emitter's own
@@ -978,7 +1088,8 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
                     "store": str(store_path), "steps": None,
                     "generations": list(range(1, res.get("generations", 0) + 1))}
 
-        if composite_kind == "v2ecoli":
+        if composite_kind in ("v2ecoli", "viva_ecoli_core"):
+            _is_viva = composite_kind == "viva_ecoli_core"
             # cmp-04: opt into replication-initiation trigger emission ONLY when
             # the run explicitly requests those observables, so an ordinary build
             # leaves the baseline composite document unchanged. Use a fresh local
@@ -988,33 +1099,51 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
                    for o in observables):
                 _v2_ov = dict(v2_overrides or {})
                 _v2_ov["emit_replication_trigger"] = True
-            composite = _build_v2ecoli(seed, condition, cache_dir,
-                                       overrides=_v2_ov,
-                                       exchange_fluxes=exchange_fluxes,
-                                       exchange_flux_basis=exchange_flux_basis)
+            _build = _build_viva_ecoli_core if _is_viva else _build_v2ecoli
+            composite = _build(seed, condition, cache_dir,
+                               overrides=_v2_ov,
+                               exchange_fluxes=exchange_fluxes,
+                               exchange_flux_basis=exchange_flux_basis)
             # Matched-initial-state seeding (opt-in): overlay genuine vEcoli's
-            # initial bulk onto v2 so both engines start from identical molecule
-            # counts — removing the stochastic low-copy sampling divergence
-            # (e.g. SpoT) that otherwise dominates single-seed comparisons.
+            # initial bulk onto the candidate so both engines start from identical
+            # molecule counts — removing the stochastic low-copy sampling
+            # divergence (e.g. SpoT) that otherwise dominates single-seed runs.
             if match_initial_state:
-                # Resolve the genuine-vEcoli reference simData: explicit flag >
-                # cache_dir/simData.cPickle (present in the cloud image's ParCa,
-                # same as the vivarium-process branch) > upstream local fallback.
-                if match_vecoli_simdata:
-                    ref_sd = os.path.abspath(match_vecoli_simdata)
-                else:
-                    cand = os.path.abspath(os.path.join(cache_dir, "simData.cPickle"))
-                    ref_sd = cand if os.path.exists(cand) else _UPSTREAM_SIMDATA_FALLBACK
-                if not os.path.exists(ref_sd):
+                # The anchor file (one per condition+seed) lives under the shared
+                # match-state dir, so BOTH candidate arms overlay the SAME vEcoli
+                # state across the venv boundary.
+                msf = (_match_state_path(match_state_dir, condition, seed)
+                       if match_state_dir else None)
+                # viva_ecoli_core CANNOT build vEcoli in-process → it only ever
+                # READS the file (and must find it). v2ecoli builds + writes it.
+                allow_compute = not (_is_viva or require_match_state_file)
+                ref_sd = None
+                if allow_compute:
+                    # Resolve the genuine-vEcoli reference simData: explicit flag >
+                    # cache_dir/simData.cPickle > upstream local fallback. Only the
+                    # computing (v2ecoli) arm needs it.
+                    if match_vecoli_simdata:
+                        ref_sd = os.path.abspath(match_vecoli_simdata)
+                    else:
+                        cand = os.path.abspath(os.path.join(cache_dir, "simData.cPickle"))
+                        ref_sd = cand if os.path.exists(cand) else _UPSTREAM_SIMDATA_FALLBACK
+                    if not os.path.exists(ref_sd) and not (msf and os.path.exists(msf)):
+                        raise RuntimeError(
+                            f"--match-initial-state needs the genuine vEcoli simData; "
+                            f"{ref_sd!r} not found. Pass --match-vecoli-simdata <path>.")
+                elif not (msf and os.path.exists(msf)):
                     raise RuntimeError(
-                        f"--match-initial-state needs the genuine vEcoli simData; "
-                        f"{ref_sd!r} not found. Pass --match-vecoli-simdata <path>.")
+                        f"{composite_kind} seed{seed:02d} {condition}: "
+                        f"--match-initial-state requires a pre-exported anchor at "
+                        f"{msf!r} (this arm cannot build vEcoli). Run the v2ecoli/"
+                        f"reference arm FIRST with the same --match-state-dir.")
                 ref_bulk, ref_unique = _vecoli_reference_state(
                     ref_sd, condition, seed,
-                    vecoli_dir or os.environ.get("V2E_VECOLI_DIR"))
+                    vecoli_dir or os.environ.get("V2E_VECOLI_DIR"),
+                    match_state_file=msf, allow_compute=allow_compute)
                 stats = _apply_bulk_overlay(composite, ref_bulk)
-                print(f"[match-initial-state] seed{seed:02d} {condition}: overlaid "
-                      f"vEcoli bulk onto v2 — matched {stats['matched']}/"
+                print(f"[match-initial-state] {_prefix} seed{seed:02d} {condition}: "
+                      f"overlaid vEcoli bulk — matched {stats['matched']}/"
                       f"{stats['v2_bulk']} ({stats['changed']} counts changed); "
                       f"v2-only {stats['v2_only']}, ref-only {stats['ref_only']}")
                 if match_unique_state:
@@ -1040,9 +1169,9 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
                                  if translate_config else None,
                                  "translated": v2_translated})
                     _write_json_sidecar(
-                        f"{out_root.rstrip('/')}/v2ecoli_build_config.json", cfg)
+                        f"{out_root.rstrip('/')}/{_prefix}_build_config.json", cfg)
                     _write_exchange_flux_sidecar(
-                        out_root, "v2ecoli", exchange_fluxes, exchange_flux_basis,
+                        out_root, _prefix, exchange_fluxes, exchange_flux_basis,
                         seeds=n_seeds,
                         # ⛔ LINEAGE DEPTH, not this invocation's generation count.
                         # A chained run (the induction seam: silent stage, then a
@@ -1059,14 +1188,15 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
                         # correctly records `max_generations` as its depth.
                         generations=_lineage_depth(initial_generation,
                                                    max_generations))
-                    print(f"[config] wrote v2ecoli_build_config.json "
+                    print(f"[config] wrote {_prefix}_build_config.json "
                           f"({cfg['n_processes']} processes) under {out_root}")
                 except Exception as e:  # noqa: BLE001
-                    print(f"[warn] v2 build-config sidecar emit failed: "
+                    print(f"[warn] {_prefix} build-config sidecar emit failed: "
                           f"{type(e).__name__} {e}")
         else:
             # vecoli is handled by the vivarium-process early-return above; the
-            # only other composite_kind is v2ecoli. Anything else is a bug.
+            # only other composite_kinds are the native candidates (v2ecoli,
+            # viva_ecoli_core), handled by the branch above. Anything else is a bug.
             raise ValueError(f"unknown composite_kind {composite_kind!r}")
         # include_vectors=True (the xarray_run default): the scalar counts
         # listeners.unique_molecule_counts.active_RNAP / active_ribosome share a
@@ -1127,7 +1257,10 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--composite", required=True, choices=["v2ecoli", "vecoli"])
+    p.add_argument("--composite", required=True,
+                   choices=["v2ecoli", "viva_ecoli_core", "vecoli"],
+                   help="which arm to run: a NATIVE candidate (v2ecoli | "
+                        "viva_ecoli_core) or the vEcoli reference (vecoli).")
     p.add_argument("--condition", default="basal")
     p.add_argument("--cache-dir", default=str(REPO_ROOT / "out" / "cache"),
                    help="v2ecoli condition cache (v2ecoli engine only).")
@@ -1193,6 +1326,24 @@ def main(argv=None):
                    help="Path to the genuine vEcoli simData.cPickle used as the "
                         "matched-initial-state reference (default: the upstream "
                         "fallback). Required when that fallback is absent.")
+    p.add_argument("--store-prefix", default=None,
+                   help="Per-candidate zarr/report-card prefix "
+                        "(`{prefix}_seed{NN}.zarr`). Defaults to --composite, so "
+                        "existing v2ecoli/vecoli runs are unchanged. The 3-arm "
+                        "harness passes the candidate id (e.g. viva_ecoli_core).")
+    p.add_argument("--match-state-dir", default=None,
+                   help="Directory for the CROSS-VENV matched-state anchor files "
+                        "({cond}_seed{NN}.npz). With --match-initial-state: the "
+                        "v2ecoli/reference arm WRITES genuine vEcoli's t=0 state "
+                        "here (computing it in-process); the viva_ecoli_core arm "
+                        "READS it (it cannot import vEcoli). Both arms then overlay "
+                        "the IDENTICAL anchor. Order matters — the writing arm must "
+                        "run before the reading arm (runner._run_engines does this).")
+    p.add_argument("--require-match-state-file", action="store_true",
+                   help="Refuse to build vEcoli in-process: the matched anchor MUST "
+                        "already exist under --match-state-dir. Implied for the "
+                        "viva_ecoli_core arm; use it to force a v2ecoli arm to "
+                        "consume a pre-exported anchor instead of recomputing.")
     p.add_argument("--variant", type=int, default=None,
                    help="1-based index into the driving config's `variants` block, "
                         "applied to the REFERENCE (--composite vecoli) arm via the "
@@ -1358,7 +1509,10 @@ def main(argv=None):
         initial_generation=args.initial_generation,
         initial_carry_state=args.initial_carry_state,
         daughter_state_out=args.daughter_state_out,
-        append_store=args.append_store)
+        append_store=args.append_store,
+        store_prefix=args.store_prefix,
+        match_state_dir=args.match_state_dir,
+        require_match_state_file=args.require_match_state_file)
     # V2E_RAY_THREADS caps Ray concurrency: each worker requests this many CPUs,
     # so concurrency = cores // threads. Use it to bound memory (a v2ecoli 4-gen
     # seed is ~16GB; on the 12-core/69GB mini set 4 → 3 concurrent ≈ 48GB, safe).

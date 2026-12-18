@@ -96,7 +96,7 @@ def update_bulk_kpi_report_card(state):
     axes, rows = [], []
     for mol in ids:
         ve = _mean_final(state, "ve_dir", "vecoli", mol)      # reference
-        v2 = _mean_final(state, "v2_dir", "v2ecoli", mol)     # candidate
+        v2 = _mean_final(state, "v2_dir", (state.get("candidate_label") or "v2ecoli"), mol)     # candidate
         verdict = _grade_rel(v2, ve)
         rel = (None if (v2 is None or ve is None or ve == 0)
                else (v2 - ve) / abs(ve))

@@ -40,6 +40,18 @@ comparison:
   configs:
   - name: basal
     config: basal
+    # 3-ARM proof target: grade BOTH v2ecoli and viva_ecoli_core pairwise against
+    # the SAME vEcoli reference, rendered side-by-side in the unified 3-column
+    # cards. The legacy single-`candidate: v2ecoli` shorthand (above) still governs
+    # every OTHER config — only basal opts into the second candidate, so the rest
+    # of the investigation needs no viva ParCa cache. To widen to all conditions,
+    # move this `candidates:` block up under `comparison:`.
+    # viva_ecoli_core fits its OWN ParCa (out/cache_vivacore via
+    # build_comparison_caches.sh); it runs in its own venv ($VIVA_CORE_PYTHON) and
+    # reads the vEcoli matched-state anchor the v2ecoli arm exports.
+    candidates:
+    - {id: v2ecoli, composite: v2ecoli, cache: out/cache_full}
+    - {id: viva_ecoli_core, composite: viva_ecoli_core, cache: out/cache_vivacore}
   - name: with_aa
     config: with_aa
   - name: acetate

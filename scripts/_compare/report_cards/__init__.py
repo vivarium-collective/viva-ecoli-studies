@@ -26,6 +26,13 @@ CARD_INPUTS = {
     # `step.update(state)` directly, which is a property of one caller rather
     # than of the card contract.
     "generation_lower_bound": "integer",
+    # Extra candidate series for the unified N-column render: {candidate_id:
+    # per_obs} for every NON-primary candidate (empty → the classic 2-column
+    # card). `candidate_label` is the PRIMARY candidate id (the `state["observables"]`
+    # series), default "v2ecoli". Both reach the card only via the assembler's
+    # direct `step.update(state)` — same mechanism as the keys above.
+    "extra_candidates": "tree[map]",
+    "candidate_label": "string",
 }
 CARD_OUTPUTS = {
     "card_html": "overwrite[string]",
@@ -57,10 +64,64 @@ def _row_table(rows: list) -> str:
             + "".join(cells) + "</tbody></table>")
 
 
+def _grade_chip(verdict: str) -> str:
+    """A small glyph+verdict chip, colored by status (never color-alone)."""
+    from scripts._compare.theme import STATUS
+    e = STATUS.get(verdict, {"color": "#6b7280", "glyph": "·", "label": "ungraded"})
+    return (f'<span style="color:{e["color"]};font-weight:600" '
+            f'title="{_html.escape(str(e["label"]))} ({_html.escape(str(verdict))})">'
+            f'{e["glyph"]}</span>')
+
+
+def _row_table_multi(rows: list, candidate_ids: list) -> str:
+    """Unified N-candidate table: observable | vEcoli(reference) | one column per
+    candidate (value + rel-Δ-vs-vEcoli + per-candidate verdict chip) | note.
+
+    Each candidate is graded PAIRWISE against the SAME vEcoli reference — there is
+    no 3-way grade. A row carries `cells`: an ordered list (one per candidate_id)
+    of `{value, rel, verdict, reason}`; a row WITHOUT `cells` renders as a spanning
+    label divider (the per-condition `── cond ──` separators parca emits).
+    """
+    ncol = len(candidate_ids)
+    head = ('<tr style="text-align:left"><th style="padding:2px 10px">observable</th>'
+            '<th style="padding:2px 10px">vEcoli (ref)</th>'
+            + "".join(f'<th style="padding:2px 10px">{_html.escape(str(c))}</th>'
+                      for c in candidate_ids)
+            + '<th style="padding:2px 10px">note</th></tr>')
+    body = []
+    for r in rows:
+        label = _html.escape(str(r.get("label", "")))
+        cells = r.get("cells")
+        if not cells:
+            # divider / label-only row: span the whole width.
+            body.append(
+                f'<tr><td colspan="{ncol + 3}" style="padding:4px 10px;'
+                f'font-weight:600;color:#374151">{label}</td></tr>')
+            continue
+        ve = _html.escape(str(r.get("ve", r.get("left", "—"))))
+        tds = [f'<td style="padding:2px 10px">{label}</td>',
+               f'<td style="padding:2px 10px">{ve}</td>']
+        for c in cells:
+            val = _html.escape(str(c.get("value", "—")))
+            rel = _html.escape(str(c.get("rel", "")))
+            chip = _grade_chip(c.get("verdict", "ungraded"))
+            tds.append(
+                f'<td style="padding:2px 10px">{val} '
+                f'<span style="color:#6b7280">{rel}</span> {chip}</td>')
+        reason = _html.escape(str((cells[0] or {}).get("reason", "") if cells else ""))
+        tds.append(f'<td style="padding:2px 10px;color:#6b7280">{reason}</td>')
+        body.append(f'<tr>{"".join(tds)}</tr>')
+    return ('<table style="border-collapse:collapse;font-size:13px">'
+            f'<thead>{head}</thead><tbody>{"".join(body)}</tbody></table>')
+
+
 def _sections_to_html(sections: list) -> str:
     """Render a card's section dicts into one HTML fragment. A section with an
-    `html` field is emitted as-is; a section with `rows` is rendered as a
-    table (eval_section / parca_section produce rows)."""
+    `html` field is emitted as-is; a section with `rows` is rendered as a table
+    (eval_section / parca_section produce rows). When a section declares
+    `candidate_ids` with more than one candidate, the unified N-column renderer
+    is used; otherwise the classic 2-column (vEcoli vs v2ecoli) table — so a
+    single-candidate card is byte-for-byte what it always was."""
     parts = []
     for sec in sections:
         if sec.get("title"):
@@ -70,7 +131,11 @@ def _sections_to_html(sections: list) -> str:
         if sec.get("html"):
             parts.append(sec["html"])
         elif sec.get("rows"):
-            parts.append(_row_table(sec["rows"]))
+            cand_ids = sec.get("candidate_ids") or []
+            if len(cand_ids) > 1:
+                parts.append(_row_table_multi(sec["rows"], cand_ids))
+            else:
+                parts.append(_row_table(sec["rows"]))
     return "".join(parts)
 
 
