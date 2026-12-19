@@ -55,20 +55,18 @@ def test_parse_candidates_requires_id():
 
 
 def test_real_investigation_candidate_scoping():
-    # The real whole-cell-model-comparison investigation now declares the model
-    # list at investigation level (both candidates graded vs the shared vEcoli
-    # reference), so EVERY config carries both — not just `basal`. Adding a model
-    # is a one-line edit at `comparison.candidates`.
+    # The real whole-cell-model-comparison investigation declares the model list
+    # at investigation level (both candidates graded vs the shared vEcoli
+    # reference), so EVERY phenotype member carries both. Adding a model is a
+    # one-line edit at `comparison.candidates`.
     ctx, specs = load_investigation("whole-cell-model-comparison", skip_invalid=True)
     assert [c.id for c in ctx["candidates"]] == ["v2ecoli", "viva_ecoli_core"]
     assert ctx["candidates"][0].cache == "out/cache_full"
     assert ctx["candidates"][1].cache == "out/cache_vivacore"
-    basal = next(s for s in specs if s.name == "basal")
-    assert basal.candidate_ids == ["v2ecoli", "viva_ecoli_core"]
-    assert basal.candidates[1].cache == "out/cache_vivacore"
-    with_aa = next(s for s in specs if s.name == "with_aa")
-    assert with_aa.candidate_ids == ["v2ecoli", "viva_ecoli_core"]  # now all configs
-    assert with_aa.candidates[1].cache == "out/cache_vivacore"
+    assert specs, "no phenotype members loaded"
+    for s in specs:
+        assert s.candidate_ids == ["v2ecoli", "viva_ecoli_core"], s.name
+        assert s.candidates[1].cache == "out/cache_vivacore"
 
 
 def test_investigation_candidates_list(tmp_path: Path):
