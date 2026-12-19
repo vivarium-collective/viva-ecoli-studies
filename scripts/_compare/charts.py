@@ -29,6 +29,44 @@ def sparkline(snaps, key, w=260, h=44, color="#3730a3"):
             f"points='{coords}'/></svg>")
 
 
+def build_study_figure(series_by_model, *, kind: str = "trajectory",
+                       x_label: str = "time (s)", w: int = 360, h: int = 160) -> str:
+    """One overlaid figure for a study, with a series for EVERY model in
+    ``series_by_model`` (keyed by model id → list of (x, y) points).
+
+    Models are drawn and legended in MODEL_ORDER first (reference first), then any
+    extra ids in insertion order, so a 4th model needs no change here. A model
+    with fewer than two finite points is NOT dropped: it appears in the legend
+    labeled "awaiting run" with no plotted line, so the figure is never a silent
+    2-model view. Colors come from the single MODEL_COLORS source.
+
+    Returns an HTML fragment (the SVG + a legend). ``kind`` is advisory (the
+    caller's phenotype); the overlay shape is the same.
+    """
+    from scripts._compare.theme import MODEL_ORDER, MODEL_COLORS
+    muted = "#6b7280"
+    ordered = ([m for m in MODEL_ORDER if m in series_by_model]
+               + [m for m in series_by_model if m not in MODEL_ORDER])
+    drawn, colors, legend = [], [], []
+    for m in ordered:
+        pts = [p for p in (series_by_model.get(m) or []) if p and p[1] == p[1]]
+        color = MODEL_COLORS.get(m, muted)
+        if len(pts) >= 2:
+            drawn.append(pts)
+            colors.append(color)
+            legend.append(f'<span style="color:{color}">■ {m}</span>')
+        else:
+            legend.append(f'<span style="color:{muted}">□ {m} — awaiting run</span>')
+    if drawn:
+        svg, _ = multiline_svg(drawn, w=w, h=h, axes=True, x_label=x_label,
+                               colors=colors)
+    else:
+        svg = "<span class='ref'>—</span>"
+    legend_html = " · ".join(legend)
+    return (f'<div class="study-figure" data-kind="{kind}">{svg}'
+            f'<div style="font-size:11px;margin-top:4px">{legend_html}</div></div>')
+
+
 def _fmt_axis(v: float) -> str:
     """Compact numeric tick label."""
     av = abs(v)
