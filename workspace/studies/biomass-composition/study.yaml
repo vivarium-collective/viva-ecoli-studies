@@ -1,0 +1,29 @@
+schema_version: 4
+name: biomass-composition
+investigation: whole-cell-model-comparison
+title: "Biomass composition"
+condition: basal
+question: Do the models share the same protein/RNA/dry-mass budget and RNA:protein law?
+baseline:
+- name: ecoli_baseline
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm (own venv + native ParCa cache), graded pairwise against the shared vEcoli reference and rendered in the unified 3-column cards.
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params:
+    condition: basal
+    cache_dir: out/compare_harness/vecoli_parca
+  description: vEcoli reference arm.
+comparison:
+  seeds: 4
+  generations: 1
+  phenotype: biomass-composition
+  status: partial
+  axes: [protein_mass, rna_mass, dry_mass]
+  cards: [composition, summary]
+report_cards:
+- viz/report_card/composition.html
+- viz/report_card/summary.html

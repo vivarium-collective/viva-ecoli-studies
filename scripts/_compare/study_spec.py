@@ -123,6 +123,16 @@ class StudySpec:
                                     # legacy single v2ecoli candidate, derived from
                                     # `v2_cache` in __post_init__ so a pure-2-arm
                                     # spec behaves exactly as before.
+    phenotype: str = ""              # behavioral-test slug this study embodies
+                                    # (e.g. "growth-and-doubling"); "" = a plain
+                                    # per-condition comparison (legacy studies).
+    axes: list = dc_field(default_factory=list)  # observable keys this phenotype
+                                    # grades (a subset of OBSERVABLES); drives which
+                                    # axes the phenotype card/figure reads.
+    status: str = ""                 # readiness: "ready" (populatable from existing
+                                    # runs) | "partial" (core axes ready, some
+                                    # scaffolded) | "scaffolded" (no readable
+                                    # observable yet). "" = undeclared (legacy).
 
     def __post_init__(self):
         # A spec always has at least ONE candidate. When none were declared (every
@@ -550,6 +560,9 @@ def specs_from_configs(ctx: dict) -> list:
             # opt a single study into the extra candidate without touching others.
             candidates=(_parse_candidates(entry) if entry.get("candidates")
                         else ctx.get("candidates")),
+            phenotype=str(entry.get("phenotype") or ""),
+            axes=list(entry.get("axes") or defaults.get("axes") or []),
+            status=str(entry.get("status") or defaults.get("status") or ""),
         ))
     return out
 
@@ -623,6 +636,9 @@ def _spec_from_study(study_path: Path, ctx: dict) -> StudySpec:
         # the investigation-level list (ctx), else None → single v2ecoli default.
         candidates=(_parse_candidates(comp) if comp.get("candidates")
                     else ctx.get("candidates")),
+        phenotype=str(comp.get("phenotype") or ""),
+        axes=list(comp.get("axes") or []),
+        status=str(comp.get("status") or ""),
     )
 
 
