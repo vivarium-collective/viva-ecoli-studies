@@ -23,3 +23,9 @@ comparison:
   axes: []
   unblocked_by: "a nutrient-downshift run protocol plus ppGpp and growth-rate-transient observables (neither the protocol nor the observables exist in the harness yet)."
 report_cards: []
+behavior_tests:
+- name: awaiting-observable
+  kind: report_card
+  card: summary
+  classification: secondary
+  question: Placeholder — this phenotype is scaffolded until its observable is emitted (see the unblock note on the card).

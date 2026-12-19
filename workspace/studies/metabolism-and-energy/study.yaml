@@ -28,3 +28,15 @@ comparison:
 report_cards:
 - viz/report_card/metabolism.html
 - viz/report_card/summary.html
+behavior_tests:
+- name: metabolism-vs-vecoli
+  kind: report_card
+  card: metabolism
+  classification: primary
+  question: Do the three models match vEcoli's growth-law / biomass?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the three models match vEcoli across this phenotype (summary)?
+execution_status: completed

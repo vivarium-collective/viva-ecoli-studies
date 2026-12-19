@@ -28,3 +28,20 @@ report_cards:
 - viz/report_card/statistical.html
 - viz/report_card/distribution.html
 - viz/report_card/summary.html
+behavior_tests:
+- name: statistical-vs-vecoli
+  kind: report_card
+  card: statistical
+  classification: primary
+  question: Do the three models match vEcoli within seed noise?
+- name: distribution-vs-vecoli
+  kind: report_card
+  card: distribution
+  classification: primary
+  question: Do the three models match vEcoli's per-cell distributions?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the three models match vEcoli across this phenotype (summary)?
+execution_status: completed

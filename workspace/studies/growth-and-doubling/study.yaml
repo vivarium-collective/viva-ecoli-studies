@@ -28,3 +28,20 @@ report_cards:
 - viz/report_card/standard.html
 - viz/report_card/trajectory.html
 - viz/report_card/summary.html
+behavior_tests:
+- name: standard-vs-vecoli
+  kind: report_card
+  card: standard
+  classification: primary
+  question: Do the three models match vEcoli on the standard mass/growth axes?
+- name: trajectory-vs-vecoli
+  kind: report_card
+  card: trajectory
+  classification: primary
+  question: Do the three models track vEcoli over the trajectory?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the three models match vEcoli across this phenotype (summary)?
+execution_status: completed

@@ -23,3 +23,9 @@ comparison:
   axes: [cell_mass]
   unblocked_by: "multi-generation runs (the process-bigraph division bug blocks injected-process multigen); division events are read from cell_mass segmentation (physical_validity.segment_generations)."
 report_cards: []
+behavior_tests:
+- name: awaiting-observable
+  kind: report_card
+  card: summary
+  classification: secondary
+  question: Placeholder — this phenotype is scaffolded until its observable is emitted (see the unblock note on the card).

@@ -27,3 +27,15 @@ comparison:
 report_cards:
 - viz/report_card/composition.html
 - viz/report_card/summary.html
+behavior_tests:
+- name: composition-vs-vecoli
+  kind: report_card
+  card: composition
+  classification: primary
+  question: Do the three models match vEcoli's mass composition?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the three models match vEcoli across this phenotype (summary)?
+execution_status: completed

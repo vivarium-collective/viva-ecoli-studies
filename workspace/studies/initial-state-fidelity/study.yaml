@@ -27,3 +27,15 @@ comparison:
 report_cards:
 - viz/report_card/parca.html
 - viz/report_card/summary.html
+behavior_tests:
+- name: parca-vs-vecoli
+  kind: report_card
+  card: parca
+  classification: primary
+  question: Do the three models match vEcoli's ParCa initial state?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the three models match vEcoli across this phenotype (summary)?
+execution_status: completed

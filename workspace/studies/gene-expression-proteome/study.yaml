@@ -23,3 +23,9 @@ comparison:
   axes: []
   unblocked_by: "a per-gene mRNA/protein count reader in the comparison harness (per-gene counts are not in the current gradable observable set)."
 report_cards: []
+behavior_tests:
+- name: awaiting-observable
+  kind: report_card
+  card: summary
+  classification: secondary
+  question: Placeholder — this phenotype is scaffolded until its observable is emitted (see the unblock note on the card).

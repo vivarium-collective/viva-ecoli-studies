@@ -23,3 +23,9 @@ comparison:
   axes: []
   unblocked_by: "replication observables (oriC firing, fork count over the cycle) emitted by the engines and read by the comparison harness."
 report_cards: []
+behavior_tests:
+- name: awaiting-observable
+  kind: report_card
+  card: summary
+  classification: secondary
+  question: Placeholder — this phenotype is scaffolded until its observable is emitted (see the unblock note on the card).
