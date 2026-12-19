@@ -133,6 +133,11 @@ class StudySpec:
                                     # runs) | "partial" (core axes ready, some
                                     # scaffolded) | "scaffolded" (no readable
                                     # observable yet). "" = undeclared (legacy).
+    spans: list = dc_field(default_factory=list)  # condition names a rollup study
+                                    # aggregates (e.g. nutrient-response spans the
+                                    # five media). Empty = a single-`condition`
+                                    # study. The rollup reads each span's existing
+                                    # run store; it does NOT re-run.
 
     def __post_init__(self):
         # A spec always has at least ONE candidate. When none were declared (every
@@ -563,6 +568,7 @@ def specs_from_configs(ctx: dict) -> list:
             phenotype=str(entry.get("phenotype") or ""),
             axes=list(entry.get("axes") or defaults.get("axes") or []),
             status=str(entry.get("status") or defaults.get("status") or ""),
+            spans=list(entry.get("spans") or []),
         ))
     return out
 
@@ -639,6 +645,7 @@ def _spec_from_study(study_path: Path, ctx: dict) -> StudySpec:
         phenotype=str(comp.get("phenotype") or ""),
         axes=list(comp.get("axes") or []),
         status=str(comp.get("status") or ""),
+        spans=list(comp.get("spans") or []),
     )
 
 
