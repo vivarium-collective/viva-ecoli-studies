@@ -60,6 +60,19 @@ _UPSTREAM_SIMDATA_FALLBACK = (
     "kb/simData.cPickle")
 
 
+def _peak_rss_mb() -> float:
+    """Peak resident-set size of THIS process so far, in MiB.
+
+    ``ru_maxrss`` is bytes on macOS (darwin), kilobytes on Linux — same unit
+    handling as ``scripts/run_v2.py``. Each arm runs in its OWN interpreter
+    (the viva_ecoli_core arm via its own ``--python``), so this is that arm's
+    peak, captured where the arm's seeds actually run.
+    """
+    import resource
+    maxrss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return maxrss / (1024 * 1024) if sys.platform == "darwin" else maxrss / 1024
+
+
 def _engine_pkg(composite_kind: str) -> str:
     """Which engine package supplies the SHARED harness (xarray_run, parallel_seeds,
     composites) for a given arm.
@@ -1109,6 +1122,7 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
                     print(f"[warn] vecoli build-config sidecar emit failed: "
                           f"{type(e).__name__} {e}")
             return {"seed": seed, "wall_seconds": round(time.time() - t0, 1),
+                    "peak_rss_mb": round(_peak_rss_mb(), 1),
                     "store": str(store_path), "steps": None,
                     "generations": list(range(1, res.get("generations", 0) + 1))}
 
@@ -1273,6 +1287,7 @@ def make_run_one(*, composite_kind: str, condition: str, cache_dir: str,
             single_daughters=True,
         )
         return {"seed": seed, "wall_seconds": round(time.time() - t0, 1),
+                "peak_rss_mb": round(_peak_rss_mb(), 1),
                 "store": str(store_path), **{k: result.get(k) for k in
                 ("steps", "generations")}}
 
@@ -1551,6 +1566,15 @@ def main(argv=None):
                 "n_seeds": len(seeds), "max_generations": args.max_generations,
                 "wall_s": getattr(parallel, "wall_s", None),
                 "seeds": list(summaries)}
+    # Persist the per-arm perf record next to this arm's zarr stores so the
+    # `performance` study can read wall-clock + peak RSS without re-running.
+    # Keyed by the SAME prefix as the zarr stores (store_prefix or composite).
+    perf_prefix = args.store_prefix or args.composite
+    try:
+        _write_json_sidecar(
+            f"{args.out_root.rstrip('/')}/{perf_prefix}_perf.json", ensemble)
+    except Exception as e:  # noqa: BLE001 - a perf sidecar must never fail a run
+        print(f"[warn] perf sidecar write failed: {type(e).__name__} {e}")
     print(json.dumps(ensemble, indent=2))
 
 
