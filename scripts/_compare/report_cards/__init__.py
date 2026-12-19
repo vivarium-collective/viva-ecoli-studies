@@ -82,10 +82,19 @@ def _row_table_multi(rows: list, candidate_ids: list) -> str:
     of `{value, rel, verdict, reason}`; a row WITHOUT `cells` renders as a spanning
     label divider (the per-condition `── cond ──` separators parca emits).
     """
+    from scripts._compare.theme import MODEL_COLORS
+    _MUTED = "#6b7280"
+
+    def _swatch(model_id: str) -> str:
+        color = MODEL_COLORS.get(model_id, _MUTED)
+        return (f'<span style="display:inline-block;width:8px;height:8px;'
+                f'border-radius:2px;background:{color};margin-right:5px"></span>')
+
     ncol = len(candidate_ids)
     head = ('<tr style="text-align:left"><th style="padding:2px 10px">observable</th>'
-            '<th style="padding:2px 10px">vEcoli (ref)</th>'
-            + "".join(f'<th style="padding:2px 10px">{_html.escape(str(c))}</th>'
+            f'<th style="padding:2px 10px">{_swatch("vecoli")}vEcoli (ref)</th>'
+            + "".join(f'<th style="padding:2px 10px">{_swatch(str(c))}'
+                      f'{_html.escape(str(c))}</th>'
                       for c in candidate_ids)
             + '<th style="padding:2px 10px">note</th></tr>')
     body = []

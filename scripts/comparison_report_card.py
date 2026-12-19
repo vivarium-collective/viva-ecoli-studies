@@ -1030,11 +1030,21 @@ def runs_section(cond: str, per_obs: dict, plot_trajs: dict,
         "html": '<div style="padding:8px 18px 14px">' + "".join(plots) + "</div>"}
 
 
-def _candidate_cell(sts: list) -> dict:
+def _candidate_cell(sts: list, awaiting: bool = False) -> dict:
     """Per-candidate eval cell (value + rel-Δ-vs-vEcoli + pairwise verdict).
 
     One candidate's matched stats graded PAIRWISE against the shared vEcoli
-    reference — reuses `_matched`/`_grade`, exactly as the 2-column path does."""
+    reference — reuses `_matched`/`_grade`, exactly as the 2-column path does.
+
+    ``awaiting`` marks a model with NO run data at all for this condition (as
+    opposed to a single observable missing from an otherwise-present run): its
+    cell reads "awaiting run" and grades ``ungraded``, so the column is always
+    shown — never silently dropped — and the honest state is visible. This is the
+    distinction between "this model has not been run here yet" and "this model
+    ran but one observable was absent from an emitter" (the `not sts` branch)."""
+    if awaiting:
+        return {"value": "awaiting run", "rel": "", "verdict": "ungraded",
+                "median_rel": None, "max_rel": None, "reason": "awaiting run"}
     if not sts:
         return {"value": "—", "rel": "", "verdict": "not_compared",
                 "median_rel": None, "max_rel": None, "reason": "no paired trajectory"}
@@ -1058,6 +1068,12 @@ def eval_section(cond: str, per_obs: dict, extra: dict | None = None,
     extra = extra or {}
     series = {primary_label: per_obs, **extra}          # primary first, then extras
     cand_ids = list(series.keys())
+    # A candidate with NO data for any observable is "awaiting run" — its column
+    # is still shown (never dropped), marked explicitly. Computed once per
+    # candidate so a per-observable gap in an otherwise-present run is NOT
+    # mistaken for an un-run model.
+    awaiting_by_cid = {cid: not any((series[cid] or {}).get(o) for o in OBSERVABLES)
+                       for cid in cand_ids}
     rows = []
     for obs in OBSERVABLES:
         sts = per_obs.get(obs, [])
@@ -1081,7 +1097,9 @@ def eval_section(cond: str, per_obs: dict, extra: dict | None = None,
             # vEcoli column = the primary's init_ve (one shared reference); one
             # cell per candidate (primary + extras), each pairwise-graded.
             row["ve"] = (f"{_med(sts, 'init_ve'):.4g}" if sts else "—")
-            row["cells"] = [_candidate_cell(series[cid].get(obs, [])) for cid in cand_ids]
+            row["cells"] = [_candidate_cell(series[cid].get(obs, []),
+                                            awaiting=awaiting_by_cid[cid])
+                            for cid in cand_ids]
         rows.append(row)
     desc = ("vEcoli (reference) vs each candidate's initial values; verdict from "
             "the gen-1 matched-time median |Δ| over ALL seeds, graded PAIRWISE "
