@@ -5,7 +5,7 @@ title: "Stress / nutrient-shift dynamics"
 condition: basal
 question: Do the models respond alike to a nutrient downshift (ppGpp, growth transient)?
 baseline:
-- name: ecoli_baseline
+- name: v2ecoli
   composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
   description: v2ecoli candidate arm.
 - name: viva_ecoli_core

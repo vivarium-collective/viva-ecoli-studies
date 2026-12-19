@@ -1226,7 +1226,7 @@ def _scoped_extra_and_primary(spec, extra_series, name, candidate_ids):
 
 def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
                           studies_root=None, extra_series=None,
-                          candidate_ids=None):
+                          candidate_ids=None, figures_root="reports/figures"):
     """Overview + per-study assigned-card sections, driven by study specs (the
     study-YAML-only model — no manifest). Each StudySpec carries name (store key),
     condition, seeds/gens and cards; the `config` card renders the study's run
@@ -1276,6 +1276,13 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
             if verdict_root:
                 write_condition_verdict(verdict_root, name,
                                         {"summary": {"verdict": "ungraded", "axes": []}})
+            # An honest awaiting-run figure so the study's Visualizations tab is
+            # never empty: every declared model listed, none plotted (no data yet).
+            models = ["vecoli"] + list(getattr(spec, "candidate_ids", None) or [])
+            _write_study_figure(name, {m: [] for m in models},
+                                obs=_primary_figure_obs(spec, ()),
+                                phenotype=getattr(spec, "phenotype", ""),
+                                figures_root=figures_root)
             continue
         if name not in cond_data:
             print(f"[assemble] skip study {name!r}: no store under --out", flush=True)
@@ -1357,6 +1364,18 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
             write_condition_verdict(verdict_root, name, card_verdicts)
         if studies_root:
             write_report_cards(Path(studies_root) / name, viz)
+        # Materialize ONE per-study comparison figure (a line per model over the
+        # study's primary observable) to reports/figures/<name>/ so every study's
+        # Visualizations tab shows a real 3-model overlay. Read straight from the
+        # per-model zarr traces via the trajectory collector (same source the
+        # trajectory card uses), so the figure can't disagree with the cards.
+        if figures_root:
+            from scripts._compare.report_cards.trajectory import build_per_obs as _traj
+            traj = _traj(state)
+            obs = _primary_figure_obs(spec, traj)
+            _write_study_figure(name, _series_by_model(traj.get(obs) or {}, _primary),
+                                obs=obs, phenotype=getattr(spec, "phenotype", ""),
+                                figures_root=figures_root)
     return sections
 
 
@@ -1392,6 +1411,67 @@ def _study_store_dir(out: str, spec) -> str:
     to the study name when no condition is set."""
     key = getattr(spec, "condition", None) or spec.name
     return f"{out}/{key}"
+
+
+def _series_by_model(obs_dict: dict, primary: str) -> dict:
+    """{model_id: [(t, v), ...]} for ONE observable, from a trajectory
+    ``build_per_obs[obs]`` dict ({"v2","ve","extra":[{name,traces,color}], ...}).
+    Uses the first seed's trace per model. vEcoli is keyed "vecoli", the primary
+    candidate by its own id, each extra by its model id — so a study figure shows
+    every declared model (missing ones simply absent → build_study_figure marks
+    them "awaiting run")."""
+    out: dict = {}
+    ve = obs_dict.get("ve") or []
+    if ve:
+        t, v = ve[0]
+        out["vecoli"] = list(zip(t.tolist(), v.tolist()))
+    v2 = obs_dict.get("v2") or []
+    if v2:
+        t, v = v2[0]
+        out[primary] = list(zip(t.tolist(), v.tolist()))
+    for m in obs_dict.get("extra") or []:
+        tr = m.get("traces") or []
+        if tr:
+            t, v = tr[0]
+            out[m["name"]] = list(zip(t.tolist(), v.tolist()))
+    return out
+
+
+def _write_study_figure(name: str, series_by_model: dict, *, obs: str,
+                        phenotype: str, figures_root: str) -> str | None:
+    """Materialize one per-study comparison figure (a series per model, drawn in
+    MODEL_ORDER, awaiting-run-aware) to ``<figures_root>/<name>/<obs>.html`` — the
+    workbench's hand-authored-figure location (reports/figures/<name>/), so it
+    surfaces on each study's Visualizations tab. Returns the path, or None if
+    figures_root is falsy."""
+    if not figures_root:
+        return None
+    from scripts._compare.charts import build_study_figure
+    frag = build_study_figure(series_by_model, kind=phenotype or "trajectory",
+                              x_label="time (s)", w=680, h=320)
+    label = obs.replace("_", " ")
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — {label}</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">{label} — all models vs vEcoli</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"One line per model (reference first); a model with no run data is "
+           f"shown in the legend as &ldquo;awaiting run&rdquo;.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{obs}.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _primary_figure_obs(spec, available) -> str:
+    """The study's primary trajectory observable for its figure: the first
+    declared axis that the trajectory data carries, else cell_mass."""
+    for ax in (getattr(spec, "axes", None) or []):
+        if ax in available:
+            return ax
+    return "cell_mass"
 
 
 def main(argv=None):

@@ -5,7 +5,7 @@ title: "Growth & doubling"
 condition: basal
 question: Do the three models grow and double alike over the cell cycle?
 baseline:
-- name: ecoli_baseline
+- name: v2ecoli
   composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
   description: v2ecoli candidate arm.
 - name: viva_ecoli_core

@@ -6,7 +6,7 @@ condition: basal
 from_vecoli_config: configs/metabolism_redux_basal.json
 question: Do the models agree on fluxes / energy balance, including the MetabolismRedux swap?
 baseline:
-- name: ecoli_baseline
+- name: v2ecoli
   composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
   description: v2ecoli candidate arm, MetabolismRedux swapped in via the config.
 - name: viva_ecoli_core
