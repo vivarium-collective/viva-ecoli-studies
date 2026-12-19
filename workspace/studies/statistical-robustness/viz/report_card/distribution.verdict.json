@@ -1,0 +1,86 @@
+{
+  "schema": "report_card_verdict/v1",
+  "overall": "ungraded",
+  "groups": {
+    "distribution": {
+      "verdict": "ungraded",
+      "axes": [
+        {
+          "id": "distribution.cell_mass",
+          "label": "cell_mass",
+          "verdict": "ungraded",
+          "value": null,
+          "meter": "—",
+          "detail": {
+            "v2_values": [
+              1354.8263646040664
+            ],
+            "ve_values": [
+              1362.060473904156
+            ]
+          }
+        },
+        {
+          "id": "distribution.dry_mass",
+          "label": "dry_mass",
+          "verdict": "ungraded",
+          "value": null,
+          "meter": "—",
+          "detail": {
+            "v2_values": [
+              406.65187977454366
+            ],
+            "ve_values": [
+              408.8458039319654
+            ]
+          }
+        },
+        {
+          "id": "distribution.protein_mass",
+          "label": "protein_mass",
+          "verdict": "ungraded",
+          "value": null,
+          "meter": "—",
+          "detail": {
+            "v2_values": [
+              199.87247375626322
+            ],
+            "ve_values": [
+              198.76743337756596
+            ]
+          }
+        },
+        {
+          "id": "distribution.rna_mass",
+          "label": "rna_mass",
+          "verdict": "ungraded",
+          "value": null,
+          "meter": "—",
+          "detail": {
+            "v2_values": [
+              53.77697900289828
+            ],
+            "ve_values": [
+              53.89145054927975
+            ]
+          }
+        },
+        {
+          "id": "distribution.instantaneous_growth_rate",
+          "label": "instantaneous_growth_rate",
+          "verdict": "ungraded",
+          "value": null,
+          "meter": "—",
+          "detail": {
+            "v2_values": [
+              0.00021169319563552183
+            ],
+            "ve_values": [
+              0.00023766371474391303
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "report_card_verdict/v1",
+  "overall": "within_tol",
+  "groups": {
+    "parca": {
+      "verdict": "within_tol",
+      "axes": [
+        {
+          "id": "parca.v2ecoli.cell mass (fg)",
+          "label": "v2ecoli: cell mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.0012704891698788027,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.0012704891698788027
+          }
+        },
+        {
+          "id": "parca.viva_ecoli_core.cell mass (fg)",
+          "label": "viva_ecoli_core: cell mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.0022304836166551077,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.0022304836166551077
+          }
+        },
+        {
+          "id": "parca.v2ecoli.dry mass (fg)",
+          "label": "v2ecoli: dry mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.0013408780278813452,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.0013408780278813452
+          }
+        },
+        {
+          "id": "parca.viva_ecoli_core.dry mass (fg)",
+          "label": "viva_ecoli_core: dry mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.002402269385612146,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.002402269385612146
+          }
+        },
+        {
+          "id": "parca.v2ecoli.protein mass (fg)",
+          "label": "v2ecoli: protein mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.00012689164072003214,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.00012689164072003214
+          }
+        },
+        {
+          "id": "parca.viva_ecoli_core.protein mass (fg)",
+          "label": "viva_ecoli_core: protein mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.009740256754482549,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.009740256754482549
+          }
+        },
+        {
+          "id": "parca.v2ecoli.RNA mass (fg)",
+          "label": "v2ecoli: RNA mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.0041808549418142,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.0041808549418142
+          }
+        },
+        {
+          "id": "parca.viva_ecoli_core.RNA mass (fg)",
+          "label": "viva_ecoli_core: RNA mass (fg)",
+          "verdict": "within_tol",
+          "value": 0.010844489224855668,
+          "meter": "t~60s (median of 1 seed(s))",
+          "detail": {
+            "init_rel": 0.010844489224855668
+          }
+        }
+      ]
+    }
+  }
+}

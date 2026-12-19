@@ -1254,6 +1254,25 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         sections.append(conditions_map_section(summaries))
     for spec in specs:
         name = spec.name
+        # Scaffolded studies render an honest placeholder — no run data, no
+        # fabricated numbers — regardless of whether some store happens to sit at
+        # their condition dir.
+        if getattr(spec, "status", "") == "scaffolded":
+            from scripts._compare.report_cards import _sections_to_html
+            from scripts._compare.report_cards.scaffolded import build_scaffolded_section
+            sec = build_scaffolded_section(spec)
+            sec["nav_group"] = name
+            sec["kind"] = "content"
+            sections.append(sec)
+            html = _sections_to_html([sec])
+            if studies_root:
+                write_report_cards(Path(studies_root) / name,
+                                   [{"name": "summary", "html": html,
+                                     "verdict": "ungraded", "axes": []}])
+            if verdict_root:
+                write_condition_verdict(verdict_root, name,
+                                        {"summary": {"verdict": "ungraded", "axes": []}})
+            continue
         if name not in cond_data:
             print(f"[assemble] skip study {name!r}: no store under --out", flush=True)
             continue
@@ -1349,6 +1368,27 @@ def _load_experiments(out_dir: str) -> dict | None:
     return data.get("conditions", data)
 
 
+def _partition_scaffolded(specs):
+    """Split specs into (renderable, scaffolded). A scaffolded study has no
+    readable observable yet, so it must NOT be fed run data (its condition may
+    coincide with a populated one) — it renders an honest placeholder instead."""
+    ready = [s for s in specs if getattr(s, "status", "") != "scaffolded"]
+    scaffolded = [s for s in specs if getattr(s, "status", "") == "scaffolded"]
+    return ready, scaffolded
+
+
+def _study_store_dir(out: str, spec) -> str:
+    """Run-store directory for a study's data.
+
+    Keyed by the study's CONDITION, not its name: the engines write one store per
+    condition (out/<condition>/{model}_seed<NN>.zarr), so the behavioral phenotype
+    studies — most of which read the basal condition but grade different axes —
+    reuse one condition store instead of each needing its own re-run. Falls back
+    to the study name when no condition is set."""
+    key = getattr(spec, "condition", None) or spec.name
+    return f"{out}/{key}"
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1408,8 +1448,14 @@ def main(argv=None):
             _specs = [s for s in _specs if s.name == args.study]
             if not _specs:
                 raise SystemExit(f"study {args.study!r} not in investigation")
-        conds = {s.name: (f"{args.out}/{s.name}", f"{args.out}/{s.name}")
-                 for s in _specs}
+        # Data dir keyed by CONDITION (see _study_store_dir): phenotype studies
+        # sharing a condition reuse one run store. The dict key stays the study
+        # NAME (study identity for materialize/verdict). Scaffolded studies are
+        # EXCLUDED from data reads — assemble_from_studies renders their honest
+        # placeholder instead (they must never be fed another study's data).
+        _renderable, _ = _partition_scaffolded(_specs)
+        conds = {s.name: (_study_store_dir(args.out, s), _study_store_dir(args.out, s))
+                 for s in _renderable}
     elif local_pbg_dir:                               # 0b. multi-seed local dirs
         conds = json.loads(args.local_pbg_dir)
     elif local_pbg:                                   # 0. pbg-vs-pbg local zarr

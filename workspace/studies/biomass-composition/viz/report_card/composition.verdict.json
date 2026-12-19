@@ -1,0 +1,47 @@
+{
+  "schema": "report_card_verdict/v1",
+  "overall": "within_tol",
+  "groups": {
+    "composition": {
+      "verdict": "within_tol",
+      "axes": [
+        {
+          "id": "composition.protein_fraction",
+          "label": "protein fraction",
+          "verdict": "within_tol",
+          "value": 0.49558776675006366,
+          "meter": "Δ = +0.01077 (2.2% rel)",
+          "detail": {
+            "rel": 0.022223217186409593,
+            "ve_fraction": 0.4848136477609369,
+            "v2_fraction": 0.49558776675006366
+          }
+        },
+        {
+          "id": "composition.rna_fraction",
+          "label": "rna fraction",
+          "verdict": "within_tol",
+          "value": 0.135765066567978,
+          "meter": "Δ = +0.001479 (1.1% rel)",
+          "detail": {
+            "rel": 0.011013509176412913,
+            "ve_fraction": 0.13428610531482837,
+            "v2_fraction": 0.135765066567978
+          }
+        },
+        {
+          "id": "composition.other_fraction",
+          "label": "other fraction",
+          "verdict": "within_tol",
+          "value": 0.36864716668195835,
+          "meter": "Δ = -0.01225 (3.2% rel)",
+          "detail": {
+            "rel": 0.032168737986441154,
+            "ve_fraction": 0.3809002469242348,
+            "v2_fraction": 0.36864716668195835
+          }
+        }
+      ]
+    }
+  }
+}
