@@ -1208,15 +1208,19 @@ def _condition_banner(name, summary):
 def _scoped_extra_and_primary(spec, extra_series, name, candidate_ids):
     """Resolve a study's PRIMARY candidate id and its scoped extra-candidate series.
 
-    Two filters (both required — see the long note at the call site): keep only
-    candidates in the STUDY'S OWN `candidate_ids[1:]`, and drop any whose per_obs
-    carries no data (an absent candidate's `build()` output is a present-but-empty
-    {obs: []} dict, which is truthy). Returns (primary_id, {cand_id: per_obs})."""
+    ONE filter: keep only candidates in the STUDY'S OWN `candidate_ids[1:]`, so a
+    2-arm study in a mixed investigation never inherits another study's extra
+    candidate. A declared candidate whose zarr is absent (an empty {obs: []}
+    per_obs from `build()`) is KEPT, not dropped — eval_section renders it as an
+    "awaiting run" column so all declared models stay visible (the third model is
+    never silently dropped to a 2-column card). A truly 2-arm study (no extra id
+    in `candidate_ids[1:]`) still gets extra == {} and the legacy 2-column path.
+    Returns (primary_id, {cand_id: per_obs})."""
     spec_ids = getattr(spec, "candidate_ids", None) or (candidate_ids or ["v2ecoli"])
     primary = spec_ids[0]
     extra_ids = set(spec_ids[1:])
     extra = {cid: po for cid, po in ((extra_series or {}).get(name) or {}).items()
-             if cid in extra_ids and any(po.values())}
+             if cid in extra_ids}
     return primary, extra
 
 
@@ -1279,22 +1283,23 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         per_obs, plot_trajs, v2_bounds = cond_data[name]
         v2_dir, ve_dir = conds.get(name, ("", ""))
         # Extra (non-primary) candidate series for the unified N-column cards,
-        # scoped to THIS study's own candidate set. Two filters, both required:
-        #   * membership — only candidates in `spec.candidate_ids[1:]`, so a
-        #     2-arm study in a mixed investigation never inherits another study's
-        #     extra candidate;
-        #   * non-empty — `build()` inserts a present-but-EMPTY per_obs ({obs: []})
-        #     for a candidate whose zarr is absent, which is truthy; drop those so
-        #     a missing candidate does not flip the card into the multi-column path
-        #     with an all-"—" phantom column (and churned axis ids).
-        # When nothing survives, the study renders EXACTLY the legacy 2-column card
-        # with legacy axis ids (`standard.<label>`).
+        # scoped to THIS study's own candidate set by membership only: keep the
+        # candidates in `spec.candidate_ids[1:]`, so a 2-arm study in a mixed
+        # investigation never inherits another study's extra candidate. A declared
+        # candidate whose zarr is absent (empty {obs: []} per_obs) is KEPT and
+        # rendered as an "awaiting run" column — the third model is never silently
+        # dropped. A study that declares no extra candidate renders the legacy
+        # 2-column card (`standard.<label>`).
         _primary, _extra = _scoped_extra_and_primary(
             spec, extra_series, name, candidate_ids)
         sections.append(_condition_banner(name, summaries[name]))
         state = {"name": name, "condition": spec.condition, "seeds": spec.seeds,
                  "generations": spec.gens, "variant": 0, "observables": per_obs,
                  "extra_candidates": _extra, "candidate_label": _primary,
+                 # Extra model ids for the zarr-reading detail cards (composition/
+                 # metabolism/trajectory/distribution), which read each model's own
+                 # prefix off v2_dir so every declared model is a visible series.
+                 "extra_candidate_ids": list(_extra),
                  "plot_trajs": plot_trajs, "v2_bounds": v2_bounds,
                  # config-specific bulk KPIs the study declared (for the bulk_kpi card)
                  "observable_bulk_ids": list(getattr(spec, "observable_bulk_ids", []) or []),

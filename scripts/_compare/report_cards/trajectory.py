@@ -15,6 +15,7 @@ from process_bigraph.composite import as_step
 
 from scripts._compare.plotly_helpers import overlay_html
 from scripts._compare.report_cards import CARD_INPUTS, CARD_OUTPUTS, REPORT_CARD_STEPS
+from scripts._compare.theme import MODEL_COLORS
 from scripts.compare_matched_trajectories import OBSERVABLES, read_pbg_local
 
 
@@ -34,13 +35,20 @@ def _gen_bounds(gen_traj) -> list:
 
 
 def build_per_obs(state: dict) -> dict:
-    """{obs: {"v2": [(t,v),...], "ve": [(t,v),...], "gen_bounds": [...]}} across
-    all seeds in state["seeds"], skipping any seed whose zarr is missing."""
+    """{obs: {"v2": [(t,v),...], "ve": [(t,v),...], "gen_bounds": [...],
+    "extra": [{"name","traces","color"}, ...]}} across all seeds in
+    state["seeds"], skipping any seed whose zarr is missing. ``extra`` carries
+    one entry per declared extra candidate (state["extra_candidate_ids"]), read
+    from its own ``<v2_dir>/<mid>_seedNN.zarr`` prefix, so every declared model
+    is overlaid — never silently dropped to a 2-engine view."""
     n_seeds = max(int(state.get("seeds") or 1), 1)
-    per_obs = {obs: {"v2": [], "ve": [], "gen_bounds": []} for obs in OBSERVABLES}
+    extra_ids = list(state.get("extra_candidate_ids") or [])
+    per_obs = {obs: {"v2": [], "ve": [], "gen_bounds": [],
+                     "_extra": {m: [] for m in extra_ids}} for obs in OBSERVABLES}
     for seed in range(n_seeds):
         v2 = _read_seed(state["v2_dir"], (state.get("candidate_label") or "v2ecoli"), seed, OBSERVABLES)
         ve = _read_seed(state["ve_dir"], "vecoli", seed, OBSERVABLES)
+        extra = {m: _read_seed(state["v2_dir"], m, seed, OBSERVABLES) for m in extra_ids}
         for obs in OBSERVABLES:
             if obs in v2:
                 per_obs[obs]["v2"].append(v2[obs])
@@ -48,7 +56,17 @@ def build_per_obs(state: dict) -> dict:
                     per_obs[obs]["gen_bounds"] = _gen_bounds(v2.get("_generation"))
             if obs in ve:
                 per_obs[obs]["ve"].append(ve[obs])
-    return {obs: d for obs, d in per_obs.items() if d["v2"] or d["ve"]}
+            for m in extra_ids:
+                if obs in extra[m]:
+                    per_obs[obs]["_extra"][m].append(extra[m][obs])
+    out = {}
+    for obs, d in per_obs.items():
+        extra_models = d.pop("_extra")
+        if d["v2"] or d["ve"] or any(extra_models.values()):
+            d["extra"] = [{"name": m, "traces": tr, "color": MODEL_COLORS.get(m)}
+                          for m, tr in extra_models.items()]
+            out[obs] = d
+    return out
 
 
 @as_step(inputs=CARD_INPUTS, outputs=CARD_OUTPUTS, name="trajectory_report_card",

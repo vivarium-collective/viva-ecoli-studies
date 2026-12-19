@@ -23,6 +23,7 @@ from process_bigraph.composite import as_step
 
 from scripts._compare.plotly_helpers import violin_html
 from scripts._compare.report_cards import CARD_INPUTS, CARD_OUTPUTS, REPORT_CARD_STEPS
+from scripts._compare.theme import MODEL_COLORS
 from scripts._compare.verdict import worst
 from scripts.compare_matched_trajectories import OBSERVABLES, read_pbg_local
 
@@ -54,15 +55,25 @@ def _per_cell_values(dir_path: str, prefix: str, seed: int, observables) -> dict
 
 
 def pooled_per_cell(state: dict) -> dict:
-    """{obs: {"v2": [...], "ve": [...]}} pooled over all seeds in state["seeds"]."""
+    """{obs: {"v2": [...], "ve": [...], "extra": {mid: [...]}}} pooled over all
+    seeds in state["seeds"]. ``extra`` holds one entry per declared extra
+    candidate (state["extra_candidate_ids"]), read from its own
+    ``<v2_dir>/<mid>_seedNN.zarr`` prefix, so every declared model is pooled —
+    never silently dropped to a 2-engine view."""
     n_seeds = max(int(state.get("seeds") or 1), 1)
-    pooled = {obs: {"v2": [], "ve": []} for obs in OBSERVABLES}
+    extra_ids = list(state.get("extra_candidate_ids") or [])
+    pooled = {obs: {"v2": [], "ve": [], "extra": {m: [] for m in extra_ids}}
+              for obs in OBSERVABLES}
     for seed in range(n_seeds):
         v2 = _per_cell_values(state["v2_dir"], (state.get("candidate_label") or "v2ecoli"), seed, OBSERVABLES)
         ve = _per_cell_values(state["ve_dir"], "vecoli", seed, OBSERVABLES)
+        extra = {m: _per_cell_values(state["v2_dir"], m, seed, OBSERVABLES)
+                 for m in extra_ids}
         for obs in OBSERVABLES:
             pooled[obs]["v2"].extend(v2.get(obs, []))
             pooled[obs]["ve"].extend(ve.get(obs, []))
+            for m in extra_ids:
+                pooled[obs]["extra"][m].extend(extra[m].get(obs, []))
     return pooled
 
 
@@ -89,7 +100,9 @@ def update_distribution_report_card(state):
     axes = _grade(pooled)
     axis_records = [
         {"label": ax["label"], "v2_values": pooled[ax["label"]]["v2"],
-         "ve_values": pooled[ax["label"]]["ve"], "meter": ax["meter"]}
+         "ve_values": pooled[ax["label"]]["ve"], "meter": ax["meter"],
+         "extra": [{"name": m, "values": vals, "color": MODEL_COLORS.get(m)}
+                   for m, vals in (pooled[ax["label"]].get("extra") or {}).items()]}
         for ax in axes
     ]
     html = violin_html(axis_records, title=state.get("name", ""))

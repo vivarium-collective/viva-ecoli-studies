@@ -48,11 +48,13 @@ def test_two_arm_study_drops_foreign_candidate_by_membership():
     assert extra == {}
 
 
-def test_empty_per_obs_phantom_is_dropped():
-    # A study that DOES list viva but whose viva zarr is absent → empty per_obs →
-    # must not flip into the multi-column path.
+def test_empty_per_obs_declared_candidate_kept_as_awaiting():
+    # A study that DOES list viva but whose viva zarr is absent (empty per_obs)
+    # must KEEP viva so the card renders it as an "awaiting run" column — never
+    # silently drop the third model. (The old behavior dropped it to a 2-column
+    # card; the behavioral-comparison design requires all declared models shown.)
     spec = _spec("basal", [_V2, _VIVA])
     extra_series = {"basal": {"viva_ecoli_core": _empty_per_obs()}}
     _, extra = _scoped_extra_and_primary(spec, extra_series, "basal",
                                          ["v2ecoli", "viva_ecoli_core"])
-    assert extra == {}
+    assert set(extra) == {"viva_ecoli_core"}
