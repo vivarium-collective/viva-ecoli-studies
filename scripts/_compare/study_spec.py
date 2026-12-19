@@ -138,6 +138,9 @@ class StudySpec:
                                     # five media). Empty = a single-`condition`
                                     # study. The rollup reads each span's existing
                                     # run store; it does NOT re-run.
+    unblocked_by: str = ""           # for a scaffolded study: the one thing (an
+                                    # observable reader, a run protocol) that would
+                                    # let it be populated. Shown in the placeholder.
 
     def __post_init__(self):
         # A spec always has at least ONE candidate. When none were declared (every
@@ -569,6 +572,7 @@ def specs_from_configs(ctx: dict) -> list:
             axes=list(entry.get("axes") or defaults.get("axes") or []),
             status=str(entry.get("status") or defaults.get("status") or ""),
             spans=list(entry.get("spans") or []),
+            unblocked_by=str(entry.get("unblocked_by") or ""),
         ))
     return out
 
@@ -646,6 +650,7 @@ def _spec_from_study(study_path: Path, ctx: dict) -> StudySpec:
         axes=list(comp.get("axes") or []),
         status=str(comp.get("status") or ""),
         spans=list(comp.get("spans") or []),
+        unblocked_by=str(comp.get("unblocked_by") or ""),
     )
 
 

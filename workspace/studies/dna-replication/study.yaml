@@ -1,0 +1,25 @@
+schema_version: 4
+name: dna-replication
+investigation: whole-cell-model-comparison
+title: "DNA replication"
+condition: basal
+question: Do the models replicate DNA alike (replication timing, fork count)?
+baseline:
+- name: ecoli_baseline
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm.
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params: {condition: basal, cache_dir: out/compare_harness/vecoli_parca}
+  description: vEcoli reference arm.
+comparison:
+  seeds: 4
+  generations: 1
+  phenotype: dna-replication
+  status: scaffolded
+  axes: []
+  unblocked_by: "replication observables (oriC firing, fork count over the cycle) emitted by the engines and read by the comparison harness."
+report_cards: []

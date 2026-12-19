@@ -1,0 +1,25 @@
+schema_version: 4
+name: cell-cycle-and-division
+investigation: whole-cell-model-comparison
+title: "Cell cycle & division"
+condition: basal
+question: Do the models divide alike (birth/division mass, cycle duration)?
+baseline:
+- name: ecoli_baseline
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm.
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params: {condition: basal, cache_dir: out/compare_harness/vecoli_parca}
+  description: vEcoli reference arm.
+comparison:
+  seeds: 4
+  generations: 1
+  phenotype: cell-cycle-and-division
+  status: scaffolded
+  axes: [cell_mass]
+  unblocked_by: "multi-generation runs (the process-bigraph division bug blocks injected-process multigen); division events are read from cell_mass segmentation (physical_validity.segment_generations)."
+report_cards: []

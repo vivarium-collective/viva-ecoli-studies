@@ -1,0 +1,25 @@
+schema_version: 4
+name: stress-nutrient-shift
+investigation: whole-cell-model-comparison
+title: "Stress / nutrient-shift dynamics"
+condition: basal
+question: Do the models respond alike to a nutrient downshift (ppGpp, growth transient)?
+baseline:
+- name: ecoli_baseline
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm.
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params: {condition: basal, cache_dir: out/compare_harness/vecoli_parca}
+  description: vEcoli reference arm.
+comparison:
+  seeds: 4
+  generations: 1
+  phenotype: stress-nutrient-shift
+  status: scaffolded
+  axes: []
+  unblocked_by: "a nutrient-downshift run protocol plus ppGpp and growth-rate-transient observables (neither the protocol nor the observables exist in the harness yet)."
+report_cards: []
