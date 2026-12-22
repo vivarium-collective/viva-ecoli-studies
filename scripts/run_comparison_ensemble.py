@@ -28,10 +28,12 @@ report-card axes + a few diagnostics.
 from __future__ import annotations
 
 import argparse
+import functools
 import importlib
 import json
 import os
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -58,6 +60,141 @@ COMPARISON_PATHS = [
 _UPSTREAM_SIMDATA_FALLBACK = (
     "/Users/eranagmon/code/v2ecoli/out/compare_harness/vecoli_parca/"
     "kb/simData.cPickle")
+
+
+# ---------------------------------------------------------------------------
+# Run provenance (Phase-0 parity). This runner is the studies workspace's REAL
+# run path for the 3-way comparison and the ecoli-core pilot; it runs in an
+# engine venv where ``vivarium_workbench`` is NOT importable, so the git-tracked
+# run-history ledger is replicated here, byte-compatible with
+# ``vivarium_workbench.lib.run_history_ledger.append_run_history``. Each seed run
+# is stamped with git-sha/dirty (studies + engine repos) + github_user + time,
+# so a comparison/pilot run carries the same provenance a workbench run does and
+# stops vanishing into gitignored ``out/`` zarr.
+# ---------------------------------------------------------------------------
+def _append_run_history(study_dir, record: dict):
+    """Append one provenance ``record`` as a JSON line to
+    ``<study_dir>/runs/history.jsonl`` (creating ``runs/``). Idempotent per
+    ``record['run_id']``; best-effort (never raises, never blocks a run).
+    Mirrors ``vivarium_workbench.lib.run_history_ledger.append_run_history``."""
+    if not study_dir:
+        return None
+    study_dir = Path(study_dir)
+    hist = study_dir / "runs" / "history.jsonl"
+    run_id = record.get("run_id")
+    try:
+        hist.parent.mkdir(parents=True, exist_ok=True)
+        if run_id and hist.exists():
+            for line in hist.read_text(encoding="utf-8").splitlines():
+                try:
+                    if json.loads(line).get("run_id") == run_id:
+                        return hist
+                except ValueError:
+                    continue  # tolerate a malformed line, keep scanning
+        with hist.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record, default=str) + "\n")
+        return hist
+    except Exception:  # noqa: BLE001 — never block a run on ledger IO
+        return None
+
+
+def _git_identity(repo):
+    """``(short_sha, dirty_bool)`` for the git repo at ``repo``; ``(None, None)``
+    off-git or on any error (best-effort, never raises)."""
+    if not repo:
+        return None, None
+    try:
+        sha = subprocess.run(
+            ["git", "-C", str(repo), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, timeout=5)
+        if sha.returncode != 0:
+            return None, None
+        dirty = subprocess.run(
+            ["git", "-C", str(repo), "status", "--porcelain"],
+            capture_output=True, text=True, timeout=5)
+        return (sha.stdout.strip() or None), bool(dirty.stdout.strip())
+    except Exception:  # noqa: BLE001
+        return None, None
+
+
+@functools.lru_cache(maxsize=1)
+def _gh_login():
+    """GitHub login via ``gh``, best-effort and memoized per process; ``None`` if
+    unavailable (offline, unauthenticated, or ``gh`` absent)."""
+    try:
+        r = subprocess.run(["gh", "api", "user", "--jq", ".login"],
+                           capture_output=True, text=True, timeout=5)
+        return (r.stdout.strip() or None) if r.returncode == 0 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+@functools.lru_cache(maxsize=8)
+def _engine_repo_root(engine_pkg: str):
+    """Git root of the installed engine package (for its model-code sha)."""
+    try:
+        mod = importlib.import_module(engine_pkg)
+        p = Path(getattr(mod, "__file__", "") or "").resolve()
+        for parent in (p, *p.parents):
+            if (parent / ".git").exists():
+                return parent
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def _stamp_run_provenance(ensemble: dict, out_root: str, perf_prefix: str,
+                          study_slugs, engine_pkg: str, extra_params: dict):
+    """Build one provenance record per seed, write a ``{prefix}_provenance.jsonl``
+    sidecar next to the zarr, and append each record to every named study's
+    git-tracked ``runs/history.jsonl``. Returns the records. Best-effort."""
+    completed = time.time()
+    studies_sha, studies_dirty = _git_identity(REPO_ROOT)
+    eng_root = _engine_repo_root(engine_pkg)
+    eng_sha, eng_dirty = _git_identity(eng_root)
+    gh_user = _gh_login()
+    condition = ensemble.get("condition")
+    records = []
+    for s in ensemble.get("seeds", []):
+        if not isinstance(s, dict):
+            continue
+        seed = s.get("seed")
+        wall = s.get("wall_seconds")
+        failed = bool(s.get("error")) or s.get("steps") in (None, 0)
+        seed_tag = f"seed{seed:02d}" if isinstance(seed, int) else str(seed)
+        records.append({
+            "run_id": f"{perf_prefix}-{condition}-{seed_tag}-{int(completed)}",
+            "spec_id": ensemble.get("composite"),
+            "params": {"condition": condition, "seed": seed, **(extra_params or {})},
+            "started_at": (completed - wall) if isinstance(wall, (int, float)) else None,
+            "completed_at": completed,
+            "status": "failed" if failed else "completed",
+            "git_sha": studies_sha, "git_dirty": studies_dirty,
+            "engine": {"package": engine_pkg, "git_sha": eng_sha,
+                       "git_dirty": eng_dirty,
+                       "repo": eng_root.name if eng_root else None},
+            "github_user": gh_user,
+            "env_id": None,
+            "result_fingerprint": None,
+            "perf": {"wall_seconds": wall, "peak_rss_mb": s.get("peak_rss_mb"),
+                     "steps": s.get("steps"), "generations": s.get("generations")},
+            "store": s.get("store"),
+        })
+    # Run-level sidecar next to the zarr: retains provenance even for a bare
+    # comparison run (no --study-slug), which the aggregation step maps to studies.
+    try:
+        side = f"{out_root.rstrip('/')}/{perf_prefix}_provenance.jsonl"
+        with open(side, "w", encoding="utf-8") as f:
+            for rec in records:
+                f.write(json.dumps(rec, default=str) + "\n")
+    except Exception as e:  # noqa: BLE001 — provenance must never fail a run
+        print(f"[warn] provenance sidecar write failed: {type(e).__name__} {e}")
+    # Per-study git-tracked ledger.
+    for slug in (study_slugs or []):
+        study_dir = REPO_ROOT / "workspace" / "studies" / slug
+        for rec in records:
+            _append_run_history(study_dir, rec)
+    return records
 
 
 def _peak_rss_mb() -> float:
@@ -1311,6 +1448,15 @@ def main(argv=None):
     p.add_argument("--chunk", type=int, default=60)
     p.add_argument("--out-root", required=True,
                    help="dir or s3:// prefix for per-seed zarr stores.")
+    p.add_argument("--study-slug", action="append", default=[], dest="study_slugs",
+                   metavar="SLUG",
+                   help="Stamp each seed run into workspace/studies/<SLUG>/runs/"
+                        "history.jsonl (git-tracked) with git-sha/dirty + "
+                        "github_user + timestamp — Phase-0 run provenance for this "
+                        "runner, the studies workspace's real run path. Repeatable "
+                        "(one run can feed several comparison studies). Omitted: only "
+                        "the per-arm {prefix}_provenance.jsonl sidecar next to the "
+                        "zarr is written, which the aggregation step maps to studies.")
     p.add_argument("--mode", default="ray", help="run_seeds_parallel mode (ray/serial).")
     p.add_argument("--vecoli-source", default="vivarium-process",
                    choices=["vivarium-process"],
@@ -1575,6 +1721,18 @@ def main(argv=None):
             f"{args.out_root.rstrip('/')}/{perf_prefix}_perf.json", ensemble)
     except Exception as e:  # noqa: BLE001 - a perf sidecar must never fail a run
         print(f"[warn] perf sidecar write failed: {type(e).__name__} {e}")
+    # Run provenance (Phase-0 parity): git-sha/dirty (studies + engine) +
+    # github_user + timestamp per seed, into a sidecar next to the zarr and each
+    # --study-slug's git-tracked runs/history.jsonl, so this run stops vanishing.
+    try:
+        _stamp_run_provenance(
+            ensemble, args.out_root, perf_prefix, args.study_slugs,
+            engine_pkg=_engine_pkg(args.composite),
+            extra_params={"max_steps": args.max_steps,
+                          "max_generations": args.max_generations,
+                          "variant": variant, "store_prefix": perf_prefix})
+    except Exception as e:  # noqa: BLE001 — provenance must never fail a run
+        print(f"[warn] run provenance stamping failed: {type(e).__name__} {e}")
     print(json.dumps(ensemble, indent=2))
 
 
