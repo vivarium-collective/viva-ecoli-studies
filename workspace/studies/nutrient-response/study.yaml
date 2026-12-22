@@ -1,6 +1,9 @@
 schema_version: 4
 name: nutrient-response
 investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
 title: "Nutrient response (growth across media)"
 condition: basal
 question: Does growth & biomass scale across media alike for all three models?

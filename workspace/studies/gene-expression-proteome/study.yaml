@@ -1,6 +1,9 @@
 schema_version: 4
 name: gene-expression-proteome
 investigation: whole-cell-model-comparison
+inputs:
+  - artifact: initial-state-fidelity
+    from: initial-state-fidelity
 title: "Gene expression & proteome"
 condition: basal
 question: Do the models express the same mRNA/protein molecular census?

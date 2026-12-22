@@ -1,66 +1,89 @@
 schema_version: 4
 name: growth-and-doubling
 investigation: whole-cell-model-comparison
-title: "Growth & doubling"
+inputs:
+  - artifact: initial-state-fidelity
+    from: initial-state-fidelity
+title: Growth & doubling
 condition: basal
 question: Do the three models grow and double alike over the cell cycle?
-baseline:
-- name: v2ecoli
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
-  description: v2ecoli candidate arm.
-- name: viva_ecoli_core
-  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
-  description: viva-ecoli-core candidate arm (own venv + CLEAN native ParCa cache), graded pairwise against the shared vEcoli reference and rendered in the unified 3-column cards. The clean native ParCa reproduces vEcoli's mass targets, so viva biomass matches to ~1-2% on basal; the residual ~12% growth-RATE gap is a real model property (the earlier "-40% build-artifact" caveat is retired).
-- name: vecoli
-  composite: v2ecoli.composites.vecoli.vecoli
-  params:
-    condition: basal
-    cache_dir: out/compare_harness/vecoli_parca
-  description: vEcoli reference arm.
 comparison:
   seeds: 2
   generations: 8
   phenotype: growth-and-doubling
   status: evaluated
-  axes: [cell_mass, instantaneous_growth_rate]
-  cards: [standard, trajectory, summary]
+  axes:
+  - cell_mass
+  - instantaneous_growth_rate
+  cards:
+  - standard
+  - trajectory
+  - summary
 findings:
-- id: growth-and-doubling-mass-vs-growth
+- id: growth-and-doubling-standard
   kind: computational
-  status: partial
-  statement: 'On basal (2 seeds x 8 gens), all three models accumulate biomass alike
-    but the instantaneous growth RATE diverges in both candidates: masses within
-    tolerance, growth rate drift-to-mismatch vs vEcoli.'
+  status: contradicts
+  statement: 'v2ecoli reproduces vEcoli biomass on basal within tolerance; v2ecoli:
+    growth rate (1/s), viva_ecoli_core: growth rate (1/s), v2ecoli: active_RNAP, viva_ecoli_core:
+    active_RNAP diverge (mismatch).'
   evidence:
     from_card: standard
-    observed: 'cell/dry/protein/RNA mass within tolerance (viva_ecoli_core cell 1.6%,
-      dry 1.6%, protein 2.1%, rna 1.4%; v2ecoli cell 1.1%, dry 1.1%, protein 2.1%,
-      rna 4.8%). instantaneous_growth_rate: v2ecoli 8.6% (drift), viva_ecoli_core
-      12.2% (mismatch). active_RNAP: v2ecoli 13.9% (mismatch), viva 6.5% (drift).'
-conclusions: |
-  The three models double with matched biomass accumulation on basal — cell, dry,
+    observed: '10 within tolerance (v2ecoli: cell mass (fg), viva_ecoli_core: cell
+      mass (fg), v2ecoli: dry mass (fg), viva_ecoli_core: dry mass (fg), v2ecoli:
+      protein mass (fg), viva_ecoli_core: protein mass (fg), v2ecoli: RNA mass (fg),
+      viva_ecoli_core: RNA mass (fg), v2ecoli: active_ribosome, viva_ecoli_core: active_ribosome;
+      max median |Δ|=4.7%); v2ecoli: growth rate (1/s): drift (median |Δ|=8.6%); viva_ecoli_core:
+      growth rate (1/s): mismatch (median |Δ|=12.2%); v2ecoli: active_RNAP: mismatch
+      (median |Δ|=13.9%); viva_ecoli_core: active_RNAP: drift (median |Δ|=6.5%)'
+conclusions: 'The three models double with matched biomass accumulation on basal —
+  cell, dry,
+
   protein and RNA mass all agree within tolerance over eight generations. They
+
   differ on the instantaneous growth RATE: a ~9-12% divergence present in BOTH
+
   candidates vs the vEcoli fork, i.e. a shared model-real growth-law gap, not a
+
   viva build artifact. Verdict: mass PASS, growth-rate DRIFT/MISMATCH.
+
+  '
 report_cards:
 - viz/report_card/standard.html
 - viz/report_card/trajectory.html
 - viz/report_card/summary.html
-behavior_tests:
+execution_status: completed
+tests:
 - name: standard-vs-vecoli
   kind: report_card
   card: standard
   classification: primary
-  question: Do the three models match vEcoli on the standard mass/growth axes?
+  question: Does v2ecoli reproduce vEcoli on growth-and-doubling (standard card)?
 - name: trajectory-vs-vecoli
   kind: report_card
   card: trajectory
   classification: primary
-  question: Do the three models track vEcoli over the trajectory?
+  question: Does v2ecoli reproduce vEcoli on growth-and-doubling (trajectory card)?
 - name: summary-vs-vecoli
   kind: report_card
   card: summary
   classification: primary
-  question: Do the three models match vEcoli across this phenotype (summary)?
-execution_status: completed
+  question: Does v2ecoli reproduce vEcoli on growth-and-doubling (summary card)?
+pipeline_gate:
+  enables: []
+confidence: Investigating
+runs:
+- name: growth-and-doubling-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study growth-and-doubling
+  status: completed
+  result: FAIL
+  outcomes:
+    growth-and-doubling-vs-vecoli:
+      result: FAIL
+      detail: 'report card: mismatch'
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    params:
+      condition: basal

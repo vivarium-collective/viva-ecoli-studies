@@ -1,6 +1,9 @@
 schema_version: 4
 name: statistical-robustness
 investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
 title: Statistical robustness (multi-seed)
 condition: basal
 question: Are the models statistically equivalent across seeds (gold-standard grade)?

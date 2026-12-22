@@ -1372,10 +1372,17 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         if figures_root:
             from scripts._compare.report_cards.trajectory import build_per_obs as _traj
             traj = _traj(state)
-            obs = _primary_figure_obs(spec, traj)
-            _write_study_figure(name, _series_by_model(traj.get(obs) or {}, _primary),
-                                obs=obs, phenotype=getattr(spec, "phenotype", ""),
-                                figures_root=figures_root)
+            # One figure per GRADED axis the trajectory data carries (not just the
+            # primary), so each study's Visualizations tab shows every axis it
+            # advertises as a 3-model overlay. Declared order, primary implicitly
+            # first; fall back to the primary observable when no declared axis has
+            # data (keeps a single honest figure rather than none).
+            obs_list = [ax for ax in (getattr(spec, "axes", None) or []) if ax in traj] \
+                or [_primary_figure_obs(spec, traj)]
+            for obs in obs_list:
+                _write_study_figure(name, _series_by_model(traj.get(obs) or {}, _primary),
+                                    obs=obs, phenotype=getattr(spec, "phenotype", ""),
+                                    figures_root=figures_root)
     return sections
 
 

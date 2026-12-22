@@ -1,6 +1,9 @@
 schema_version: 4
 name: cell-cycle-and-division
 investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
 title: "Cell cycle & division"
 condition: basal
 question: Do the models divide alike (birth/division mass, cycle duration)?

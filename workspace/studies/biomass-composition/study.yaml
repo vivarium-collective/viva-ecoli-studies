@@ -1,6 +1,9 @@
 schema_version: 4
 name: biomass-composition
 investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
 title: "Biomass composition"
 condition: basal
 question: Do the models share the same protein/RNA/dry-mass budget and RNA:protein law?
@@ -25,17 +28,29 @@ comparison:
   axes: [protein_mass, rna_mass, dry_mass]
   cards: [composition, summary]
 findings:
-- id: biomass-composition-aerobic-within-tol
+- id: biomass-composition-absolute-mass-within-tol
   kind: computational
   status: confirms
-  statement: Protein, RNA and dry-mass composition match vEcoli within tolerance in
+  statement: Absolute protein, RNA and dry MASS track vEcoli within tolerance in
     aerobic media for both candidates; viva_ecoli_core protein/RNA/dry are within
     ~1-2% on basal.
   evidence:
     from_card: composition
-    observed: 'basal median |Δ| — viva protein 2.1%, rna 1.4%, dry 1.6%; v2ecoli
-      protein 2.1%, rna 4.8%, dry 1.1%. All within tolerance across basal, +AA,
-      succinate; acetate drift (viva dry 7.8%).'
+    observed: 'basal median |Δ| (absolute mass) — viva protein 2.1%, rna 1.4%, dry
+      1.6%; v2ecoli protein 2.1%, rna 4.8%, dry 1.1%. Within tolerance across basal,
+      +AA, succinate; acetate drift (viva dry 7.8%).'
+- id: biomass-composition-fractions-mismatch
+  kind: computational
+  status: contradicts
+  statement: The composition FRACTIONS (protein / RNA / other as a share of dry
+    mass) — what the composition card grades — diverge ~10-15% on basal, so the card
+    grades mismatch even though absolute masses agree; the candidates run
+    protein- and RNA-richer than the vEcoli reference.
+  evidence:
+    from_card: composition
+    observed: 'basal composition fractions, v2ecoli vs vEcoli — protein fraction
+      0.481 vs 0.437 (+10.2%), RNA fraction 0.149 vs 0.130 (+14.3%), other fraction
+      0.370 vs 0.433 (-14.6%); all three mismatch.'
 - id: biomass-composition-anaerobic-divergence
   kind: computational
   status: contradicts
@@ -46,11 +61,26 @@ findings:
     observed: 'no_oxygen median |Δ| — viva protein 27.3%, rna 27.7%; v2ecoli protein
       1.9%, rna 5.3%. The anaerobic composition break is viva-specific.'
 conclusions: |
-  Biomass composition (protein/RNA/dry mass) is reproduced across all three models
-  in aerobic media — viva_ecoli_core within ~1-2% on basal — confirming the shared
-  ParCa stoichiometry. The only composition break is anaerobic, and it is
-  viva-specific (no_oxygen protein/RNA ~27%), consistent with the anaerobic
-  phenotype gap seen in nutrient-response.
+  Absolute protein/RNA/dry MASS is reproduced across all three models in aerobic
+  media (viva_ecoli_core within ~1-2% on basal), confirming the shared ParCa mass
+  targets. But the composition FRACTIONS the card grades diverge ~10-15% on basal
+  (the candidates run protein- and RNA-richer than the vEcoli fork), so the
+  composition card grades MISMATCH. The sharpest break is anaerobic and
+  viva-specific (no_oxygen protein/RNA ~27%), consistent with nutrient-response.
+runs:
+- name: biomass-composition-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study biomass-composition
+  status: completed
+  result: FAIL
+  outcomes:
+    composition-vs-vecoli:
+      result: FAIL
+      detail: 'report card ''composition'': mismatch'
+    summary-vs-vecoli:
+      result: FAIL
+      detail: 'report card ''summary'': mismatch'
 report_cards:
 - viz/report_card/composition.html
 - viz/report_card/summary.html

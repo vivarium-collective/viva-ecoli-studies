@@ -1,6 +1,9 @@
 schema_version: 4
 name: stress-nutrient-shift
 investigation: whole-cell-model-comparison
+inputs:
+  - artifact: nutrient-response
+    from: nutrient-response
 title: "Stress / nutrient-shift dynamics"
 condition: basal
 question: Do the models respond alike to a nutrient downshift (ppGpp, growth transient)?

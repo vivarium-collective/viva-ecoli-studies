@@ -1,6 +1,9 @@
 schema_version: 4
 name: performance
 investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
 title: "Runtime & memory cost"
 condition: basal
 question: Do the three models cost the same to run — wall-clock and peak memory per generation?
