@@ -1375,9 +1375,10 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         #   nutrient-response   -> a five-media comparison grid (_write_media_figure)
         #   gene-expression-proteome -> an expression-machinery bar (_write_expression_figure);
         #       active_RNAP / active_ribosome are not in the trajectory reader's subset
+        #   cell-cycle-and-division -> a per-generation cycle/division summary (_write_cycle_figure)
         #   statistical-robustness -> its seed-distribution / CV report cards (Tests)
         _DIFFERENTIATED = {"nutrient-response", "gene-expression-proteome",
-                           "statistical-robustness"}
+                           "cell-cycle-and-division", "statistical-robustness"}
         if figures_root and getattr(spec, "phenotype", "") not in _DIFFERENTIATED:
             from scripts._compare.report_cards.trajectory import build_per_obs as _traj
             traj = _traj(state)
@@ -1398,6 +1399,9 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         # gene-expression-proteome: the expression-machinery bar (its own analysis).
         if figures_root and getattr(spec, "phenotype", "") == "gene-expression-proteome":
             _write_expression_figure(name, v2_dir, figures_root)
+        # cell-cycle-and-division: per-generation cycle/division summary.
+        if figures_root and getattr(spec, "phenotype", "") == "cell-cycle-and-division":
+            _write_cycle_figure(name, v2_dir, figures_root)
     return sections
 
 
@@ -1542,6 +1546,33 @@ def _write_expression_figure(name: str, store_dir: str, figures_root: str) -> st
     out_dir = Path(figures_root) / name
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "expression_machinery.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_cycle_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write cell-cycle-and-division's per-generation summary (cycle duration,
+    birth/division mass, doubling ratio) read by segmenting the multi-generation
+    cell_mass on the generation label. Returns the path, or None if figures_root
+    or the run data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.cycle_figure import build_cycle_figure
+    frag = build_cycle_figure(store_dir)
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — cell cycle &amp; division</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Cell cycle &amp; division — "
+           f"models vs vEcoli</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Cycle duration and birth/division mass read from the multi-generation "
+           f"runs; each candidate's median cycle vs the vEcoli reference.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "cell_cycle_division.html"
     path.write_text(doc, encoding="utf-8")
     return str(path)
 
