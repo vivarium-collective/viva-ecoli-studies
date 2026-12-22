@@ -21,7 +21,7 @@ comparison:
   phenotype: performance
   status: scaffolded
   axes: []
-  unblocked_by: "an instrumented 3-engine basal run that records wall-clock and peak RSS per generation for each arm (wrap each run_comparison_ensemble arm with a timer + resource.getrusage peak RSS); the comparison harness captures no per-arm runtime or memory today. Unlike the biology phenotypes, this column does NOT wait on the clean viva ParCa rebuild — runtime and memory measure computational cost, not the growth target, so the Phase-2 WIP build is already a fair timing subject."
+  unblocked_by: "card integration of the per-arm wall-clock + peak RSS already recorded by the 2026-12-21 3-engine run (out/full_3way/STATUS has per-arm seconds; each run wrote *_perf.json with peak_rss_mb ~1.4-2.1 GiB/arm). The clean viva ParCa is built, so the timing subject is now the real model, not a WIP build; what remains is surfacing these timings in the comparison harness's card format (it captures no per-arm runtime column today)."
 report_cards: []
 behavior_tests:
 - name: awaiting-observable

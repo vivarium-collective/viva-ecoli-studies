@@ -10,7 +10,7 @@ baseline:
   description: v2ecoli candidate arm.
 - name: viva_ecoli_core
   composite: viva_ecoli_core.composites.ecoli_baseline.baseline
-  description: viva-ecoli-core candidate arm (own venv + native ParCa cache), graded pairwise against the shared vEcoli reference and rendered in the unified 3-column cards.
+  description: viva-ecoli-core candidate arm (own venv + CLEAN native ParCa cache), graded pairwise against the shared vEcoli reference across all five media. Aerobic biomass matches vEcoli to ~1-8%; the anaerobic (no_oxygen) phenotype is where viva diverges sharply (growth ~93%, ribosome ~86%). The earlier "-40% build-artifact" caveat is retired.
 - name: vecoli
   composite: v2ecoli.composites.vecoli.vecoli
   params:
@@ -18,15 +18,57 @@ baseline:
     cache_dir: out/compare_harness/vecoli_parca
   description: vEcoli reference arm.
 comparison:
-  seeds: 4
-  generations: 1
+  seeds: 2
+  generations: 8
   phenotype: nutrient-response
-  status: ready
+  status: evaluated
   axes: [cell_mass, dry_mass, instantaneous_growth_rate]
   spans: [basal, with_aa, acetate, succinate, no_oxygen]
   cards: [summary]
 report_cards:
 - viz/report_card/summary.html
+- ../../../reports/three_way_dynamic_across_media.html
+findings:
+- id: nutrient-response-aerobic-biomass-agrees
+  kind: computational
+  status: confirms
+  statement: Across the four aerobic media (basal, +AA, succinate, acetate) all three
+    models scale biomass alike — cell/dry/protein mass track vEcoli to single digits,
+    viva_ecoli_core within ~1-8%.
+  evidence:
+    from_card: summary
+    observed: 'cell mass median |Δ| vs vEcoli — basal v2 1.1% / viva 1.6%; with_aa
+      4.0% / 2.5%; succinate 2.3% / 1.4%; acetate 9.2% / 7.8%. protein mass within
+      tolerance in all four for both candidates.'
+- id: nutrient-response-growth-rate-gap
+  kind: computational
+  status: partial
+  statement: Instantaneous growth RATE carries a persistent ~7-16% gap in BOTH
+    candidates across every medium — a shared, model-real growth-law divergence from
+    the vEcoli fork, not viva-specific.
+  evidence:
+    from_card: summary
+    observed: 'growth rate median |Δ| — basal v2 8.6% / viva 12.2%; with_aa 11.4% /
+      6.8%; succinate 13.2% / 13.4%; acetate 10.9% / 16.4%; no_oxygen 22.9% / 92.8%.'
+- id: nutrient-response-anaerobic-viva-breakdown
+  kind: computational
+  status: contradicts
+  statement: 'Anaerobic (no_oxygen) is where viva_ecoli_core breaks down: growth
+    rate 93%, active ribosome 86%, protein/RNA ~27%, cell mass 16% off vEcoli.
+    v2ecoli also diverges anaerobically but far less (growth 23%, RNAP 21%).'
+  evidence:
+    from_card: summary
+    observed: 'no_oxygen median |Δ| — viva_ecoli_core: cell 16.1%, protein 27.3%,
+      rna 27.7%, growth 92.8%, ribosome 85.8% (all mismatch). v2ecoli: cell 8.9%
+      (drift), growth 22.9%, RNAP 20.8%, ribosome 10.7% (mismatch).'
+conclusions: |
+  Nutrient response splits cleanly into an agreement regime and a divergence regime.
+  AGREEMENT: aerobic biomass scaling (cell/dry/protein mass) is reproduced by all
+  three models across basal, +AA, succinate and acetate — the shared ParCa lineage
+  works. DIVERGENCE: (a) a shared, model-real growth-RATE gap of ~7-16% in both
+  candidates vs the fork reference; (b) a viva-specific ANAEROBIC breakdown
+  (no_oxygen growth ~93%, ribosome ~86%) that is the single sharpest actionable gap
+  for viva_ecoli_core. Full matrix: reports/three_way_dynamic_across_media.html.
 behavior_tests:
 - name: summary-vs-vecoli
   kind: report_card

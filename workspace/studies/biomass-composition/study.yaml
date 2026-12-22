@@ -10,7 +10,7 @@ baseline:
   description: v2ecoli candidate arm.
 - name: viva_ecoli_core
   composite: viva_ecoli_core.composites.ecoli_baseline.baseline
-  description: viva-ecoli-core candidate arm (own venv + native ParCa cache), graded pairwise against the shared vEcoli reference and rendered in the unified 3-column cards.
+  description: viva-ecoli-core candidate arm (own venv + CLEAN native ParCa cache), graded pairwise against the shared vEcoli reference. Protein/RNA/dry-mass composition matches vEcoli within tolerance in aerobic media; it diverges only anaerobically (no_oxygen protein ~27%, RNA ~28%). The earlier "-40% build-artifact" caveat is retired.
 - name: vecoli
   composite: v2ecoli.composites.vecoli.vecoli
   params:
@@ -18,12 +18,39 @@ baseline:
     cache_dir: out/compare_harness/vecoli_parca
   description: vEcoli reference arm.
 comparison:
-  seeds: 4
-  generations: 1
+  seeds: 2
+  generations: 8
   phenotype: biomass-composition
-  status: partial
+  status: evaluated
   axes: [protein_mass, rna_mass, dry_mass]
   cards: [composition, summary]
+findings:
+- id: biomass-composition-aerobic-within-tol
+  kind: computational
+  status: confirms
+  statement: Protein, RNA and dry-mass composition match vEcoli within tolerance in
+    aerobic media for both candidates; viva_ecoli_core protein/RNA/dry are within
+    ~1-2% on basal.
+  evidence:
+    from_card: composition
+    observed: 'basal median |Δ| — viva protein 2.1%, rna 1.4%, dry 1.6%; v2ecoli
+      protein 2.1%, rna 4.8%, dry 1.1%. All within tolerance across basal, +AA,
+      succinate; acetate drift (viva dry 7.8%).'
+- id: biomass-composition-anaerobic-divergence
+  kind: computational
+  status: contradicts
+  statement: Composition diverges only anaerobically, and most for viva_ecoli_core
+    (no_oxygen protein 27%, RNA 28% off vEcoli).
+  evidence:
+    from_card: composition
+    observed: 'no_oxygen median |Δ| — viva protein 27.3%, rna 27.7%; v2ecoli protein
+      1.9%, rna 5.3%. The anaerobic composition break is viva-specific.'
+conclusions: |
+  Biomass composition (protein/RNA/dry mass) is reproduced across all three models
+  in aerobic media — viva_ecoli_core within ~1-2% on basal — confirming the shared
+  ParCa stoichiometry. The only composition break is anaerobic, and it is
+  viva-specific (no_oxygen protein/RNA ~27%), consistent with the anaerobic
+  phenotype gap seen in nutrient-response.
 report_cards:
 - viz/report_card/composition.html
 - viz/report_card/summary.html

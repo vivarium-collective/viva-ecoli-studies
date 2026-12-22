@@ -1,47 +1,92 @@
 schema_version: 4
 name: statistical-robustness
 investigation: whole-cell-model-comparison
-title: "Statistical robustness (multi-seed)"
+title: Statistical robustness (multi-seed)
 condition: basal
 question: Are the models statistically equivalent across seeds (gold-standard grade)?
-baseline:
-- name: v2ecoli
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
-  description: v2ecoli candidate arm.
-- name: viva_ecoli_core
-  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
-  description: viva-ecoli-core candidate arm (own venv + native ParCa cache), graded pairwise against the shared vEcoli reference and rendered in the unified 3-column cards.
-- name: vecoli
-  composite: v2ecoli.composites.vecoli.vecoli
-  params:
-    condition: basal
-    cache_dir: out/compare_harness/vecoli_parca
-  description: vEcoli reference arm.
 comparison:
   seeds: 4
   generations: 1
   phenotype: statistical-robustness
   status: ready
-  axes: [cell_mass, dry_mass, protein_mass, rna_mass, instantaneous_growth_rate]
-  cards: [statistical, distribution, summary]
+  axes:
+  - cell_mass
+  - dry_mass
+  - protein_mass
+  - rna_mass
+  - instantaneous_growth_rate
+  cards:
+  - statistical
+  - distribution
+  - summary
 report_cards:
 - viz/report_card/statistical.html
 - viz/report_card/distribution.html
 - viz/report_card/summary.html
-behavior_tests:
+execution_status: completed
+tests:
 - name: statistical-vs-vecoli
   kind: report_card
   card: statistical
   classification: primary
-  question: Do the three models match vEcoli within seed noise?
+  question: Does v2ecoli reproduce vEcoli on statistical-robustness (statistical card)?
+  measure:
+    kind: report_card_axis
+    card: docs/report_cards/whole-cell-model-comparison/statistical-robustness
+    group: statistical
 - name: distribution-vs-vecoli
   kind: report_card
   card: distribution
   classification: primary
-  question: Do the three models match vEcoli's per-cell distributions?
+  question: Does v2ecoli reproduce vEcoli on statistical-robustness (distribution
+    card)?
 - name: summary-vs-vecoli
   kind: report_card
   card: summary
   classification: primary
-  question: Do the three models match vEcoli across this phenotype (summary)?
-execution_status: completed
+  question: Does v2ecoli reproduce vEcoli on statistical-robustness (summary card)?
+pipeline_gate:
+  enables: []
+status: evaluated
+confidence: Investigating
+findings:
+- id: statistical-robustness-statistical
+  kind: computational
+  status: contradicts
+  statement: 'v2ecoli is not statistically equivalent to vEcoli on basal across 4
+    seeds: v2ecoli: Growth rate, v2ecoli: Active RNAP, viva_ecoli_core: Growth rate
+    diverge (mismatch).'
+  evidence:
+    from_card: statistical
+    observed: '11 within tolerance (v2ecoli: Cell mass, v2ecoli: Dry mass, v2ecoli:
+      Protein mass, v2ecoli: RNA mass, v2ecoli: Active ribosome, viva_ecoli_core:
+      Cell mass, viva_ecoli_core: Dry mass, viva_ecoli_core: Protein mass, viva_ecoli_core:
+      RNA mass, viva_ecoli_core: Active ribosome, viva_ecoli_core: Active RNAP; max
+      median |Δ|=4.7%); v2ecoli: Growth rate: drift (median |Δ|=6.7%); v2ecoli: Active
+      RNAP: drift (median |Δ|=8.0%); viva_ecoli_core: Growth rate: mismatch (median
+      |Δ|=13.2%)'
+- id: statistical-robustness-distribution
+  kind: computational
+  status: partial
+  statement: v2ecoli reproduces vEcoli biomass on basal within tolerance; instantaneous_growth_rate
+    diverges (drift).
+  evidence:
+    from_card: distribution
+    observed: '4 within tolerance (cell_mass, dry_mass, protein_mass, rna_mass; max
+      median |Δ|=2.9%); instantaneous_growth_rate: drift (median |Δ|=6.7%)'
+runs:
+- name: statistical-robustness-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study statistical-robustness
+  status: completed
+  result: FAIL
+  outcomes:
+    statistical-vs-vecoli:
+      result: FAIL
+      detail: 'report card ''statistical'': mismatch'
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    params:
+      condition: basal

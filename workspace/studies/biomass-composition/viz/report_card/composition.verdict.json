@@ -1,44 +1,44 @@
 {
   "schema": "report_card_verdict/v1",
-  "overall": "within_tol",
+  "overall": "mismatch",
   "groups": {
     "composition": {
-      "verdict": "within_tol",
+      "verdict": "mismatch",
       "axes": [
         {
           "id": "composition.protein_fraction",
           "label": "protein fraction",
-          "verdict": "within_tol",
-          "value": 0.49558776675006366,
-          "meter": "Δ = +0.01077 (2.2% rel)",
+          "verdict": "mismatch",
+          "value": 0.48137114813633236,
+          "meter": "Δ = +0.04445 (10.2% rel)",
           "detail": {
-            "rel": 0.022223217186409593,
-            "ve_fraction": 0.4848136477609369,
-            "v2_fraction": 0.49558776675006366
+            "rel": 0.10173616997298618,
+            "ve_fraction": 0.43692052712414375,
+            "v2_fraction": 0.48137114813633236
           }
         },
         {
           "id": "composition.rna_fraction",
           "label": "rna fraction",
-          "verdict": "within_tol",
-          "value": 0.135765066567978,
-          "meter": "Δ = +0.001479 (1.1% rel)",
+          "verdict": "mismatch",
+          "value": 0.14855435065047626,
+          "meter": "Δ = +0.01857 (14.3% rel)",
           "detail": {
-            "rel": 0.011013509176412913,
-            "ve_fraction": 0.13428610531482837,
-            "v2_fraction": 0.135765066567978
+            "rel": 0.14284178589003202,
+            "ve_fraction": 0.1299868034968496,
+            "v2_fraction": 0.14855435065047626
           }
         },
         {
           "id": "composition.other_fraction",
           "label": "other fraction",
-          "verdict": "within_tol",
-          "value": 0.36864716668195835,
-          "meter": "Δ = -0.01225 (3.2% rel)",
+          "verdict": "mismatch",
+          "value": 0.3700745012131914,
+          "meter": "Δ = -0.06302 (14.6% rel)",
           "detail": {
-            "rel": 0.032168737986441154,
-            "ve_fraction": 0.3809002469242348,
-            "v2_fraction": 0.36864716668195835
+            "rel": 0.14550735355593605,
+            "ve_fraction": 0.43309266937900665,
+            "v2_fraction": 0.3700745012131914
           }
         }
       ]

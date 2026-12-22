@@ -10,7 +10,7 @@ baseline:
   description: v2ecoli candidate arm.
 - name: viva_ecoli_core
   composite: viva_ecoli_core.composites.ecoli_baseline.baseline
-  description: viva-ecoli-core candidate arm (own venv + native ParCa cache), graded pairwise against the shared vEcoli reference and rendered in the unified 3-column cards.
+  description: viva-ecoli-core candidate arm (own venv + CLEAN native ParCa cache), graded pairwise against the shared vEcoli reference and rendered in the unified 3-column cards. The clean native ParCa reproduces vEcoli's mass targets, so viva biomass matches to ~1-2% on basal; the residual ~12% growth-RATE gap is a real model property (the earlier "-40% build-artifact" caveat is retired).
 - name: vecoli
   composite: v2ecoli.composites.vecoli.vecoli
   params:
@@ -18,12 +18,31 @@ baseline:
     cache_dir: out/compare_harness/vecoli_parca
   description: vEcoli reference arm.
 comparison:
-  seeds: 4
-  generations: 1
+  seeds: 2
+  generations: 8
   phenotype: growth-and-doubling
-  status: ready
+  status: evaluated
   axes: [cell_mass, instantaneous_growth_rate]
   cards: [standard, trajectory, summary]
+findings:
+- id: growth-and-doubling-mass-vs-growth
+  kind: computational
+  status: partial
+  statement: 'On basal (2 seeds x 8 gens), all three models accumulate biomass alike
+    but the instantaneous growth RATE diverges in both candidates: masses within
+    tolerance, growth rate drift-to-mismatch vs vEcoli.'
+  evidence:
+    from_card: standard
+    observed: 'cell/dry/protein/RNA mass within tolerance (viva_ecoli_core cell 1.6%,
+      dry 1.6%, protein 2.1%, rna 1.4%; v2ecoli cell 1.1%, dry 1.1%, protein 2.1%,
+      rna 4.8%). instantaneous_growth_rate: v2ecoli 8.6% (drift), viva_ecoli_core
+      12.2% (mismatch). active_RNAP: v2ecoli 13.9% (mismatch), viva 6.5% (drift).'
+conclusions: |
+  The three models double with matched biomass accumulation on basal — cell, dry,
+  protein and RNA mass all agree within tolerance over eight generations. They
+  differ on the instantaneous growth RATE: a ~9-12% divergence present in BOTH
+  candidates vs the vEcoli fork, i.e. a shared model-real growth-law gap, not a
+  viva build artifact. Verdict: mass PASS, growth-rate DRIFT/MISMATCH.
 report_cards:
 - viz/report_card/standard.html
 - viz/report_card/trajectory.html

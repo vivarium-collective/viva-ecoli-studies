@@ -1,372 +1,470 @@
 {
   "schema": "report_card_verdict/v1",
-  "overall": "ungraded",
+  "overall": "drift",
   "groups": {
     "statistical": {
-      "verdict": "ungraded",
+      "verdict": "drift",
       "axes": [
         {
           "id": "v2ecoli.physiology.cell_mass",
           "label": "v2ecoli: Cell mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 1727.8243500285516,
+          "meter": "Δ = -0.8% · p = 0.529 · d = -0.83",
+          "detail": {
+            "p": 0.5287025377549195,
+            "t": -0.8283226029924072,
+            "cohens_d": -0.8283226029924072,
+            "delta_rel": -0.007929251909009916
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              1352.0014446972864
+              1756.9973184932824,
+              1726.2710942753606
             ]
           },
           "measured": {
             "values": [
-              1345.5218417869914
+              1721.348791144554,
+              1734.2999089125494
             ],
-            "mean": 1345.5218417869914,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 1727.8243500285516,
+            "std": 6.475558883997678,
+            "cv": 0.003747810872031449,
+            "n": 2
           }
         },
         {
           "id": "v2ecoli.physiology.growth_rate",
           "label": "v2ecoli: Growth rate",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 0.00023009651183854673,
+          "meter": "Δ = -4.6% · p = 0.360 · d = -1.53",
+          "detail": {
+            "p": 0.36015848431458075,
+            "t": -1.5328242003445967,
+            "cohens_d": -1.5328242003445967,
+            "delta_rel": -0.04642419021796107
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              0.0002308565999232866
+              0.00024239516804510107,
+              0.0002402020402274964
             ]
           },
           "measured": {
             "values": [
-              0.00021093832876852822
+              0.00022287110921740143,
+              0.00023732191445969202
             ],
-            "mean": 0.00021093832876852822,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 0.00023009651183854673,
+            "std": 7.225402621145299e-06,
+            "cv": 0.03140161736226229,
+            "n": 2
           }
         },
         {
           "id": "v2ecoli.physiology.dry_mass",
           "label": "v2ecoli: Dry mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 518.6211365402746,
+          "meter": "Δ = -0.8% · p = 0.528 · d = -0.83",
+          "detail": {
+            "p": 0.5275392635644316,
+            "t": -0.830734373918372,
+            "cohens_d": -0.830734373918372,
+            "delta_rel": -0.007959989736048381
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              405.82136366586326
+              527.3959247193518,
+              518.1690347065999
             ]
           },
           "measured": {
             "values": [
-              403.8563680016248
+              516.6695848292628,
+              520.5726882512865
             ],
-            "mean": 403.8563680016248,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 518.6211365402746,
+            "std": 1.9515517110118594,
+            "cv": 0.003762962157752912,
+            "n": 2
           }
         },
         {
           "id": "v2ecoli.physiology.protein_mass",
           "label": "v2ecoli: Protein mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 251.479041880534,
+          "meter": "Δ = +1.8% · p = 0.333 · d = +1.73",
+          "detail": {
+            "p": 0.33252585626078923,
+            "t": 1.7330985228062827,
+            "cohens_d": 1.7330985228062827,
+            "delta_rel": 0.01811210232329815
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              197.36160838618832
+              249.58440199070927,
+              244.42611277808118
             ]
           },
           "measured": {
             "values": [
-              198.30269418803016
+              251.58642775942832,
+              251.37165600163968
             ],
-            "mean": 198.30269418803016,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 251.479041880534,
+            "std": 0.10738587889431983,
+            "cv": 0.0004270172102267428,
+            "n": 2
           }
         },
         {
           "id": "v2ecoli.physiology.rna_mass",
           "label": "v2ecoli: RNA mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 72.56898154826351,
+          "meter": "Δ = +4.2% · p = 0.224 · d = +1.97",
+          "detail": {
+            "p": 0.22430819672833488,
+            "t": 1.9739746788297108,
+            "cohens_d": 1.9739746788297108,
+            "delta_rel": 0.04185818674117373
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              53.37486441561685
+              70.35288249965713,
+              68.95394922041007
             ]
           },
           "measured": {
             "values": [
-              53.238319435991265
+              71.26810375480457,
+              73.86985934172245
             ],
-            "mean": 53.238319435991265,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 72.56898154826351,
+            "std": 1.3008777934589375,
+            "cv": 0.017926085852448703,
+            "n": 2
           }
         },
         {
           "id": "v2ecoli.ribosomes.active_ribosome",
           "label": "v2ecoli: Active ribosome",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 19623.535714285714,
+          "meter": "Δ = +3.9% · p = 0.211 · d = +2.18",
+          "detail": {
+            "p": 0.21092493182317995,
+            "t": 2.1800461069320547,
+            "cohens_d": 2.1800461069320547,
+            "delta_rel": 0.03922099935996145
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              14523.867777777778
+              19026.804232804236,
+              18739.05255102041
             ]
           },
           "measured": {
             "values": [
-              14450.666666666666
+              19315.785714285714,
+              19931.285714285714
             ],
-            "mean": 14450.666666666666,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 19623.535714285714,
+            "std": 307.75,
+            "cv": 0.015682698800092456,
+            "n": 2
           }
         },
         {
           "id": "v2ecoli.transcription.active_RNAP",
           "label": "v2ecoli: Active RNAP",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "drift",
+          "value": 1048.904761904762,
+          "meter": "Δ = +13.0% · p = 0.279 · d = +1.90",
+          "detail": {
+            "p": 0.27905932539656564,
+            "t": 1.8973819288883882,
+            "cohens_d": 1.8973819288883882,
+            "delta_rel": 0.12997518033127622
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              840.2235185185185
+              946.3709089191232,
+              910.1384731670447
             ]
           },
           "measured": {
             "values": [
-              943.8888888888889
+              987.952380952381,
+              1109.857142857143
             ],
-            "mean": 943.8888888888889,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 1048.904761904762,
+            "std": 60.95238095238096,
+            "cv": 0.05811050074908068,
+            "n": 2
           }
         },
         {
           "id": "viva_ecoli_core.physiology.cell_mass",
           "label": "viva_ecoli_core: Cell mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 1696.8527309716774,
+          "meter": "Δ = -2.6% · p = 0.355 · d = -1.32",
+          "detail": {
+            "p": 0.3545905339971924,
+            "t": -1.3189096240201734,
+            "cohens_d": -1.3189096240201734,
+            "delta_rel": -0.025712331124692157
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              1352.0014446972864
+              1756.9973184932824,
+              1726.2710942753606
             ]
           },
           "measured": {
             "values": [
-              1305.3684640999854
+              1727.1315790518934,
+              1666.5738828914614
             ],
-            "mean": 1305.3684640999854,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 1696.8527309716774,
+            "std": 30.278848080215994,
+            "cv": 0.017844122549678935,
+            "n": 2
           }
         },
         {
           "id": "viva_ecoli_core.physiology.growth_rate",
           "label": "viva_ecoli_core: Growth rate",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "drift",
+          "value": 0.00021528092989561338,
+          "meter": "Δ = -10.8% · p = 0.153 · d = -3.82",
+          "detail": {
+            "p": 0.15307014619916268,
+            "t": -3.820572492597657,
+            "cohens_d": -3.820572492597657,
+            "delta_rel": -0.10782355883828136
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              0.0002308565999232866
+              0.00024239516804510107,
+              0.0002402020402274964
             ]
           },
           "measured": {
             "values": [
-              8.986445126172679e-05
+              0.00022200195173289813,
+              0.00020855990805832862
             ],
-            "mean": 8.986445126172679e-05,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 0.00021528092989561338,
+            "std": 6.721021837284753e-06,
+            "cv": 0.031219773347057167,
+            "n": 2
           }
         },
         {
           "id": "viva_ecoli_core.physiology.dry_mass",
           "label": "viva_ecoli_core: Dry mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 509.311075882596,
+          "meter": "Δ = -2.6% · p = 0.354 · d = -1.32",
+          "detail": {
+            "p": 0.35415510122535293,
+            "t": -1.3207323171617122,
+            "cohens_d": -1.3207323171617122,
+            "delta_rel": -0.02576865972588837
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              405.82136366586326
+              527.3959247193518,
+              518.1690347065999
             ]
           },
           "measured": {
             "values": [
-              391.69171184439153
+              518.408059380342,
+              500.21409238485006
             ],
-            "mean": 391.69171184439153,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 509.311075882596,
+            "std": 9.096983497745981,
+            "cv": 0.017861350220946256,
+            "n": 2
           }
         },
         {
           "id": "viva_ecoli_core.physiology.protein_mass",
           "label": "viva_ecoli_core: Protein mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 251.49912026850737,
+          "meter": "Δ = +1.8% · p = 0.549 · d = +0.77",
+          "detail": {
+            "p": 0.5489339415369918,
+            "t": 0.7650736839039538,
+            "cohens_d": 0.7650736839039538,
+            "delta_rel": 0.018193389613236778
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              197.36160838618832
+              249.58440199070927,
+              244.42611277808118
             ]
           },
           "measured": {
             "values": [
-              186.68149955603835
+              256.77634739853664,
+              246.2218931384781
             ],
-            "mean": 186.68149955603835,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 251.49912026850737,
+            "std": 5.277227130029274,
+            "cv": 0.020983083854906378,
+            "n": 2
           }
         },
         {
           "id": "viva_ecoli_core.physiology.rna_mass",
           "label": "viva_ecoli_core: RNA mass",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 69.48954385413376,
+          "meter": "Δ = -0.2% · p = 0.944 · d = -0.08",
+          "detail": {
+            "p": 0.944388499377064,
+            "t": -0.08371259526276925,
+            "cohens_d": -0.08371259526276925,
+            "delta_rel": -0.002352677235946746
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              53.37486441561685
+              70.35288249965713,
+              68.95394922041007
             ]
           },
           "measured": {
             "values": [
-              50.626979449006676
+              71.31786763111205,
+              67.66122007715546
             ],
-            "mean": 50.626979449006676,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 69.48954385413376,
+            "std": 1.8283237769782943,
+            "cv": 0.026310775342203257,
+            "n": 2
           }
         },
         {
           "id": "viva_ecoli_core.ribosomes.active_ribosome",
           "label": "viva_ecoli_core: Active ribosome",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 18901.404761904763,
+          "meter": "Δ = +0.1% · p = 0.975 · d = +0.04",
+          "detail": {
+            "p": 0.975147820877013,
+            "t": 0.03784546803144251,
+            "cohens_d": 0.03784546803144251,
+            "delta_rel": 0.0009784695259636817
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              14523.867777777778
+              19026.804232804236,
+              18739.05255102041
             ]
           },
           "measured": {
             "values": [
-              13211.444444444445
+              19367.928571428572,
+              18434.880952380954
             ],
-            "mean": 13211.444444444445,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 18901.404761904763,
+            "std": 466.5238095238092,
+            "cv": 0.024681964933319374,
+            "n": 2
           }
         },
         {
           "id": "viva_ecoli_core.transcription.active_RNAP",
           "label": "viva_ecoli_core: Active RNAP",
-          "verdict": "ungraded",
-          "value": null,
-          "meter": "—",
-          "detail": {},
+          "verdict": "within_tol",
+          "value": 926.3571428571429,
+          "meter": "Δ = -0.2% · p = 0.978 · d = -0.03",
+          "detail": {
+            "p": 0.977658119542899,
+            "t": -0.033823895805628106,
+            "cohens_d": -0.033823895805628106,
+            "delta_rel": -0.002044210715282054
+          },
           "criterion": {
             "type": "ttest",
             "within_pct": 0.05,
             "mismatch_pct": 0.1,
             "p_min": 0.05,
             "ref_values": [
-              840.2235185185185
+              946.3709089191232,
+              910.1384731670447
             ]
           },
           "measured": {
             "values": [
-              645.2222222222222
+              979.452380952381,
+              873.2619047619048
             ],
-            "mean": 645.2222222222222,
-            "std": 0.0,
-            "cv": 0.0,
-            "n": 1
+            "mean": 926.3571428571429,
+            "std": 53.095238095238074,
+            "cv": 0.05731616418639317,
+            "n": 2
           }
         }
       ]

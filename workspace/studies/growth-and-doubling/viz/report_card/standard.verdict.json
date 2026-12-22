@@ -9,154 +9,154 @@
           "id": "standard.v2ecoli.cell mass (fg)",
           "label": "v2ecoli: cell mass (fg)",
           "verdict": "within_tol",
-          "value": 0.004563692450267317,
-          "meter": "init Δ=-0.13%; gen-1 median |Δ|=0.46% (median of 1 seed)",
+          "value": 0.011359241771217846,
+          "meter": "init Δ=+0.07%; gen-1 median |Δ|=1.14% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.004563692450267317,
-            "max_rel": 0.00919893051011907
+            "median_rel": 0.011359241771217846,
+            "max_rel": 0.03031518406026353
           }
         },
         {
           "id": "standard.viva_ecoli_core.cell mass (fg)",
           "label": "viva_ecoli_core: cell mass (fg)",
           "verdict": "within_tol",
-          "value": 0.033097403683668015,
-          "meter": "init Δ=-0.22%; gen-1 median |Δ|=3.31% (median of 1 seed)",
+          "value": 0.016109257823437306,
+          "meter": "init Δ=+0.01%; gen-1 median |Δ|=1.61% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.033097403683668015,
-            "max_rel": 0.06965134671949126
+            "median_rel": 0.016109257823437306,
+            "max_rel": 0.05749794820826484
           }
         },
         {
           "id": "standard.v2ecoli.dry mass (fg)",
           "label": "v2ecoli: dry mass (fg)",
           "verdict": "within_tol",
-          "value": 0.004583968894864122,
-          "meter": "init Δ=-0.13%; gen-1 median |Δ|=0.46% (median of 1 seed)",
+          "value": 0.011392175066365567,
+          "meter": "init Δ=+0.07%; gen-1 median |Δ|=1.14% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.004583968894864122,
-            "max_rel": 0.00926274545068215
+            "median_rel": 0.011392175066365567,
+            "max_rel": 0.030347530139995787
           }
         },
         {
           "id": "standard.viva_ecoli_core.dry mass (fg)",
           "label": "viva_ecoli_core: dry mass (fg)",
           "verdict": "within_tol",
-          "value": 0.03340081882427732,
-          "meter": "init Δ=-0.24%; gen-1 median |Δ|=3.34% (median of 1 seed)",
+          "value": 0.01615807708556693,
+          "meter": "init Δ=+0.00%; gen-1 median |Δ|=1.62% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.03340081882427732,
-            "max_rel": 0.07012016386893273
+            "median_rel": 0.01615807708556693,
+            "max_rel": 0.05756238605631811
           }
         },
         {
           "id": "standard.v2ecoli.protein mass (fg)",
           "label": "v2ecoli: protein mass (fg)",
           "verdict": "within_tol",
-          "value": 0.004773746780737428,
-          "meter": "init Δ=+0.01%; gen-1 median |Δ|=0.48% (median of 1 seed)",
+          "value": 0.021000845339463493,
+          "meter": "init Δ=+0.11%; gen-1 median |Δ|=2.10% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.004773746780737428,
-            "max_rel": 0.010396889770358284
+            "median_rel": 0.021000845339463493,
+            "max_rel": 0.024658683340515592
           }
         },
         {
           "id": "standard.viva_ecoli_core.protein mass (fg)",
           "label": "viva_ecoli_core: protein mass (fg)",
-          "verdict": "drift",
-          "value": 0.05414678934755902,
-          "meter": "init Δ=-0.97%; gen-1 median |Δ|=5.41% (median of 1 seed)",
+          "verdict": "within_tol",
+          "value": 0.02083195151611117,
+          "meter": "init Δ=+0.11%; gen-1 median |Δ|=2.08% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.05414678934755902,
-            "max_rel": 0.09260457282093695
+            "median_rel": 0.02083195151611117,
+            "max_rel": 0.029240086967848255
           }
         },
         {
           "id": "standard.v2ecoli.RNA mass (fg)",
           "label": "v2ecoli: RNA mass (fg)",
           "verdict": "within_tol",
-          "value": 0.002920523833365347,
-          "meter": "init Δ=-0.42%; gen-1 median |Δ|=0.29% (median of 1 seed)",
+          "value": 0.047485614114113874,
+          "meter": "init Δ=+0.74%; gen-1 median |Δ|=4.75% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.002920523833365347,
-            "max_rel": 0.00810089351648813
+            "median_rel": 0.047485614114113874,
+            "max_rel": 0.056361893016613485
           }
         },
         {
           "id": "standard.viva_ecoli_core.RNA mass (fg)",
           "label": "viva_ecoli_core: RNA mass (fg)",
-          "verdict": "drift",
-          "value": 0.05087930287045692,
-          "meter": "init Δ=-1.08%; gen-1 median |Δ|=5.09% (median of 1 seed)",
+          "verdict": "within_tol",
+          "value": 0.013496900041307217,
+          "meter": "init Δ=+0.34%; gen-1 median |Δ|=1.35% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.05087930287045692,
-            "max_rel": 0.0868745416179469
+            "median_rel": 0.013496900041307217,
+            "max_rel": 0.03931982440629655
           }
         },
         {
           "id": "standard.v2ecoli.growth rate (1/s)",
           "label": "v2ecoli: growth rate (1/s)",
           "verdict": "drift",
-          "value": 0.09458102974245709,
-          "meter": "init Δ=-12.98%; gen-1 median |Δ|=9.46% (median of 1 seed)",
+          "value": 0.08621355956083696,
+          "meter": "init Δ=-2.14%; gen-1 median |Δ|=8.62% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.09458102974245709,
-            "max_rel": 0.2740976543412191
+            "median_rel": 0.08621355956083696,
+            "max_rel": 0.6043135343427652
           }
         },
         {
           "id": "standard.viva_ecoli_core.growth rate (1/s)",
           "label": "viva_ecoli_core: growth rate (1/s)",
           "verdict": "mismatch",
-          "value": 0.5989365359457361,
-          "meter": "init Δ=-35.68%; gen-1 median |Δ|=59.89% (median of 1 seed)",
+          "value": 0.12161617195190617,
+          "meter": "init Δ=-17.91%; gen-1 median |Δ|=12.16% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.5989365359457361,
-            "max_rel": 0.7694052202859287
+            "median_rel": 0.12161617195190617,
+            "max_rel": 0.361956497241038
           }
         },
         {
           "id": "standard.v2ecoli.active_RNAP",
           "label": "v2ecoli: active_RNAP",
           "verdict": "mismatch",
-          "value": 0.13257061301535408,
-          "meter": "init Δ=-5.63%; gen-1 median |Δ|=13.26% (median of 1 seed)",
+          "value": 0.139348912366154,
+          "meter": "init Δ=+3.79%; gen-1 median |Δ|=13.93% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.13257061301535408,
-            "max_rel": 0.2976325604021404
+            "median_rel": 0.139348912366154,
+            "max_rel": 0.4011088712644453
           }
         },
         {
           "id": "standard.viva_ecoli_core.active_RNAP",
           "label": "viva_ecoli_core: active_RNAP",
-          "verdict": "mismatch",
-          "value": 0.24741227343267394,
-          "meter": "init Δ=-21.74%; gen-1 median |Δ|=24.74% (median of 1 seed)",
+          "verdict": "drift",
+          "value": 0.06488613945928066,
+          "meter": "init Δ=-4.87%; gen-1 median |Δ|=6.49% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.24741227343267394,
-            "max_rel": 0.2645196933772243
+            "median_rel": 0.06488613945928066,
+            "max_rel": 0.27364893209580465
           }
         },
         {
           "id": "standard.v2ecoli.active_ribosome",
           "label": "v2ecoli: active_ribosome",
           "verdict": "within_tol",
-          "value": 0.006088944839811889,
-          "meter": "init Δ=+0.23%; gen-1 median |Δ|=0.61% (median of 1 seed)",
+          "value": 0.042012584790071486,
+          "meter": "init Δ=+0.96%; gen-1 median |Δ|=4.20% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.006088944839811889,
-            "max_rel": 0.014974866797452252
+            "median_rel": 0.042012584790071486,
+            "max_rel": 0.059866984126305874
           }
         },
         {
           "id": "standard.viva_ecoli_core.active_ribosome",
           "label": "viva_ecoli_core: active_ribosome",
-          "verdict": "drift",
-          "value": 0.09260117798326895,
-          "meter": "init Δ=-5.66%; gen-1 median |Δ|=9.26% (median of 1 seed)",
+          "verdict": "within_tol",
+          "value": 0.017355475299458058,
+          "meter": "init Δ=+0.85%; gen-1 median |Δ|=1.74% (median of 2 seed)",
           "detail": {
-            "median_rel": 0.09260117798326895,
-            "max_rel": 0.11973640264111197
+            "median_rel": 0.017355475299458058,
+            "max_rel": 0.043697775397397595
           }
         }
       ]
