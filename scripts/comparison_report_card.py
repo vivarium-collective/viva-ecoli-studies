@@ -1378,7 +1378,8 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         #   cell-cycle-and-division -> a per-generation cycle/division summary (_write_cycle_figure)
         #   statistical-robustness -> its seed-distribution / CV report cards (Tests)
         _DIFFERENTIATED = {"nutrient-response", "gene-expression-proteome",
-                           "cell-cycle-and-division", "statistical-robustness"}
+                           "cell-cycle-and-division", "statistical-robustness",
+                           "performance"}
         if figures_root and getattr(spec, "phenotype", "") not in _DIFFERENTIATED:
             from scripts._compare.report_cards.trajectory import build_per_obs as _traj
             traj = _traj(state)
@@ -1405,6 +1406,14 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         # cell-cycle-and-division: per-generation cycle/division summary.
         if figures_root and getattr(spec, "phenotype", "") == "cell-cycle-and-division":
             _write_cycle_figure(name, v2_dir, figures_root)
+        # performance: runtime & peak-memory cost (its own analysis — the cost of
+        # a run, not the phenotype), from the per-arm perf.json.
+        if figures_root and getattr(spec, "phenotype", "") == "performance":
+            _write_perf_figure(name, v2_dir, figures_root)
+        # statistical-robustness: per-model across-seed spread (its own analysis),
+        # computed from the same per-seed stores the statistical card grades.
+        if figures_root and getattr(spec, "phenotype", "") == "statistical-robustness":
+            _write_stats_figure(name, state, figures_root)
     return sections
 
 
@@ -1603,6 +1612,65 @@ def _write_flux_figure(name: str, store_dir: str, figures_root: str) -> str | No
     out_dir = Path(figures_root) / name
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "exchange_flux_vs_experiment.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_perf_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write the performance study's runtime & peak-memory cost comparison from
+    the per-arm ``<out>/<condition>/<arm>_perf.json`` the 3-engine sweep recorded
+    (wall-clock + peak RSS over a fixed generation count). This is the study's
+    DISTINGUISHING analysis — the cost of a run, not the phenotype it produces —
+    so it replaces the generic cell-mass trajectory on the Visualizations tab.
+    Returns the path, or None if figures_root or the perf.json data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.perf_figure import build_perf_figure
+    out_root = Path(store_dir).parent  # out/<sweep>/<cond> -> out/<sweep>
+    frag = build_perf_figure(str(out_root))
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — runtime &amp; memory cost</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Runtime &amp; memory cost across media — "
+           f"models vs the vEcoli reference</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Wall-clock per generation and peak resident memory for each model in "
+           f"each carbon source, from the instrumented 3-engine sweep. Answers the "
+           f"study's question: do the three models cost the same to run?</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "runtime_and_memory_cost.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_stats_figure(name: str, state: dict, figures_root: str) -> str | None:
+    """Write statistical-robustness's seed-spread figure (per-model across-seed CV
+    on each graded axis) to the Visualizations tab — the study's distinguishing
+    analysis, computed from the same per-seed stores the statistical card grades,
+    so the tab shows robustness rather than a repeated trajectory. Returns the
+    path, or None if figures_root or the per-seed data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.stats_robustness_figure import build_stats_figure
+    frag = build_stats_figure(state)
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — seed spread</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Across-seed spread by model</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"How reproducible is each model from one stochastic seed to the next? "
+           f"Coefficient of variation of the final-generation endpoint, per graded "
+           f"axis, for each model.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "seed_spread_by_model.html"
     path.write_text(doc, encoding="utf-8")
     return str(path)
 

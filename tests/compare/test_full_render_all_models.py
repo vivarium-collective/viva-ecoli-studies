@@ -32,10 +32,14 @@ def test_scaffolded_studies_partitioned_out_of_data_render():
     _ctx, specs = load_investigation("whole-cell-model-comparison", skip_invalid=True)
     ready, scaffolded = _partition_scaffolded(specs)
     assert {s.name for s in scaffolded} == {
-        "dna-replication", "stress-nutrient-shift", "performance"}
+        "dna-replication", "stress-nutrient-shift"}
     # a scaffolded study must not be in the data-rendered set
     assert "dna-replication" not in {s.name for s in ready}
     assert "initial-state-fidelity" in {s.name for s in ready}
     # gene-expression-proteome is now evaluated (reuses the basal runs for the
     # expression-machinery axes), so it renders with data, not as a stub.
     assert "gene-expression-proteome" in {s.name for s in ready}
+    # performance is now evaluated too: the 3-engine sweep recorded per-arm
+    # wall-clock + peak RSS (out/full_3way/<cond>/<arm>_perf.json), surfaced as
+    # the runtime/memory-cost figure, so it renders with data, not as a stub.
+    assert "performance" in {s.name for s in ready}

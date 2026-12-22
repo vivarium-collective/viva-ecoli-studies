@@ -19,16 +19,43 @@ baseline:
   params: {condition: basal, cache_dir: out/compare_harness/vecoli_parca}
   description: vEcoli reference arm.
 comparison:
-  seeds: 4
-  generations: 1
+  seeds: 1
+  generations: 8
   phenotype: performance
-  status: scaffolded
+  status: completed
   axes: []
-  unblocked_by: "card integration of the per-arm wall-clock + peak RSS already recorded by the 2026-12-21 3-engine run (out/full_3way/STATUS has per-arm seconds; each run wrote *_perf.json with peak_rss_mb ~1.4-2.1 GiB/arm). The clean viva ParCa is built, so the timing subject is now the real model, not a WIP build; what remains is surfacing these timings in the comparison harness's card format (it captures no per-arm runtime column today)."
+findings:
+- id: performance-candidates-cheaper-aerobic
+  kind: computational
+  status: supported
+  statement: On the aerobic media the two candidates run markedly cheaper than the
+    wrapped-vEcoli reference — roughly 0.6x its wall-clock per generation and about
+    half its peak resident memory — while costing about the same as each other. The
+    anaerobic medium inverts the runtime (both candidates run slower than the
+    reference there), tracking their known anaerobic phenotype gap.
+  evidence:
+    from_card: summary
+    observed: 'instrumented 3-engine sweep, single lineage per cell (seed 0), 8
+      generations, same laptop — wall-clock seconds per generation and peak RSS,
+      vEcoli / v2ecoli / viva. basal 464 / 277 / 294 s/gen and 4026 / 2014 / 2532 MB;
+      with_aa 541 / 299 / 288 and 4479 / 3651 / 2872; succinate 491 / 280 / 314 and
+      3670 / 2029 / 1856; acetate 492 / 406 / 292 and 3959 / 2019 / 1783; no_oxygen
+      (anaerobic) 361 / 511 / 748 s/gen and 4278 / 1979 / 1846 MB. The candidates
+      hold peak RSS near 2 GB across media; the reference sits near 4 GB. See
+      reports/figures/performance/runtime_and_memory_cost.html.'
 report_cards: []
 behavior_tests:
-- name: awaiting-observable
+- name: summary-vs-vecoli
   kind: report_card
   card: summary
   classification: secondary
-  question: Placeholder — this phenotype is scaffolded until an instrumented run records per-arm wall-clock and peak RSS (see the unblock note on the card).
+  question: Do the candidates cost about the same as the vEcoli reference to run (wall-clock + peak RSS)?
+conclusions: |
+  The two candidates are the cheaper engines. Across the four aerobic media each
+  runs at roughly 0.6x the wrapped-vEcoli reference's wall-clock per generation and
+  holds peak resident memory near 2 GB against the reference's ~4 GB, while costing
+  about the same as each other. The one reversal is anaerobic growth, where both
+  candidates run SLOWER than the reference (viva the slowest) — the same medium
+  where their phenotype diverges most, so the extra wall-clock buys no accuracy
+  there. Timing is machine- and load-dependent; the ratios, not the absolute
+  seconds, are the result. Single instrumented lineage per cell (seed 0).
