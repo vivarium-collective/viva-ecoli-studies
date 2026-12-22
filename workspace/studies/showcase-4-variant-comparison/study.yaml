@@ -1,6 +1,6 @@
 schema_version: 4
 name: showcase-4-variant-comparison
-investigation: v2ecoli-baseline-showcase   # owning investigation (back-reference)
+investigation: wild-type-baseline   # owning investigation (back-reference)
 title: "Five perturbations: which moves the cell farthest off baseline"
 created: '2026-06-12'
 execution_status: completed # legacy back-compat; canonical axes below
@@ -19,6 +19,20 @@ simulation_status: complete
 evaluation_status: evaluated
 gate_status: passed
 expert_review_status: pending
+
+# ENGINE MIGRATION IN PROGRESS (2026-12-22): the baseline + variant composites were
+# repointed v2ecoli -> viva_ecoli_core (commit 155e888). Every quantitative figure
+# below (headline, per-variant deltas, Toya correlations, 8 cross-variant analyses)
+# was produced by the OLD v2ecoli engine and is superseded: the ecoli-core variant
+# sweep has NOT yet been re-run. The full re-grade needs the full variant ensemble
+# through the native-analysis pipeline (full-scale, not reduced).
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  remap_commit: "155e888"
+  engine_rev_target: "10b0542"   # known-good; HEAD --mode fast ParCa broken (viva-ecoli-core#15)
+  verdicts_status: superseded_pending_full_scale_regrade
+  deliverable_rerun: "ecoli-core variant sweep (ppgpp-off / media-succinate / dnaA-2x / elong-down)"
 
 question: |
   Of the four perturbations proposed in showcase-3 (ppGpp regulation OFF, a
@@ -145,7 +159,7 @@ study_card:
   phase: Simulate / Evaluate
   one_liner: "Run all four showcase-3 candidate perturbations as a single 5-variant × 2-seed sweep and rank how far each moves the cell off the wild-type baseline."
   status: complete
-  headline: "PASS — media-succinate strongest (mass halved, never multiforks, Toya r collapses to -0.06); ppgpp-off de-represses ppGpp (1.86x) + slows growth most; dnaA-2x partial; elong-down near-null (negative control)."
+  headline: "[v2ecoli result — superseded, ecoli-core variant sweep re-run pending] PASS — media-succinate strongest (mass halved, never multiforks, Toya r collapses to -0.06); ppgpp-off de-represses ppGpp (1.86x) + slows growth most; dnaA-2x partial; elong-down near-null (negative control)."
 
 runtime:
   wall_seconds: 2982
@@ -230,7 +244,7 @@ simulation_set:
   - name: showcase4-variant-sweep
     kind: simulation
     status: complete
-    base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
     duration_steps: 6500
     seeds: "0–1 (2 seeds) × 5 variants; generations vary by phenotype (2–3)"
     metrics: [doubling time, dry mass, mass fractions, max oriC, mean ppGpp, Schmidt r, Toya r]
@@ -238,7 +252,7 @@ simulation_set:
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params:
       seed: 0
       cache_dir: out/cache-showcase
@@ -255,7 +269,7 @@ conditions:
       drop_default_features: true
       expected_contrast: "ppGpp regulatory feedback removed -> growth-rate / allocation response"
       measured_contrast: "PARTIAL-as-expected: growth slows MOST (doubling 61.6 min, +10.5; only 2 gens reached) but the ppGpp pool RISES (mean 120.6, 1.86x baseline; trace climbs to ~230) rather than collapsing — disabling regulation de-represses synthesis."
-      composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+      composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     - name: dnaA-2x
       variant_index: 2
       cache_dir: out/cache-showcase
@@ -266,7 +280,7 @@ conditions:
       drop_default_features: false
       expected_contrast: "more DnaA -> earlier / more replication initiation (raised oriC)"
       measured_contrast: "PARTIAL: does NOT raise max oriC (both peak at 4) but ADVANCES re-initiation timing (oriC->4 earlier; earlier 2nd-cycle re-init) and degrades central-carbon flux match (Toya r 0.727 -> 0.457)."
-      composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+      composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     - name: elong-down
       variant_index: 3
       cache_dir: out/cache-showcase
@@ -276,7 +290,7 @@ conditions:
       drop_default_features: false
       expected_contrast: "slower translation -> longer doubling time"
       measured_contrast: "WEAK / near-null: cap-immune doubling time barely moves (49.3 vs 51.1 min, marginally FASTER not slower); mass / proteome / replication ~baseline. tRNA charging + variable-elongation appear to compensate at this magnitude."
-      composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+      composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     - name: media-succinate
       variant_index: 4
       cache_dir: out/cache-succinate
@@ -287,7 +301,7 @@ conditions:
       drop_default_features: false
       expected_contrast: "different carbon source -> shifted central-carbon flux + slower growth"
       measured_contrast: "STRONGEST: dry mass nearly halved (271 vs 492 fg), never multiforks (max oriC 2 vs 4), protein fraction up to 0.532, and Toya-2010 central-carbon flux correlation collapses 0.727 -> -0.058 (largest shifts on TCA / succinate-entry reactions)."
-      composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+      composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   model_settings:
     - name: multivariant-multiseed-sweep
       detail: "5 variants x 2 seeds, resumed from the showcase-1 full ParCa caches; baseline + 3 levers on out/cache-showcase, media-succinate on its own out/cache-succinate."
@@ -422,7 +436,7 @@ pipeline_gate:
   gate_status: passed
 
 runs:
-  - composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  - composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     name: showcase4-variant-sweep
     status: completed
     kind: simulation

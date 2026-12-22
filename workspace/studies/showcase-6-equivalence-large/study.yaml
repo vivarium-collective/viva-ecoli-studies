@@ -1,6 +1,6 @@
 schema_version: 4
 name: showcase-6-equivalence-large
-investigation: v2ecoli-baseline-showcase   # owning investigation (back-reference)
+investigation: wild-type-baseline   # owning investigation (back-reference)
 title: "Large-ensemble equivalence to vEcoli (16×16)"
 created: '2026-06-12'
 execution_status: running # legacy back-compat; canonical axes below
@@ -19,6 +19,22 @@ simulation_status: complete       # v2 256/256 cells + vEcoli 185-cell matched r
 evaluation_status: evaluated      # 21-axis card graded: 12 within_tol / 6 drift / 3 mismatch
 gate_status: failed               # card-driven: 2 of 5 groups FAIL (exchange_fluxes O₂/CO₂ #143; gene_expression transcriptome below strict band). Equivalence criterion not fully met — partial equivalence (3/5 groups within tolerance).
 expert_review_status: pending
+
+# ENGINE MIGRATION IN PROGRESS (2026-12-22): the baseline composite was repointed
+# v2ecoli -> viva_ecoli_core (commit 155e888). The 16x16 equivalence verdict below
+# (v2ecoli vs in-repo vEcoli; partial equivalence, O2/CO2 + transcriptome drifts)
+# was computed with the OLD v2ecoli engine and is superseded: the ecoli-core-vs-vEcoli
+# equivalence has NOT yet been re-run. Reduced-pilot showcase-6 runs in
+# runs/history.jsonl hit the 400-step validation cap (steps=421) and are plumbing
+# evidence only -- NOT a cell cycle and NOT an equivalence measurement. The full
+# re-grade needs the full 16x16 ecoli-core ensemble + the vEcoli reference.
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  remap_commit: "155e888"
+  engine_rev_target: "10b0542"   # known-good; HEAD --mode fast ParCa broken (viva-ecoli-core#15)
+  verdicts_status: superseded_pending_full_scale_regrade
+  deliverable_rerun: "ecoli-core 16x16 basal ensemble vs vEcoli reference (equivalence card)"
 
 question: |
   Is the v2ecoli wild-type baseline still "the same E. coli" as vEcoli (v1) when
@@ -52,7 +68,7 @@ report:
     ensemble; cell-level aggregation — time-mean within a cell, then population
     stats across cells). Reference mode: v1↔v2 equivalence (vs vEcoli).
 
-    MEASURED (v2) side: v2ecoli.composites.ecoli_baseline.ecoli_baseline driven by the basal
+    MEASURED (v2) side: viva_ecoli_core.composites.ecoli_baseline.baseline driven by the basal
     stimulus config v2ecoli/configs/population_phenotype_basal_16x16.json
     (16 seeds × 16 generations, single_daughters, burn-in 3), resumed from a
     full-ParCa cache (out/cache_full, 51 TF conditions). Dispatched Ray-parallel
@@ -226,7 +242,7 @@ model_change: |
 
 implementation_requirements:
   - title: |
-      v2 side: v2ecoli.composites.ecoli_baseline.ecoli_baseline driven by
+      v2 side: viva_ecoli_core.composites.ecoli_baseline.baseline driven by
       configs/population_phenotype_basal_16x16.json, Ray-parallel dispatch, parquet
       store; card regenerated with v2ecoli-analyze (no re-sim). Reference side: a
       matched 16×16 vEcoli ensemble from the in-repo sibling vEcoli (CovertLab/vEcoli
@@ -259,7 +275,7 @@ simulation_set:
   - name: v2-16x16-parallel-ensemble
     kind: simulation
     status: complete
-    base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
     duration_steps: "16 generations (burn-in gen_lb 3)"
     seeds: "16 seeds × 16 generations (256 cells)"
     metrics: [Physiology, Composition, Ribosomes, Exchange fluxes, Gene expression — 21 axes]
@@ -275,7 +291,7 @@ simulation_set:
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params:
       seed: 0
       cache_dir: out/cache_full
@@ -290,7 +306,7 @@ conditions:
     - name: vEcoli (v1) reference ensemble
       role: reference (comparison arm)
       detail: "Matched 16×16 vEcoli reference (CovertLab/vEcoli @ b237873e, 185 cells) pinned into vecoli_reference.json; the v2 measured side is graded against it in vs_vecoli equivalence mode."
-      composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+      composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   model_settings:
     - name: reference-mode-v1v2-equivalence
       detail: "Report card rendered in its vs_vecoli equivalence mode — graded against a matched vEcoli (v1) ensemble, not v2's self-pin. 'Equivalence is a reference mode, not a card' (PR #134)."
@@ -399,14 +415,14 @@ pipeline_gate:
   gate_status: failed   # card-driven roll-up: exchange_fluxes + gene_expression FAIL (see gate_status note above)
 
 runs:
-  - composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  - composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     name: v2-16x16-parallel-ensemble
     status: completed
     kind: simulation
     canonical: true
     description: |
       v2ecoli 16-seed × 16-generation basal ensemble (measured side of the v1↔v2
-      equivalence card), v2ecoli.composites.ecoli_baseline.ecoli_baseline resumed from the full
+      equivalence card), viva_ecoli_core.composites.ecoli_baseline.baseline resumed from the full
       ParCa cache (out/cache_full → showcase-1's 51-condition cache). Dispatched via
       the NEW parallel-by-default multi-seed path (run_workflow → run_seeds_parallel,
       one Ray worker per seed, ~6 concurrent on the 12-core/64 GB mini). 256/256
@@ -435,7 +451,7 @@ runs:
       gene-expression-correlates-vecoli:
         result: FAIL
         detail: "Card worst-of: transcriptome (mRNA cistrons) R²=0.9461 is below the strict 0.99 band → mismatch → FAIL; proteome (monomers) R²=0.9613 → drift. Highly correlated overall, consistent with the 8×16 reading (R²≈0.93–0.94); the FAIL is a strict-band artifact (TOST + per-axis δ margins would express it as an equivalence-margin verdict)."
-  - composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  - composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     name: vecoli-16x16-reference-ensemble
     status: completed
     kind: simulation

@@ -3,8 +3,8 @@ name = "viva-ecoli-studies"
 version = "0.1.0"
 description = "Investigations and studies for the v2ecoli whole-cell E. coli model (the simulator lives in the private vivarium-collective/v2ecoli repo)."
 readme = "README.md"
-# Match the engine's exact interpreter: v2ecoli pins ==3.12.12 (pickled ParCa
-# blobs + SciPy compat shims are sensitive to the minor), so the studies
+# Match the engine's exact interpreter: viva-ecoli-core pins ==3.12.12 (pickled
+# ParCa blobs + SciPy compat shims are sensitive to the minor), so the studies
 # workspace resolves against the same Python to avoid resolver conflicts.
 requires-python = "==3.12.12"
 dependencies = [
@@ -45,16 +45,16 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
-# The whole-cell E. coli engine — PRIVATE repo (vivarium-collective/v2ecoli).
+# The whole-cell E. coli engine — PRIVATE repo (vivarium-collective/viva-ecoli-core).
 # It is OPTIONAL on purpose: browsing the published results and re-publishing the
 # read-only dashboard use a frozen snapshot (reports/frozen/) and never import the
 # engine, so the public CI's `uv sync` must NOT try to clone it. Installing this
 # extra (`uv sync --extra engine`) is required only to RE-RUN or reproduce a study,
 # and needs access to the private engine repo. Studies cite its composites by
-# dotted path (v2ecoli.composites.*); it carries the rest of the composite
+# dotted path (viva_ecoli_core.composites.*); it carries the rest of the composite
 # dependency tree (vEcoli, viva-munk, viva-copasi, viva-bioreactordesign,
 # viva-ketchup, spatio-flux, …) transitively. Pinned via [tool.uv.sources] below.
-engine = ["v2ecoli"]
+engine = ["viva-ecoli-core"]
 
 [build-system]
 requires = ["hatchling"]
@@ -62,7 +62,7 @@ build-backend = "hatchling.build"
 
 # A git dependency's own [tool.uv.sources] do NOT propagate transitively, so the
 # engine's sources are replicated here (kept in sync with
-# vivarium-collective/v2ecoli/pyproject.toml) and v2ecoli itself is added.
+# vivarium-collective/viva-ecoli-core/pyproject.toml) and viva-ecoli-core itself is added.
 #
 # URLs are UNQUALIFIED (no `branch = "main"`) on purpose: adding the dashboard
 # (vivarium-workbench, viva-discovery-engine) brings its own pins of shared
@@ -71,7 +71,7 @@ build-backend = "hatchling.build"
 # qualifier here + the [tool.uv] override block below collapse each shared
 # package to a single canonical default-branch URL so uv can resolve one tree.
 [tool.uv.sources]
-v2ecoli = { git = "https://github.com/vivarium-collective/v2ecoli.git" }
+viva-ecoli-core = { git = "https://github.com/vivarium-collective/viva-ecoli-core.git" }
 process-bigraph = { git = "https://github.com/vivarium-collective/process-bigraph.git" }
 bigraph-schema = { git = "https://github.com/vivarium-collective/bigraph-schema.git" }
 viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git" }
