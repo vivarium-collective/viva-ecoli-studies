@@ -122,6 +122,7 @@ scientific_argument:
   - "All three models now have run data across all five media (2 seeds × 8 gens); the viva 'awaiting run' placeholder is retired on the six populatable studies."
   - "The gradable observable set is mass + growth + RNAP/ribosome counts; proteome, replication and ppGpp/stress observables are not read yet, so those studies are scaffolded, not failed."
   - "The reference is a vEcoli FORK (ppGpp/metabolism_redux changes); grading is on the gen-1 matched window; 2 seeds is a moderate ensemble, so the cross-media pattern is the finding and single-axis values are indicative."
+  - "The viva arm's composite (viva_ecoli_core.composites.ecoli_baseline.baseline) is a CORRECT reference that the workbench flags as 'not found in registry': viva_ecoli_core is a private engine run in its own venv (its numpy pins conflict with v2ecoli's, so the two cannot co-install), and it is not installed in this public workbench. The viva results here are pre-computed and committed, so the composite never needs to resolve at view time — the warning marks an external pre-computed arm, not a broken study."
 biological_story: |-
   vEcoli, v2ecoli and viva_ecoli_core are three implementations of the same idea:
   a mechanistic whole-cell model of E. coli that simulates metabolism, gene
