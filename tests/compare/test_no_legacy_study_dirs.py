@@ -23,4 +23,4 @@ def test_legacy_study_dirs_removed():
 
 def test_investigation_still_loads_ten_phenotypes():
     _ctx, specs = load_investigation("whole-cell-model-comparison", skip_invalid=True)
-    assert len(specs) == 10
+    assert len(specs) == 11  # ten behavioral phenotypes + performance

@@ -33,7 +33,7 @@ def test_scaffolded_studies_partitioned_out_of_data_render():
     ready, scaffolded = _partition_scaffolded(specs)
     assert {s.name for s in scaffolded} == {
         "cell-cycle-and-division", "gene-expression-proteome",
-        "dna-replication", "stress-nutrient-shift"}
+        "dna-replication", "stress-nutrient-shift", "performance"}
     # a scaffolded study must not be in the data-rendered set
     assert "dna-replication" not in {s.name for s in ready}
     assert "initial-state-fidelity" in {s.name for s in ready}

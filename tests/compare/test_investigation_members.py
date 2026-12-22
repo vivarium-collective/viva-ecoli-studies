@@ -1,6 +1,6 @@
-"""The investigation's members are the ten behavioral phenotype studies, and
-load_investigation takes the MEMBERS route (not specs_from_configs) now that
-comparison.configs is removed.
+"""The investigation's members are the behavioral phenotype studies plus the
+performance study, and load_investigation takes the MEMBERS route (not
+specs_from_configs) now that comparison.configs is removed.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ PHENOTYPES = [
     "initial-state-fidelity", "growth-and-doubling", "nutrient-response",
     "biomass-composition", "metabolism-and-energy", "statistical-robustness",
     "cell-cycle-and-division", "gene-expression-proteome", "dna-replication",
-    "stress-nutrient-shift",
+    "stress-nutrient-shift", "performance",
 ]
 
 

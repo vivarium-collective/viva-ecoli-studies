@@ -37,7 +37,12 @@ def _run_engines(spec, out: str, mode: str) -> None:
       * v2ecoli/viva_ecoli_core interpret --max-steps as a TOTAL across gens;
         vEcoli interprets it PER-generation.
     """
-    out_c = f"{out}/{spec.name}"
+    # Store dir keyed by CONDITION (not study name) to match the render's
+    # _study_store_dir, which reads out/<condition>/{model}_seed<NN>.zarr. For the
+    # phenotype studies (name != condition, e.g. initial-state-fidelity on basal)
+    # the old `out/<spec.name>` wrote stores the render never looked for, leaving
+    # every card "ungraded / no paired trajectory".
+    out_c = f"{out}/{spec.condition or spec.name}"
     ref_sd = f"{spec.ve_cache}/simData.cPickle"
     match_state_dir = f"{out_c}/match_state"
     per_gen = spec.max_steps_per_gen        # study-overridable (default 15000)
