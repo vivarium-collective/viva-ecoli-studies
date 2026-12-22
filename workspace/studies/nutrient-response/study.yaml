@@ -79,6 +79,27 @@ findings:
       (exp 65-132, too fast); acetate 67 / 80 / 67 (exp 145-275, far too fast);
       no_oxygen 85 / 102 / 102 (exp 60-90, candidates too slow). See
       reports/figures/nutrient-response/doubling_time_vs_experiment.html.'
+- id: nutrient-response-flux-vs-experiment
+  kind: computational
+  status: partial
+  statement: Metabolic exchange flux (carbon-source uptake, per-tick mmol/gDCW/h on
+    all three arms including the wrapped-vEcoli reference) EXPLAINS the doubling-time
+    divergence one level down. All three take up glucose below the measured aerobic
+    rate (carbon-limited); they OVER-consume the poor carbon sources (succinate,
+    acetate), which is why they grow too fast there; and they UNDER-take glucose
+    anaerobically (no fermentative ramp), which is why they grow too slow there. No
+    model secretes acetate (overflow metabolism absent).
+  evidence:
+    from_card: summary
+    observed: 'steady-state carbon-source uptake |rate| (median gens >=2, both seeds),
+      mmol/gDCW/h, vEcoli / v2 / viva vs experiment band — basal glucose 5.2 / 5.5 /
+      4.5 (exp 7-11, all LOW); with_aa glucose 0.2 / 0.7 / 1.5 (glucose spared, amino
+      acids co-consumed; not graded); succinate 13.8 / 12.1 / 11.0 (exp 5-12, vEcoli &
+      v2 HIGH, viva in range); acetate 17.2 / 18.4 / 14.6 (exp 4-11, all HIGH);
+      no_oxygen glucose 3.4 / 2.5 / 1.3 (exp 15-22 fermentative, all LOW). Acetate
+      secretion 0 in every model/medium. O2 and CO2 omitted (CO2 not a boundary
+      exchange; O2 collapses to an FBA floor mid-generation). See
+      reports/figures/nutrient-response/exchange_flux_vs_experiment.html.'
 conclusions: |
   Nutrient response splits cleanly into an agreement regime and a divergence regime.
   AGREEMENT: aerobic biomass scaling (cell/dry/protein mass) is reproduced by all
@@ -90,8 +111,12 @@ conclusions: |
   EXPERIMENT: on steady-state doubling time, all three match measured E. coli on
   glucose, rich and anaerobic but run far too fast on succinate and acetate — the
   shared growth law under-penalizes poor carbon sources (see the doubling-time
-  panel). Flux-level comparison is not yet possible: the runs emit no metabolic
-  fluxes.
+  panel). FLUX: emitting carbon-source exchange flux (per-tick mmol/gDCW/h on all
+  three arms) explains that divergence mechanistically — the models over-consume
+  succinate and acetate (hence too-fast growth), under-take glucose anaerobically
+  (no fermentative ramp, hence too-slow growth), and take up glucose below the
+  measured aerobic rate on minimal medium; none secretes acetate (overflow absent).
+  See the exchange-flux panel.
 behavior_tests:
 - name: summary-vs-vecoli
   kind: report_card
@@ -111,4 +136,5 @@ runs:
       result: PARTIAL
       detail: 'aerobic biomass scaling agrees across media; shared growth-rate gap +
         viva anaerobic breakdown; vs experiment, all models too fast on
-        succinate/acetate (under-penalize poor carbon sources).'
+        succinate/acetate (under-penalize poor carbon sources) — exchange-flux panel
+        shows they over-consume those substrates and under-take glucose anaerobically.'
