@@ -1,6 +1,6 @@
 schema_version: 4
 name: showcase-4-variant-comparison
-investigation: v2ecoli-baseline-showcase   # owning investigation (back-reference)
+investigation: wild-type-baseline   # owning investigation (back-reference)
 title: "Five perturbations: which moves the cell farthest off baseline"
 created: '2026-06-12'
 execution_status: completed # legacy back-compat; canonical axes below

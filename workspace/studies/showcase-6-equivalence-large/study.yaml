@@ -1,6 +1,6 @@
 schema_version: 4
 name: showcase-6-equivalence-large
-investigation: v2ecoli-baseline-showcase   # owning investigation (back-reference)
+investigation: wild-type-baseline   # owning investigation (back-reference)
 title: "Large-ensemble equivalence to vEcoli (16×16)"
 created: '2026-06-12'
 execution_status: running # legacy back-compat; canonical axes below
