@@ -1393,8 +1393,10 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
                 _write_study_figure(name, _series_by_model(traj.get(obs) or {}, _primary),
                                     obs=obs, phenotype=getattr(spec, "phenotype", ""),
                                     figures_root=figures_root)
-        # nutrient-response: the five-media agreement grid (its own analysis).
+        # nutrient-response: the doubling-time-vs-experiment panel (headline) plus
+        # the five-media agreement grid (per-axis detail).
         if figures_root and getattr(spec, "phenotype", "") == "nutrient-response":
+            _write_growth_law_figure(name, v2_dir, figures_root)
             _write_media_figure(name, v2_dir, figures_root)
         # gene-expression-proteome: the expression-machinery bar (its own analysis).
         if figures_root and getattr(spec, "phenotype", "") == "gene-expression-proteome":
@@ -1516,6 +1518,44 @@ def _write_media_figure(name: str, store_dir: str, figures_root: str) -> str | N
     out_dir = Path(figures_root) / name
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "five_media_comparison.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_growth_law_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write nutrient-response's doubling-time-vs-experiment panel: steady-state
+    (gens 2-8, transient dropped) doubling time per carbon source for each model,
+    compared to measured E. coli ranges. Returns the path, or None if figures_root
+    or the run data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.growth_law_figure import build_growth_law_figure
+    frag = build_growth_law_figure(str(Path(store_dir).parent))
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — doubling time vs experiment</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Doubling time across media — "
+           f"models vs experiment</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Steady-state doubling time (median cell-cycle duration over generations "
+           f"2\u20138, the initial-state transient dropped) for each model in each "
+           f"carbon source, against measured E. coli ranges at 37\u00b0C.</p>"
+           f"{frag}"
+           f"<p style=\"color:#94a3b8;font-size:11px;margin:14px 0 0\">"
+           f"Experimental bands (literature consensus, strain/aeration/fitting "
+           f"dependent): glucose minimal ~45\u201370 min and rich defined ~20\u201330 "
+           f"min (Bremer &amp; Dennis, EcoSal; multiple); succinate ~65\u2013132 min "
+           f"and acetate ~145\u2013275 min (E. coli ML308 and recent M9 growth-curve "
+           f"fits; Pramanik &amp; Keasling stoichiometric model); anaerobic glucose "
+           f"~60\u201390 min (fermentative, modeling estimate). Metabolic fluxes are "
+           f"NOT in the emitted observables, so flux-level comparison needs a "
+           f"flux-emitting run.</p>"
+           f"</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "doubling_time_vs_experiment.html"
     path.write_text(doc, encoding="utf-8")
     return str(path)
 

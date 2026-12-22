@@ -64,6 +64,21 @@ findings:
     observed: 'no_oxygen median |Δ| — viva_ecoli_core: cell 16.1%, protein 27.3%,
       rna 27.7%, growth 92.8%, ribosome 85.8% (all mismatch). v2ecoli: cell 8.9%
       (drift), growth 22.9%, RNAP 20.8%, ribosome 10.7% (mismatch).'
+- id: nutrient-response-doubling-vs-experiment
+  kind: computational
+  status: partial
+  statement: Against MEASURED E. coli doubling times, all three models track glucose
+    (~45-70 min), rich (~20-30 min) and anaerobic (~60-90 min) but run FAR too fast
+    on the poor carbon sources — succinate and especially acetate — i.e. they
+    under-penalize slow substrates. No single model is closest everywhere.
+  evidence:
+    from_card: summary
+    observed: 'steady-state doubling time (median cycle, gens 2-8, transient dropped),
+      min — basal vEcoli 48 / v2 54 / viva 60 (exp 45-70, all in range); with_aa 35 /
+      26 / 27 (exp 20-30, candidates in range, vEcoli slow); succinate 53 / 60 / 66
+      (exp 65-132, too fast); acetate 67 / 80 / 67 (exp 145-275, far too fast);
+      no_oxygen 85 / 102 / 102 (exp 60-90, candidates too slow). See
+      reports/figures/nutrient-response/doubling_time_vs_experiment.html.'
 conclusions: |
   Nutrient response splits cleanly into an agreement regime and a divergence regime.
   AGREEMENT: aerobic biomass scaling (cell/dry/protein mass) is reproduced by all
@@ -72,6 +87,11 @@ conclusions: |
   candidates vs the fork reference; (b) a viva-specific ANAEROBIC breakdown
   (no_oxygen growth ~93%, ribosome ~86%) that is the single sharpest actionable gap
   for viva_ecoli_core. Full matrix: reports/three_way_dynamic_across_media.html.
+  EXPERIMENT: on steady-state doubling time, all three match measured E. coli on
+  glucose, rich and anaerobic but run far too fast on succinate and acetate — the
+  shared growth law under-penalizes poor carbon sources (see the doubling-time
+  panel). Flux-level comparison is not yet possible: the runs emit no metabolic
+  fluxes.
 behavior_tests:
 - name: summary-vs-vecoli
   kind: report_card
@@ -79,3 +99,16 @@ behavior_tests:
   classification: primary
   question: Do the three models match vEcoli across this phenotype (summary)?
 execution_status: completed
+runs:
+- name: nutrient-response-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study nutrient-response
+  status: completed
+  result: PARTIAL
+  outcomes:
+    summary-vs-vecoli:
+      result: PARTIAL
+      detail: 'aerobic biomass scaling agrees across media; shared growth-rate gap +
+        viva anaerobic breakdown; vs experiment, all models too fast on
+        succinate/acetate (under-penalize poor carbon sources).'
