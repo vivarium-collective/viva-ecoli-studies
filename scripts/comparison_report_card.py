@@ -1369,7 +1369,16 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         # Visualizations tab shows a real 3-model overlay. Read straight from the
         # per-model zarr traces via the trajectory collector (same source the
         # trajectory card uses), so the figure can't disagree with the cards.
-        if figures_root:
+        # Studies whose DISTINGUISHING analysis is not a per-axis trajectory
+        # overlay get their own differentiated figure instead of the generic one,
+        # so the same shared runs are ANALYZED differently per study (not repeated):
+        #   nutrient-response   -> a five-media comparison grid (_write_media_figure)
+        #   gene-expression-proteome -> an expression-machinery bar (_write_expression_figure);
+        #       active_RNAP / active_ribosome are not in the trajectory reader's subset
+        #   statistical-robustness -> its seed-distribution / CV report cards (Tests)
+        _DIFFERENTIATED = {"nutrient-response", "gene-expression-proteome",
+                           "statistical-robustness"}
+        if figures_root and getattr(spec, "phenotype", "") not in _DIFFERENTIATED:
             from scripts._compare.report_cards.trajectory import build_per_obs as _traj
             traj = _traj(state)
             # One figure per GRADED axis the trajectory data carries (not just the
@@ -1383,6 +1392,12 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
                 _write_study_figure(name, _series_by_model(traj.get(obs) or {}, _primary),
                                     obs=obs, phenotype=getattr(spec, "phenotype", ""),
                                     figures_root=figures_root)
+        # nutrient-response: the five-media agreement grid (its own analysis).
+        if figures_root and getattr(spec, "phenotype", "") == "nutrient-response":
+            _write_media_figure(name, v2_dir, figures_root)
+        # gene-expression-proteome: the expression-machinery bar (its own analysis).
+        if figures_root and getattr(spec, "phenotype", "") == "gene-expression-proteome":
+            _write_expression_figure(name, v2_dir, figures_root)
     return sections
 
 
@@ -1468,6 +1483,65 @@ def _write_study_figure(name: str, series_by_model: dict, *, obs: str,
     out_dir = Path(figures_root) / name
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{obs}.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_media_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write nutrient-response's five-media comparison figure from the cross-media
+    grade summary (``<out>/_grade/combined.json``, a sibling of the per-condition
+    stores). Unlike the per-axis trajectory figure, this shows the DISTINGUISHING
+    nutrient-response analysis: how each candidate tracks vEcoli in every medium.
+    Returns the path, or None if figures_root or the grade file is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.media_figure import build_media_figure
+    grade_json = Path(store_dir).parent / "_grade" / "combined.json"
+    frag = build_media_figure(grade_json)
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — five-media comparison</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Five-media comparison — "
+           f"models vs vEcoli across environments</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"The same three models run in all five media; each cell is how closely "
+           f"a candidate tracks the vEcoli reference in that environment.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "five_media_comparison.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_expression_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write gene-expression-proteome's expression-machinery figure (active RNAP
+    & ribosome + protein/RNA mass, basal) from the cross-media grade summary.
+    These axes aren't in the trajectory reader's subset, so the per-axis figure
+    would repeat biomass; this is the study's own view. Returns the path, or None
+    if figures_root or the grade file is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.expression_figure import build_expression_figure
+    grade_json = Path(store_dir).parent / "_grade" / "combined.json"
+    frag = build_expression_figure(grade_json, condition="basal")
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — expression machinery</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Expression machinery — "
+           f"models vs vEcoli (basal)</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Active RNAP &amp; ribosome counts (transcription/translation machinery) "
+           f"and aggregate protein/RNA mass, each candidate against the vEcoli "
+           f"reference.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "expression_machinery.html"
     path.write_text(doc, encoding="utf-8")
     return str(path)
 

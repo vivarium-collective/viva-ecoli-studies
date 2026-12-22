@@ -14,7 +14,7 @@ from scripts._compare.study_spec import load_study
 from scripts._compare.report_cards import _sections_to_html
 from scripts._compare.report_cards.scaffolded import build_scaffolded_section
 
-SCAFFOLDED = ["cell-cycle-and-division", "gene-expression-proteome",
+SCAFFOLDED = ["cell-cycle-and-division",
               "dna-replication", "stress-nutrient-shift"]
 
 

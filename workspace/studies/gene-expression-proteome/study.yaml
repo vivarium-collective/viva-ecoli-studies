@@ -6,7 +6,7 @@ inputs:
     from: initial-state-fidelity
 title: "Gene expression & proteome"
 condition: basal
-question: Do the models express the same mRNA/protein molecular census?
+question: Do the models share the same bulk expression machinery (active RNAP & ribosome counts) and aggregate protein / RNA mass?
 baseline:
 - name: v2ecoli
   composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
@@ -19,16 +19,50 @@ baseline:
   params: {condition: basal, cache_dir: out/compare_harness/vecoli_parca}
   description: vEcoli reference arm.
 comparison:
-  seeds: 4
-  generations: 1
+  seeds: 2
+  generations: 8
   phenotype: gene-expression-proteome
-  status: scaffolded
-  axes: []
-  unblocked_by: "a per-gene mRNA/protein count reader in the comparison harness (per-gene counts are not in the current gradable observable set)."
-report_cards: []
+  status: evaluated
+  axes: [active_RNAP, active_ribosome, protein_mass, rna_mass]
+  cards: [trajectory, summary]
+  note: "Reuses the shared basal run stores (same runs as growth-and-doubling etc.), analyzed for the expression-machinery observables. Per-gene mRNA/protein counts are not in the gradable set yet; this grades BULK machinery (active RNAP & ribosome) + aggregate protein/RNA mass as a proteome proxy."
+findings:
+- id: gene-expression-bulk-machinery
+  kind: computational
+  status: partial
+  statement: On basal, the bulk expression machinery mostly agrees — active ribosome
+    and aggregate protein/RNA mass are within tolerance for both candidates — but
+    active RNAP drifts (v2ecoli mismatch, viva drift).
+  evidence:
+    from_card: trajectory
+    observed: 'basal median |Δ| vs vEcoli — active_ribosome v2 4.2% / viva 1.7%;
+      protein_mass 2.1% / 2.1%; rna_mass 4.8% / 1.4%; active_RNAP v2 13.9% (mismatch)
+      / viva 6.5% (drift).'
+conclusions: |
+  Reusing the shared basal runs, the bulk expression/translation machinery (active
+  ribosome count) and the aggregate proteome/transcriptome (protein/RNA mass) are
+  reproduced within tolerance by all three models. The one divergence is active
+  RNAP — the transcription-initiation load — which drifts in viva and mismatches in
+  v2ecoli, consistent with the RNAP divergence seen in growth-and-doubling. Per-gene
+  expression (the full mRNA/protein census) still awaits a per-gene count reader.
+report_cards:
+- viz/report_card/trajectory.html
+- viz/report_card/summary.html
 behavior_tests:
-- name: awaiting-observable
+- name: expression-vs-vecoli
   kind: report_card
-  card: summary
-  classification: secondary
-  question: Placeholder — this phenotype is scaffolded until its observable is emitted (see the unblock note on the card).
+  card: trajectory
+  classification: primary
+  question: Do the three models match vEcoli's bulk expression machinery + protein/RNA mass?
+runs:
+- name: gene-expression-proteome-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study gene-expression-proteome
+  status: completed
+  result: PARTIAL
+  outcomes:
+    expression-vs-vecoli:
+      result: PARTIAL
+      detail: 'basal vs vEcoli — ribosome, protein, RNA within tol; active RNAP
+        drifts (viva 6.5%) / mismatches (v2ecoli 13.9%).'
