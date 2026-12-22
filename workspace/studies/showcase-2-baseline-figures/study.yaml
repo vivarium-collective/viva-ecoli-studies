@@ -19,6 +19,26 @@ evaluation_status: evaluated
 gate_status: passed
 expert_review_status: pending
 
+# ENGINE MIGRATION IN PROGRESS (2026-12-22): this study's composites were
+# repointed v2ecoli -> viva_ecoli_core (commit 155e888). Every quantitative
+# figure BELOW (headline, conclusion_verdicts, key_metrics) was produced by the
+# OLD v2ecoli engine and is NOT yet re-confirmed on ecoli-core -- treat them as
+# superseded pending a full-scale ecoli-core re-grade through the native-analysis
+# pipeline (doubling + mass fractions + Toya-2010 FBA + Schmidt/Wisniewski
+# proteome). Reduced-pilot evidence so far (viva-ecoli-core 10b0542, basal, 2
+# seeds x 1 gen to division; see runs/history.jsonl): doubling ~42.5 min
+# (seed0 42.1 / seed1 42.9), division dry mass ~676 fg -- consistent with the
+# [35,55] min band and FASTER than v2ecoli's ~51-59 min. FBA-flux and proteome
+# correlations require the full ensemble + external datasets and are NOT yet run.
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  remap_commit: "155e888"
+  engine_rev_run: "10b0542"   # known-good; HEAD --mode fast ParCa broken (viva-ecoli-core#15)
+  verdicts_status: superseded_pending_full_scale_regrade
+  reduced_pilot_doubling_min: 42.5
+  reduced_pilot_division_dry_mass_fg: 676
+
 question: |
   Does the baseline single-cell→division sim reproduce wild-type E. coli
   properties across a multiseed/multigen ensemble? The wild-type baseline
@@ -107,7 +127,7 @@ study_card:
   phase: Simulate / Evaluate
   one_liner: "Run the wild-type baseline single-cell→division ensemble (2 seeds × 3 gens) and confirm it reproduces measured E. coli properties."
   status: complete
-  headline: "PASS — doubling ~46–52 min (in-band), protein fraction 0.461, Toya-2010 FBA flux R = 0.6990, proteome Schmidt r = 0.728 / Wisniewski r = 0.602."
+  headline: "[v2ecoli result — superseded, ecoli-core re-grade pending; see engine_migration] PASS — doubling ~46–52 min (in-band), protein fraction 0.461, Toya-2010 FBA flux R = 0.6990, proteome Schmidt r = 0.728 / Wisniewski r = 0.602. Reduced ecoli-core pilot so far: doubling ~42.5 min."
 
 runtime:
   wall_seconds: 1228
