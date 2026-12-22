@@ -20,6 +20,20 @@ evaluation_status: evaluated
 gate_status: passed
 expert_review_status: pending
 
+# ENGINE MIGRATION IN PROGRESS (2026-12-22): the baseline + variant composites were
+# repointed v2ecoli -> viva_ecoli_core (commit 155e888). Every quantitative figure
+# below (headline, per-variant deltas, Toya correlations, 8 cross-variant analyses)
+# was produced by the OLD v2ecoli engine and is superseded: the ecoli-core variant
+# sweep has NOT yet been re-run. The full re-grade needs the full variant ensemble
+# through the native-analysis pipeline (full-scale, not reduced).
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  remap_commit: "155e888"
+  engine_rev_target: "10b0542"   # known-good; HEAD --mode fast ParCa broken (viva-ecoli-core#15)
+  verdicts_status: superseded_pending_full_scale_regrade
+  deliverable_rerun: "ecoli-core variant sweep (ppgpp-off / media-succinate / dnaA-2x / elong-down)"
+
 question: |
   Of the four perturbations proposed in showcase-3 (ppGpp regulation OFF, a
   dnaA 2x expression knob, a slower ribosome elongation rate, and a media /
@@ -145,7 +159,7 @@ study_card:
   phase: Simulate / Evaluate
   one_liner: "Run all four showcase-3 candidate perturbations as a single 5-variant × 2-seed sweep and rank how far each moves the cell off the wild-type baseline."
   status: complete
-  headline: "PASS — media-succinate strongest (mass halved, never multiforks, Toya r collapses to -0.06); ppgpp-off de-represses ppGpp (1.86x) + slows growth most; dnaA-2x partial; elong-down near-null (negative control)."
+  headline: "[v2ecoli result — superseded, ecoli-core variant sweep re-run pending] PASS — media-succinate strongest (mass halved, never multiforks, Toya r collapses to -0.06); ppgpp-off de-represses ppGpp (1.86x) + slows growth most; dnaA-2x partial; elong-down near-null (negative control)."
 
 runtime:
   wall_seconds: 2982

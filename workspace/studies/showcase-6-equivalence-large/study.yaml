@@ -20,6 +20,22 @@ evaluation_status: evaluated      # 21-axis card graded: 12 within_tol / 6 drift
 gate_status: failed               # card-driven: 2 of 5 groups FAIL (exchange_fluxes O₂/CO₂ #143; gene_expression transcriptome below strict band). Equivalence criterion not fully met — partial equivalence (3/5 groups within tolerance).
 expert_review_status: pending
 
+# ENGINE MIGRATION IN PROGRESS (2026-12-22): the baseline composite was repointed
+# v2ecoli -> viva_ecoli_core (commit 155e888). The 16x16 equivalence verdict below
+# (v2ecoli vs in-repo vEcoli; partial equivalence, O2/CO2 + transcriptome drifts)
+# was computed with the OLD v2ecoli engine and is superseded: the ecoli-core-vs-vEcoli
+# equivalence has NOT yet been re-run. Reduced-pilot showcase-6 runs in
+# runs/history.jsonl hit the 400-step validation cap (steps=421) and are plumbing
+# evidence only -- NOT a cell cycle and NOT an equivalence measurement. The full
+# re-grade needs the full 16x16 ecoli-core ensemble + the vEcoli reference.
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  remap_commit: "155e888"
+  engine_rev_target: "10b0542"   # known-good; HEAD --mode fast ParCa broken (viva-ecoli-core#15)
+  verdicts_status: superseded_pending_full_scale_regrade
+  deliverable_rerun: "ecoli-core 16x16 basal ensemble vs vEcoli reference (equivalence card)"
+
 question: |
   Is the v2ecoli wild-type baseline still "the same E. coli" as vEcoli (v1) when
   measured at LARGE ensemble scale? This study applies the PR #134 behavioral

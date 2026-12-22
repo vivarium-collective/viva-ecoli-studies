@@ -18,6 +18,21 @@ evaluation_status: evaluated
 gate_status: passed
 expert_review_status: pending
 
+# ENGINE MIGRATION IN PROGRESS (2026-12-22): the parca composite was repointed
+# v2ecoli -> viva_ecoli_core (commit 155e888). The numbers below (51 conditions in
+# 142.4 s, bundle, smoke) are the OLD v2ecoli ParCa build and are superseded: the
+# ecoli-core ParCa rebuild is NOT yet re-run as this study's deliverable. NOTE:
+# ecoli-core HEAD `--mode fast` ParCa is currently BROKEN (expectedDryMassIncreaseDict,
+# viva-ecoli-core#15); the pilot reused a known-good cache built at engine 10b0542.
+# A full-mode ecoli-core ParCa rebuild is the gating re-run for this study.
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  remap_commit: "155e888"
+  engine_rev_target: "10b0542"   # known-good; HEAD --mode fast ParCa broken (viva-ecoli-core#15)
+  verdicts_status: superseded_pending_full_scale_regrade
+  deliverable_rerun: "ecoli-core full-mode ParCa rebuild (blocked at HEAD by #15)"
+
 question: |
   Can v2ecoli rebuild the ParCa in full from the ~133 ecoli-sources flat
   files? Running the ParCa pipeline with --mode full should fit all 51 TF
@@ -94,7 +109,7 @@ study_card:
   phase: Build / Simulate
   one_liner: "Rebuild the ParCa in full (51 TF conditions) from the ~133 ecoli-sources flat files and confirm a complete, simulation-ready cache bundle."
   status: complete
-  headline: "PASS — 51 conditions fit in 142.4 s; 4-artifact bundle complete; 5-step smoke run clean (no equilibrium-solver crash)."
+  headline: "[v2ecoli result — superseded, ecoli-core ParCa re-run pending; HEAD --mode fast broken, see viva-ecoli-core#15] PASS — 51 conditions fit in 142.4 s; 4-artifact bundle complete; 5-step smoke run clean (no equilibrium-solver crash)."
 
 runtime:
   wall_seconds: 142.4
