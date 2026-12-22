@@ -19,25 +19,36 @@ evaluation_status: evaluated
 gate_status: passed
 expert_review_status: pending
 
-# ENGINE MIGRATION IN PROGRESS (2026-12-22): this study's composites were
-# repointed v2ecoli -> viva_ecoli_core (commit 155e888). Every quantitative
-# figure BELOW (headline, conclusion_verdicts, key_metrics) was produced by the
-# OLD v2ecoli engine and is NOT yet re-confirmed on ecoli-core -- treat them as
-# superseded pending a full-scale ecoli-core re-grade through the native-analysis
-# pipeline (doubling + mass fractions + Toya-2010 FBA + Schmidt/Wisniewski
-# proteome). Reduced-pilot evidence so far (viva-ecoli-core 10b0542, basal, 2
-# seeds x 1 gen to division; see runs/history.jsonl): doubling ~42.5 min
-# (seed0 42.1 / seed1 42.9), division dry mass ~676 fg -- consistent with the
-# [35,55] min band and FASTER than v2ecoli's ~51-59 min. FBA-flux and proteome
-# correlations require the full ensemble + external datasets and are NOT yet run.
+# ENGINE MIGRATION (2026-12-22): composites repointed v2ecoli -> viva_ecoli_core
+# (commit 155e888). PARTIAL RE-GRADE COMPLETED on ecoli-core @ 10b0542:
+#   - Doubling time and mass fractions: RE-GRADED from 8-seed basal ensemble to
+#     real division (max_steps 4000, scripts/regrade_ensemble_full.py). All 8 seeds
+#     divided in [35,55] min; mass fractions physiological. See ecoli_core_regrade block.
+#   - Toya-2010 FBA flux and Schmidt/Wisniewski proteome: NOT YET COMPUTED.
+#     Gap: the zarr-based run harness captures mass/growth/RNAP/ribosome listeners
+#     only; FBA reaction fluxes (listeners.fba_results.external_exchange_fluxes /
+#     base_reaction_fluxes) and monomer_counts are NOT captured. The
+#     render_basal_vs_literature.py pipeline needs a parquet sweep (not zarr) with
+#     the metabolism FBA listener — a separate run harness is required. These two
+#     verdicts remain superseded until that harness is built and run.
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
   remap_commit: "155e888"
-  engine_rev_run: "10b0542"   # known-good; HEAD --mode fast ParCa broken (viva-ecoli-core#15)
-  verdicts_status: superseded_pending_full_scale_regrade
-  reduced_pilot_doubling_min: 42.5
-  reduced_pilot_division_dry_mass_fg: 676
+  engine_rev_run: "10b0542"
+  verdicts_status: partially_regraded_doubling_and_fractions_confirmed
+  ecoli_core_regrade:
+    run_date: "2026-12-22"
+    seeds: 8
+    condition: basal
+    max_steps: 4000
+    generations: 1
+    script: "scripts/regrade_ensemble_full.py"
+    cache: "~/code/viva-ecoli-core--regrade/out/full_cache/"
+    store: "out/regrade_runs/"
+    confirmed_metrics: [doubling_time, protein_fraction, rRNA_fraction, tRNA_fraction, dna_fraction]
+    pending_metrics: [toya_2010_fba_R, schmidt_proteome_r, wisniewski_proteome_r]
+    pending_gap: "FBA reaction flux listener (external_exchange_fluxes) and monomer_counts not captured by zarr harness; needs parquet sweep with metabolism listener"
 
 question: |
   Does the baseline single-cell→division sim reproduce wild-type E. coli
