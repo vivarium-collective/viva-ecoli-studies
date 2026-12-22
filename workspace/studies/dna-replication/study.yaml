@@ -24,7 +24,7 @@ comparison:
   phenotype: dna-replication
   status: scaffolded
   axes: []
-  unblocked_by: "replication observables (oriC firing, fork count over the cycle) emitted by the engines and read by the comparison harness."
+  unblocked_by: "replication observables (oriC firing, fork count over the cycle) emitted by the engines and read by the comparison harness. The vEcoli↔v2ecoli pair is already characterised offline in the vecoli-v2ecoli-comparison investigation (origin cycling and clean oriC doubling, from a vendored distilled series); this phenotype absorbs it as a live three-model card once viva_ecoli_core emits oriC."
 report_cards: []
 behavior_tests:
 - name: awaiting-observable

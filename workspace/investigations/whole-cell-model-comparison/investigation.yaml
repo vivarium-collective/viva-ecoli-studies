@@ -67,10 +67,11 @@ executive:
     statistical-robustness) now carry a FULL three-model comparison across ALL
     FIVE media (basal, +AA, succinate, anaerobic, acetate), 2 seeds × 8
     generations, with viva_ecoli_core run from its CLEAN native ParCa cache. The
-    "awaiting run" viva placeholder is retired on these. Four studies (cell cycle,
-    gene expression, DNA replication, stress shift) remain scaffolded: structure +
-    an honest "awaiting observable" placeholder naming the one thing that unblocks
-    each. The cross-media 3-way card is reports/three_way_dynamic_across_media.html.
+    "awaiting run" viva placeholder is retired on these. Two studies (DNA
+    replication, stress / nutrient-shift) remain scaffolded: structure + an honest
+    "awaiting observable" placeholder naming the one thing that unblocks each (cell
+    cycle and gene expression have since been populated). The cross-media 3-way
+    card is reports/three_way_dynamic_across_media.html.
 
     HEADLINE RESULTS (2 seeds × 8 gens × 5 media, matched initial state, median
     |Δ| vs the vEcoli reference on the gen-1 window). (1) AEROBIC BIOMASS — all
@@ -118,6 +119,23 @@ scientific_argument:
     ACTIVE-RNAP divergence in rich media. Verdict tally over 35 cells (7 axes × 5
     media): v2ecoli 15 within / 9 drift / 11 mismatch; viva_ecoli_core 13 within /
     9 drift / 13 mismatch. Evidence: reports/three_way_dynamic_across_media.html.
+
+    REPLICATION INITIATION (vEcoli↔v2ecoli deep-dive, not yet 3-model). A
+    separate 2-way, 21-generation, glucose-minimal comparison — the
+    vecoli-v2ecoli-comparison investigation — characterises the one phenotype this
+    battery still scaffolds (dna-replication). The two engines separate completely
+    on origin cycling: clean 2→4 oriC doubling falls from 86 % of vEcoli
+    generations to ~50 % in v2ecoli, and the doubling-time distribution is bimodal
+    by origin count (born at 2 → ≤60.0 min, born at 1 → ≥60.1 min) rather than
+    merely shifted. Both engines also miss the 44.0 min they each declare — vEcoli
+    by 20 % with no DnaA code at all — so that shortfall is inherited from the
+    shared calibration, while the gap between the engines is v2ecoli's own. Carried
+    here as cited evidence (study vecoli-cmp-01-calibration-baseline, figure
+    charts/00_calibration_baseline.pdf), to be absorbed into the dna-replication
+    card as a live three-model result once viva_ecoli_core emits oriC. Read with
+    its limits: the sturdy claim is the cycling separation (5.6-point margin); the
+    τ separation is real but fragile (0.3 min), and the engine contrast rests on 3
+    seeds per arm, so it is directional and under-powered, not a magnitude estimate.
   caveats:
   - "All three models now have run data across all five media (2 seeds × 8 gens); the viva 'awaiting run' placeholder is retired on the six populatable studies."
   - "The gradable observable set is mass + growth + RNAP/ribosome counts; proteome, replication and ppGpp/stress observables are not read yet, so those studies are scaffolded, not failed."
@@ -133,6 +151,10 @@ biological_story: |-
   should reproduce one another's phenotypes from matched initial states —
   differences then point to implementation divergence, not biology. This
   investigation grades each behavioral phenotype across the three models.
+  Replication initiation is the one phenotype still shown as scaffolded here: it
+  is characterised in depth for the vEcoli↔v2ecoli pair (see the conclusions and
+  the vecoli-v2ecoli-comparison investigation) and becomes a live three-model
+  card once viva_ecoli_core emits origin counts.
 how_to_read: |-
   Pick a behavior (a study). Read its card as three columns — vEcoli (reference),
   v2ecoli, viva_ecoli_core — with each candidate's margin graded against vEcoli.
