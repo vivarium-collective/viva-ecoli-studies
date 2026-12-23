@@ -382,7 +382,17 @@ runs:
       does not capture FBA/monomer listeners; documented in engine_migration).
     emitter:
       kind: zarr
-      paths: [listeners.mass.{cell,dry,protein,rRna,tRna,dna}_mass, listeners.mass.instantaneous_growth_rate, listeners.unique_molecule_counts.{active_RNAP,active_ribosome}, listeners.rna_synth_prob.total_rna_init]
+      paths:
+        - listeners.mass.cell_mass
+        - listeners.mass.dry_mass
+        - listeners.mass.protein_mass
+        - listeners.mass.rRna_mass
+        - listeners.mass.tRna_mass
+        - listeners.mass.dna_mass
+        - listeners.mass.instantaneous_growth_rate
+        - listeners.unique_molecule_counts.active_RNAP
+        - listeners.unique_molecule_counts.active_ribosome
+        - listeners.rna_synth_prob.total_rna_init
       note: "Extended paths vs original SHOWCASE_PATHS — added rRna_mass, tRna_mass, dna_mass for fraction computation"
     cache_dir: "~/code/viva-ecoli-core--regrade/out/full_cache/"
     result: PASS

@@ -224,7 +224,7 @@ tests:
   - name: parca-builds-full-conditions
     classification: primary
     status: passed
-    result: PASS — 52 TF conditions fitted (--mode full, 151.8 s on the mini, ecoli-core @ 10b0542, 2026-12-22). Historical v2ecoli: 51 conditions in 142.4 s.
+    result: "PASS — 52 TF conditions fitted (--mode full, 151.8 s on the mini, ecoli-core @ 10b0542, 2026-12-22). Historical v2ecoli: 51 conditions in 142.4 s."
     question: Does --mode full fit all TF conditions (the full-mode proof, vs ~7 in fast/debug)?
     measure:
       kind: condition_count
