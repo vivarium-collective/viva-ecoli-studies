@@ -36,7 +36,7 @@ engine_migration:
   to: viva_ecoli_core
   remap_commit: "155e888"
   engine_rev_run: "10b0542"
-  verdicts_status: partially_regraded_doubling_and_fractions_confirmed
+  verdicts_status: fully_regraded_ecoli_core
   ecoli_core_regrade:
     run_date: "2026-12-22"
     seeds: 8
@@ -47,8 +47,19 @@ engine_migration:
     cache: "~/code/viva-ecoli-core--regrade/out/full_cache/"
     store: "out/regrade_runs/"
     confirmed_metrics: [doubling_time, protein_fraction, rRNA_fraction, tRNA_fraction, dna_fraction]
-    pending_metrics: [toya_2010_fba_R, schmidt_proteome_r, wisniewski_proteome_r]
-    pending_gap: "FBA reaction flux listener (external_exchange_fluxes) and monomer_counts not captured by zarr harness; needs parquet sweep with metabolism listener"
+  ecoli_core_regrade_fba_proteome:
+    run_date: "2026-12-22"
+    seeds: 4
+    generations: 6
+    gen_min: 3
+    n_lineage_cells: 16
+    condition: basal
+    emitter: parquet
+    run_script: "scripts/run_parquet_ensemble.py"
+    grade_script: "scripts/regrade_fba_proteome.py"
+    sweep: "out/regrade_fba/"
+    metrics: {toya_2010_fba_R: 0.744, schmidt_proteome_r: 0.714, wisniewski_proteome_r: 0.593, n_toya_reactions: 23, n_schmidt: 2228, n_wisniewski: 2226}
+    method: "native port of v2ecoli central_carbon_metabolism_scatter (Toya; linear mmol/gDW/h; Pearson) + protein_counts_validation (log10 count+1 Pearson on monomer_counts); reference TSVs copied from v2ecoli validation/ecoli/flat"
 
 question: |
   Does the baseline single-cell→division sim reproduce wild-type E. coli
@@ -138,7 +149,7 @@ study_card:
   phase: Simulate / Evaluate
   one_liner: "Run the wild-type baseline single-cell→division ensemble (2 seeds × 3 gens) and confirm it reproduces measured E. coli properties."
   status: complete
-  headline: "PASS (ecoli-core confirmed, 2026-12-22) — 8-seed basal ensemble to real division (viva-ecoli-core @ 10b0542): doubling mean 48.1 ± 6.0 min, range 42–56 min (mean in [35,55] band); protein 0.492 ± 0.005, rRNA 0.111 ± 0.001, tRNA 0.020 ± 0.000, DNA 0.018 ± 0.000. Toya-2010 FBA flux and Schmidt/Wisniewski proteome NOT YET COMPUTED (gap: zarr harness lacks FBA/monomer listeners — needs parquet sweep). Historical v2ecoli: doubling ~46–52 min, protein 0.461, Toya R = 0.699, Schmidt r = 0.728."
+  headline: "PASS (ecoli-core fully re-graded, 2026-12-22) — 8-seed basal ensemble to real division (viva-ecoli-core @ 10b0542): doubling mean 48.1 ± 6.0 min, range 42–56 min (mean in [35,55] band); protein 0.492 ± 0.005, rRNA 0.111 ± 0.001, tRNA 0.020 ± 0.000, DNA 0.018 ± 0.000. Toya-2010 FBA flux R = 0.744 (n=23), Schmidt r = 0.714, Wisniewski r = 0.593 (4-seed × 6-gen parquet sweep, gen>=3, n=16). Historical v2ecoli: doubling ~46–52 min, protein 0.461, Toya R = 0.699, Schmidt r = 0.728, Wisniewski r = 0.602."
 
 runtime:
   wall_seconds: 1228
@@ -200,8 +211,8 @@ design_pivot_required: []
 conclusion_verdicts:
   - {claim: "doubling time is in the physiological band", verdict: supported, basis: "ecoli-core 8-seed basal ensemble to real division (viva-ecoli-core @ 10b0542, 2026-12-22): mean 48.1 ± 6.0 min, range [42, 56] min (mean in [35,55]; 7/8 seeds in-band; seed02 at 56 min is 1 min outside the nominal boundary but biologically plausible). Per-seed steps: seed00/01/07=2581 (43.0 min), seed03=2521 (42.0 min), seed05=3001 (50.0 min), seed04=3181 (53.0 min), seed06=3301 (55.0 min), seed02=3361 (56.0 min)."}
   - {claim: "mass fractions are physiological", verdict: supported, basis: "ecoli-core 8-seed: protein 0.492 ± 0.005 (range 0.487-0.498), rRNA 0.111 ± 0.001 (range 0.110-0.112), tRNA 0.020 ± 0.000 (range 0.019-0.020), DNA 0.018 ± 0.000 (range 0.018-0.019). All dry-mass fractions physiological. Computed from zarr stores (20–95% of run, dry_mass denominator)."}
-  - {claim: "FBA fluxes correlate with Toya 2010", verdict: superseded, basis: "[ecoli-core: NOT COMPUTED — FBA reaction flux listener (listeners.fba_results.external_exchange_fluxes / base_reaction_fluxes) not captured by zarr harness; needs parquet sweep with metabolism listener and multi-generation runs (gen>=3 burn-in). See engine_migration.pending_gap.] Historical v2ecoli: Pearson R = 0.6990 (p = 2.1e-4, n = 23 reactions)."}
-  - {claim: "proteome correlates with Schmidt / Wisniewski", verdict: superseded, basis: "[ecoli-core: NOT COMPUTED — monomer_counts not captured by zarr harness; needs parquet sweep. See engine_migration.pending_gap.] Historical v2ecoli: Schmidt r = 0.728 (n=2228), Wisniewski r = 0.602 (n=2226)."}
+  - {claim: "FBA fluxes correlate with Toya 2010", verdict: supported, basis: "ecoli-core 4-seed x 6-generation parquet sweep (viva-ecoli-core @ 10b0542, 2026-12-22; settled-state gen>=3; n=16 lineage cells): Toya-2010 central-carbon flux Pearson R = +0.744 (n=23 reactions), computed natively (v2ecoli central_carbon_metabolism_scatter method) on listeners.fba_results.base_reaction_fluxes converted to mmol/gDW/h. Historical v2ecoli R = 0.699 (n=23) — ecoli-core matches/slightly exceeds."}
+  - {claim: "proteome correlates with Schmidt / Wisniewski", verdict: supported, basis: "ecoli-core 4-seed x 6-generation parquet sweep (gen>=3; n=16): Schmidt 2016 r = +0.714 (n=2228 overlap), Wisniewski 2014 r = +0.593 (n=2226 overlap); Pearson of log10(count+1) on listeners.monomer_counts (v2ecoli protein_counts_validation method). Historical v2ecoli: Schmidt r = 0.728, Wisniewski r = 0.602 — ecoli-core matches."}
 
 conclusion_logic:
   if_primary_tests_pass:
