@@ -122,6 +122,27 @@ def _composition(out_dir: str, exp: str, gen_lb: int) -> dict | None:
     return out
 
 
+def _prior_arms(study_dir: Path, slug: str, git_sha: str | None) -> dict:
+    """Map ``(condition, arm) -> record`` for #907 arms already completed under
+    ``git_sha`` — so a re-run resumes instead of recomputing. Empty when git_sha is
+    None (can't prove the code matches) or the ledger is absent."""
+    done: dict = {}
+    hist = Path(study_dir) / "runs" / "history.jsonl"
+    if not git_sha or not hist.exists():
+        return done
+    for line in hist.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        p = r.get("params", {})
+        if (r.get("study") == slug and r.get("git_sha") == git_sha
+                and r.get("status") == "completed"
+                and str(p.get("arm", "")).startswith("907") and r.get("metrics")):
+            done[(p.get("condition"), p.get("arm"))] = r
+    return done
+
+
 def run(slug: str, *, cache_dir: str, conditions: list[str], seed: int,
         generations: int, gen_lb: int, max_steps: int, store_root: str,
         require_clean: bool, engine_pkg: str = "viva_ecoli_core") -> dict:
@@ -140,6 +161,10 @@ def run(slug: str, *, cache_dir: str, conditions: list[str], seed: int,
     if require_clean:
         rec.require_clean(prov)
 
+    # Resume: reuse arms already completed under THIS studies commit, so a run
+    # interrupted by a session boundary continues instead of recomputing.
+    prior = _prior_arms(study_dir, slug, prov.studies_sha)
+
     summary = {"slug": slug, "generations": generations, "gen_lb": gen_lb,
                "seed": seed, "conditions": {}, "provenance_git_sha": prov.studies_sha,
                "engine_git_sha": prov.engine.get("git_sha"), "env_id": prov.env.get("env_id")}
@@ -151,6 +176,13 @@ def run(slug: str, *, cache_dir: str, conditions: list[str], seed: int,
         cache_fp = rec.cache_fingerprint(cond_cache)
         arms = {}
         for arm in ("907_on", "907_off"):
+            if (cond, arm) in prior:  # already recorded under this commit — reuse
+                pr = prior[(cond, arm)]
+                arms[arm] = {"status": "completed", "error": None,
+                             "metrics": pr.get("metrics"), "run_id": pr.get("run_id")}
+                print(json.dumps({"run_id": pr.get("run_id"), "status": "reused",
+                      "git_sha": prov.studies_sha}), flush=True)
+                continue
             if arm == "907_off":
                 apply_revert()
             exp = "%s-%s-%s-seed%02d" % (slug, cond, arm, seed)

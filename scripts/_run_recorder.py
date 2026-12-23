@@ -88,27 +88,79 @@ def _gh_login() -> str | None:
         return None
 
 
+def _engine_from_direct_url(raw: str) -> dict | None:
+    """Parse a pip ``direct_url.json``. For a package installed from git this is the
+    authoritative commit — preferred over any ``.git`` found by walking up from the
+    install location (which, for a venv nested inside another repo, is that OTHER
+    repo). Returns ``{git_sha, git_sha_full, repo, source}`` for a git install, or
+    ``None`` (not git-installed — caller may walk an editable path or the module)."""
+    try:
+        d = json.loads(raw)
+    except (ValueError, TypeError):
+        return None
+    commit = (d.get("vcs_info") or {}).get("commit_id")
+    if commit:
+        url = str(d.get("url", "")).rstrip("/")
+        repo = url.rsplit("/", 1)[-1][:-4] if url.endswith(".git") else url.rsplit("/", 1)[-1]
+        return {"git_sha": commit[:7], "git_sha_full": commit, "repo": repo or None,
+                "source": "git-install"}
+    return None
+
+
+def _editable_path_from_direct_url(raw: str) -> str | None:
+    try:
+        d = json.loads(raw)
+    except (ValueError, TypeError):
+        return None
+    if (d.get("dir_info") or {}).get("editable") and str(d.get("url", "")).startswith("file://"):
+        return str(d["url"])[len("file://"):]
+    return None
+
+
 @functools.lru_cache(maxsize=4)
 def engine_identity(engine_pkg: str) -> dict:
-    """Engine package name + its repo git sha (walk installed module -> .git, or the
-    wheel's recorded commit). Best-effort; records exactly which engine build ran."""
+    """Engine package + the exact commit that produced the run. Priority:
+    (1) a git install's recorded commit (direct_url.json vcs_info) — authoritative;
+    (2) an editable install's source checkout, walked for its own .git;
+    (3) a .git found by walking up from the module, but only if the package actually
+        lives at that repo's root (guards against a venv nested in another repo)."""
     info: dict = {"package": engine_pkg}
     try:
+        import importlib.metadata as im
+        try:
+            info["version"] = im.version(engine_pkg.replace("_", "-"))
+        except Exception:  # noqa: BLE001
+            pass
+        raw = None
+        try:
+            raw = im.distribution(engine_pkg.replace("_", "-")).read_text("direct_url.json")
+        except Exception:  # noqa: BLE001
+            raw = None
+
+        if raw:
+            git_install = _engine_from_direct_url(raw)
+            if git_install:
+                info.update(git_install)
+                return info
+            edit_path = _editable_path_from_direct_url(raw)
+            if edit_path and (Path(edit_path) / ".git").exists():
+                sha, dirty, _ = git_identity(Path(edit_path))
+                info.update({"git_sha": sha, "git_dirty": dirty,
+                             "repo": Path(edit_path).name, "source": "editable"})
+                return info
+
+        # Fallback: walk up from the module, but only accept a repo the package
+        # actually lives in at top level (not an unrelated enclosing repo).
         mod = importlib.import_module(engine_pkg)
-        root = Path(mod.__file__).resolve().parent
-        for cand in [root, *root.parents]:
+        pkg_dir = Path(mod.__file__).resolve().parent  # .../site-packages/<pkg> or src/<pkg>
+        for cand in [pkg_dir.parent, *pkg_dir.parents]:
             if (cand / ".git").exists():
-                sha, dirty, _ = git_identity(cand)
-                info.update({"git_sha": sha, "git_dirty": dirty, "repo": cand.name})
+                lives_here = (cand / engine_pkg).is_dir() or (cand / "src" / engine_pkg).is_dir()
+                if lives_here:
+                    sha, dirty, _ = git_identity(cand)
+                    info.update({"git_sha": sha, "git_dirty": dirty,
+                                 "repo": cand.name, "source": "source-tree"})
                 break
-        else:
-            try:
-                import importlib.metadata as im
-                raw = im.distribution(engine_pkg.replace("_", "-")).read_text("direct_url.json")
-                if raw:
-                    info["git_sha"] = (json.loads(raw).get("vcs_info", {}) or {}).get("commit_id")
-            except Exception:  # noqa: BLE001
-                pass
     except Exception:  # noqa: BLE001
         pass
     return info

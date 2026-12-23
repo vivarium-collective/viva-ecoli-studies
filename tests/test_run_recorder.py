@@ -102,6 +102,34 @@ def test_append_run_history_never_raises(tmp_path):
     rr.append_run_history(blocker / "study", {"run_id": "y"})  # no exception
 
 
+def test_engine_from_direct_url_prefers_vcs_commit():
+    # A package installed from git records its commit in direct_url.json; the engine
+    # identity must report THAT commit, not a .git found by walking up from an
+    # unrelated venv location (e.g. a venv nested inside the studies worktree).
+    raw = ('{"url":"https://github.com/vivarium-collective/viva-ecoli-core.git",'
+           '"vcs_info":{"vcs":"git","commit_id":"71d05e02e24378a82c4402fb5934014496461722"}}')
+    got = rr._engine_from_direct_url(raw)
+    assert got is not None
+    assert got["git_sha"] == "71d05e0"
+    assert got["repo"] == "viva-ecoli-core"
+    assert got["source"] == "git-install"
+
+
+def test_engine_from_direct_url_none_for_plain_wheel():
+    assert rr._engine_from_direct_url('{"url":"file:///tmp/x.whl","archive_info":{}}') is None
+
+
+def test_engine_identity_reports_installed_engine_not_studies_repo():
+    # Integration: viva_ecoli_core is installed from git in this venv, so its
+    # identity must be the engine commit, never this studies repo's sha/name.
+    import importlib.util
+    if importlib.util.find_spec("viva_ecoli_core") is None:
+        return  # engine not installed in this interpreter; nothing to assert
+    info = rr.engine_identity("viva_ecoli_core")
+    assert info.get("repo") != "viva-ecoli-studies--wild-type-baseline"
+    assert info.get("git_sha") == "71d05e0"
+
+
 def test_require_clean_raises_on_tracked_dirty():
     prov = rr.Provenance(
         studies_sha="abc", studies_dirty=True, studies_untracked=False,
