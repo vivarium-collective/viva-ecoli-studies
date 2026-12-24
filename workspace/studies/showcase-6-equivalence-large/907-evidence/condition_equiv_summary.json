@@ -1,0 +1,142 @@
+{
+ "slug": "showcase-6-equivalence-large",
+ "generations": 3,
+ "gen_lb": 2,
+ "seed": 0,
+ "conditions": {
+  "basal": {
+   "907_on": {
+    "protein_fraction": 0.4987867324254843,
+    "rna_fraction": 0.1345724657794899,
+    "dna_fraction": 0.017640027258877748,
+    "doubling_s": 2700.0,
+    "n_cells": 2,
+    "n_rows": 29
+   },
+   "907_off": {
+    "protein_fraction": 0.44651934851542285,
+    "rna_fraction": 0.12274771316389278,
+    "dna_fraction": 0.018697648257400203,
+    "doubling_s": 2900.0,
+    "n_cells": 2,
+    "n_rows": 31
+   },
+   "shift_pct": {
+    "protein_fraction": 11.705513788784037,
+    "rna_fraction": 9.63337915697761,
+    "dna_fraction": -5.6564386278037215
+   },
+   "arms": {
+    "907_on": "showcase-6-equivalence-large-basal-907_on-seed00-20261223T232050ZZ",
+    "907_off": "showcase-6-equivalence-large-basal-907_off-seed00-20261223T233140ZZ"
+   }
+  },
+  "with_aa": {
+   "907_on": {
+    "protein_fraction": 0.38029670093550594,
+    "rna_fraction": 0.15304457811068514,
+    "dna_fraction": 0.014173152888297885,
+    "doubling_s": 1200.0,
+    "n_cells": 2,
+    "n_rows": 14
+   },
+   "907_off": {
+    "protein_fraction": 0.3566169947685197,
+    "rna_fraction": 0.14928014137375317,
+    "dna_fraction": 0.013779022005400496,
+    "doubling_s": 1200.0,
+    "n_cells": 2,
+    "n_rows": 14
+   },
+   "shift_pct": {
+    "protein_fraction": 6.640094699456692,
+    "rna_fraction": 2.5217264013080865,
+    "dna_fraction": 2.8603690649663975
+   },
+   "arms": {
+    "907_on": "showcase-6-equivalence-large-with_aa-907_on-seed00-20261223T234159ZZ",
+    "907_off": "showcase-6-equivalence-large-with_aa-907_off-seed00-20261223T235140ZZ"
+   }
+  },
+  "acetate": {
+   "907_on": {
+    "protein_fraction": 0.5809556985944402,
+    "rna_fraction": 0.11772542922902363,
+    "dna_fraction": 0.04470107708062878,
+    "doubling_s": 3900.0,
+    "n_cells": 2,
+    "n_rows": 41
+   },
+   "907_off": {
+    "protein_fraction": 0.5163863639542199,
+    "rna_fraction": 0.10678143579741473,
+    "dna_fraction": 0.044006016799591194,
+    "doubling_s": 4100.0,
+    "n_cells": 2,
+    "n_rows": 43
+   },
+   "shift_pct": {
+    "protein_fraction": 12.504074303159692,
+    "rna_fraction": 10.248966358133446,
+    "dna_fraction": 1.5794664720576197
+   },
+   "arms": {
+    "907_on": "showcase-6-equivalence-large-acetate-907_on-seed00-20261224T000355ZZ",
+    "907_off": "showcase-6-equivalence-large-acetate-907_off-seed00-20261224T005255ZZ"
+   }
+  },
+  "succinate": {
+   "907_on": {
+    "protein_fraction": 0.5909149838306043,
+    "rna_fraction": 0.12245551761536633,
+    "dna_fraction": 0.024734732976691078,
+    "doubling_s": 3700.0,
+    "n_cells": 2,
+    "n_rows": 39
+   },
+   "907_off": {
+    "protein_fraction": 0.5319692799969509,
+    "rna_fraction": 0.11734159090044137,
+    "dna_fraction": 0.02490370899908921,
+    "doubling_s": 3000.0,
+    "n_cells": 2,
+    "n_rows": 32
+   },
+   "shift_pct": {
+    "protein_fraction": 11.080659363260835,
+    "rna_fraction": 4.358153554662366,
+    "dna_fraction": -0.6785174947406953
+   },
+   "arms": {
+    "907_on": "showcase-6-equivalence-large-succinate-907_on-seed00-20261224T032254ZZ",
+    "907_off": "showcase-6-equivalence-large-succinate-907_off-seed00-20261224T170014ZZ"
+   }
+  },
+  "no_oxygen": {
+   "907_on": {
+    "protein_fraction": null,
+    "rna_fraction": null,
+    "dna_fraction": null,
+    "doubling_s": null,
+    "n_cells": 0,
+    "n_rows": 0
+   },
+   "907_off": {
+    "protein_fraction": null,
+    "rna_fraction": null,
+    "dna_fraction": null,
+    "doubling_s": null,
+    "n_cells": 0,
+    "n_rows": 0
+   },
+   "shift_pct": {},
+   "arms": {
+    "907_on": "showcase-6-equivalence-large-no_oxygen-907_on-seed00-20261224T193832ZZ",
+    "907_off": "showcase-6-equivalence-large-no_oxygen-907_off-seed00-20261224T195554ZZ"
+   }
+  }
+ },
+ "provenance_git_sha": "da814ad",
+ "engine_git_sha": "71d05e0",
+ "env_id": "ff8cf693ad48"
+}
