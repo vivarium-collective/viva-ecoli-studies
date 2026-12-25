@@ -347,5 +347,13 @@
    "mismatch": 13
   }
  },
- "generated": "2026-12-21"
+ "generated": "2026-12-21",
+ "provenance": {
+  "generated": "2026-12-21",
+  "reverified": "2026-12-25",
+  "engine_commit": "95b0b45",
+  "engine_note": "viva_ecoli_core at the v2ecoli-scrubbed single-commit root; native ParCa fit (out/cache_vivacore), not the earlier symlinked 22083a3 WIP cache",
+  "reverification": "native-cache re-run reproduces all 70 graded cells to 0.00pp with identical verdicts (bit-for-bit parity)",
+  "run_dir": "out/full_3way_clean"
+ }
 }

@@ -62,11 +62,14 @@ executive:
     nutrient-shift) and shows all three models side by side, graded against the
     shared vEcoli reference.
 
-    STATUS (updated 2026-12-21): the six populatable studies (initial-state,
-    growth, nutrient-response, biomass-composition, metabolism-and-energy,
-    statistical-robustness) now carry a FULL three-model comparison across ALL
-    FIVE media (basal, +AA, succinate, anaerobic, acetate), 2 seeds × 8
-    generations, with viva_ecoli_core run from its CLEAN native ParCa cache. The
+    STATUS (updated 2026-12-21; re-verified 2026-12-25): the six populatable
+    studies (initial-state, growth, nutrient-response, biomass-composition,
+    metabolism-and-energy, statistical-robustness) now carry a FULL three-model
+    comparison across ALL FIVE media (basal, +AA, succinate, anaerobic, acetate),
+    2 seeds × 8 generations, with viva_ecoli_core run from its CLEAN native ParCa
+    cache — re-verified 2026-12-25 against a native fit at the v2ecoli-scrubbed
+    single-commit engine root (commit 95b0b45): the re-run reproduces every one of
+    the 70 graded cells to 0.00pp with identical verdicts. The
     "awaiting run" viva placeholder is retired on these. Two studies (DNA
     replication, stress / nutrient-shift) remain scaffolded: structure + an honest
     "awaiting observable" placeholder naming the one thing that unblocks each (cell
@@ -89,9 +92,12 @@ executive:
     RETIRED CAVEAT — the earlier claim that the viva column's divergence was a
     "Phase-2 WIP build / ~−40% growth-target / build-provenance artifact needing a
     clean ParCa rebuild" is FALSE and withdrawn: the clean native viva ParCa was
-    built (mini + laptop, byte-size-identical) and REPRODUCES the cache, so the
-    viva growth gap (~12% basal) is a real model property, now measured across all
-    five media and eight generations. REMAINING PROVENANCE NOTE — the reference is
+    built at the scrubbed single-commit engine root (commit 95b0b45) and
+    REPRODUCES the card bit-for-bit — the 2026-12-25 native-cache re-run matches
+    every one of the 70 graded cells to 0.00pp with identical verdicts, confirming
+    the earlier symlinked WIP cache and the native fit are behaviourally one and
+    the same. So the viva growth gap (~12% basal) is a real model property, now
+    measured across all five media and eight generations. REMAINING PROVENANCE NOTE — the reference is
     a vEcoli FORK (carries ppGpp + metabolism_redux changes), labelled "vEcoli
     (fork)" on every card; 2 seeds is a moderate (not gold-standard) ensemble, so
     the cross-media PATTERN is the finding and single-axis values are indicative.
