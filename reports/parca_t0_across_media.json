@@ -1,0 +1,128 @@
+{
+  "vecoli": {
+    "basal": {
+      "tau_min": 44.0,
+      "dry_fg": 380.588,
+      "protein_fg": 210.899,
+      "rna_fg": 65.77,
+      "dna_fg": 6.646,
+      "cell_fg": 1268.628
+    },
+    "with_aa": {
+      "tau_min": 25.0,
+      "dry_fg": 820.451,
+      "protein_fg": 432.049,
+      "rna_fg": 195.05,
+      "dna_fg": 11.274,
+      "cell_fg": 2734.838
+    },
+    "succinate": {
+      "tau_min": 82.0,
+      "dry_fg": 183.66,
+      "protein_fg": 127.794,
+      "rna_fg": 25.903,
+      "dna_fg": 4.747,
+      "cell_fg": 612.2
+    },
+    "no_oxygen": {
+      "tau_min": 100.0,
+      "dry_fg": 147.506,
+      "protein_fg": 101.614,
+      "rna_fg": 20.323,
+      "dna_fg": 4.747,
+      "cell_fg": 491.687
+    },
+    "acetate": {
+      "tau_min": 136.0,
+      "dry_fg": 105.838,
+      "protein_fg": 71.98,
+      "rna_fg": 14.396,
+      "dna_fg": 4.747,
+      "cell_fg": 352.792
+    }
+  },
+  "v2ecoli": {
+    "basal": {
+      "tau_min": 44.0,
+      "dry_fg": 380.588,
+      "protein_fg": 210.899,
+      "rna_fg": 65.77,
+      "dna_fg": 6.646,
+      "cell_fg": 1268.628
+    },
+    "with_aa": {
+      "tau_min": 25.0,
+      "dry_fg": 820.451,
+      "protein_fg": 432.049,
+      "rna_fg": 195.05,
+      "dna_fg": 11.274,
+      "cell_fg": 2734.838
+    },
+    "succinate": {
+      "tau_min": 82.0,
+      "dry_fg": 183.66,
+      "protein_fg": 127.794,
+      "rna_fg": 25.903,
+      "dna_fg": 4.747,
+      "cell_fg": 612.2
+    },
+    "no_oxygen": {
+      "tau_min": 100.0,
+      "dry_fg": 147.506,
+      "protein_fg": 101.614,
+      "rna_fg": 20.323,
+      "dna_fg": 4.747,
+      "cell_fg": 491.687
+    },
+    "acetate": {
+      "tau_min": 136.0,
+      "dry_fg": 105.838,
+      "protein_fg": 71.98,
+      "rna_fg": 14.396,
+      "dna_fg": 4.747,
+      "cell_fg": 352.792
+    }
+  },
+  "viva_ecoli_core": {
+    "basal": {
+      "tau_min": 44.0,
+      "dry_fg": 380.588,
+      "protein_fg": 210.899,
+      "rna_fg": 65.77,
+      "dna_fg": 6.646,
+      "cell_fg": 1268.628
+    },
+    "with_aa": {
+      "tau_min": 25.0,
+      "dry_fg": 820.451,
+      "protein_fg": 432.049,
+      "rna_fg": 195.05,
+      "dna_fg": 11.274,
+      "cell_fg": 2734.838
+    },
+    "succinate": {
+      "tau_min": 82.0,
+      "dry_fg": 183.66,
+      "protein_fg": 127.794,
+      "rna_fg": 25.903,
+      "dna_fg": 4.747,
+      "cell_fg": 612.2
+    },
+    "no_oxygen": {
+      "tau_min": 100.0,
+      "dry_fg": 147.506,
+      "protein_fg": 101.614,
+      "rna_fg": 20.323,
+      "dna_fg": 4.747,
+      "cell_fg": 491.687
+    },
+    "acetate": {
+      "tau_min": 136.0,
+      "dry_fg": 105.838,
+      "protein_fg": 71.98,
+      "rna_fg": 14.396,
+      "dna_fg": 4.747,
+      "cell_fg": 352.792
+    }
+  }
+}

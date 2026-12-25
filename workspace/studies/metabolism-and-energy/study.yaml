@@ -1,0 +1,73 @@
+schema_version: 4
+name: metabolism-and-energy
+investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
+title: "Metabolism & energy (FBA growth-law / energy balance)"
+condition: basal
+question: Do the models agree on fluxes / energy balance under baseline FBA metabolism?
+baseline:
+- name: v2ecoli
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm (baseline FBA metabolism).
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm (own venv + CLEAN native ParCa cache), graded pairwise against the shared vEcoli reference. The baseline-FBA growth rate carries the shared model-real growth-law gap; the anaerobic case is where viva's energy phenotype breaks down. The earlier "-40% build-artifact" caveat is retired.
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params:
+    condition: basal
+    cache_dir: out/compare_harness/vecoli_parca
+  description: vEcoli reference arm (baseline FBA metabolism).
+comparison:
+  seeds: 2
+  generations: 8
+  phenotype: metabolism-and-energy
+  status: evaluated
+  axes: [instantaneous_growth_rate]
+  cards: [metabolism, summary]
+findings:
+- id: metabolism-and-energy-growth-law-gap
+  kind: computational
+  status: partial
+  statement: 'The baseline-FBA growth rate (energy-balance proxy) diverges from
+    vEcoli in both candidates across media (~7-23%), worst anaerobically for viva
+    (no_oxygen 93%).'
+  evidence:
+    from_card: metabolism
+    observed: 'growth rate median |Δ| — basal v2 8.6% / viva 12.2%; with_aa 11.4% /
+      6.8%; succinate 13.2% / 13.4%; acetate 10.9% / 16.4%; no_oxygen 22.9% / 92.8%.'
+conclusions: |
+  On the baseline FBA metabolism, aerobic biomass yield agrees across the three
+  models (see biomass-composition) but the growth RATE carries the shared ~7-16%
+  growth-law gap, rising to a viva-specific anaerobic breakdown (no_oxygen ~93%).
+runs:
+- name: metabolism-and-energy-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study metabolism-and-energy
+  status: completed
+  result: FAIL
+  outcomes:
+    metabolism-vs-vecoli:
+      result: FAIL
+      detail: 'report card ''metabolism'': mismatch'
+    summary-vs-vecoli:
+      result: FAIL
+      detail: 'report card ''summary'': mismatch'
+report_cards:
+- viz/report_card/metabolism.html
+- viz/report_card/summary.html
+behavior_tests:
+- name: metabolism-vs-vecoli
+  kind: report_card
+  card: metabolism
+  classification: primary
+  question: Do the three models match vEcoli's growth-law / biomass?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the three models match vEcoli across this phenotype (summary)?
+execution_status: completed

@@ -24,6 +24,7 @@ import os
 from process_bigraph.composite import as_step
 
 from scripts._compare.plotly_helpers import grouped_bar_html, overlay_html
+from scripts._compare.theme import MODEL_COLORS
 from scripts._compare.report_cards import CARD_INPUTS, CARD_OUTPUTS, REPORT_CARD_STEPS
 from scripts._compare.verdict import worst
 from scripts.compare_matched_trajectories import OBSERVABLES, read_pbg_local
@@ -41,19 +42,27 @@ def _read_seed(dir_path: str, prefix: str, seed: int, observables) -> dict:
 
 
 def _collect(state: dict) -> dict:
-    """{obs: {"v2": [(t,v),...], "ve": [(t,v),...]}} across all seeds, for
-    the growth + biomass observables only."""
+    """{obs: {"v2": [(t,v),...], "ve": [(t,v),...], "extra": {mid: [(t,v),...]}}}
+    across all seeds, for the growth + biomass observables only. ``extra`` holds
+    one entry per declared extra candidate (state["extra_candidate_ids"]), so
+    every declared model is collected — never dropped to a 2-engine view."""
     obs_set = [GROWTH_OBS] + BIOMASS_OBS
     n_seeds = max(int(state.get("seeds") or 1), 1)
-    per_obs = {obs: {"v2": [], "ve": []} for obs in obs_set}
+    extra_ids = list(state.get("extra_candidate_ids") or [])
+    per_obs = {obs: {"v2": [], "ve": [], "extra": {m: [] for m in extra_ids}}
+               for obs in obs_set}
     for seed in range(n_seeds):
-        v2 = _read_seed(state["v2_dir"], "v2ecoli", seed, OBSERVABLES)
+        v2 = _read_seed(state["v2_dir"], (state.get("candidate_label") or "v2ecoli"), seed, OBSERVABLES)
         ve = _read_seed(state["ve_dir"], "vecoli", seed, OBSERVABLES)
+        extra = {m: _read_seed(state["v2_dir"], m, seed, OBSERVABLES) for m in extra_ids}
         for obs in obs_set:
             if obs in v2:
                 per_obs[obs]["v2"].append(v2[obs])
             if obs in ve:
                 per_obs[obs]["ve"].append(ve[obs])
+            for m in extra_ids:
+                if obs in extra[m]:
+                    per_obs[obs]["extra"][m].append(extra[m][obs])
     return per_obs
 
 
@@ -79,20 +88,25 @@ def _grade_growth(per_obs: dict) -> dict:
     }
 
 
+def _mean_finals(traces: list) -> float | None:
+    return (sum(f) / len(f)) if (f := _finals(traces)) else None
+
+
 def _biomass_bar_html(per_obs: dict, title: str, first: bool = False) -> str:
-    ve_vals = [
-        (sum(f) / len(f)) if (f := _finals(per_obs[obs]["ve"])) else None
-        for obs in BIOMASS_OBS
+    ve_vals = [_mean_finals(per_obs[obs]["ve"]) for obs in BIOMASS_OBS]
+    v2_vals = [_mean_finals(per_obs[obs]["v2"]) for obs in BIOMASS_OBS]
+    extra_ids = list((per_obs[BIOMASS_OBS[0]].get("extra") or {}).keys())
+    extra = [
+        (mid, [_mean_finals((per_obs[obs].get("extra") or {}).get(mid, []))
+               for obs in BIOMASS_OBS], MODEL_COLORS.get(mid))
+        for mid in extra_ids
     ]
-    v2_vals = [
-        (sum(f) / len(f)) if (f := _finals(per_obs[obs]["v2"])) else None
-        for obs in BIOMASS_OBS
-    ]
-    if not any(v is not None for v in ve_vals + v2_vals):
+    if not any(v is not None for v in ve_vals + v2_vals) and not any(
+            any(v is not None for v in vals) for _, vals, _ in extra):
         return ""
     return grouped_bar_html(BIOMASS_OBS, ve_vals, v2_vals,
                             title=f"{title} — biomass (final)".strip(" —"),
-                            yaxis_title="mass (fg)", first=first)
+                            yaxis_title="mass (fg)", first=first, extra=extra)
 
 
 @as_step(inputs=CARD_INPUTS, outputs=CARD_OUTPUTS, name="metabolism_report_card",
@@ -101,7 +115,12 @@ def update_metabolism_report_card(state):
     per_obs = _collect(state)
     title = state.get("name", "")
 
-    growth_html = overlay_html({GROWTH_OBS: per_obs[GROWTH_OBS]}, title=title)
+    # Convert the collect-shape extra ({mid: [traces]}) into the overlay's
+    # list-of-{name,traces,color} shape so each declared model gets a line.
+    growth = dict(per_obs[GROWTH_OBS])
+    growth["extra"] = [{"name": mid, "traces": traces, "color": MODEL_COLORS.get(mid)}
+                       for mid, traces in (per_obs[GROWTH_OBS].get("extra") or {}).items()]
+    growth_html = overlay_html({GROWTH_OBS: growth}, title=title)
     biomass_html = _biomass_bar_html(per_obs, title, first=not growth_html)
     html = growth_html + biomass_html
     if not html:

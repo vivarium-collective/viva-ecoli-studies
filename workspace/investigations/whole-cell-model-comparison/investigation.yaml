@@ -1,25 +1,34 @@
 schema_version: 2
 name: whole-cell-model-comparison
-title: "Matching vEcoli across growth media"
-question: Does v2ecoli reproduce vEcoli across nutrient conditions and metabolism process swaps?
-# Member studies (one per comparison config) — the dashboard/linkage lists an
-# investigation's studies from `members:`, so without this the study dirs on disk
-# (each with `investigation: whole-cell-model-comparison`) never appear in the UI.
+title: "Behavioral comparison across E. coli whole-cell models"
+question: Where do the whole-cell E. coli models (vEcoli, v2ecoli, viva_ecoli_core) agree, and where do their phenotypes diverge?
+# Member studies are BEHAVIORS (phenotype tests), not media. Each shows all three
+# models side by side, graded against the shared vEcoli reference. Medium is a
+# dimension INSIDE a study (nutrient-response rolls up the five media).
+# The dashboard lists an investigation's studies from `members:`.
 members:
-- parca
-- basal
-- with_aa
-- acetate
-- succinate
-- no_oxygen
-- metabolism_redux_basal
-- metabolism_redux_with_aa
-- metabolism_redux_acetate
-- metabolism_redux_succinate
-- metabolism_redux_no_oxygen
-- statistical
+- initial-state-fidelity
+- growth-and-doubling
+- nutrient-response
+- biomass-composition
+- metabolism-and-energy
+- statistical-robustness
+- cell-cycle-and-division
+- gene-expression-proteome
+- dna-replication
+- stress-nutrient-shift
+- performance
 comparison:
-  candidate: v2ecoli
+  # The models compared in EVERY study: two candidates graded side-by-side
+  # against the shared vEcoli reference (below). Adding a fourth model is a
+  # one-line edit here — every study and figure picks it up (showing
+  # "awaiting run" until its cache/data exists). viva_ecoli_core fits its OWN
+  # ParCa (out/cache_vivacore via build_comparison_caches.sh) and runs in its own
+  # venv ($VIVA_CORE_PYTHON), reading the vEcoli matched-state anchor the v2ecoli
+  # arm exports.
+  candidates:
+  - {id: v2ecoli, composite: v2ecoli, cache: out/cache_full}
+  - {id: viva_ecoli_core, composite: viva_ecoli_core, cache: out/cache_vivacore}
   reference:
     repo: env:V2E_VECOLI_DIR
     kind: vecoli
@@ -37,84 +46,140 @@ comparison:
     - distribution
     - metabolism
     - composition
-  configs:
-  - name: basal
-    config: basal
-  - name: with_aa
-    config: with_aa
-  - name: acetate
-    config: acetate
-  - name: succinate
-    config: succinate
-  - name: no_oxygen
-    config: no_oxygen
-  - name: metabolism_redux_basal
-    config: configs/metabolism_redux_basal.json
-    condition: basal
-  - name: metabolism_redux_with_aa
-    config: configs/metabolism_redux_with_aa.json
-    condition: with_aa
-  - name: metabolism_redux_acetate
-    config: configs/metabolism_redux_acetate.json
-    condition: acetate
-  - name: metabolism_redux_succinate
-    config: configs/metabolism_redux_succinate.json
-    condition: succinate
-  - name: metabolism_redux_no_oxygen
-    config: configs/metabolism_redux_no_oxygen.json
-    condition: no_oxygen
+  # NOTE: this investigation renders its phenotype MEMBERS from existing run
+  # stores — there is deliberately no `comparison.configs:` block (its presence
+  # would make load_investigation render per-config media specs instead of the
+  # phenotype members). The media RUN recipe is: conditions basal / with_aa /
+  # acetate / succinate / no_oxygen. nutrient-response spans the five media.
 executive:
   what_is_this: |
-    Does v2ecoli reproduce vEcoli across nutrient conditions when both engines swap FBA Metabolism for MetabolismRedux? Five studies (basal, with_aa, succinate, no_oxygen, acetate) run both engines from matched ParCa initial states, single generation, 6 seeds requested per condition (5 effective vEcoli seeds; 4 for acetate), and grade v2ecoli against a live vEcoli reference on cell, dry, protein and RNA mass, and growth rate.
+    A behavioral comparison of three mechanistic whole-cell E. coli models —
+    vEcoli (the established Covert-lab reference), v2ecoli, and viva_ecoli_core —
+    organized as a battery of PHENOTYPE tests rather than a media matrix. Each
+    study asks one behavioral question (initial-state fidelity, growth & doubling,
+    nutrient response, biomass composition, metabolism & energy, statistical
+    robustness, cell cycle & division, gene expression, DNA replication, stress /
+    nutrient-shift) and shows all three models side by side, graded against the
+    shared vEcoli reference.
 
-    HEADLINE: v2ecoli reproduces genuine vEcoli under the MetabolismRedux swap across all five nutrient conditions. PARCA (t=0 initial-state match): within_tol on ALL five conditions -- both engines start from identical states. STATISTICAL (Welch t-test, gen-1): all four masses (cell, dry, protein, rna) are within_tol on ALL five conditions; no condition is graded a mismatch. Per-condition overall statistical verdict is within_tol on every axis for with_aa; basal, succinate, no_oxygen and acetate are graded drift, driven solely by the instantaneous growth-rate axis (active_RNAP/active_ribosome are ungraded -- not in the local reader's observable set).
+    STATUS (updated 2026-12-21; re-verified 2026-12-25): the six populatable
+    studies (initial-state, growth, nutrient-response, biomass-composition,
+    metabolism-and-energy, statistical-robustness) now carry a FULL three-model
+    comparison across ALL FIVE media (basal, +AA, succinate, anaerobic, acetate),
+    2 seeds × 8 generations, with viva_ecoli_core run from its CLEAN native ParCa
+    cache — re-verified 2026-12-25 against a native fit at the v2ecoli-scrubbed
+    single-commit engine root (commit 95b0b45): the re-run reproduces every one of
+    the 70 graded cells to 0.00pp with identical verdicts. The
+    "awaiting run" viva placeholder is retired on these. Two studies (DNA
+    replication, stress / nutrient-shift) remain scaffolded: structure + an honest
+    "awaiting observable" placeholder naming the one thing that unblocks each (cell
+    cycle and gene expression have since been populated). The cross-media 3-way
+    card is reports/three_way_dynamic_across_media.html.
 
-    RESULT (matched gen-1 median |delta|, standard card):
-      basal      cell 0.14%  dry 0.15%  protein 0.09%  rna 0.60%  growth 10.4%
-      with_aa    cell 0.86%  dry 0.86%  protein 0.13%  rna 0.34%  growth 4.3%
-      succinate  cell 1.49%  dry 1.50%  protein 0.92%  rna 3.50%  growth 13.4%
-      no_oxygen  cell 0.70%  dry 0.70%  protein 0.20%  rna 1.23%  growth 15.3%
-      acetate    cell 0.53%  dry 0.53%  protein 1.09%  rna 2.19%  growth 12.1%
+    HEADLINE RESULTS (2 seeds × 8 gens × 5 media, matched initial state, median
+    |Δ| vs the vEcoli reference on the gen-1 window). (1) AEROBIC BIOMASS — all
+    three models agree: on cell/dry/protein mass across basal, +AA, succinate and
+    acetate both candidates track vEcoli to single digits, viva within ~1–8%.
+    (2) GROWTH RATE — a persistent ~7–16% gap in BOTH candidates across every
+    medium (viva basal 12.2%, acetate 16.4%; v2ecoli succinate 13.2%): a
+    model-real growth-law divergence from the fork reference, shared, not
+    viva-specific. (3) ANAEROBIC (no_oxygen) — viva_ecoli_core diverges sharply
+    (growth 93%, active ribosome 86%, protein/RNA ~27%, cell mass 16%); v2ecoli
+    also diverges there but far less (growth 23%). This is viva's clearest
+    phenotype limitation. (4) ACTIVE RNAP in rich media — both candidates diverge
+    (v2ecoli 99%, viva 58% in +AA).
 
-    INTERPRETATION: masses are within tolerance everywhere and initial states are identical (parca within_tol on all five conditions); the only residual is a growth-rate DRIFT (amber, not a mismatch) on 4 of 5 conditions, plausibly the noisy per-tick instantaneous-growth-rate derivative at single-generation shape with ~5 seeds. Multi-generation was deferred: a pbg division bug surfaces with injected processes, so this run is single-generation by design, not by failure.
+    RETIRED CAVEAT — the earlier claim that the viva column's divergence was a
+    "Phase-2 WIP build / ~−40% growth-target / build-provenance artifact needing a
+    clean ParCa rebuild" is FALSE and withdrawn: the clean native viva ParCa was
+    built at the scrubbed single-commit engine root (commit 95b0b45) and
+    REPRODUCES the card bit-for-bit — the 2026-12-25 native-cache re-run matches
+    every one of the 70 graded cells to 0.00pp with identical verdicts, confirming
+    the earlier symlinked WIP cache and the native fit are behaviourally one and
+    the same. So the viva growth gap (~12% basal) is a real model property, now
+    measured across all five media and eight generations. REMAINING PROVENANCE NOTE — the reference is
+    a vEcoli FORK (carries ppGpp + metabolism_redux changes), labelled "vEcoli
+    (fork)" on every card; 2 seeds is a moderate (not gold-standard) ensemble, so
+    the cross-media PATTERN is the finding and single-axis values are indicative.
+
+    HOW TO READ DIVERGENCE: every card is symmetric (all three models as peers)
+    but the pass / drift / mismatch margin is computed against vEcoli. A green
+    row means a model matches the reference on that axis; amber/red marks where a
+    phenotype diverges. "awaiting run" / "awaiting observable" is the honest state
+    where data does not yet exist — never a fabricated column.
 scientific_argument:
   main_claim: |
-    v2ecoli reproduces a live vEcoli reference across all five nutrient
-    conditions (basal, with_aa, succinate, no_oxygen, acetate) under the
-    MetabolismRedux swap. Initial states match at t=0 (ParCa within_tol on every
-    condition) and all four masses — cell, dry, protein and RNA — are within
-    tolerance on every condition; the only residual is an amber growth-rate
-    DRIFT on 4 of 5 conditions, consistent with the noisy single-generation
-    instantaneous-growth-rate derivative at ~5 seeds, not a biological mismatch.
-  caveats:
-  - "Single-generation by design: a process-bigraph division bug surfaces with injected processes, so multi-generation parity is deferred (not a failure)."
-  - "Growth-rate is the only axis driving the amber drift verdicts; active_RNAP/active_ribosome are ungraded (not in the local reader's observable set)."
-  - "~5 effective vEcoli seeds per condition (4 for acetate); the multi-seed statistical (Welch) card plus the ParCa t=0 card are the gold standard, not the single-seed trajectory."
-biological_story: |-
-  v2ecoli and vEcoli are two implementations of the same idea: a mechanistic whole-cell model of E. coli that simulates metabolism, gene expression, replication, and division for a single cell over its cycle. vEcoli is the established Covert-lab process-bigraph model; v2ecoli is the reimplementation this workspace develops.
+    Phrased per phenotype, not as one global verdict: for each behavioral test,
+    how closely do v2ecoli and viva_ecoli_core reproduce the vEcoli reference, and
+    where do they diverge? The populatable studies grade cell/dry/protein/RNA mass
+    and growth against vEcoli; the scaffolded studies state what must be measured
+    before their phenotype can be judged.
+  conclusions: |
+    Across all five media (2 seeds × 8 generations, matched initial state): the
+    three models are interchangeable on AEROBIC BIOMASS (cell/dry/protein mass
+    agree to single digits; viva within ~1–8%), confirming the shared ParCa /
+    sim_data lineage reproduces mass targets. They diverge on DYNAMICS: a shared,
+    model-real GROWTH-RATE gap of ~7–16% in both candidates vs the fork reference
+    (not a build artifact); a viva-specific ANAEROBIC breakdown (no_oxygen growth
+    ~93%, ribosome ~86%) that is the sharpest actionable gap; and a shared
+    ACTIVE-RNAP divergence in rich media. Verdict tally over 35 cells (7 axes × 5
+    media): v2ecoli 15 within / 9 drift / 11 mismatch; viva_ecoli_core 13 within /
+    9 drift / 13 mismatch. Evidence: reports/three_way_dynamic_across_media.html.
 
-  Because both descend from the same underlying biology and parameter pipeline (ParCa / sim_data), a faithful v2ecoli should reproduce vEcoli's growth and mass trajectories when both start from matched initial states and run the same medium -- differences then point to implementation divergences, not biology. This investigation grades v2ecoli against a live vEcoli reference on cell, dry, protein and RNA mass and growth rate across nutrient conditions, treating vEcoli as the standard the newer engine must match.
+    REPLICATION INITIATION (vEcoli↔v2ecoli deep-dive, not yet 3-model). A
+    separate 2-way, 21-generation, glucose-minimal comparison — the
+    vecoli-v2ecoli-comparison investigation — characterises the one phenotype this
+    battery still scaffolds (dna-replication). The two engines separate completely
+    on origin cycling: clean 2→4 oriC doubling falls from 86 % of vEcoli
+    generations to ~50 % in v2ecoli, and the doubling-time distribution is bimodal
+    by origin count (born at 2 → ≤60.0 min, born at 1 → ≥60.1 min) rather than
+    merely shifted. Both engines also miss the 44.0 min they each declare — vEcoli
+    by 20 % with no DnaA code at all — so that shortfall is inherited from the
+    shared calibration, while the gap between the engines is v2ecoli's own. Carried
+    here as cited evidence (study vecoli-cmp-01-calibration-baseline, figure
+    charts/00_calibration_baseline.pdf), to be absorbed into the dna-replication
+    card as a live three-model result once viva_ecoli_core emits oriC. Read with
+    its limits: the sturdy claim is the cycling separation (5.6-point margin); the
+    τ separation is real but fragile (0.3 min), and the engine contrast rests on 3
+    seeds per arm, so it is directional and under-powered, not a magnitude estimate.
+  caveats:
+  - "All three models now have run data across all five media (2 seeds × 8 gens); the viva 'awaiting run' placeholder is retired on the six populatable studies."
+  - "The gradable observable set is mass + growth + RNAP/ribosome counts; proteome, replication and ppGpp/stress observables are not read yet, so those studies are scaffolded, not failed."
+  - "The reference is a vEcoli FORK (ppGpp/metabolism_redux changes); grading is on the gen-1 matched window; 2 seeds is a moderate ensemble, so the cross-media pattern is the finding and single-axis values are indicative."
+  - "The viva arm's composite (viva_ecoli_core.composites.ecoli_baseline.baseline) is a CORRECT reference that the workbench flags as 'not found in registry': viva_ecoli_core is a private engine run in its own venv (its numpy pins conflict with v2ecoli's, so the two cannot co-install), and it is not installed in this public workbench. The viva results here are pre-computed and committed, so the composite never needs to resolve at view time — the warning marks an external pre-computed arm, not a broken study."
+biological_story: |-
+  vEcoli, v2ecoli and viva_ecoli_core are three implementations of the same idea:
+  a mechanistic whole-cell model of E. coli that simulates metabolism, gene
+  expression, replication and division over a cell cycle. vEcoli is the
+  established Covert-lab process-bigraph model; v2ecoli and viva_ecoli_core are
+  reimplementations developed in this ecosystem. Because all three descend from
+  the same biology and parameter pipeline (ParCa / sim_data), faithful models
+  should reproduce one another's phenotypes from matched initial states —
+  differences then point to implementation divergence, not biology. This
+  investigation grades each behavioral phenotype across the three models.
+  Replication initiation is the one phenotype still shown as scaffolded here: it
+  is characterised in depth for the vEcoli↔v2ecoli pair (see the conclusions and
+  the vecoli-v2ecoli-comparison investigation) and becomes a live three-model
+  card once viva_ecoli_core emits origin counts.
 how_to_read: |-
-  Grade v2ecoli against vEcoli on the multi-seed STATISTICAL card (a Welch t-test over seeds) together with the ParCa t=0 card -- those are the gold standard. The single-seed card is illustrative only: single-cell runs are stochastic, so one matched or mismatched trajectory is not evidence either way.
+  Pick a behavior (a study). Read its card as three columns — vEcoli (reference),
+  v2ecoli, viva_ecoli_core — with each candidate's margin graded against vEcoli.
+  Green = matches the reference; amber/red = diverges on that axis; "awaiting
+  run"/"awaiting observable" = data not yet available. Grade on the multi-seed
+  statistical and ParCa t=0 cards; single-seed trajectories are illustrative.
 glossary:
 - term: vEcoli
   definition: |-
-    The established Covert-lab process-bigraph whole-cell E. coli model used here as the live reference standard.
+    The established Covert-lab process-bigraph whole-cell E. coli model, used here as the shared reference standard all candidates are graded against.
 - term: v2ecoli
   definition: |-
-    The whole-cell E. coli model developed in this workspace, graded against vEcoli for parity.
-- term: ParCa t=0 card
+    A whole-cell E. coli model developed in this ecosystem; a candidate graded against vEcoli.
+- term: viva_ecoli_core
   definition: |-
-    A check that both engines start from identical ParCa-derived initial states, so any later divergence is dynamics, not initialization.
-- term: Multi-seed statistical card
+    A pure-simulation whole-cell E. coli engine extracted from v2ecoli; the third model, graded against vEcoli and run in its own venv off its own native ParCa cache.
+- term: phenotype study
   definition: |-
-    The gold-standard grade -- a Welch t-test comparing the two engines' observables across multiple seeds, so parity is judged statistically rather than on one trajectory.
-- term: Welch t-test
+    A behavioral test (growth, composition, replication, …) shown across all three models, rather than a per-medium parity run.
+- term: awaiting run / awaiting observable
   definition: |-
-    A two-sample test for equal means without assuming equal variances, used to decide whether v2ecoli and vEcoli distributions agree.
-- term: MetabolismRedux
-  definition: |-
-    An alternative metabolism process both engines can swap in; one study checks parity when both use it instead of the default FBA metabolism.
-- term: Nutrient condition (basal)
-  definition: |-
-    A defined growth medium (e.g. basal / minimal) under which the two engines are compared; parity must hold across conditions.
+    The honest placeholder where a model has no run for a condition yet (awaiting run) or no engine emits the needed measurement yet (awaiting observable) — never a fabricated value.

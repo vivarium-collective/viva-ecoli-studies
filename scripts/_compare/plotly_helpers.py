@@ -23,7 +23,9 @@ def overlay_html(per_obs: dict, title: str = "") -> str:
     ``per_obs`` maps observable -> {"v2": [(times, values), ...],
     "ve": [(times, values), ...], "gen_bounds": [t, ...]}; the list holds one
     ``(times, values)`` trace per seed (usually just one). Generation-boundary
-    times, if given, are drawn as vertical dashed lines.
+    times, if given, are drawn as vertical dashed lines. An optional
+    ``d["extra"]`` is a list of ``{"name", "traces", "color"}`` — one more
+    model's seed traces overlaid, so all declared models stay visible.
     """
     import plotly.graph_objects as go
 
@@ -32,7 +34,9 @@ def overlay_html(per_obs: dict, title: str = "") -> str:
     for obs, d in per_obs.items():
         ve_traces = d.get("ve") or []
         v2_traces = d.get("v2") or []
-        if not ve_traces and not v2_traces:
+        extra_models = d.get("extra") or []
+        if not ve_traces and not v2_traces and not any(
+                m.get("traces") for m in extra_models):
             continue
         fig = go.Figure()
         for i, (t, v) in enumerate(ve_traces):
@@ -47,6 +51,14 @@ def overlay_html(per_obs: dict, title: str = "") -> str:
                 name="v2ecoli" if len(v2_traces) == 1 else f"v2ecoli seed{i}",
                 legendgroup="v2", showlegend=(i == 0),
                 line=dict(color=V2_COLOR))
+        for m in extra_models:
+            traces = m.get("traces") or []
+            for i, (t, v) in enumerate(traces):
+                fig.add_scatter(
+                    x=list(t), y=list(v), mode="lines",
+                    name=m["name"] if len(traces) == 1 else f"{m['name']} seed{i}",
+                    legendgroup=m["name"], showlegend=(i == 0),
+                    line=dict(color=m.get("color")))
         for gb in d.get("gen_bounds") or []:
             fig.add_vline(x=float(gb), line=dict(color="#9ca3af", dash="dot", width=1))
         fig.update_layout(
@@ -234,12 +246,16 @@ def delta_panel_html(per_obs: dict, tol: float, stat: dict | None = None) -> str
 
 
 def grouped_bar_html(categories: list, ve_values: list, v2_values: list,
-                     title: str = "", yaxis_title: str = "", first: bool = False) -> str:
-    """One grouped-bar figure: vEcoli vs v2ecoli value per category.
+                     title: str = "", yaxis_title: str = "", first: bool = False,
+                     extra: list | None = None) -> str:
+    """One grouped-bar figure: vEcoli vs v2ecoli value per category, plus any
+    EXTRA candidate models.
 
     ``categories`` labels the x-axis (e.g. mass-fraction names); ``ve_values``/
     ``v2_values`` are the same length, one bar height per category per engine.
     A missing value (``None``) is skipped rather than rendered as a zero bar.
+    ``extra`` is an optional list of ``(name, values, color)`` — one more bar
+    group per extra model, so all declared models stay visible.
     """
     import plotly.graph_objects as go
 
@@ -248,6 +264,9 @@ def grouped_bar_html(categories: list, ve_values: list, v2_values: list,
                name="vEcoli", marker_color=VE_COLOR)
     fig.add_bar(x=categories, y=[v if v is not None else None for v in v2_values],
                name="v2ecoli", marker_color=V2_COLOR)
+    for name, values, color in (extra or []):
+        fig.add_bar(x=categories, y=[v if v is not None else None for v in values],
+                   name=name, marker_color=color)
     fig.update_layout(
         title=title, barmode="group", height=300,
         margin=dict(l=40, r=10, t=30, b=30), yaxis_title=yaxis_title,
@@ -260,7 +279,9 @@ def violin_html(axis_records: list, title: str = "") -> str:
 
     Each record: {"label": str, "v2_values": [float,...],
     "ve_values": [float,...], "meter": str}. Points are overlaid
-    (``points="all"``) so the (often n=1) raw observations stay visible.
+    (``points="all"``) so the (often n=1) raw observations stay visible. An
+    optional ``rec["extra"]`` is a list of ``{"name", "values", "color"}`` — one
+    more violin per extra model, so all declared models stay visible.
     """
     import plotly.graph_objects as go
 
@@ -274,6 +295,10 @@ def violin_html(axis_records: list, title: str = "") -> str:
         fig.add_trace(go.Violin(
             y=rec.get("v2_values") or [], name="v2ecoli", line_color=V2_COLOR,
             points="all", box_visible=True, meanline_visible=True))
+        for m in rec.get("extra") or []:
+            fig.add_trace(go.Violin(
+                y=m.get("values") or [], name=m["name"], line_color=m.get("color"),
+                points="all", box_visible=True, meanline_visible=True))
         label = rec.get("label", "")
         meter = rec.get("meter", "")
         subtitle = f"{title} — {label}".strip(" —")

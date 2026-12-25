@@ -304,35 +304,67 @@ def overview_section(cond_data: dict) -> dict:
             "html": hdr + table}
 
 
-def parca_section(cond_data: dict) -> dict:
-    """Per-condition t~0 initial masses for both engines = same-initial-state
-    evidence (each sim starts from its engine's ParCa fit)."""
+def _parca_cell(sts: list) -> dict:
+    """Per-candidate ParCa t~0 cell: init value + init-Δ-vs-vEcoli + verdict."""
+    if not sts:
+        return {"value": "—", "rel": "", "verdict": "not_compared",
+                "median_rel": None, "reason": "no paired trajectory"}
+    ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+    rel = abs((iv2 - ive) / ive) if ive else float("nan")
+    return {"value": f"{iv2:.4g}", "rel": f"{(iv2-ive)/ive*100:+.2f}%" if ive else "",
+            "verdict": _grade(rel), "median_rel": rel,
+            "reason": f"t~{sts[0]['init_t']:.0f}s (median of {len(sts)} seed(s))"}
+
+
+def parca_section(cond_data: dict, extra_by_cond: dict | None = None,
+                  primary_label: str = "v2ecoli") -> dict:
+    """Per-condition t~0 initial masses = same-initial-state evidence (each sim
+    starts from its engine's ParCa fit).
+
+    `extra_by_cond` ({cond: {candidate_id: per_obs}}) adds unified candidate
+    columns, each graded pairwise against vEcoli. Empty/None → the classic
+    2-column rows, byte-for-byte unchanged."""
+    extra_by_cond = extra_by_cond or {}
+    multi = any(extra_by_cond.values())
+    cand_ids = None
     rows = []
     for cond, (per_obs, *_rest) in cond_data.items():
+        extra = extra_by_cond.get(cond) or {}
+        series = {primary_label: per_obs, **extra}
+        if multi and cand_ids is None:
+            cand_ids = list(series.keys())
         rows.append({"label": f"── {cond} ──", "left": "vEcoli init",
                      "right": "v2ecoli init", "verdict": "not_compared",
                      "group": cond, "reason": "first matched emit (t~0), median over seeds"})
         for obs in MASS_OBS:
             sts = per_obs.get(obs, [])
             if not sts:
-                rows.append({"label": OBS_LABEL.get(obs, obs), "left": "—",
-                             "right": "—", "verdict": "not_compared",
-                             "group": cond, "reason": "no paired trajectory"})
-                continue
-            ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
-            rel = abs((iv2 - ive) / ive) if ive else float("nan")
-            rows.append({
-                "label": OBS_LABEL.get(obs, obs), "group": cond,
-                "left": f"{ive:.4g}", "right": f"{iv2:.4g}",
-                "verdict": _grade(rel), "median_rel": rel,
-                "reason": f"t~{sts[0]['init_t']:.0f}s · init Δ={(iv2-ive)/ive*100:+.2f}% "
-                          f"(median of {len(sts)} seed(s))",
-            })
-    return {"title": "ParCa / initial-state match (per condition)",
-            "desc": "Both engines build their initial cell from their ParCa fit, so "
-                    "the t~0 emitted masses ARE the same-initial-state evidence. "
-                    "Matched per condition; graded 5%/10%, vEcoli = reference.",
-            "rows": rows}
+                row = {"label": OBS_LABEL.get(obs, obs), "left": "—",
+                       "right": "—", "verdict": "not_compared",
+                       "group": cond, "reason": "no paired trajectory"}
+            else:
+                ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+                rel = abs((iv2 - ive) / ive) if ive else float("nan")
+                row = {
+                    "label": OBS_LABEL.get(obs, obs), "group": cond,
+                    "left": f"{ive:.4g}", "right": f"{iv2:.4g}",
+                    "verdict": _grade(rel), "median_rel": rel,
+                    "reason": f"t~{sts[0]['init_t']:.0f}s · init Δ={(iv2-ive)/ive*100:+.2f}% "
+                              f"(median of {len(sts)} seed(s))",
+                }
+            if multi:
+                row["ve"] = (f"{_med(sts, 'init_ve'):.4g}" if sts else "—")
+                row["cells"] = [_parca_cell(series[cid].get(obs, []))
+                                for cid in (cand_ids or [primary_label])]
+            rows.append(row)
+    sec = {"title": "ParCa / initial-state match (per condition)",
+           "desc": "Both engines build their initial cell from their ParCa fit, so "
+                   "the t~0 emitted masses ARE the same-initial-state evidence. "
+                   "Matched per condition; graded 5%/10%, vEcoli = reference.",
+           "rows": rows}
+    if multi:
+        sec["candidate_ids"] = cand_ids or [primary_label]
+    return sec
 
 
 def report_card(cond_data: dict, *, conditions) -> tuple[dict, str, dict]:
@@ -998,34 +1030,87 @@ def runs_section(cond: str, per_obs: dict, plot_trajs: dict,
         "html": '<div style="padding:8px 18px 14px">' + "".join(plots) + "</div>"}
 
 
-def eval_section(cond: str, per_obs: dict) -> dict:
+def _candidate_cell(sts: list, awaiting: bool = False) -> dict:
+    """Per-candidate eval cell (value + rel-Δ-vs-vEcoli + pairwise verdict).
+
+    One candidate's matched stats graded PAIRWISE against the shared vEcoli
+    reference — reuses `_matched`/`_grade`, exactly as the 2-column path does.
+
+    ``awaiting`` marks a model with NO run data at all for this condition (as
+    opposed to a single observable missing from an otherwise-present run): its
+    cell reads "awaiting run" and grades ``ungraded``, so the column is always
+    shown — never silently dropped — and the honest state is visible. This is the
+    distinction between "this model has not been run here yet" and "this model
+    ran but one observable was absent from an emitter" (the `not sts` branch)."""
+    if awaiting:
+        return {"value": "awaiting run", "rel": "", "verdict": "ungraded",
+                "median_rel": None, "max_rel": None, "reason": "awaiting run"}
+    if not sts:
+        return {"value": "—", "rel": "", "verdict": "not_compared",
+                "median_rel": None, "max_rel": None, "reason": "no paired trajectory"}
+    med = _med(sts, "median_rel")
+    ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+    irel = (iv2 - ive) / ive if ive else float("nan")
+    return {"value": f"{iv2:.4g}", "rel": f"{irel*100:+.2f}%",
+            "verdict": _grade(med), "median_rel": med, "max_rel": _med(sts, "max_rel"),
+            "reason": f"init Δ={irel*100:+.2f}%; gen-1 median |Δ|={med*100:.2f}% "
+                      f"(median of {len(sts)} seed)"}
+
+
+def eval_section(cond: str, per_obs: dict, extra: dict | None = None,
+                 primary_label: str = "v2ecoli") -> dict:
     """Comparison-evaluation block for ONE condition: per-observable matched
-    verdict rows (median |Δ| over the matched gen-1 window, ALL seeds)."""
+    verdict rows (median |Δ| over the matched gen-1 window, ALL seeds).
+
+    `extra` ({candidate_id: per_obs}) adds UNIFIED candidate columns, each graded
+    pairwise against the SAME vEcoli reference. Empty/None → the classic 2-column
+    (vEcoli vs v2ecoli) rows, byte-for-byte unchanged."""
+    extra = extra or {}
+    series = {primary_label: per_obs, **extra}          # primary first, then extras
+    cand_ids = list(series.keys())
+    # A candidate with NO data for any observable is "awaiting run" — its column
+    # is still shown (never dropped), marked explicitly. Computed once per
+    # candidate so a per-observable gap in an otherwise-present run is NOT
+    # mistaken for an un-run model.
+    awaiting_by_cid = {cid: not any((series[cid] or {}).get(o) for o in OBSERVABLES)
+                       for cid in cand_ids}
     rows = []
     for obs in OBSERVABLES:
         sts = per_obs.get(obs, [])
         if not sts:
-            rows.append({"label": OBS_LABEL.get(obs, obs), "left": "—",
-                         "right": "—", "verdict": "not_compared",
-                         "reason": "no paired trajectory (observable absent in "
-                                   "one engine's emitter)"})
-            continue
-        med = _med(sts, "median_rel")
-        ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
-        irel = (iv2 - ive) / ive if ive else float("nan")
-        rows.append({
-            "label": OBS_LABEL.get(obs, obs), "left": f"{ive:.4g}",
-            "right": f"{iv2:.4g}", "verdict": _grade(med),
-            "median_rel": med, "max_rel": _med(sts, "max_rel"),
-            "reason": f"t~{sts[0]['init_t']:.0f}s init Δ={irel*100:+.2f}%; gen-1 "
-                      f"matched median |Δ|={med*100:.2f}% (median of {len(sts)} seed)",
-        })
-    return {
-        "title": f"{cond} — evaluation",
-        "desc": "vEcoli (left) vs v2ecoli (right) initial values; verdict from the "
-                "gen-1 matched-time median |Δ| over ALL seeds. Graded 5% within / "
-                "10% drift; vEcoli = reference.",
-        "rows": rows}
+            row = {"label": OBS_LABEL.get(obs, obs), "left": "—",
+                   "right": "—", "verdict": "not_compared",
+                   "reason": "no paired trajectory (observable absent in "
+                             "one engine's emitter)"}
+        else:
+            med = _med(sts, "median_rel")
+            ive, iv2 = _med(sts, "init_ve"), _med(sts, "init_v2")
+            irel = (iv2 - ive) / ive if ive else float("nan")
+            row = {
+                "label": OBS_LABEL.get(obs, obs), "left": f"{ive:.4g}",
+                "right": f"{iv2:.4g}", "verdict": _grade(med),
+                "median_rel": med, "max_rel": _med(sts, "max_rel"),
+                "reason": f"t~{sts[0]['init_t']:.0f}s init Δ={irel*100:+.2f}%; gen-1 "
+                          f"matched median |Δ|={med*100:.2f}% (median of {len(sts)} seed)",
+            }
+        if extra:
+            # vEcoli column = the primary's init_ve (one shared reference); one
+            # cell per candidate (primary + extras), each pairwise-graded.
+            row["ve"] = (f"{_med(sts, 'init_ve'):.4g}" if sts else "—")
+            row["cells"] = [_candidate_cell(series[cid].get(obs, []),
+                                            awaiting=awaiting_by_cid[cid])
+                            for cid in cand_ids]
+        rows.append(row)
+    desc = ("vEcoli (reference) vs each candidate's initial values; verdict from "
+            "the gen-1 matched-time median |Δ| over ALL seeds, graded PAIRWISE "
+            "vs vEcoli (5% within / 10% drift)." if extra else
+            "vEcoli (left) vs v2ecoli (right) initial values; verdict from the "
+            "gen-1 matched-time median |Δ| over ALL seeds. Graded 5% within / "
+            "10% drift; vEcoli = reference.")
+    sec = {"title": f"{cond} — evaluation", "desc": desc, "rows": rows}
+    if extra:
+        sec["candidate_ids"] = cand_ids
+    return sec
 
 
 def _find_new_genes(obj):
@@ -1120,8 +1205,28 @@ def _condition_banner(name, summary):
             "desc": "", "html": html}
 
 
+def _scoped_extra_and_primary(spec, extra_series, name, candidate_ids):
+    """Resolve a study's PRIMARY candidate id and its scoped extra-candidate series.
+
+    ONE filter: keep only candidates in the STUDY'S OWN `candidate_ids[1:]`, so a
+    2-arm study in a mixed investigation never inherits another study's extra
+    candidate. A declared candidate whose zarr is absent (an empty {obs: []}
+    per_obs from `build()`) is KEPT, not dropped — eval_section renders it as an
+    "awaiting run" column so all declared models stay visible (the third model is
+    never silently dropped to a 2-column card). A truly 2-arm study (no extra id
+    in `candidate_ids[1:]`) still gets extra == {} and the legacy 2-column path.
+    Returns (primary_id, {cand_id: per_obs})."""
+    spec_ids = getattr(spec, "candidate_ids", None) or (candidate_ids or ["v2ecoli"])
+    primary = spec_ids[0]
+    extra_ids = set(spec_ids[1:])
+    extra = {cid: po for cid, po in ((extra_series or {}).get(name) or {}).items()
+             if cid in extra_ids}
+    return primary, extra
+
+
 def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
-                          studies_root=None):
+                          studies_root=None, extra_series=None,
+                          candidate_ids=None, figures_root="reports/figures"):
     """Overview + per-study assigned-card sections, driven by study specs (the
     study-YAML-only model — no manifest). Each StudySpec carries name (store key),
     condition, seeds/gens and cards; the `config` card renders the study's run
@@ -1153,15 +1258,55 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
         sections.append(conditions_map_section(summaries))
     for spec in specs:
         name = spec.name
+        # Scaffolded studies render an honest placeholder — no run data, no
+        # fabricated numbers — regardless of whether some store happens to sit at
+        # their condition dir.
+        if getattr(spec, "status", "") == "scaffolded":
+            from scripts._compare.report_cards import _sections_to_html
+            from scripts._compare.report_cards.scaffolded import build_scaffolded_section
+            sec = build_scaffolded_section(spec)
+            sec["nav_group"] = name
+            sec["kind"] = "content"
+            sections.append(sec)
+            html = _sections_to_html([sec])
+            if studies_root:
+                write_report_cards(Path(studies_root) / name,
+                                   [{"name": "summary", "html": html,
+                                     "verdict": "ungraded", "axes": []}])
+            if verdict_root:
+                write_condition_verdict(verdict_root, name,
+                                        {"summary": {"verdict": "ungraded", "axes": []}})
+            # An honest awaiting-run figure so the study's Visualizations tab is
+            # never empty: every declared model listed, none plotted (no data yet).
+            models = ["vecoli"] + list(getattr(spec, "candidate_ids", None) or [])
+            _write_study_figure(name, {m: [] for m in models},
+                                obs=_primary_figure_obs(spec, ()),
+                                phenotype=getattr(spec, "phenotype", ""),
+                                figures_root=figures_root)
+            continue
         if name not in cond_data:
             print(f"[assemble] skip study {name!r}: no store under --out", flush=True)
             continue
         per_obs, plot_trajs, v2_bounds = cond_data[name]
         v2_dir, ve_dir = conds.get(name, ("", ""))
-        # Prominent divider so each condition's block is obvious while scrolling.
+        # Extra (non-primary) candidate series for the unified N-column cards,
+        # scoped to THIS study's own candidate set by membership only: keep the
+        # candidates in `spec.candidate_ids[1:]`, so a 2-arm study in a mixed
+        # investigation never inherits another study's extra candidate. A declared
+        # candidate whose zarr is absent (empty {obs: []} per_obs) is KEPT and
+        # rendered as an "awaiting run" column — the third model is never silently
+        # dropped. A study that declares no extra candidate renders the legacy
+        # 2-column card (`standard.<label>`).
+        _primary, _extra = _scoped_extra_and_primary(
+            spec, extra_series, name, candidate_ids)
         sections.append(_condition_banner(name, summaries[name]))
         state = {"name": name, "condition": spec.condition, "seeds": spec.seeds,
                  "generations": spec.gens, "variant": 0, "observables": per_obs,
+                 "extra_candidates": _extra, "candidate_label": _primary,
+                 # Extra model ids for the zarr-reading detail cards (composition/
+                 # metabolism/trajectory/distribution), which read each model's own
+                 # prefix off v2_dir so every declared model is a visible series.
+                 "extra_candidate_ids": list(_extra),
                  "plot_trajs": plot_trajs, "v2_bounds": v2_bounds,
                  # config-specific bulk KPIs the study declared (for the bulk_kpi card)
                  "observable_bulk_ids": list(getattr(spec, "observable_bulk_ids", []) or []),
@@ -1219,6 +1364,56 @@ def assemble_from_studies(specs, cond_data, conds, verdict_root=None,
             write_condition_verdict(verdict_root, name, card_verdicts)
         if studies_root:
             write_report_cards(Path(studies_root) / name, viz)
+        # Materialize ONE per-study comparison figure (a line per model over the
+        # study's primary observable) to reports/figures/<name>/ so every study's
+        # Visualizations tab shows a real 3-model overlay. Read straight from the
+        # per-model zarr traces via the trajectory collector (same source the
+        # trajectory card uses), so the figure can't disagree with the cards.
+        # Studies whose DISTINGUISHING analysis is not a per-axis trajectory
+        # overlay get their own differentiated figure instead of the generic one,
+        # so the same shared runs are ANALYZED differently per study (not repeated):
+        #   nutrient-response   -> a five-media comparison grid (_write_media_figure)
+        #   gene-expression-proteome -> an expression-machinery bar (_write_expression_figure);
+        #       active_RNAP / active_ribosome are not in the trajectory reader's subset
+        #   cell-cycle-and-division -> a per-generation cycle/division summary (_write_cycle_figure)
+        #   statistical-robustness -> its seed-distribution / CV report cards (Tests)
+        _DIFFERENTIATED = {"nutrient-response", "gene-expression-proteome",
+                           "cell-cycle-and-division", "statistical-robustness",
+                           "performance"}
+        if figures_root and getattr(spec, "phenotype", "") not in _DIFFERENTIATED:
+            from scripts._compare.report_cards.trajectory import build_per_obs as _traj
+            traj = _traj(state)
+            # One figure per GRADED axis the trajectory data carries (not just the
+            # primary), so each study's Visualizations tab shows every axis it
+            # advertises as a 3-model overlay. Declared order, primary implicitly
+            # first; fall back to the primary observable when no declared axis has
+            # data (keeps a single honest figure rather than none).
+            obs_list = [ax for ax in (getattr(spec, "axes", None) or []) if ax in traj] \
+                or [_primary_figure_obs(spec, traj)]
+            for obs in obs_list:
+                _write_study_figure(name, _series_by_model(traj.get(obs) or {}, _primary),
+                                    obs=obs, phenotype=getattr(spec, "phenotype", ""),
+                                    figures_root=figures_root)
+        # nutrient-response: the doubling-time-vs-experiment panel (headline) plus
+        # the five-media agreement grid (per-axis detail).
+        if figures_root and getattr(spec, "phenotype", "") == "nutrient-response":
+            _write_growth_law_figure(name, v2_dir, figures_root)
+            _write_flux_figure(name, v2_dir, figures_root)
+            _write_media_figure(name, v2_dir, figures_root)
+        # gene-expression-proteome: the expression-machinery bar (its own analysis).
+        if figures_root and getattr(spec, "phenotype", "") == "gene-expression-proteome":
+            _write_expression_figure(name, v2_dir, figures_root)
+        # cell-cycle-and-division: per-generation cycle/division summary.
+        if figures_root and getattr(spec, "phenotype", "") == "cell-cycle-and-division":
+            _write_cycle_figure(name, v2_dir, figures_root)
+        # performance: runtime & peak-memory cost (its own analysis — the cost of
+        # a run, not the phenotype), from the per-arm perf.json.
+        if figures_root and getattr(spec, "phenotype", "") == "performance":
+            _write_perf_figure(name, v2_dir, figures_root)
+        # statistical-robustness: per-model across-seed spread (its own analysis),
+        # computed from the same per-seed stores the statistical card grades.
+        if figures_root and getattr(spec, "phenotype", "") == "statistical-robustness":
+            _write_stats_figure(name, state, figures_root)
     return sections
 
 
@@ -1233,6 +1428,317 @@ def _load_experiments(out_dir: str) -> dict | None:
         return None
     data = json.loads(p.read_text())
     return data.get("conditions", data)
+
+
+def _partition_scaffolded(specs):
+    """Split specs into (renderable, scaffolded). A scaffolded study has no
+    readable observable yet, so it must NOT be fed run data (its condition may
+    coincide with a populated one) — it renders an honest placeholder instead."""
+    ready = [s for s in specs if getattr(s, "status", "") != "scaffolded"]
+    scaffolded = [s for s in specs if getattr(s, "status", "") == "scaffolded"]
+    return ready, scaffolded
+
+
+def _study_store_dir(out: str, spec) -> str:
+    """Run-store directory for a study's data.
+
+    Keyed by the study's CONDITION, not its name: the engines write one store per
+    condition (out/<condition>/{model}_seed<NN>.zarr), so the behavioral phenotype
+    studies — most of which read the basal condition but grade different axes —
+    reuse one condition store instead of each needing its own re-run. Falls back
+    to the study name when no condition is set."""
+    key = getattr(spec, "condition", None) or spec.name
+    return f"{out}/{key}"
+
+
+def _series_by_model(obs_dict: dict, primary: str) -> dict:
+    """{model_id: [(t, v), ...]} for ONE observable, from a trajectory
+    ``build_per_obs[obs]`` dict ({"v2","ve","extra":[{name,traces,color}], ...}).
+    Uses the first seed's trace per model. vEcoli is keyed "vecoli", the primary
+    candidate by its own id, each extra by its model id — so a study figure shows
+    every declared model (missing ones simply absent → build_study_figure marks
+    them "awaiting run")."""
+    out: dict = {}
+    ve = obs_dict.get("ve") or []
+    if ve:
+        t, v = ve[0]
+        out["vecoli"] = list(zip(t.tolist(), v.tolist()))
+    v2 = obs_dict.get("v2") or []
+    if v2:
+        t, v = v2[0]
+        out[primary] = list(zip(t.tolist(), v.tolist()))
+    for m in obs_dict.get("extra") or []:
+        tr = m.get("traces") or []
+        if tr:
+            t, v = tr[0]
+            out[m["name"]] = list(zip(t.tolist(), v.tolist()))
+    return out
+
+
+def _write_study_figure(name: str, series_by_model: dict, *, obs: str,
+                        phenotype: str, figures_root: str) -> str | None:
+    """Materialize one per-study comparison figure (a series per model, drawn in
+    MODEL_ORDER, awaiting-run-aware) to ``<figures_root>/<name>/<obs>.html`` — the
+    workbench's hand-authored-figure location (reports/figures/<name>/), so it
+    surfaces on each study's Visualizations tab. Returns the path, or None if
+    figures_root is falsy."""
+    if not figures_root:
+        return None
+    from scripts._compare.charts import build_study_figure
+    frag = build_study_figure(series_by_model, kind=phenotype or "trajectory",
+                              x_label="time (s)", w=680, h=320)
+    label = obs.replace("_", " ")
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — {label}</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">{label} — all models vs vEcoli</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"One line per model (reference first); a model with no run data is "
+           f"shown in the legend as &ldquo;awaiting run&rdquo;.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{obs}.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_media_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write nutrient-response's five-media comparison figure from the cross-media
+    grade summary (``<out>/_grade/combined.json``, a sibling of the per-condition
+    stores). Unlike the per-axis trajectory figure, this shows the DISTINGUISHING
+    nutrient-response analysis: how each candidate tracks vEcoli in every medium.
+    Returns the path, or None if figures_root or the grade file is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.media_figure import build_media_figure
+    grade_json = Path(store_dir).parent / "_grade" / "combined.json"
+    frag = build_media_figure(grade_json)
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — five-media comparison</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Five-media comparison — "
+           f"models vs vEcoli across environments</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"The same three models run in all five media; each cell is how closely "
+           f"a candidate tracks the vEcoli reference in that environment.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "five_media_comparison.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_growth_law_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write nutrient-response's doubling-time-vs-experiment panel: steady-state
+    (gens 2-8, transient dropped) doubling time per carbon source for each model,
+    compared to measured E. coli ranges. Returns the path, or None if figures_root
+    or the run data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.growth_law_figure import build_growth_law_figure
+    frag = build_growth_law_figure(str(Path(store_dir).parent))
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — doubling time vs experiment</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Doubling time across media — "
+           f"models vs experiment</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Steady-state doubling time (median cell-cycle duration over generations "
+           f"2\u20138, the initial-state transient dropped) for each model in each "
+           f"carbon source, against measured E. coli ranges at 37\u00b0C.</p>"
+           f"{frag}"
+           f"<p style=\"color:#94a3b8;font-size:11px;margin:14px 0 0\">"
+           f"Experimental bands (literature consensus, strain/aeration/fitting "
+           f"dependent): glucose minimal ~45\u201370 min and rich defined ~20\u201330 "
+           f"min (Bremer &amp; Dennis, EcoSal; multiple); succinate ~65\u2013132 min "
+           f"and acetate ~145\u2013275 min (E. coli ML308 and recent M9 growth-curve "
+           f"fits; Pramanik &amp; Keasling stoichiometric model); anaerobic glucose "
+           f"~60\u201390 min (fermentative, modeling estimate). Metabolic exchange "
+           f"fluxes are compared separately in the flux-vs-experiment panel.</p>"
+           f"</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "doubling_time_vs_experiment.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_flux_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write nutrient-response's metabolic exchange-flux panel: steady-state
+    carbon-source uptake (and acetate overflow) per medium for each model,
+    against measured E. coli ¹³C-MFA / chemostat ranges. Reads the dedicated
+    flux sweep (``out/full_3way_flux``, gdcw basis on all three arms) rather than
+    the mass-only comparison stores. Returns the path, or None if figures_root or
+    the flux-sweep data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.flux_figure import build_flux_figure
+    flux_root = Path(store_dir).parent.parent / "full_3way_flux"
+    if not flux_root.is_dir():
+        return None
+    frag = build_flux_figure(str(flux_root))
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — exchange flux vs experiment</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Metabolic exchange flux across media — "
+           f"models vs experiment</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Steady-state carbon-source uptake rate (median over generations "
+           f"\u2265 2, both seeds, on a per-tick mmol/gDCW/h basis) for each model "
+           f"in each carbon source, against measured E. coli ranges. The "
+           f"wrapped-vEcoli reference's FBA exchange flux is read directly (keyed "
+           f"back to metabolite id); the candidates derive the rate from their "
+           f"exchange store.</p>"
+           f"{frag}"
+           f"<p style=\"color:#94a3b8;font-size:11px;margin:14px 0 0\">"
+           f"Experimental bands (\u00b9\u00b3C-MFA / chemostat consensus, growth-rate "
+           f"dependent): glucose minimal uptake ~7\u201311 mmol/gDCW/h with acetate "
+           f"overflow 0\u20135 (Nanchen 2006 ~8.3 at \u00b5=0.61; Gerosa 2015; "
+           f"Haverkorn van Rijsewijk 2011); succinate uptake capacity ~19.5 and "
+           f"acetate-as-substrate limit ~11.3 (O\u2082-coupled, 1994 chemostat); "
+           f"anaerobic glucose uptake ~15\u201322 (fermentative). O\u2082 and CO\u2082 "
+           f"are omitted \u2014 CO\u2082 is not a boundary exchange in this FBA and the "
+           f"O\u2082 exchange collapses to an FBA floor mid-generation, so neither "
+           f"supports a steady-state rate here.</p>"
+           f"</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "exchange_flux_vs_experiment.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_perf_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write the performance study's runtime & peak-memory cost comparison from
+    the per-arm ``<out>/<condition>/<arm>_perf.json`` the 3-engine sweep recorded
+    (wall-clock + peak RSS over a fixed generation count). This is the study's
+    DISTINGUISHING analysis — the cost of a run, not the phenotype it produces —
+    so it replaces the generic cell-mass trajectory on the Visualizations tab.
+    Returns the path, or None if figures_root or the perf.json data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.perf_figure import build_perf_figure
+    out_root = Path(store_dir).parent  # out/<sweep>/<cond> -> out/<sweep>
+    frag = build_perf_figure(str(out_root))
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — runtime &amp; memory cost</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Runtime &amp; memory cost across media — "
+           f"models vs the vEcoli reference</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Wall-clock per generation and peak resident memory for each model in "
+           f"each carbon source, from the instrumented 3-engine sweep. Answers the "
+           f"study's question: do the three models cost the same to run?</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "runtime_and_memory_cost.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_stats_figure(name: str, state: dict, figures_root: str) -> str | None:
+    """Write statistical-robustness's seed-spread figure (per-model across-seed CV
+    on each graded axis) to the Visualizations tab — the study's distinguishing
+    analysis, computed from the same per-seed stores the statistical card grades,
+    so the tab shows robustness rather than a repeated trajectory. Returns the
+    path, or None if figures_root or the per-seed data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.stats_robustness_figure import build_stats_figure
+    frag = build_stats_figure(state)
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — seed spread</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Across-seed spread by model</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"How reproducible is each model from one stochastic seed to the next? "
+           f"Coefficient of variation of the final-generation endpoint, per graded "
+           f"axis, for each model.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "seed_spread_by_model.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_expression_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write gene-expression-proteome's expression-machinery figure (active RNAP
+    & ribosome + protein/RNA mass, basal) from the cross-media grade summary.
+    These axes aren't in the trajectory reader's subset, so the per-axis figure
+    would repeat biomass; this is the study's own view. Returns the path, or None
+    if figures_root or the grade file is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.expression_figure import build_expression_figure
+    grade_json = Path(store_dir).parent / "_grade" / "combined.json"
+    frag = build_expression_figure(grade_json, condition="basal")
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — expression machinery</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Expression machinery — "
+           f"models vs vEcoli (basal)</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Active RNAP &amp; ribosome counts (transcription/translation machinery) "
+           f"and aggregate protein/RNA mass, each candidate against the vEcoli "
+           f"reference.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "expression_machinery.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _write_cycle_figure(name: str, store_dir: str, figures_root: str) -> str | None:
+    """Write cell-cycle-and-division's per-generation summary (cycle duration,
+    birth/division mass, doubling ratio) read by segmenting the multi-generation
+    cell_mass on the generation label. Returns the path, or None if figures_root
+    or the run data is absent."""
+    if not figures_root:
+        return None
+    from scripts._compare.cycle_figure import build_cycle_figure
+    frag = build_cycle_figure(store_dir)
+    if frag is None:
+        return None
+    doc = (f"<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           f"<title>{name} — cell cycle &amp; division</title></head><body "
+           f"style=\"font-family:system-ui,sans-serif;margin:16px\">"
+           f"<h3 style=\"margin:0 0 4px\">Cell cycle &amp; division — "
+           f"models vs vEcoli</h3>"
+           f"<p style=\"color:#6b7280;font-size:12px;margin:0 0 12px\">"
+           f"Cycle duration and birth/division mass read from the multi-generation "
+           f"runs; each candidate's median cycle vs the vEcoli reference.</p>"
+           f"{frag}</body></html>")
+    out_dir = Path(figures_root) / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "cell_cycle_division.html"
+    path.write_text(doc, encoding="utf-8")
+    return str(path)
+
+
+def _primary_figure_obs(spec, available) -> str:
+    """The study's primary trajectory observable for its figure: the first
+    declared axis that the trajectory data carries, else cell_mass."""
+    for ax in (getattr(spec, "axes", None) or []):
+        if ax in available:
+            return ax
+    return "cell_mass"
 
 
 def main(argv=None):
@@ -1294,8 +1800,14 @@ def main(argv=None):
             _specs = [s for s in _specs if s.name == args.study]
             if not _specs:
                 raise SystemExit(f"study {args.study!r} not in investigation")
-        conds = {s.name: (f"{args.out}/{s.name}", f"{args.out}/{s.name}")
-                 for s in _specs}
+        # Data dir keyed by CONDITION (see _study_store_dir): phenotype studies
+        # sharing a condition reuse one run store. The dict key stays the study
+        # NAME (study identity for materialize/verdict). Scaffolded studies are
+        # EXCLUDED from data reads — assemble_from_studies renders their honest
+        # placeholder instead (they must never be fed another study's data).
+        _renderable, _ = _partition_scaffolded(_specs)
+        conds = {s.name: (_study_store_dir(args.out, s), _study_store_dir(args.out, s))
+                 for s in _renderable}
     elif local_pbg_dir:                               # 0b. multi-seed local dirs
         conds = json.loads(args.local_pbg_dir)
     elif local_pbg:                                   # 0. pbg-vs-pbg local zarr
@@ -1318,15 +1830,41 @@ def main(argv=None):
         raise SystemExit("no conditions selected")
     print(f"Conditions: {list(conds)}\n")
 
+    # Candidate ids, PRIMARY first — the per-candidate zarr prefix is the id, so
+    # the primary reader points at `{primary}_seed<NN>.zarr`. For a legacy
+    # single-candidate investigation this is exactly ["v2ecoli"], so the readers
+    # below are byte-for-byte what they were. extra_series holds every NON-primary
+    # candidate, graded pairwise vs vEcoli in the unified N-column cards.
+    cand_ids, extra_series = ["v2ecoli"], {}
+    if investigation_mode:
+        _ids = []
+        for s in _specs:
+            for cid in getattr(s, "candidate_ids", ["v2ecoli"]):
+                if cid not in _ids:
+                    _ids.append(cid)
+        cand_ids = _ids or ["v2ecoli"]
+    primary_id = cand_ids[0]
+
+    def _prefix_reader(prefix):
+        return lambda d, s: read_pbg_local(f"{d}/{prefix}_seed{s:02d}.zarr", OBSERVABLES)
+
     if local_pbg_dir or investigation_mode:
         # MULTI-SEED local: each cond maps to [v2_dir, ve_dir]; read per-seed
-        # v2ecoli-format zarr (v2ecoli_seed<NN>.zarr / vecoli_seed<NN>.zarr) for
+        # v2ecoli-format zarr ({prefix}_seed<NN>.zarr / vecoli_seed<NN>.zarr) for
         # seeds 0..N-1 through the same local reader. Enables the local 4x4x5
         # and manifest-driven runs whose per-config dirs live under args.out.
+        _seeds = list(range(args.local_pbg_seeds))
         cond_data = build(
-            conds, seeds=list(range(args.local_pbg_seeds)),
-            read_v2=lambda d, s: read_pbg_local(f"{d}/v2ecoli_seed{s:02d}.zarr", OBSERVABLES),
+            conds, seeds=_seeds,
+            read_v2=_prefix_reader(primary_id),
             read_ve=lambda d, s: read_pbg_local(f"{d}/vecoli_seed{s:02d}.zarr", OBSERVABLES))
+        # Each additional candidate: a pairwise read vs the SAME vEcoli reference.
+        for cid in cand_ids[1:]:
+            cd = build(
+                conds, seeds=_seeds, read_v2=_prefix_reader(cid),
+                read_ve=lambda d, s: read_pbg_local(f"{d}/vecoli_seed{s:02d}.zarr", OBSERVABLES))
+            for cond, (po, _pt, _b) in cd.items():
+                extra_series.setdefault(cond, {})[cid] = po
     elif local_pbg:
         # Both engines as process-bigraph composites → both read v2ecoli-format
         # zarr from a LOCAL path; the json maps each cond to a single seed's
@@ -1360,7 +1898,9 @@ def main(argv=None):
     vjson, card_html, _card_section = report_card(cond_data, conditions=graded)
     if investigation_mode:
         # Study-YAML-only: per-study card assignment via assemble_from_studies.
-        sections = assemble_from_studies(_specs, cond_data, conds)
+        sections = assemble_from_studies(_specs, cond_data, conds,
+                                         extra_series=extra_series,
+                                         candidate_ids=cand_ids)
     else:
         overview = overview_section(cond_data)
         overview["nav_group"] = "Overall"

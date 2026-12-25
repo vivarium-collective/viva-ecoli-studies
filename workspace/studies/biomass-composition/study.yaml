@@ -1,0 +1,98 @@
+schema_version: 4
+name: biomass-composition
+investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
+title: "Biomass composition"
+condition: basal
+question: Do the models share the same protein/RNA/dry-mass budget and RNA:protein law?
+baseline:
+- name: v2ecoli
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm (own venv + CLEAN native ParCa cache), graded pairwise against the shared vEcoli reference. Protein/RNA/dry-mass composition matches vEcoli within tolerance in aerobic media; it diverges only anaerobically (no_oxygen protein ~27%, RNA ~28%). The earlier "-40% build-artifact" caveat is retired.
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params:
+    condition: basal
+    cache_dir: out/compare_harness/vecoli_parca
+  description: vEcoli reference arm.
+comparison:
+  seeds: 2
+  generations: 8
+  phenotype: biomass-composition
+  status: evaluated
+  axes: [protein_mass, rna_mass, dry_mass]
+  cards: [composition, summary]
+findings:
+- id: biomass-composition-absolute-mass-within-tol
+  kind: computational
+  status: confirms
+  statement: Absolute protein, RNA and dry MASS track vEcoli within tolerance in
+    aerobic media for both candidates; viva_ecoli_core protein/RNA/dry are within
+    ~1-2% on basal.
+  evidence:
+    from_card: composition
+    observed: 'basal median |Δ| (absolute mass) — viva protein 2.1%, rna 1.4%, dry
+      1.6%; v2ecoli protein 2.1%, rna 4.8%, dry 1.1%. Within tolerance across basal,
+      +AA, succinate; acetate drift (viva dry 7.8%).'
+- id: biomass-composition-fractions-mismatch
+  kind: computational
+  status: contradicts
+  statement: The composition FRACTIONS (protein / RNA / other as a share of dry
+    mass) — what the composition card grades — diverge ~10-15% on basal, so the card
+    grades mismatch even though absolute masses agree; the candidates run
+    protein- and RNA-richer than the vEcoli reference.
+  evidence:
+    from_card: composition
+    observed: 'basal composition fractions, v2ecoli vs vEcoli — protein fraction
+      0.481 vs 0.437 (+10.2%), RNA fraction 0.149 vs 0.130 (+14.3%), other fraction
+      0.370 vs 0.433 (-14.6%); all three mismatch.'
+- id: biomass-composition-anaerobic-divergence
+  kind: computational
+  status: contradicts
+  statement: Composition diverges only anaerobically, and most for viva_ecoli_core
+    (no_oxygen protein 27%, RNA 28% off vEcoli).
+  evidence:
+    from_card: composition
+    observed: 'no_oxygen median |Δ| — viva protein 27.3%, rna 27.7%; v2ecoli protein
+      1.9%, rna 5.3%. The anaerobic composition break is viva-specific.'
+conclusions: |
+  Absolute protein/RNA/dry MASS is reproduced across all three models in aerobic
+  media (viva_ecoli_core within ~1-2% on basal), confirming the shared ParCa mass
+  targets. But the composition FRACTIONS the card grades diverge ~10-15% on basal
+  (the candidates run protein- and RNA-richer than the vEcoli fork), so the
+  composition card grades MISMATCH. The sharpest break is anaerobic and
+  viva-specific (no_oxygen protein/RNA ~27%), consistent with nutrient-response.
+runs:
+- name: biomass-composition-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study biomass-composition
+  status: completed
+  result: FAIL
+  outcomes:
+    composition-vs-vecoli:
+      result: FAIL
+      detail: 'report card ''composition'': mismatch'
+    summary-vs-vecoli:
+      result: FAIL
+      detail: 'report card ''summary'': mismatch'
+report_cards:
+- viz/report_card/composition.html
+- viz/report_card/summary.html
+behavior_tests:
+- name: composition-vs-vecoli
+  kind: report_card
+  card: composition
+  classification: primary
+  question: Do the three models match vEcoli's mass composition?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the three models match vEcoli across this phenotype (summary)?
+execution_status: completed

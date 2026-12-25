@@ -1,0 +1,89 @@
+schema_version: 4
+name: growth-and-doubling
+investigation: whole-cell-model-comparison
+inputs:
+  - artifact: initial-state-fidelity
+    from: initial-state-fidelity
+title: Growth & doubling
+condition: basal
+question: Do the three models grow and double alike over the cell cycle?
+comparison:
+  seeds: 2
+  generations: 8
+  phenotype: growth-and-doubling
+  status: evaluated
+  axes:
+  - cell_mass
+  - instantaneous_growth_rate
+  cards:
+  - standard
+  - trajectory
+  - summary
+findings:
+- id: growth-and-doubling-standard
+  kind: computational
+  status: contradicts
+  statement: 'v2ecoli reproduces vEcoli biomass on basal within tolerance; v2ecoli:
+    growth rate (1/s), viva_ecoli_core: growth rate (1/s), v2ecoli: active_RNAP, viva_ecoli_core:
+    active_RNAP diverge (mismatch).'
+  evidence:
+    from_card: standard
+    observed: '10 within tolerance (v2ecoli: cell mass (fg), viva_ecoli_core: cell
+      mass (fg), v2ecoli: dry mass (fg), viva_ecoli_core: dry mass (fg), v2ecoli:
+      protein mass (fg), viva_ecoli_core: protein mass (fg), v2ecoli: RNA mass (fg),
+      viva_ecoli_core: RNA mass (fg), v2ecoli: active_ribosome, viva_ecoli_core: active_ribosome;
+      max median |Δ|=4.7%); v2ecoli: growth rate (1/s): drift (median |Δ|=8.6%); viva_ecoli_core:
+      growth rate (1/s): mismatch (median |Δ|=12.2%); v2ecoli: active_RNAP: mismatch
+      (median |Δ|=13.9%); viva_ecoli_core: active_RNAP: drift (median |Δ|=6.5%)'
+conclusions: 'The three models double with matched biomass accumulation on basal —
+  cell, dry,
+
+  protein and RNA mass all agree within tolerance over eight generations. They
+
+  differ on the instantaneous growth RATE: a ~9-12% divergence present in BOTH
+
+  candidates vs the vEcoli fork, i.e. a shared model-real growth-law gap, not a
+
+  viva build artifact. Verdict: mass PASS, growth-rate DRIFT/MISMATCH.
+
+  '
+report_cards:
+- viz/report_card/standard.html
+- viz/report_card/trajectory.html
+- viz/report_card/summary.html
+execution_status: completed
+tests:
+- name: standard-vs-vecoli
+  kind: report_card
+  card: standard
+  classification: primary
+  question: Does v2ecoli reproduce vEcoli on growth-and-doubling (standard card)?
+- name: trajectory-vs-vecoli
+  kind: report_card
+  card: trajectory
+  classification: primary
+  question: Does v2ecoli reproduce vEcoli on growth-and-doubling (trajectory card)?
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Does v2ecoli reproduce vEcoli on growth-and-doubling (summary card)?
+pipeline_gate:
+  enables: []
+confidence: Investigating
+runs:
+- name: growth-and-doubling-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study growth-and-doubling
+  status: completed
+  result: FAIL
+  outcomes:
+    growth-and-doubling-vs-vecoli:
+      result: FAIL
+      detail: 'report card: mismatch'
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    params:
+      condition: basal

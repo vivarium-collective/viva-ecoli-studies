@@ -1,0 +1,71 @@
+schema_version: 4
+name: cell-cycle-and-division
+investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
+title: "Cell cycle & division"
+condition: basal
+question: Do the models divide alike (birth/division mass, cycle duration)?
+baseline:
+- name: v2ecoli
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm.
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params: {condition: basal, cache_dir: out/compare_harness/vecoli_parca}
+  description: vEcoli reference arm.
+comparison:
+  seeds: 2
+  generations: 8
+  phenotype: cell-cycle-and-division
+  status: evaluated
+  axes: [cell_mass]
+  cards: [summary]
+  note: "Reuses the shared 8-generation basal runs; division events are read by
+    segmenting cell_mass on the generation label (no new observable), giving cycle
+    duration and birth/division mass per generation."
+findings:
+- id: cell-cycle-duration-mismatch
+  kind: computational
+  status: contradicts
+  statement: Both candidates divide more slowly than vEcoli — v2ecoli ~51.5 min/cycle
+    (+9.6%, drift) and viva-ecoli-core ~59.5 min (+26.6%, mismatch) vs vEcoli's
+    ~47 min — while all three keep a clean ~2× birth→division doubling.
+  evidence:
+    from_card: summary
+    observed: 'basal, median over all generations & seeds — cycle: vEcoli 47.0 min,
+      v2ecoli 51.5 min (+9.6%), viva 59.5 min (+26.6%); doubling ratio ≈ 2.0× for
+      all three.'
+conclusions: |
+  Read from the multi-generation runs, division itself is clean in every model
+  (cells roughly double between birth and division), but the cycle DURATION
+  diverges: both candidates run a longer cell cycle than the vEcoli reference —
+  v2ecoli drifts (+9.6%) and viva mismatches (+26.6%). This tracks the growth-rate
+  gap seen in growth-and-doubling — a slower instantaneous growth rate stretches
+  the time to reach division mass. Birth and division masses are correspondingly
+  lower in the candidates. The worst axis (viva's cycle duration) grades a mismatch
+  against vEcoli.
+report_cards:
+- viz/report_card/summary.html
+behavior_tests:
+- name: cycle-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Do the candidates match vEcoli's cycle duration and birth/division mass?
+runs:
+- name: cell-cycle-and-division-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study cell-cycle-and-division
+  status: completed
+  result: FAIL
+  outcomes:
+    cycle-vs-vecoli:
+      result: FAIL
+      detail: 'cycle duration vs vEcoli — v2ecoli +9.6% (drift), viva +26.6%
+        (mismatch); doubling ratio ≈2× for all three.'
