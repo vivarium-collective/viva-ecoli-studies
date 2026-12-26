@@ -138,16 +138,20 @@ def update_summary_report_card(state):
     from scripts._compare.report_cards.parca import _parca_section_and_axes
     from scripts._compare.report_cards.statistical import _statistical_html_axes
 
+    extra = state.get("extra_candidates") or None
+    primary_label = state.get("candidate_label") or "v2ecoli"
     groups = {}
     try:
         _, parca_axes = _parca_section_and_axes(
-            state["name"], state["observables"], state["plot_trajs"], state["v2_bounds"])
+            state["name"], state["observables"], state["plot_trajs"], state["v2_bounds"],
+            extra=extra, primary_label=primary_label)
         groups["parca"] = {"verdict": worst(a["verdict"] for a in parca_axes), "axes": parca_axes}
     except Exception:
         pass
     try:
         _, stat_verdict, stat_axes = _statistical_html_axes(
-            state["name"], state["observables"], state["variant"])
+            state["name"], state["observables"], state["variant"],
+            extra=extra, primary_label=primary_label)
         groups["statistical"] = {"verdict": stat_verdict or "ungraded", "axes": stat_axes}
     except Exception:
         pass

@@ -1,0 +1,58 @@
+schema_version: 4
+name: initial-state-fidelity
+investigation: whole-cell-model-comparison
+title: Initial-state fidelity (ParCa t=0)
+condition: basal
+question: Do all three models start from the same ParCa-fit initial state?
+comparison:
+  seeds: 4
+  generations: 1
+  phenotype: initial-state-fidelity
+  status: ready
+  axes:
+  - cell_mass
+  - dry_mass
+  - protein_mass
+  - rna_mass
+  cards:
+  - parca
+  - summary
+report_cards:
+- viz/report_card/parca.html
+- viz/report_card/summary.html
+execution_status: completed
+tests:
+- name: parca-vs-vecoli
+  kind: report_card
+  card: parca
+  classification: primary
+  question: Does v2ecoli reproduce vEcoli on initial-state-fidelity (parca card)?
+  measure:
+    kind: report_card_axis
+    card: docs/report_cards/whole-cell-model-comparison/initial-state-fidelity
+    group: parca
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: primary
+  question: Does v2ecoli reproduce vEcoli on initial-state-fidelity (summary card)?
+pipeline_gate:
+  enables: []
+status: evaluated
+confidence: Planned
+runs:
+- name: initial-state-fidelity-comparison
+  kind: analysis
+  canonical: true
+  description: v2e-compare study initial-state-fidelity
+  status: completed
+  result: PENDING
+  outcomes:
+    parca-vs-vecoli:
+      result: PENDING
+      detail: 'report card ''parca'': ungraded'
+conditions:
+  baseline:
+    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    params:
+      condition: basal

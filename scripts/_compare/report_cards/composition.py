@@ -30,6 +30,7 @@ import os
 from process_bigraph.composite import as_step
 
 from scripts._compare.plotly_helpers import grouped_bar_html
+from scripts._compare.theme import MODEL_COLORS
 from scripts._compare.report_cards import CARD_INPUTS, CARD_OUTPUTS, REPORT_CARD_STEPS
 from scripts._compare.verdict import worst
 from scripts.compare_matched_trajectories import OBSERVABLES, read_pbg_local
@@ -46,18 +47,27 @@ def _read_seed(dir_path: str, prefix: str, seed: int, observables) -> dict:
 
 
 def _collect(state: dict) -> dict:
-    """{obs: {"v2": [(t,v),...], "ve": [(t,v),...]}} across all seeds, for
-    the mass observables only."""
+    """{obs: {"v2": [(t,v),...], "ve": [(t,v),...], "extra": {mid: [(t,v),...]}}}
+    across all seeds, for the mass observables only. ``extra`` carries one entry
+    per declared extra candidate (state["extra_candidate_ids"]), each read from
+    its own ``<v2_dir>/<mid>_seedNN.zarr`` prefix, so every declared model is
+    collected — never silently dropped to a 2-engine view."""
     n_seeds = max(int(state.get("seeds") or 1), 1)
-    per_obs = {obs: {"v2": [], "ve": []} for obs in MASS_OBS}
+    extra_ids = list(state.get("extra_candidate_ids") or [])
+    per_obs = {obs: {"v2": [], "ve": [], "extra": {m: [] for m in extra_ids}}
+               for obs in MASS_OBS}
     for seed in range(n_seeds):
-        v2 = _read_seed(state["v2_dir"], "v2ecoli", seed, OBSERVABLES)
+        v2 = _read_seed(state["v2_dir"], (state.get("candidate_label") or "v2ecoli"), seed, OBSERVABLES)
         ve = _read_seed(state["ve_dir"], "vecoli", seed, OBSERVABLES)
+        extra = {m: _read_seed(state["v2_dir"], m, seed, OBSERVABLES) for m in extra_ids}
         for obs in MASS_OBS:
             if obs in v2:
                 per_obs[obs]["v2"].append(v2[obs])
             if obs in ve:
                 per_obs[obs]["ve"].append(ve[obs])
+            for m in extra_ids:
+                if obs in extra[m]:
+                    per_obs[obs]["extra"][m].append(extra[m][obs])
     return per_obs
 
 
@@ -71,12 +81,25 @@ def _initial(traces: list) -> float | None:
     return (sum(initials) / len(initials)) if initials else None
 
 
+def _pick(per_obs: dict, engine: str):
+    """Trace-list accessor: engine is "v2"/"ve" (top-level) or an extra model id
+    (under per_obs[obs]["extra"][mid])."""
+    def _get(obs):
+        slot = per_obs[obs]
+        if engine in ("v2", "ve"):
+            return slot[engine]
+        return (slot.get("extra") or {}).get(engine, [])
+    return _get
+
+
 def _fractions(per_obs: dict, engine: str) -> dict | None:
     """{"protein": frac, "rna": frac, "other": frac} of dry_mass for one
-    engine, or None if dry_mass is missing/zero."""
-    dry = _final(per_obs["dry_mass"][engine])
-    protein = _final(per_obs["protein_mass"][engine])
-    rna = _final(per_obs["rna_mass"][engine])
+    engine (``"v2"``/``"ve"`` or an extra model id), or None if dry_mass is
+    missing/zero."""
+    pick = _pick(per_obs, engine)
+    dry = _final(pick("dry_mass"))
+    protein = _final(pick("protein_mass"))
+    rna = _final(pick("rna_mass"))
     if not dry:
         return None
     protein_frac = (protein / dry) if protein is not None else None
@@ -105,29 +128,34 @@ def _grade_fractions(ve_frac: dict | None, v2_frac: dict | None) -> list:
     return axes
 
 
-def _fraction_bar_html(ve_frac: dict | None, v2_frac: dict | None, title: str) -> str:
-    if not ve_frac and not v2_frac:
+def _fraction_bar_html(ve_frac: dict | None, v2_frac: dict | None, title: str,
+                       extra_fracs: list | None = None) -> str:
+    extra_fracs = extra_fracs or []
+    if not ve_frac and not v2_frac and not any(f for _, f in extra_fracs):
         return ""
     cats = ["protein", "rna", "other"]
     ve_vals = [(ve_frac or {}).get(c) for c in cats]
     v2_vals = [(v2_frac or {}).get(c) for c in cats]
+    extra = [(mid, [(f or {}).get(c) for c in cats], MODEL_COLORS.get(mid))
+             for mid, f in extra_fracs]
     return grouped_bar_html(cats, ve_vals, v2_vals,
                             title=f"{title} — mass fraction".strip(" —"),
-                            yaxis_title="fraction of dry mass", first=True)
+                            yaxis_title="fraction of dry mass", first=True,
+                            extra=extra)
 
 
 def _growth_readout_html(per_obs: dict) -> str:
-    """Descriptive final-vs-initial cell_mass ratio per engine (no division
+    """Descriptive final-vs-initial cell_mass ratio per model (no division
     events in this 1-generation fixture, so no doubling time)."""
-    ve_i, ve_f = _initial(per_obs["cell_mass"]["ve"]), _final(per_obs["cell_mass"]["ve"])
-    v2_i, v2_f = _initial(per_obs["cell_mass"]["v2"]), _final(per_obs["cell_mass"]["v2"])
     rows = []
-    if ve_i and ve_f is not None:
-        rows.append(f"<li>vEcoli: {ve_f / ve_i:.3f}× over the window "
-                    f"({ve_i:.4g} → {ve_f:.4g} fg)</li>")
-    if v2_i and v2_f is not None:
-        rows.append(f"<li>v2ecoli: {v2_f / v2_i:.3f}× over the window "
-                    f"({v2_i:.4g} → {v2_f:.4g} fg)</li>")
+    labels = [("vEcoli", "ve"), ("v2ecoli", "v2")]
+    labels += [(m, m) for m in (per_obs["cell_mass"].get("extra") or {})]
+    for label, engine in labels:
+        pick = _pick(per_obs, engine)
+        i, f = _initial(pick("cell_mass")), _final(pick("cell_mass"))
+        if i and f is not None:
+            rows.append(f"<li>{_html.escape(label)}: {f / i:.3f}× over the window "
+                        f"({i:.4g} → {f:.4g} fg)</li>")
     if not rows:
         return ""
     return ('<div class="growth-readout"><p style="color:#6b7280;font-size:12px">'
@@ -166,9 +194,11 @@ def update_composition_report_card(state):
     per_obs = _collect(state)
     ve_frac = _fractions(per_obs, "ve")
     v2_frac = _fractions(per_obs, "v2")
+    extra_ids = list((per_obs["dry_mass"].get("extra") or {}).keys())
+    extra_fracs = [(mid, _fractions(per_obs, mid)) for mid in extra_ids]
     title = state.get("name", "")
 
-    bar_html = _fraction_bar_html(ve_frac, v2_frac, title)
+    bar_html = _fraction_bar_html(ve_frac, v2_frac, title, extra_fracs=extra_fracs)
     growth_html = _growth_readout_html(per_obs)
     perf_html = _perf_note_html(state)
     html = bar_html + growth_html + perf_html

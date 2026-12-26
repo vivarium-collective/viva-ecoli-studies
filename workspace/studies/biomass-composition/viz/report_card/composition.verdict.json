@@ -1,0 +1,47 @@
+{
+  "schema": "report_card_verdict/v1",
+  "overall": "mismatch",
+  "groups": {
+    "composition": {
+      "verdict": "mismatch",
+      "axes": [
+        {
+          "id": "composition.protein_fraction",
+          "label": "protein fraction",
+          "verdict": "mismatch",
+          "value": 0.48137114813633236,
+          "meter": "Δ = +0.04445 (10.2% rel)",
+          "detail": {
+            "rel": 0.10173616997298618,
+            "ve_fraction": 0.43692052712414375,
+            "v2_fraction": 0.48137114813633236
+          }
+        },
+        {
+          "id": "composition.rna_fraction",
+          "label": "rna fraction",
+          "verdict": "mismatch",
+          "value": 0.14855435065047626,
+          "meter": "Δ = +0.01857 (14.3% rel)",
+          "detail": {
+            "rel": 0.14284178589003202,
+            "ve_fraction": 0.1299868034968496,
+            "v2_fraction": 0.14855435065047626
+          }
+        },
+        {
+          "id": "composition.other_fraction",
+          "label": "other fraction",
+          "verdict": "mismatch",
+          "value": 0.3700745012131914,
+          "meter": "Δ = -0.06302 (14.6% rel)",
+          "detail": {
+            "rel": 0.14550735355593605,
+            "ve_fraction": 0.43309266937900665,
+            "v2_fraction": 0.3700745012131914
+          }
+        }
+      ]
+    }
+  }
+}

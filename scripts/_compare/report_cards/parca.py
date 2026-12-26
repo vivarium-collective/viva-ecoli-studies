@@ -9,21 +9,42 @@ from scripts._compare.report_cards import (
 from scripts._compare.verdict import worst
 
 
-def _parca_section_and_axes(name, per_obs, plot_trajs, v2_bounds):
+def _parca_section_and_axes(name, per_obs, plot_trajs, v2_bounds,
+                            extra=None, primary_label="v2ecoli"):
     from scripts.comparison_report_card import parca_section
-    sec = parca_section({name: (per_obs, plot_trajs, v2_bounds)})
+    extra_by_cond = {name: extra} if extra else None
+    sec = parca_section({name: (per_obs, plot_trajs, v2_bounds)},
+                        extra_by_cond=extra_by_cond, primary_label=primary_label)
     sec["anchor"] = f"{name}-parca"
     sec["title"] = f"{name} — ParCa / initial-state match"
     axes = []
-    for row in sec.get("rows", []):
-        if "median_rel" not in row:
-            continue
-        v = row.get("verdict", "ungraded")
-        if v == "not_compared":
-            v = "ungraded"
-        axes.append({"id": f"parca.{row['label']}", "label": row["label"], "verdict": v,
-                     "value": row.get("median_rel"), "meter": row.get("reason", ""),
-                     "detail": {"init_rel": row.get("median_rel")}})
+    if extra:
+        cand_ids = sec.get("candidate_ids") or [primary_label]
+        for row in sec.get("rows", []):
+            cells = row.get("cells")
+            if not cells:   # divider / label-only row
+                continue
+            for cid, cell in zip(cand_ids, cells):
+                if cell.get("median_rel") is None:
+                    continue
+                v = cell.get("verdict", "ungraded")
+                if v == "not_compared":
+                    v = "ungraded"
+                axes.append({"id": f"parca.{cid}.{row['label']}",
+                             "label": f"{cid}: {row['label']}", "verdict": v,
+                             "value": cell.get("median_rel"),
+                             "meter": cell.get("reason", ""),
+                             "detail": {"init_rel": cell.get("median_rel")}})
+    else:
+        for row in sec.get("rows", []):
+            if "median_rel" not in row:
+                continue
+            v = row.get("verdict", "ungraded")
+            if v == "not_compared":
+                v = "ungraded"
+            axes.append({"id": f"parca.{row['label']}", "label": row["label"], "verdict": v,
+                         "value": row.get("median_rel"), "meter": row.get("reason", ""),
+                         "detail": {"init_rel": row.get("median_rel")}})
     return sec, axes
 
 
@@ -31,7 +52,9 @@ def _parca_section_and_axes(name, per_obs, plot_trajs, v2_bounds):
          aliases=["parca"])
 def update_parca_report_card(state):
     sec, axes = _parca_section_and_axes(
-        state["name"], state["observables"], state["plot_trajs"], state["v2_bounds"])
+        state["name"], state["observables"], state["plot_trajs"], state["v2_bounds"],
+        extra=state.get("extra_candidates") or None,
+        primary_label=state.get("candidate_label") or "v2ecoli")
     return {"card_html": _sections_to_html([sec]),
             "verdict": worst(a["verdict"] for a in axes), "axes": axes}
 

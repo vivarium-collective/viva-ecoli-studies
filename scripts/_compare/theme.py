@@ -43,6 +43,24 @@ ENGINE = {
 }
 
 # ---------------------------------------------------------------------------
+# MODEL identity, keyed by model id, for the N-model behavioral comparison.
+# A SINGLE source for the fixed display order (reference first) and a stable
+# color per model, so every card column and every figure series agrees. vEcoli
+# reuses the ENGINE "reference" purple and v2ecoli the ENGINE "candidate" cyan
+# (unchanged); viva_ecoli_core takes a distinct blue — chosen for legibility in
+# both themes and separation from the status hues (green/amber/red). A model id
+# absent here falls back to the muted surface color at the call site.
+# ⚠ Not yet run through tests/fixtures/validate_palette.js for the viva hue; a
+# follow-up may re-step it. It is clearly not a status hue, which is the load-
+# bearing property.
+MODEL_ORDER = ["vecoli", "v2ecoli", "viva_ecoli_core"]
+MODEL_COLORS = {
+    "vecoli": ENGINE["reference"],          # purple — the reference
+    "v2ecoli": ENGINE["candidate"],         # cyan
+    "viva_ecoli_core": "#2563eb",           # blue-600 — third model
+}
+
+# ---------------------------------------------------------------------------
 # STATUS: report-card verdict vocabulary (matches scripts/_compare/stats.py
 # and verdict.py's "within_tol" / "drift" / "mismatch"). RESERVED — never
 # reused for anything else, and never conveyed by color alone: every entry

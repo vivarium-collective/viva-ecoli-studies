@@ -16,8 +16,11 @@
 # "divergence" that was pure setup artifact. --mode full fits all conditions.
 #
 # Usage:  bash scripts/build_comparison_caches.sh
+#         bash scripts/build_comparison_caches.sh viva-ecoli-core-parca [--mode fast|full]
 # Env:    V2_CACHE (default out/cache_full), UP_CACHE (default the upstream cache),
-#         V2E_VECOLI_DIR (the pristine upstream vEcoli fork), V2_PARCA_CPUS (default 8).
+#         V2E_VECOLI_DIR (the pristine upstream vEcoli fork), V2_PARCA_CPUS (default 8),
+#         VIVA_CACHE (default out/cache_vivacore), VIVA_CORE_PYTHON (the
+#         viva-ecoli-core venv python — REQUIRED for the viva-ecoli-core-parca step).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONHASHSEED=0 PYTHONPATH="$PWD"
@@ -26,7 +29,51 @@ V2_CACHE="${V2_CACHE:-out/cache_full}"
 UP_CACHE="${UP_CACHE:-out/compare_harness/vecoli_parca}"
 FORK="${V2E_VECOLI_DIR:-/Users/eranagmon/code/vEcoli-upstream}"
 V2_PARCA_CPUS="${V2_PARCA_CPUS:-8}"
+VIVA_CACHE="${VIVA_CACHE:-out/cache_vivacore}"
 CONDS=(basal with_aa succinate no_oxygen acetate)
+
+# --------------------------------------------------------------------------- #
+# OPTIONAL 3rd-arm step: build viva-ecoli-core's OWN native ParCa cache.
+#
+# ⛔ HEAVY — run REMOTELY (full ParCa ~minutes + GBs), never in CI. viva-ecoli-core
+# fits its OWN ParCa: this builds a NATIVE cache at $VIVA_CACHE and must NOT reuse
+# out/cache_full or any v2ecoli-module-aliased pickle — the whole point of the 2nd
+# candidate is an independent fit. Runs in the viva-ecoli-core venv ($VIVA_CORE_PYTHON),
+# which must have viva_ecoli_core installed and vEcoli ABSENT (co-install forbidden).
+#
+#   bash scripts/build_comparison_caches.sh viva-ecoli-core-parca --mode full
+#
+# Provisioning: the $VIVA_CORE_PYTHON venv needs viva_ecoli_core installed, vEcoli
+# ABSENT, and does NOT need v2ecoli (the arms resolve their own engine package).
+# Entry points: viva_ecoli_core.cli.parca (parca_state) then
+# viva_ecoli_core.cli.build_cache (simData.cPickle + initial_state.json).
+if [ "${1:-}" = "viva-ecoli-core-parca" ]; then
+  shift
+  MODE="full"
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --mode) MODE="$2"; shift 2 ;;
+      *) echo "unknown arg: $1" >&2; exit 2 ;;
+    esac
+  done
+  : "${VIVA_CORE_PYTHON:?set VIVA_CORE_PYTHON to the viva-ecoli-core venv python}"
+  echo "[build-caches] viva-ecoli-core FULL ParCa (--mode $MODE) -> $VIVA_CACHE"
+  if [ -f "$VIVA_CACHE/simData.cPickle" ] && [ -f "$VIVA_CACHE/initial_state.json" ]; then
+    echo "       present — skipping (rm -rf $VIVA_CACHE to rebuild)"
+    exit 0
+  fi
+  VPSTATE=out/sim_data_vivacore/parca_state.pkl
+  if [ ! -f "$VPSTATE" ]; then
+    "$VIVA_CORE_PYTHON" -m viva_ecoli_core.cli.parca \
+      --mode "$MODE" -o out/sim_data_vivacore --cpus "$V2_PARCA_CPUS"
+  fi
+  gzip -kf "$VPSTATE"
+  "$VIVA_CORE_PYTHON" -m viva_ecoli_core.cli.build_cache \
+    --fixture "$VPSTATE.gz" --cache "$VIVA_CACHE"
+  echo "[build-caches] viva-ecoli-core cache ready (NATIVE fit): $VIVA_CACHE"
+  echo "  Run the 3-arm basal comparison with --cache-dir $VIVA_CACHE for the viva arm."
+  exit 0
+fi
 
 echo "[build-caches] (1/3) v2ecoli FULL ParCa -> $V2_CACHE"
 if [ -f "$V2_CACHE/simData.cPickle" ] && [ -f "$V2_CACHE/initial_state.json" ]; then

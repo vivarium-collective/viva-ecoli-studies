@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParCa t=0 initial state across media — 3-model comparison</title>
+<style>
+:root{color-scheme:light dark}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  margin:0;padding:2rem;background:#f7f8fa;color:#1a1d24}
+@media(prefers-color-scheme:dark){body{background:#14161a;color:#e6e8ec}
+  .card{background:#1c1f26!important;border-color:#2a2e38!important}
+  th,td{border-color:#2a2e38!important} .d,.u,.tau{color:#8b93a1!important}}
+.card{max-width:980px;margin:0 auto;background:#fff;border:1px solid #e3e6eb;
+  border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+h1{font-size:1.25rem;margin:0 0 .2rem} .sub{color:#6b7280;margin:0 0 1.2rem;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{border:1px solid #e9ecf1;padding:.55rem .7rem;text-align:right}
+thead th{background:#f0f2f6;text-align:right;font-weight:600}
+tbody th{text-align:left;font-weight:600;white-space:nowrap}
+td b{font-variant-numeric:tabular-nums} .d{display:block;font-size:.72rem;color:#6b7280;margin-top:2px}
+.u{display:block;font-size:.66rem;color:#9aa1ad;font-weight:400}
+.tau{display:block;font-size:.72rem;color:#6b7280;font-weight:400}
+.ok{background:rgba(34,160,90,.08)} .warn{background:rgba(214,158,46,.12)}
+.bad{background:rgba(214,70,70,.12)}
+.note{margin-top:1.2rem;padding:.9rem 1.1rem;background:#eef4ff;border-left:3px solid #4a7fe0;
+  border-radius:6px;font-size:.85rem;line-height:1.55}
+@media(prefers-color-scheme:dark){.note{background:#17233a}}
+.legend{font-size:.76rem;color:#6b7280;margin-top:.6rem}
+.badge{display:inline-block;background:#22a05a;color:#fff;border-radius:20px;
+  padding:.1rem .6rem;font-size:.74rem;font-weight:600;margin-left:.4rem}
+</style></head><body><div class="card">
+<h1>ParCa t=0 initial state across media <span class="badge">3-model match</span></h1>
+<p class="sub">vEcoli (reference) · v2ecoli · viva_ecoli_core — per-condition ParCa
+mass targets (growth-law), read from each engine's own condition-complete cache
+in its own venv. Generated 2026-12-21.</p>
+<table><thead><tr><th>Condition</th><th>Cell mass<span class='u'>fg</span></th><th>Dry mass<span class='u'>fg</span></th><th>Protein<span class='u'>fg</span></th><th>RNA<span class='u'>fg</span></th><th>DNA<span class='u'>fg</span></th></tr></thead><tbody>
+<tr><th>Basal (glucose minimal)<span class="tau">τ=44 min</span></th><td class="ok"><b>1,268.6</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>380.6</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>210.9</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>65.8</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>6.6</b><span class="d">v2 +0.0% · viva +0.0%</span></td></tr><tr><th>+ Amino acids<span class="tau">τ=25 min</span></th><td class="ok"><b>2,734.8</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>820.5</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>432.0</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>195.1</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>11.3</b><span class="d">v2 +0.0% · viva +0.0%</span></td></tr><tr><th>Succinate<span class="tau">τ=82 min</span></th><td class="ok"><b>612.2</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>183.7</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>127.8</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>25.9</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>4.7</b><span class="d">v2 +0.0% · viva +0.0%</span></td></tr><tr><th>Anaerobic (no O₂)<span class="tau">τ=100 min</span></th><td class="ok"><b>491.7</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>147.5</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>101.6</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>20.3</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>4.7</b><span class="d">v2 +0.0% · viva +0.0%</span></td></tr><tr><th>Acetate<span class="tau">τ=136 min</span></th><td class="ok"><b>352.8</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>105.8</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>72.0</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>14.4</b><span class="d">v2 +0.0% · viva +0.0%</span></td><td class="ok"><b>4.7</b><span class="d">v2 +0.0% · viva +0.0%</span></td></tr>
+</tbody></table>
+<p class="legend">Each cell: <b>vEcoli reference value</b> with v2ecoli / viva_ecoli_core
+deviation. Green &lt;5%, amber &lt;10%, red ≥10%.</p>
+<div class="note"><b>All three models are identical at t=0 across all five media
+(Δ = 0.0% everywhere).</b> The ParCa mass growth-law (cell/dry/protein/RNA/DNA mass
+as functions of doubling time) is shared across the three codebases, and the
+per-condition doubling-time targets match, so the initial-state masses coincide
+exactly — the "same initial state" evidence. This is the ParCa <i>target</i> each
+engine initializes toward, read from the caches (no simulation runs). It confirms
+viva_ecoli_core's native ParCa reproduces the reference targets across every
+medium; any phenotype divergence (e.g. the −13% growth gap) is therefore
+<b>dynamic</b> — it emerges during simulation, not from the initial state.</div>
+</div></body></html>

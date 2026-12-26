@@ -1,0 +1,359 @@
+{
+ "title": "Three-way whole-cell E. coli comparison \u2014 dynamic",
+ "reference": "vEcoli (fork)",
+ "candidates": [
+  "v2ecoli",
+  "viva_ecoli_core"
+ ],
+ "seeds": 2,
+ "generations": 8,
+ "metric": "median |\u0394| vs vEcoli, gen-1 matched window",
+ "grade_thresholds": {
+  "within_tol": "<=5%",
+  "drift": "5-10%",
+  "mismatch": ">10%"
+ },
+ "conditions": [
+  "basal",
+  "with_aa",
+  "succinate",
+  "no_oxygen",
+  "acetate"
+ ],
+ "axes": [
+  "cell_mass",
+  "dry_mass",
+  "protein_mass",
+  "rna_mass",
+  "instantaneous_growth_rate",
+  "active_RNAP",
+  "active_ribosome"
+ ],
+ "data": {
+  "v2ecoli": {
+   "basal": {
+    "cell_mass": {
+     "median_abs_rel_pct": 1.14,
+     "verdict": "within_tol"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 1.14,
+     "verdict": "within_tol"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 2.1,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 4.75,
+     "verdict": "within_tol"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 8.62,
+     "verdict": "drift"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 13.93,
+     "verdict": "mismatch"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 4.2,
+     "verdict": "within_tol"
+    }
+   },
+   "with_aa": {
+    "cell_mass": {
+     "median_abs_rel_pct": 4.01,
+     "verdict": "within_tol"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 4.02,
+     "verdict": "within_tol"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 1.79,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 13.57,
+     "verdict": "mismatch"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 11.41,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 98.63,
+     "verdict": "mismatch"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 11.83,
+     "verdict": "mismatch"
+    }
+   },
+   "succinate": {
+    "cell_mass": {
+     "median_abs_rel_pct": 2.31,
+     "verdict": "within_tol"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 2.32,
+     "verdict": "within_tol"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 1.71,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 2.32,
+     "verdict": "within_tol"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 13.24,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 9.73,
+     "verdict": "drift"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 2.58,
+     "verdict": "within_tol"
+    }
+   },
+   "no_oxygen": {
+    "cell_mass": {
+     "median_abs_rel_pct": 8.94,
+     "verdict": "drift"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 8.95,
+     "verdict": "drift"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 1.95,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 5.31,
+     "verdict": "drift"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 22.91,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 20.77,
+     "verdict": "mismatch"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 10.74,
+     "verdict": "mismatch"
+    }
+   },
+   "acetate": {
+    "cell_mass": {
+     "median_abs_rel_pct": 9.16,
+     "verdict": "drift"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 9.17,
+     "verdict": "drift"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 3.04,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 6.0,
+     "verdict": "drift"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 10.94,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 5.44,
+     "verdict": "drift"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 11.2,
+     "verdict": "mismatch"
+    }
+   }
+  },
+  "viva_ecoli_core": {
+   "basal": {
+    "cell_mass": {
+     "median_abs_rel_pct": 1.61,
+     "verdict": "within_tol"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 1.62,
+     "verdict": "within_tol"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 2.08,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 1.35,
+     "verdict": "within_tol"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 12.16,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 6.49,
+     "verdict": "drift"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 1.74,
+     "verdict": "within_tol"
+    }
+   },
+   "with_aa": {
+    "cell_mass": {
+     "median_abs_rel_pct": 2.47,
+     "verdict": "within_tol"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 2.48,
+     "verdict": "within_tol"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 1.59,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 10.58,
+     "verdict": "mismatch"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 6.77,
+     "verdict": "drift"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 58.01,
+     "verdict": "mismatch"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 8.95,
+     "verdict": "drift"
+    }
+   },
+   "succinate": {
+    "cell_mass": {
+     "median_abs_rel_pct": 1.41,
+     "verdict": "within_tol"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 1.4,
+     "verdict": "within_tol"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 2.19,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 4.65,
+     "verdict": "within_tol"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 13.35,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 11.84,
+     "verdict": "mismatch"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 5.26,
+     "verdict": "drift"
+    }
+   },
+   "no_oxygen": {
+    "cell_mass": {
+     "median_abs_rel_pct": 16.15,
+     "verdict": "mismatch"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 16.17,
+     "verdict": "mismatch"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 27.34,
+     "verdict": "mismatch"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 27.71,
+     "verdict": "mismatch"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 92.76,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 11.12,
+     "verdict": "mismatch"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 85.83,
+     "verdict": "mismatch"
+    }
+   },
+   "acetate": {
+    "cell_mass": {
+     "median_abs_rel_pct": 7.78,
+     "verdict": "drift"
+    },
+    "dry_mass": {
+     "median_abs_rel_pct": 7.79,
+     "verdict": "drift"
+    },
+    "protein_mass": {
+     "median_abs_rel_pct": 1.27,
+     "verdict": "within_tol"
+    },
+    "rna_mass": {
+     "median_abs_rel_pct": 7.77,
+     "verdict": "drift"
+    },
+    "instantaneous_growth_rate": {
+     "median_abs_rel_pct": 16.35,
+     "verdict": "mismatch"
+    },
+    "active_RNAP": {
+     "median_abs_rel_pct": 6.02,
+     "verdict": "drift"
+    },
+    "active_ribosome": {
+     "median_abs_rel_pct": 5.27,
+     "verdict": "drift"
+    }
+   }
+  }
+ },
+ "tally": {
+  "v2ecoli": {
+   "within_tol": 15,
+   "drift": 9,
+   "mismatch": 11
+  },
+  "viva_ecoli_core": {
+   "within_tol": 13,
+   "drift": 9,
+   "mismatch": 13
+  }
+ },
+ "generated": "2026-12-21",
+ "provenance": {
+  "generated": "2026-12-21",
+  "reverified": "2026-12-25",
+  "engine_commit": "95b0b45",
+  "engine_note": "viva_ecoli_core at the v2ecoli-scrubbed single-commit root; native ParCa fit (out/cache_vivacore), not the earlier symlinked 22083a3 WIP cache",
+  "reverification": "native-cache re-run reproduces all 70 graded cells to 0.00pp with identical verdicts (bit-for-bit parity)",
+  "run_dir": "out/full_3way_clean"
+ }
+}

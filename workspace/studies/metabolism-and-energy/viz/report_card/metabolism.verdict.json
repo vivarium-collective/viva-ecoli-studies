@@ -1,0 +1,29 @@
+{
+  "schema": "report_card_verdict/v1",
+  "overall": "mismatch",
+  "groups": {
+    "metabolism": {
+      "verdict": "mismatch",
+      "axes": [
+        {
+          "id": "metabolism.growth_rate_final",
+          "label": "Growth rate (final)",
+          "verdict": "mismatch",
+          "value": 0.00015521688511464327,
+          "meter": "Δ = -7.865e-05 (33.6% rel)",
+          "detail": {
+            "rel": 0.3363128222603336,
+            "v2_final": [
+              0.00015912682390755673,
+              0.0001513069463217298
+            ],
+            "ve_final": [
+              0.00022685176587096585,
+              0.00024088933361288655
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

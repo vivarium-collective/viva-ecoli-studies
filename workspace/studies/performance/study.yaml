@@ -1,0 +1,61 @@
+schema_version: 4
+name: performance
+investigation: whole-cell-model-comparison
+inputs:
+  - artifact: growth-and-doubling
+    from: growth-and-doubling
+title: "Runtime & memory cost"
+condition: basal
+question: Do the three models cost the same to run — wall-clock and peak memory per generation?
+baseline:
+- name: v2ecoli
+  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  description: v2ecoli candidate arm.
+- name: viva_ecoli_core
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
+  description: viva-ecoli-core candidate arm (own venv + native ParCa cache).
+- name: vecoli
+  composite: v2ecoli.composites.vecoli.vecoli
+  params: {condition: basal, cache_dir: out/compare_harness/vecoli_parca}
+  description: vEcoli reference arm.
+comparison:
+  seeds: 1
+  generations: 8
+  phenotype: performance
+  status: completed
+  axes: []
+findings:
+- id: performance-candidates-cheaper-aerobic
+  kind: computational
+  status: supported
+  statement: On the aerobic media the two candidates run markedly cheaper than the
+    wrapped-vEcoli reference — roughly 0.6x its wall-clock per generation and about
+    half its peak resident memory — while costing about the same as each other. The
+    anaerobic medium inverts the runtime (both candidates run slower than the
+    reference there), tracking their known anaerobic phenotype gap.
+  evidence:
+    from_card: summary
+    observed: 'instrumented 3-engine sweep, single lineage per cell (seed 0), 8
+      generations, same laptop — wall-clock seconds per generation and peak RSS,
+      vEcoli / v2ecoli / viva. basal 464 / 277 / 294 s/gen and 4026 / 2014 / 2532 MB;
+      with_aa 541 / 299 / 288 and 4479 / 3651 / 2872; succinate 491 / 280 / 314 and
+      3670 / 2029 / 1856; acetate 492 / 406 / 292 and 3959 / 2019 / 1783; no_oxygen
+      (anaerobic) 361 / 511 / 748 s/gen and 4278 / 1979 / 1846 MB. The candidates
+      hold peak RSS near 2 GB across media; the reference sits near 4 GB. See
+      reports/figures/performance/runtime_and_memory_cost.html.'
+report_cards: []
+behavior_tests:
+- name: summary-vs-vecoli
+  kind: report_card
+  card: summary
+  classification: secondary
+  question: Do the candidates cost about the same as the vEcoli reference to run (wall-clock + peak RSS)?
+conclusions: |
+  The two candidates are the cheaper engines. Across the four aerobic media each
+  runs at roughly 0.6x the wrapped-vEcoli reference's wall-clock per generation and
+  holds peak resident memory near 2 GB against the reference's ~4 GB, while costing
+  about the same as each other. The one reversal is anaerobic growth, where both
+  candidates run SLOWER than the reference (viva the slowest) — the same medium
+  where their phenotype diverges most, so the extra wall-clock buys no accuracy
+  there. Timing is machine- and load-dependent; the ratios, not the absolute
+  seconds, are the result. Single instrumented lineage per cell (seed 0).
