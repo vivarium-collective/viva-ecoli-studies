@@ -1,0 +1,444 @@
+{
+ "title": "Focused 2-way comparison \u2014 viva_ecoli_core vs v2ecoli",
+ "shared_reference": "vEcoli (fork)",
+ "metric": "median |\u0394| vs vEcoli, gen-1 matched window",
+ "grade_thresholds": {
+  "within_tol": "<=5%",
+  "drift": "5-10%",
+  "mismatch": ">10%"
+ },
+ "seeds": 2,
+ "generations": 8,
+ "conditions": [
+  "basal",
+  "with_aa",
+  "succinate",
+  "no_oxygen",
+  "acetate"
+ ],
+ "axes": [
+  "cell_mass",
+  "dry_mass",
+  "protein_mass",
+  "rna_mass",
+  "instantaneous_growth_rate",
+  "active_RNAP",
+  "active_ribosome"
+ ],
+ "tally": {
+  "viva_ecoli_core": {
+   "within_tol": 13,
+   "drift": 9,
+   "mismatch": 13
+  },
+  "v2ecoli": {
+   "within_tol": 15,
+   "drift": 9,
+   "mismatch": 11
+  }
+ },
+ "agreement_summary": {
+  "agree": 24,
+  "mild_gap": 6,
+  "disagree": 5,
+  "ungraded": 0,
+  "total": 35
+ },
+ "cells": [
+  {
+   "condition": "basal",
+   "axis": "cell_mass",
+   "core_pct": 1.61,
+   "v2_pct": 1.14,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 0.47,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "basal",
+   "axis": "dry_mass",
+   "core_pct": 1.62,
+   "v2_pct": 1.14,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 0.48,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "basal",
+   "axis": "protein_mass",
+   "core_pct": 2.08,
+   "v2_pct": 2.1,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 0.02,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "basal",
+   "axis": "rna_mass",
+   "core_pct": 1.35,
+   "v2_pct": 4.75,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 3.4,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "basal",
+   "axis": "instantaneous_growth_rate",
+   "core_pct": 12.16,
+   "v2_pct": 8.62,
+   "core_verdict": "mismatch",
+   "v2_verdict": "drift",
+   "gap_pct": 3.54,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "basal",
+   "axis": "active_RNAP",
+   "core_pct": 6.49,
+   "v2_pct": 13.93,
+   "core_verdict": "drift",
+   "v2_verdict": "mismatch",
+   "gap_pct": 7.44,
+   "agreement": "mild_gap",
+   "bigger_outlier": "v2ecoli"
+  },
+  {
+   "condition": "basal",
+   "axis": "active_ribosome",
+   "core_pct": 1.74,
+   "v2_pct": 4.2,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 2.46,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "with_aa",
+   "axis": "cell_mass",
+   "core_pct": 2.47,
+   "v2_pct": 4.01,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 1.54,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "with_aa",
+   "axis": "dry_mass",
+   "core_pct": 2.48,
+   "v2_pct": 4.02,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 1.54,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "with_aa",
+   "axis": "protein_mass",
+   "core_pct": 1.59,
+   "v2_pct": 1.79,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 0.2,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "with_aa",
+   "axis": "rna_mass",
+   "core_pct": 10.58,
+   "v2_pct": 13.57,
+   "core_verdict": "mismatch",
+   "v2_verdict": "mismatch",
+   "gap_pct": 2.99,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "with_aa",
+   "axis": "instantaneous_growth_rate",
+   "core_pct": 6.77,
+   "v2_pct": 11.41,
+   "core_verdict": "drift",
+   "v2_verdict": "mismatch",
+   "gap_pct": 4.64,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "with_aa",
+   "axis": "active_RNAP",
+   "core_pct": 58.01,
+   "v2_pct": 98.63,
+   "core_verdict": "mismatch",
+   "v2_verdict": "mismatch",
+   "gap_pct": 40.62,
+   "agreement": "disagree",
+   "bigger_outlier": "v2ecoli"
+  },
+  {
+   "condition": "with_aa",
+   "axis": "active_ribosome",
+   "core_pct": 8.95,
+   "v2_pct": 11.83,
+   "core_verdict": "drift",
+   "v2_verdict": "mismatch",
+   "gap_pct": 2.88,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "succinate",
+   "axis": "cell_mass",
+   "core_pct": 1.41,
+   "v2_pct": 2.31,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 0.9,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "succinate",
+   "axis": "dry_mass",
+   "core_pct": 1.4,
+   "v2_pct": 2.32,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 0.92,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "succinate",
+   "axis": "protein_mass",
+   "core_pct": 2.19,
+   "v2_pct": 1.71,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 0.48,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "succinate",
+   "axis": "rna_mass",
+   "core_pct": 4.65,
+   "v2_pct": 2.32,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 2.33,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "succinate",
+   "axis": "instantaneous_growth_rate",
+   "core_pct": 13.35,
+   "v2_pct": 13.24,
+   "core_verdict": "mismatch",
+   "v2_verdict": "mismatch",
+   "gap_pct": 0.11,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "succinate",
+   "axis": "active_RNAP",
+   "core_pct": 11.84,
+   "v2_pct": 9.73,
+   "core_verdict": "mismatch",
+   "v2_verdict": "drift",
+   "gap_pct": 2.11,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "succinate",
+   "axis": "active_ribosome",
+   "core_pct": 5.26,
+   "v2_pct": 2.58,
+   "core_verdict": "drift",
+   "v2_verdict": "within_tol",
+   "gap_pct": 2.68,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "no_oxygen",
+   "axis": "cell_mass",
+   "core_pct": 16.15,
+   "v2_pct": 8.94,
+   "core_verdict": "mismatch",
+   "v2_verdict": "drift",
+   "gap_pct": 7.21,
+   "agreement": "mild_gap",
+   "bigger_outlier": "viva_ecoli_core"
+  },
+  {
+   "condition": "no_oxygen",
+   "axis": "dry_mass",
+   "core_pct": 16.17,
+   "v2_pct": 8.95,
+   "core_verdict": "mismatch",
+   "v2_verdict": "drift",
+   "gap_pct": 7.22,
+   "agreement": "mild_gap",
+   "bigger_outlier": "viva_ecoli_core"
+  },
+  {
+   "condition": "no_oxygen",
+   "axis": "protein_mass",
+   "core_pct": 27.34,
+   "v2_pct": 1.95,
+   "core_verdict": "mismatch",
+   "v2_verdict": "within_tol",
+   "gap_pct": 25.39,
+   "agreement": "disagree",
+   "bigger_outlier": "viva_ecoli_core"
+  },
+  {
+   "condition": "no_oxygen",
+   "axis": "rna_mass",
+   "core_pct": 27.71,
+   "v2_pct": 5.31,
+   "core_verdict": "mismatch",
+   "v2_verdict": "drift",
+   "gap_pct": 22.4,
+   "agreement": "disagree",
+   "bigger_outlier": "viva_ecoli_core"
+  },
+  {
+   "condition": "no_oxygen",
+   "axis": "instantaneous_growth_rate",
+   "core_pct": 92.76,
+   "v2_pct": 22.91,
+   "core_verdict": "mismatch",
+   "v2_verdict": "mismatch",
+   "gap_pct": 69.85,
+   "agreement": "disagree",
+   "bigger_outlier": "viva_ecoli_core"
+  },
+  {
+   "condition": "no_oxygen",
+   "axis": "active_RNAP",
+   "core_pct": 11.12,
+   "v2_pct": 20.77,
+   "core_verdict": "mismatch",
+   "v2_verdict": "mismatch",
+   "gap_pct": 9.65,
+   "agreement": "mild_gap",
+   "bigger_outlier": "v2ecoli"
+  },
+  {
+   "condition": "no_oxygen",
+   "axis": "active_ribosome",
+   "core_pct": 85.83,
+   "v2_pct": 10.74,
+   "core_verdict": "mismatch",
+   "v2_verdict": "mismatch",
+   "gap_pct": 75.09,
+   "agreement": "disagree",
+   "bigger_outlier": "viva_ecoli_core"
+  },
+  {
+   "condition": "acetate",
+   "axis": "cell_mass",
+   "core_pct": 7.78,
+   "v2_pct": 9.16,
+   "core_verdict": "drift",
+   "v2_verdict": "drift",
+   "gap_pct": 1.38,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "acetate",
+   "axis": "dry_mass",
+   "core_pct": 7.79,
+   "v2_pct": 9.17,
+   "core_verdict": "drift",
+   "v2_verdict": "drift",
+   "gap_pct": 1.38,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "acetate",
+   "axis": "protein_mass",
+   "core_pct": 1.27,
+   "v2_pct": 3.04,
+   "core_verdict": "within_tol",
+   "v2_verdict": "within_tol",
+   "gap_pct": 1.77,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "acetate",
+   "axis": "rna_mass",
+   "core_pct": 7.77,
+   "v2_pct": 6.0,
+   "core_verdict": "drift",
+   "v2_verdict": "drift",
+   "gap_pct": 1.77,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "acetate",
+   "axis": "instantaneous_growth_rate",
+   "core_pct": 16.35,
+   "v2_pct": 10.94,
+   "core_verdict": "mismatch",
+   "v2_verdict": "mismatch",
+   "gap_pct": 5.41,
+   "agreement": "mild_gap",
+   "bigger_outlier": "viva_ecoli_core"
+  },
+  {
+   "condition": "acetate",
+   "axis": "active_RNAP",
+   "core_pct": 6.02,
+   "v2_pct": 5.44,
+   "core_verdict": "drift",
+   "v2_verdict": "drift",
+   "gap_pct": 0.58,
+   "agreement": "agree",
+   "bigger_outlier": null
+  },
+  {
+   "condition": "acetate",
+   "axis": "active_ribosome",
+   "core_pct": 5.27,
+   "v2_pct": 11.2,
+   "core_verdict": "drift",
+   "v2_verdict": "mismatch",
+   "gap_pct": 5.93,
+   "agreement": "mild_gap",
+   "bigger_outlier": "v2ecoli"
+  }
+ ],
+ "source": "reports/three_way_dynamic_across_media.json",
+ "provenance": {
+  "generated": "2026-12-21",
+  "reverified": "2026-12-25",
+  "engine_commit": "95b0b45",
+  "engine_note": "viva_ecoli_core at the v2ecoli-scrubbed single-commit root; native ParCa fit (out/cache_vivacore), not the earlier symlinked 22083a3 WIP cache",
+  "reverification": "native-cache re-run reproduces all 70 graded cells to 0.00pp with identical verdicts (bit-for-bit parity)",
+  "run_dir": "out/full_3way_clean"
+ },
+ "generated": "2026-12-26T19:59:16+00:00"
+}
