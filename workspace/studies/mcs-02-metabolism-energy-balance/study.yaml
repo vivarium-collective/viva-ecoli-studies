@@ -296,9 +296,9 @@ engine_migration:
   ecoli_core_results:
     yxs_gDW_per_g_glucose: .nan
     rq: .nan
-    growth_rate_per_h: 0.642
+    growth_rate_per_h: 0.664
     atpsyn_direction: REVERSE (hydrolysis)
-    atpsyn_mmol_gDW_h: -62.137
+    atpsyn_mmol_gDW_h: -64.297
     o2_uptake_mmol_gDW_h: .nan
     glc_uptake_mmol_gDW_h: .nan
   note: atp_synthase_reverse_cap fix NOT ported to viva_ecoli_core. ATP synthase still runs in reverse as found by 
