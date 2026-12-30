@@ -222,21 +222,21 @@ behavior_tests:
   measure: "slope of origins_per_cell vs growth_rate across minimal & rich media"
   pass_if: "slope > 0 (origins rise with growth — Cooper-Helmstetter overlapping replication)"
   expected: "positive"
-  observed: "slope=2.766 per (1/h): origins 2.010(basal) → 3.826(rich)"
+  observed: "slope=2.766 per (1/h): origins 2.010(basal) → 3.877(rich)"
   verdict: pass
 - name: ppgpp-anticorrelates-growth
   classification: primary
   measure: "ppgpp_conc, minimal vs rich"
   pass_if: "ppGpp higher at slower growth (stringent response)"
   expected: "anti-correlated with growth"
-  observed: "60.26 (basal) vs 20.11 (rich) — 3.00x higher when starved"
+  observed: "60.26 (basal) vs 19.52 (rich) — 3.09x higher when starved"
   verdict: pass
 - name: initiation-mass-constant
   classification: secondary
   measure: "cell_mass / origins_per_cell across conditions"
   pass_if: "≈ constant (Donachie), CV < ~15%"
   expected: "~constant"
-  observed: "694.3 → 687.2 fg (CV=0.005)"
+  observed: "694.3 → 684.6 fg (CV=0.007)"
   verdict: pass
 
 conclusion: >-
@@ -287,12 +287,12 @@ engine_migration:
       cell_mass_fg: 1395.3
       initiation_mass_fg: 694.3
     with_aa:
-      growth_rate_per_h: 1.32
-      origins_per_cell: 3.826
-      ppgpp_conc: 20.11
-      rela_conc: 0.0388
-      cell_mass_fg: 2628.8
-      initiation_mass_fg: 687.2
+      growth_rate_per_h: 1.339
+      origins_per_cell: 3.877
+      ppgpp_conc: 19.52
+      rela_conc: 0.0342
+      cell_mass_fg: 2654.4
+      initiation_mass_fg: 684.6
     origins_growth_slope_per_h: 2.766
-    ppgpp_ratio_basal_over_rich: 3.0
-    initiation_mass_cv: 0.005
+    ppgpp_ratio_basal_over_rich: 3.09
+    initiation_mass_cv: 0.007

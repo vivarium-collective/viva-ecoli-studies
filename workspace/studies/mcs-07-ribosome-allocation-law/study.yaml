@@ -170,7 +170,7 @@ behavior_tests:
   measure: "ribosome_conc across the carbon-quality ladder"
   pass_if: "monotonic rise with growth rate (Scott 2010 C-line)"
   expected: "increases with growth"
-  observed: "acetate: 20.067 → succinate: 20.133 → basal: 20.980 → with_aa: 21.334  [NOTE: acetate/succinate from lightweight
+  observed: "acetate: 20.067 → succinate: 20.133 → basal: 20.872 → with_aa: 22.065  [NOTE: acetate/succinate from lightweight
     perturb, not adapted cache]"
   verdict: deferred_clab_needs_adapted_caches
 - name: biotin-clamp-unblocks-conditions
@@ -225,12 +225,12 @@ engine_migration:
       ribosome_conc: 20.133
       growth_rate_per_h: 0.693
     basal:
-      ribosome_conc: 20.98
-      growth_rate_per_h: 0.67
+      ribosome_conc: 20.872
+      growth_rate_per_h: 0.664
     with_aa:
-      ribosome_conc: 21.334
-      growth_rate_per_h: 1.28
+      ribosome_conc: 22.065
+      growth_rate_per_h: 1.339
   note: 'CAVEATS: (1) acetate/succinate lightweight media perturbation gives basal-adapted initial state → ribosome_conc ~20
     (not ~1.4 as in original v2ecoli acetate-adapted cache). C-line carbon-ladder test INVALID without proper adapted caches.
-    (2) basal→with_aa arms valid (R-line, expected flat ribosome_conc): 20.98 → 21.33. (3) biotin-clamp fix appears to be
+    (2) basal→with_aa arms valid (R-line, expected flat ribosome_conc): 20.87 → 22.06. (3) biotin-clamp fix appears to be
     in ecoli-core (acetate/succinate FBA ran without crash).'

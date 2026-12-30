@@ -365,7 +365,7 @@ behavior_tests:
   measure: "ATP synthase forward (synthesis) vs reverse (hydrolysis) flux in the FBA solution"
   pass_if: "identify the cheap-ATP route"
   expected: "a route that makes ATP without O2"
-  observed: "ATP synthase: -65.414 mmol/gDW/h (REVERSE (hydrolysis))"
+  observed: "ATP synthase: -64.297 mmol/gDW/h (REVERSE (hydrolysis))"
   verdict: pass
 - name: corrected-yield-in-band
   classification: primary
@@ -465,7 +465,7 @@ engine_migration:
     engine_commit: 10b0542
     run_date: '2026-12-30'
   ecoli_core_results:
-    atpsyn_mean_mmol_gDW_h: -65.414
+    atpsyn_mean_mmol_gDW_h: -64.297
     atpsyn_direction: REVERSE (hydrolysis)
     diagnostic_confirmed: true
   note: 'DIAGNOSTIC confirmed: ATP synthase runs in REVERSE in ecoli-core. FIX arm deferred: atp_synthase_reverse_cap not

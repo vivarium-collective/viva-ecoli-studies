@@ -146,7 +146,7 @@ behavior_tests:
   measure: "slope of RNA/protein mass ratio vs growth rate"
   pass_if: "positive slope (Bremer-Dennis)"
   expected: "positive"
-  observed: "slope=0.1538 per (1/h): 0.2467(basal) → 0.3477(rich)"
+  observed: "slope=0.1580 per (1/h): 0.2467(basal) → 0.3534(rich)"
   verdict: pass
 
 conclusion: >-
@@ -183,8 +183,8 @@ engine_migration:
       ratio: 0.2467
       gr: 0.664
     with_aa:
-      rna_mass_fg: 104.7
-      protein_mass_fg: 301.1
-      ratio: 0.3477
-      gr: 1.32
-    slope_per_1_per_h: 0.1538
+      rna_mass_fg: 107.7
+      protein_mass_fg: 304.9
+      ratio: 0.3534
+      gr: 1.339
+    slope_per_1_per_h: 0.158

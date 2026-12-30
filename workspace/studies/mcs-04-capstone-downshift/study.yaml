@@ -168,7 +168,7 @@ behavior_tests:
   measure: "ppGpp, origins, growth, glucose uptake — minimal vs rich"
   pass_if: "all shift together across the nutrient change"
   expected: "signaling + cell-cycle + metabolism all respond"
-  observed: "ppGpp 60.26→20.11, origins 2.010→3.826, growth 0.664→1.320 /h"
+  observed: "ppGpp 60.26→19.52, origins 2.010→3.877, growth 0.664→1.339 /h"
   verdict: pass
 
 conclusion: >-
@@ -205,7 +205,7 @@ engine_migration:
       growth_per_h: 0.664
       glc_mmol_gDW_h: -0.0
     with_aa:
-      ppgpp: 20.11
-      origins: 3.826
-      growth_per_h: 1.32
+      ppgpp: 19.52
+      origins: 3.877
+      growth_per_h: 1.339
       glc_mmol_gDW_h: -0.0
