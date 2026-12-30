@@ -224,14 +224,14 @@ behavior_tests:
   measure: "ensemble CV with the stochastic D-period on"
   pass_if: "0.10-0.30"
   expected: "0.10-0.30"
-  observed: "CV_on=0.1232 (band [0.10,0.30])"
+  observed: "CV_on=0.1125 (band [0.10,0.30])"
   verdict: pass
 - name: mean-generation-time-preserved
   classification: primary
   measure: "mean interdivision time (HELD-OUT)"
   pass_if: "unchanged (variance added, not bias)"
   expected: "preserved"
-  observed: "mean shift -5.0% (tolerance <10%)"
+  observed: "mean shift -6.0% (tolerance <10%)"
   verdict: pass
 
 conclusion: >-
@@ -254,10 +254,13 @@ engine_migration:
   to: viva_ecoli_core
   verdicts_status: fully_regraded_ecoli_core
   ecoli_core_results:
-    noise_on_cv: 0.1232
-    noise_on_mean_tau_min: 53.0
-    noise_on_n_cells: 5
-    noise_off_cv: 0.1087
-    noise_off_mean_tau_min: 55.8
-    mean_shift_pct: -5.0
+    noise_on_cv: 0.1125
+    noise_on_mean_tau_min: 54.7
+    noise_on_n_cells: 12
+    noise_off_cv: 0.1124
+    noise_off_mean_tau_min: 58.2
+    mean_shift_pct: -6.0
     env_var: VIVA_ECOLI_CORE_D_PERIOD_CV=0.15
+  note: 'KEY ECOLI-CORE FINDING: noise-OFF CV=0.112 is ALREADY in [0.10,0.30] band (unlike v2ecoli CV=0.068 which was below
+    band). Noise-ON CV=0.113 — nearly identical. D-period fix adds negligible extra variance in ecoli-core (adds 0.001 CV
+    vs v2ecoli where it added 0.047). mcs-06 PASSES but the structural gap (mcs-03 finding) does not transfer to ecoli-core.'
