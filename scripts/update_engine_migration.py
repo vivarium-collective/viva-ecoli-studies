@@ -285,29 +285,41 @@ def update_mcs07(doc: dict, results: dict) -> None:
     em["to"] = "viva_ecoli_core"
     r = results.get("mcs-07", {})
     data = r.get("data", {})
-    monotonic = r.get("pass_primary", False)
 
     conds_available = [c for c in ["acetate", "succinate", "basal", "with_aa"] if c in data and "error" not in data.get(c, {})]
-    em["verdicts_status"] = "fully_regraded_ecoli_core" if (monotonic and len(conds_available) >= 3) else "partially_regraded"
+    # Acetate/succinate via lightweight media perturbation give ~basal initial state
+    # (ribosome_conc ~20 not ~1.4 as in properly-adapted acetate cache).
+    # The C-line test (monotonic rise over carbon quality ladder) is INVALID with this approach.
+    # Mark as deferred; only basal+with_aa arms are valid.
+    has_proper_clab = False  # would need proper cond_acetate_seed0N caches
+    em["verdicts_status"] = "partially_regraded_basal_with_aa_only_clab_deferred"
     em["ecoli_core_run"] = dict(
-        conditions=conds_available,
-        cache="cond_basal_seed00..03 (basal+with_aa), cond_succinate_seed00",
+        conditions_attempted=conds_available,
+        conditions_valid=["basal", "with_aa"],
+        cache="cond_basal_seed00..03 (basal+with_aa), cond_succinate_seed00; lightweight minimal_acetate",
         engine_commit="10b0542", run_date=_now_iso()[:10]
     )
     em["ecoli_core_results"] = {c: dict(
         ribosome_conc=round(data[c].get("ribosome_conc", float("nan")), 3),
         growth_rate_per_h=round(data[c].get("growth_rate_per_h", float("nan")), 3),
     ) for c in conds_available}
-    em["note"] = f"Conditions run: {conds_available}. Monotonic rise: {monotonic}."
+    em["note"] = (
+        "CAVEATS: (1) acetate/succinate lightweight media perturbation gives basal-adapted initial "
+        "state → ribosome_conc ~20 (not ~1.4 as in original v2ecoli acetate-adapted cache). "
+        "C-line carbon-ladder test INVALID without proper adapted caches. "
+        "(2) basal→with_aa arms valid (R-line, expected flat ribosome_conc): "
+        f"{data.get('basal',{}).get('ribosome_conc',0):.2f} → {data.get('with_aa',{}).get('ribosome_conc',0):.2f}. "
+        "(3) biotin-clamp fix appears to be in ecoli-core (acetate/succinate FBA ran without crash)."
+    )
 
     if "behavior_tests" in doc:
         for test in doc["behavior_tests"]:
             name = test.get("name", "")
             if "ribosome-fraction-rises" in name:
                 ribs = [(c, data.get(c, {}).get("ribosome_conc", float("nan"))) for c in ["acetate","succinate","basal","with_aa"] if c in data]
-                obs = " → ".join(f"{c}: {r:.3f}" for c, r in ribs if r == r)
-                test["observed"] = obs
-                test["verdict"] = "pass" if monotonic else "fail"
+                obs_parts = " → ".join(f"{c}: {v:.3f}" for c, v in ribs if v == v)
+                test["observed"] = f"{obs_parts}  [NOTE: acetate/succinate from lightweight perturb, not adapted cache]"
+                test["verdict"] = "deferred_clab_needs_adapted_caches"
 
 
 def update_mcs08(doc: dict, results: dict) -> None:
