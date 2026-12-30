@@ -47,9 +47,8 @@ inputs:
   from: mcs-01-ppgpp-replication-coupling
 readouts:
 - name: "ribosome_conc / active-ribosome fraction vs growth rate across the carbon ladder"
--
 
-  name: "slope of ribosome fraction vs growth rate vs the Scott-Hwa C-line"
+- name: "slope of ribosome fraction vs growth rate vs the Scott-Hwa C-line"
 expected_behavior:
 - name: ribosome-fraction-rises-with-growth
   observable: ribosome_conc
@@ -99,7 +98,8 @@ runs:
     ribosome-fraction-rises-with-growth:
       result: PASS
       detail: >-
-        ribosome_conc rises MONOTONICALLY with growth rate: acetate 1.42 -> succinate 1.87 -> glucose 20.8 -> with_aa 21.2. Reproduces the Scott-Hwa C-line direction.
+        ribosome_conc rises MONOTONICALLY with growth rate: acetate 1.42 -> succinate 1.87 -> glucose 20.8 -> with_aa 21.2.
+        Reproduces the Scott-Hwa C-line direction.
     biotin-clamp-unblocks-conditions:
       result: PASS
       detail: "acetate/succinate previously crashed (Homeostatic target -1.5e-6 for BIOTIN[c]); the clamp fix lets them run."
@@ -139,8 +139,10 @@ findings:
   evidence:
     from_test: ribosome-fraction-rises-with-growth
     from_run: mcs07-carbon-quality-ladder
-    ladder: {acetate: {growth_per_h: 0.023, ribosome_conc: 1.42}, succinate: {growth_per_h: 0.051, ribosome_conc: 1.87}, glucose: {growth_per_h: 0.896, ribosome_conc: 20.78}, with_aa: {growth_per_h: 1.284, ribosome_conc: 21.17}}
-    independently_verified: "acetate/succinate ribosome_conc re-read from the run parquets (1.42, 1.87); glucose/with_aa from Arc 1"
+    ladder: {acetate: {growth_per_h: 0.023, ribosome_conc: 1.42}, succinate: {growth_per_h: 0.051, ribosome_conc: 1.87}, 
+        glucose: {growth_per_h: 0.896, ribosome_conc: 20.78}, with_aa: {growth_per_h: 1.284, ribosome_conc: 21.17}}
+    independently_verified: "acetate/succinate ribosome_conc re-read from the run parquets (1.42, 1.87); glucose/with_aa from
+      Arc 1"
     fix_file: v2ecoli/processes/parca/wholecell/utils/modular_fba.py
   expected:
     summary: >-
@@ -153,7 +155,8 @@ findings:
   provenance:
     run_ids: [mcs07-carbon-quality-ladder]
   caveats:
-  - "acetate/succinate are gen-1 transient (glucose-adapted start) and the FBA is ill-conditioned there, so their ABSOLUTE growth is under-estimated; only the monotonic ribosome-growth DIRECTION is claimed."
+  - "acetate/succinate are gen-1 transient (glucose-adapted start) and the FBA is ill-conditioned there, so their ABSOLUTE
+    growth is under-estimated; only the monotonic ribosome-growth DIRECTION is claimed."
 
 biological_summary: >-
   Arc 1 varied growth with amino acids (the R-line), leaving ribosome content flat. The classic
@@ -167,8 +170,9 @@ behavior_tests:
   measure: "ribosome_conc across the carbon-quality ladder"
   pass_if: "monotonic rise with growth rate (Scott 2010 C-line)"
   expected: "increases with growth"
-  observed: "1.42 → 1.87 → 20.8 → 21.2 (acetate→succinate→glucose→+AA)"
-  verdict: pass
+  observed: "acetate: 20.067 → succinate: 20.133 → basal: 20.980 → with_aa: 21.334  [NOTE: acetate/succinate from lightweight
+    perturb, not adapted cache]"
+  verdict: deferred_clab_needs_adapted_caches
 - name: biotin-clamp-unblocks-conditions
   classification: primary
   measure: "acetate/succinate FBA feasibility"
@@ -200,4 +204,33 @@ simulation_set:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: superseded_pending_full_scale_regrade
+  verdicts_status: partially_regraded_basal_with_aa_only_clab_deferred
+  ecoli_core_run:
+    conditions_attempted:
+    - acetate
+    - succinate
+    - basal
+    - with_aa
+    conditions_valid:
+    - basal
+    - with_aa
+    cache: cond_basal_seed00..03 (basal+with_aa), cond_succinate_seed00; lightweight minimal_acetate
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_results:
+    acetate:
+      ribosome_conc: 20.067
+      growth_rate_per_h: 0.633
+    succinate:
+      ribosome_conc: 20.133
+      growth_rate_per_h: 0.693
+    basal:
+      ribosome_conc: 20.98
+      growth_rate_per_h: 0.67
+    with_aa:
+      ribosome_conc: 21.334
+      growth_rate_per_h: 1.28
+  note: 'CAVEATS: (1) acetate/succinate lightweight media perturbation gives basal-adapted initial state → ribosome_conc ~20
+    (not ~1.4 as in original v2ecoli acetate-adapted cache). C-line carbon-ladder test INVALID without proper adapted caches.
+    (2) basal→with_aa arms valid (R-line, expected flat ribosome_conc): 20.98 → 21.33. (3) biotin-clamp fix appears to be
+    in ecoli-core (acetate/succinate FBA ran without crash).'
