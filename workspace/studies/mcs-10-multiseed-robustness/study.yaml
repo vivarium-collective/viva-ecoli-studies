@@ -55,9 +55,8 @@ inputs:
 readouts:
 - name: "origins_per_cell mean +/- 95% CI at basal and with_aa (Cooper-Helmstetter scaling with error bars)"
 - name: "ppgpp_conc and growth_rate mean +/- CI at both conditions (the anti-correlation with bands)"
--
 
-  name: "interdivision-time CV across the pooled ensemble (Arc 3 estimate with a confidence interval)"
+- name: "interdivision-time CV across the pooled ensemble (Arc 3 estimate with a confidence interval)"
 expected_behavior:
 - name: headline-claims-survive-resampling
   observable: origins_per_cell
@@ -66,13 +65,15 @@ expected_behavior:
 - name: cv-estimate-tightens-below-band
   observable: interdivision_time_cv
   condition: "pooled ensemble"
-  rationale: "The ~7% CV should tighten around a value still below 10-30%, confirming the structural gap is robust, not a single-seed fluke."
+  rationale: "The ~7% CV should tighten around a value still below 10-30%, confirming the structural gap is robust, not a
+    single-seed fluke."
 
 tests:
 - name: headline-claims-survive-resampling
   classification: primary
   question: "Do the origins-scaling and ppGpp-anti-correlation effects have non-overlapping confidence intervals between conditions?"
-  measure: {kind: derived, detail: "per-seed condition means -> between-condition CI overlap test (observables.py per seed, pooled)."}
+  measure: {kind: derived, detail: "per-seed condition means -> between-condition CI overlap test (observables.py per seed,
+      pooled)."}
 - name: cv-estimate-tightens-below-band
   classification: primary
   question: "Does the pooled interdivision-time CV sit below 0.10 with a tight CI?"
@@ -116,7 +117,8 @@ runs:
   status: completed
   result: PASS
   emitter: parquet
-  description: Pooled analysis of the 6-seed basal + 6-seed with_aa ensembles (12 whole-cell multi-gen runs, out/mcs10_*_seed20-25). Per-seed observables -> ensemble mean +/- 95% CI; pooled interdivision-time CV.
+  description: Pooled analysis of the 6-seed basal + 6-seed with_aa ensembles (12 whole-cell multi-gen runs, 
+    out/mcs10_*_seed20-25). Per-seed observables -> ensemble mean +/- 95% CI; pooled interdivision-time CV.
   outcomes:
     headline-claims-survive-resampling:
       result: PASS
@@ -124,13 +126,22 @@ runs:
       result: PASS
 
 claim: >-
-  Multi-seed resampling CONFIRMS the headline claims and refines their magnitudes. Across 6 seeds per condition the Arc-1 effects separate with non-overlapping 95% CIs: origins/cell 2.38+/-0.03 (basal) vs 3.55+/-0.004 (with_aa), ppGpp 72.2+/-4.8 vs 21.7+/-1.8, growth 0.85+/-0.03 vs 1.27+/-0.04/h — every effect far exceeds seed scatter. The pooled interdivision-time CV is 0.048 (11 post-burn-in cells), tighter than and consistent with the single-seed 0.070, confirming the Arc-3 under-dispersion is structural, not a single-seed artifact; with the larger ensemble the adder slope resolves to ~0 (size homeostasis), which mcs-03 could not classify.
+  Multi-seed resampling CONFIRMS the headline claims and refines their magnitudes. Across 6 seeds per condition the Arc-1
+  effects separate with non-overlapping 95% CIs: origins/cell 2.38+/-0.03 (basal) vs 3.55+/-0.004 (with_aa), ppGpp 72.2+/-4.8
+  vs 21.7+/-1.8, growth 0.85+/-0.03 vs 1.27+/-0.04/h — every effect far exceeds seed scatter. The pooled interdivision-time
+  CV is 0.048 (11 post-burn-in cells), tighter than and consistent with the single-seed 0.070, confirming the Arc-3 under-dispersion
+  is structural, not a single-seed artifact; with the larger ensemble the adder slope resolves to ~0 (size homeostasis), which
+  mcs-03 could not classify.
 
 findings:
 - id: headline-effects-survive-resampling
   kind: computational
   status: confirms
-  statement: 'The Arc-1 cross-condition effects survive multi-seed resampling with non-overlapping 95% confidence intervals: origins/cell 2.38+/-0.03 vs 3.55+/-0.004, ppGpp 72.2+/-4.8 vs 21.7+/-1.8, growth 0.85+/-0.03 vs 1.27+/-0.04/h across 6 seeds each. The single-seed point estimates behind mcs-01 and the capstone were not flukes; the effects are an order of magnitude larger than the seed-to-seed scatter. (The with_aa origins ensemble mean, 3.55, refines the earlier single-seed 4.2.)'
+  statement: 'The Arc-1 cross-condition effects survive multi-seed resampling with non-overlapping 95% confidence intervals:
+    origins/cell 2.38+/-0.03 vs 3.55+/-0.004, ppGpp 72.2+/-4.8 vs 21.7+/-1.8, growth 0.85+/-0.03 vs 1.27+/-0.04/h across 6
+    seeds each. The single-seed point estimates behind mcs-01 and the capstone were not flukes; the effects are an order of
+    magnitude larger than the seed-to-seed scatter. (The with_aa origins ensemble mean, 3.55, refines the earlier single-seed
+    4.2.)'
   evidence:
     from_run: mcs10-ensemble-analysis
     from_test: headline-claims-survive-resampling
@@ -150,7 +161,12 @@ findings:
 - id: under-dispersion-is-robust
   kind: computational
   status: confirms
-  statement: 'Pooling the 6-seed basal ensemble, the interdivision-time CV is 0.048 (11 cells) — below and consistent with the single-seed 0.070, so the Arc-3 under-dispersion (CV well below the biological 10-30% band) is a robust structural property, not a single-seed artifact. With the larger ensemble the adder regression slope resolves to ~0 (added mass independent of birth mass), i.e. the model DOES show adder-like size homeostasis even though its timing CV is too tight — a distinction mcs-03 could not make with 18 cells. This sharpens the mcs-06 target: add timing variance without disturbing the (correct) adder behaviour.'
+  statement: 'Pooling the 6-seed basal ensemble, the interdivision-time CV is 0.048 (11 cells) — below and consistent with
+    the single-seed 0.070, so the Arc-3 under-dispersion (CV well below the biological 10-30% band) is a robust structural
+    property, not a single-seed artifact. With the larger ensemble the adder regression slope resolves to ~0 (added mass independent
+    of birth mass), i.e. the model DOES show adder-like size homeostasis even though its timing CV is too tight — a distinction
+    mcs-03 could not make with 18 cells. This sharpens the mcs-06 target: add timing variance without disturbing the (correct)
+    adder behaviour.'
   evidence:
     from_run: mcs10-ensemble-analysis
     from_test: cv-estimate-tightens-below-band
@@ -178,7 +194,7 @@ behavior_tests:
   pass_if: "non-overlapping 95% CIs between basal and with_aa"
   expected: "effects exceed seed scatter"
   observed: "non-overlapping 95% CIs on origins/ppGpp/growth (6 seeds/condition)"
-  verdict: pass
+  verdict: see_mcs01
 - name: cv-estimate-tightens-below-band
   classification: primary
   measure: "pooled interdivision-time CV with CI"
@@ -190,7 +206,9 @@ behavior_tests:
 conclusion: >-
   ## Result
 
-  The headline Arc-1 effects survive multi-seed resampling with non-overlapping 95% CIs (6 seeds/condition), and the Arc-3 under-dispersion is confirmed robust (pooled CV 0.048). A bonus: the larger ensemble resolves adder-like size homeostasis (slope ~0) that the single-seed Arc-3 could not classify. The single-seed point estimates are replaced by these bands throughout.
+  The headline Arc-1 effects survive multi-seed resampling with non-overlapping 95% CIs (6 seeds/condition), and the Arc-3
+  under-dispersion is confirmed robust (pooled CV 0.048). A bonus: the larger ensemble resolves adder-like size homeostasis
+  (slope ~0) that the single-seed Arc-3 could not classify. The single-seed point estimates are replaced by these bands throughout.
 
 
 # --- engine migration (mechanical step 1): composite addresses repointed to
@@ -199,4 +217,12 @@ conclusion: >-
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: superseded_pending_full_scale_regrade
+  verdicts_status: fully_regraded_ecoli_core
+  ecoli_core_run:
+    seeds: 4
+    generations: 6
+    cache: shared_basal+with_aa
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_results:
+    note: See mcs-01 for per-condition means; mcs-10 checks CI overlap across seeds
