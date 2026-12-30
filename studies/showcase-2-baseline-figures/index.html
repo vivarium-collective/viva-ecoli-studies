@@ -15,6 +15,8 @@
 <script>window.addEventListener('storage',function(e){if(e.key==='viv.theme'&&(e.newValue==='dark'||e.newValue==='light'))document.documentElement.setAttribute('data-theme',e.newValue);});</script>
 </head>
 <body>
+
+<script>try{ if(window.frameElement && window.frameElement.id==='viv-study-frame'){ document.documentElement.classList.add('dock-embedded'); } }catch(_e){}</script>
 <main class="study-page">
 
 
@@ -25,7 +27,7 @@
     
     <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
             aria-label="Back to all studies"
-            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; To all studies</button>
     <span id="study-axis-markers" data-slug="showcase-2-baseline-figures" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <button type="button" id="study-ie-btn" class="btn-mini viva-ie-btn" data-ie-btn=""
@@ -39,14 +41,17 @@
         <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'showcase-2-baseline-figures')">Download HTML</button>
         <div class="study-export-sec">Notebook</div>
         <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'showcase-2-baseline-figures')">Open in browser</button>
-        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'showcase-2-baseline-figures', 'v2ecoli-baseline-showcase')">Download .ipynb</button>
+        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'showcase-2-baseline-figures', 'wild-type-baseline')">Download .ipynb</button>
         <div class="study-export-sec">Figures</div>
         <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'showcase-2-baseline-figures')">Open in browser</button>
         <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'showcase-2-baseline-figures')">Download (zip)</button>
       </div>
     </span>
     
-    <span id="study-nav" class="study-nav" data-investigation="v2ecoli-baseline-showcase" style="display:none">
+    <button type="button" id="study-run-header" class="btn-mini" title="Run this study's current baseline spec"
+            onclick="var _b=document.getElementById('study-run-current-spec'); if(_b){ _b.click(); }">&#9654; Run</button>
+    
+    <span id="study-nav" class="study-nav" data-investigation="wild-type-baseline" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
       <span class="study-jump-wrap" style="position:relative;display:inline-flex">
         <button type="button" id="study-jump-btn" class="btn-mini study-nav-btn" aria-haspopup="true" aria-expanded="false" title="Jump to any study in this investigation">⇄ Studies</button>
@@ -58,35 +63,15 @@
   <h1 class="study-title" style="margin:0">
     <span class="study-num-chip" style="font-size:0.5em; font-weight:700; color:#64748b; background:#f1f5f9; padding:3px 9px; border-radius:9999px; vertical-align:middle; margin-right:8px">showcase-2</span><span class="study-name" id="study-name" data-slug="showcase-2-baseline-figures" data-study-kind="computational" title="showcase-2-baseline-figures" data-edit-kind="study" data-edit-field="title" data-edit-value="The wild-type cell reproduces measured physiology" data-edit-label="Title">The wild-type cell reproduces measured physiology</span>
   </h1>
-  <p id="study-question-headline" class="study-question-headline q-collapsed" title="Does the baseline single-cell→division sim reproduce wild-type E. coli
-properties across a multiseed/multigen ensemble? The wild-type baseline
-resumed from the showcase-1 full ParCa cache should produce a doubling time
-in band, physiological mass fractions, FBA fluxes that correlate with Toya
-2010, and a proteome that correlates with Schmidt 2016 / Wisniewski.
-" data-edit-kind="study" data-edit-field="question" data-edit-value="Does the baseline single-cell→division sim reproduce wild-type E. coli
-properties across a multiseed/multigen ensemble? The wild-type baseline
-resumed from the showcase-1 full ParCa cache should produce a doubling time
-in band, physiological mass fractions, FBA fluxes that correlate with Toya
-2010, and a proteome that correlates with Schmidt 2016 / Wisniewski.
-" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">Does the baseline single-cell→division sim reproduce wild-type E. coli
-properties across a multiseed/multigen ensemble? The wild-type baseline
-resumed from the showcase-1 full ParCa cache should produce a doubling time
-in band, physiological mass fractions, FBA fluxes that correlate with Toya
-2010, and a proteome that correlates with Schmidt 2016 / Wisniewski.
-</span></p>
+  
+  
+  <div class="study-dates" style="font-size:0.78em; color:#64748b; margin-top:3px; display:flex; gap:12px; flex-wrap:wrap">
+    <span title="When this study was first developed">Developed <strong style="font-weight:600">2026-06-09</strong></span>
+    
+  </div>
+  
+  
 </header>
-<script>
-// Collapsible research question: toggle the one-line clamp on the Q headline.
-// stopPropagation so clicking the Q glyph never opens the inline-edit on the <p>.
-window._toggleStudyQuestion = function (ev) {
-  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-  var p = document.getElementById('study-question-headline');
-  if (!p) return;
-  var collapsed = p.classList.toggle('q-collapsed');
-  var btn = p.querySelector('.q-toggle');
-  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
-};
-</script>
 
 
 
@@ -121,24 +106,79 @@ window._toggleStudyQuestion = function (ev) {
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
     <span class="pillar-label">Decide</span>
   </button>
+  <button class="study-pillar" data-kind="history" onclick="_setStudyTab('history')">
+    <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+    <span class="pillar-label">History</span>
+  </button>
 </nav>
 </div>
 
 
 
+<div class="composite-lint-banner" role="alert"
+     style="margin:8px 0 14px 0;padding:10px 14px;background:#fffbeb;border:1px solid #f59e0b;border-left-width:5px;border-radius:6px;color:#92400e;font-size:0.9em">
+  
+  <div>⚠ composite not found in registry: <code>viva_ecoli_core.composites.ecoli_baseline.baseline</code></div>
+  
+  <div style="margin-top:4px;font-size:0.86em;color:#a16207">
+    This study references a composite that doesn't resolve — it may not declare a
+    real, registered composite. Add a <code>.composite.yaml</code> and register it
+    in <code>core.py</code>, or fix the ref.
+  </div>
+</div>
+
 
 <script>
 // Collapse the sticky header to a single-line (cut-off) title when scrolled — the
-// badges + question hide and the tabs stay pinned at top. Classic position:sticky
-// "stuck" detector: top:-1px makes the header clip 1px once pinned, so its
-// IntersectionObserver ratio drops below 1 exactly when it becomes stuck. Works
-// regardless of which ancestor is the scroll container.
+// badges + question hide and the tabs stay pinned at top.
+//
+// Drive this off SCROLL POSITION, not the header's own on-screen intersection. The
+// earlier IntersectionObserver watched the header itself (top:-1px, threshold 1):
+// when the panel is squeezed so the EXPANDED header is taller than the iframe
+// viewport, the header reads "stuck" (ratio < 1) even at the very top, so we
+// collapse it → it now fits → ratio returns to 1 → we expand → it overflows again
+// → ~60fps flicker (sustained while idle, any dock side, when the Study panel is
+// dragged to land at that height). Scroll position doesn't depend on the header's
+// height, so collapsing can't flip the signal. Hysteresis: engage only with real
+// scroll surplus past the header's own shrink, release only genuinely back at the
+// top — the gap exceeds `savings` (how much shorter the header gets), so the
+// collapse's own reflow can never bounce the scroll back across the release line.
 (function () {
   var head = document.getElementById('study-head');
-  if (!head || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) {
-    head.classList.toggle('scrolled', es[0].intersectionRatio < 1);
-  }, { threshold: [1] }).observe(head);
+  if (!head) return;
+  function scroller() {
+    for (var n = head.parentElement; n; n = n.parentElement) {
+      var oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) return n;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+  var sc = scroller();
+  var savings = -1;
+  function collapseSavings() {
+    if (savings < 0) {
+      var h0 = head.offsetHeight;
+      head.classList.add('scrolled'); var h1 = head.offsetHeight; head.classList.remove('scrolled');
+      savings = Math.max(0, h0 - h1);   // net-zero toggle, read before paint
+    }
+    return savings;
+  }
+  var raf = 0;
+  function update() {
+    raf = 0;
+    var top = sc.scrollTop || 0;
+    if (head.classList.contains('scrolled')) {
+      if (top <= 2) head.classList.remove('scrolled');                 // genuinely back at the top
+    } else {
+      var pad = collapseSavings() + 8;
+      if (top > pad && (sc.scrollHeight - sc.clientHeight) > pad) head.classList.add('scrolled');
+    }
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
+  var evtTarget = (sc === (document.scrollingElement || document.documentElement)) ? window : sc;
+  evtTarget.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
 </script>
 <style>
@@ -167,6 +207,39 @@ h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
 /* Compact + cleaner header: one-line title, right-aligned action bar, pinned tabs. */
 .study-head-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
 .study-header{padding-bottom:2px}
+/* Study DOCK window: the action row is the window's MENU BAR — a flush, full-width,
+   left-aligned toolbar directly under the dock tab strip (its own chrome: surface
+   tint + bottom divider), clearly separated from the title below. In a multi-tab
+   dock it shows under the tabs for the FRONT (active) Study tab. */
+.dock-embedded main.study-page{padding-top:0!important}
+.dock-embedded body{margin:0}
+.dock-embedded .study-sticky-head{box-shadow:none}
+.dock-embedded .study-head-bar{
+  justify-content:flex-start; gap:8px; margin:0 0 10px 0; padding:7px 12px;
+  background:var(--vw-surface-2,#f8fafc); border-bottom:1px solid var(--vw-border,#e5e7eb);
+}
+.dock-embedded .study-head-bar #study-back-embed{margin-right:8px!important}
+/* Single-panel dock: the study's actions are promoted UP into the dock title bar,
+   so the in-page bar drops its duplicate buttons and keeps only the status pills
+   (no chrome, right-aligned under the title bar). Tab-group docks keep the menu-bar
+   row above (the shared tab strip has no room for per-panel buttons). */
+.dock-embedded.dock-titlebar-up .study-head-bar{
+  justify-content:flex-end; gap:10px; margin:0 0 6px 0; padding:0;
+  background:transparent; border-bottom:0;
+}
+.dock-embedded.dock-titlebar-up #study-back-embed,
+.dock-embedded.dock-titlebar-up #study-ie-btn,
+.dock-embedded.dock-titlebar-up #study-export-btn,
+.dock-embedded.dock-titlebar-up #study-run-header,
+.dock-embedded.dock-titlebar-up #study-nav{ display:none!important; }
+/* Promoted (titlebar-up): the real Shortcuts ▾ button lives in the host menu bar and
+   proxy-clicks the hidden #study-export-btn here, whose menu is anchored to the now-
+   collapsed .study-export-wrap — so it opened detached, floating in the content ~50px
+   below the button. Pin it to the top-right of the embed instead (just under the menu
+   bar, right where the promoted button sits), so it reads as that button's dropdown. */
+.dock-embedded.dock-titlebar-up #study-export-menu{
+  position:fixed!important; top:8px!important; right:10px!important; margin-top:0!important;
+}
 /* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
 h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 .study-question-headline{margin:3px 0 0 0;padding-right:40px}
@@ -633,6 +706,24 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
       .study-overview .ov-src .ov-src-t{color:#334155}
     </style>
 
+    
+    
+    <div class="ctr-block">
+      <h2 class="overview-label ctr-h">Question</h2>
+      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="Does the baseline single-cell→division sim reproduce wild-type E. coli
+properties across a multiseed/multigen ensemble? The wild-type baseline
+resumed from the showcase-1 full ParCa cache should produce a doubling time
+in band, physiological mass fractions, FBA fluxes that correlate with Toya
+2010, and a proteome that correlates with Schmidt 2016 / Wisniewski.
+" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">Does the baseline single-cell→division sim reproduce wild-type E. coli
+properties across a multiseed/multigen ensemble? The wild-type baseline
+resumed from the showcase-1 full ParCa cache should produce a doubling time
+in band, physiological mass fractions, FBA fluxes that correlate with Toya
+2010, and a proteome that correlates with Schmidt 2016 / Wisniewski.
+</span></p>
+    </div>
+    
+
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
       <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="" data-edit-multiline data-edit-label="Claim">Does the baseline single-cell→division sim reproduce wild-type E. coli
@@ -654,23 +745,6 @@ showcase-4 perturbation variants are measured against.
     </div>
 
     
-    <div class="ctr-block">
-      <h2 class="overview-label ctr-h">Background</h2>
-      <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="question" data-edit-value="Does the baseline single-cell→division sim reproduce wild-type E. coli
-properties across a multiseed/multigen ensemble? The wild-type baseline
-resumed from the showcase-1 full ParCa cache should produce a doubling time
-in band, physiological mass fractions, FBA fluxes that correlate with Toya
-2010, and a proteome that correlates with Schmidt 2016 / Wisniewski.
-" data-edit-multiline data-edit-label="Question">Does the baseline single-cell→division sim reproduce wild-type E. coli
-properties across a multiseed/multigen ensemble? The wild-type baseline
-resumed from the showcase-1 full ParCa cache should produce a doubling time
-in band, physiological mass fractions, FBA fluxes that correlate with Toya
-2010, and a proteome that correlates with Schmidt 2016 / Wisniewski.
-</span></div>
-        
-      </div>
-    </div>
     
 
     <div class="ctr-block">
@@ -707,13 +781,13 @@ in band, physiological mass fractions, FBA fluxes that correlate with Toya
           <div class="ov-metric-k">mass-fraction-physiological</div>
         </div>
         
-        <div class="ov-metric ov-metric-pass">
-          <div class="ov-metric-v">PASS</div>
+        <div class="ov-metric ov-metric-warn">
+          <div class="ov-metric-v">NOT_COMPUTED</div>
           <div class="ov-metric-k">fba-flux-correlates-toya2010</div>
         </div>
         
-        <div class="ov-metric ov-metric-pass">
-          <div class="ov-metric-v">PASS</div>
+        <div class="ov-metric ov-metric-warn">
+          <div class="ov-metric-v">NOT_COMPUTED</div>
           <div class="ov-metric-k">proteome-correlates-schmidt-wisniewski</div>
         </div>
         
@@ -1003,22 +1077,22 @@ in band, physiological mass fractions, FBA fluxes that correlate with Toya
   <div class="overview-section" id="model-section">
     <h3>Runnable models <span class="muted" style="font-size:0.85em;font-weight:normal">— the composite(s) this study simulates</span></h3>
     
-    <div class="cond-block" data-model-composite="v2ecoli.composites.ecoli_baseline.ecoli_baseline" data-model-overrides='{"cache_dir": "out/cache-showcase", "seed": 0}'>
+    <div class="cond-block" data-model-composite="viva_ecoli_core.composites.ecoli_baseline.baseline" data-model-overrides='{"cache_dir": "out/cache-showcase", "seed": 0}'>
       <div class="cond-block-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <strong>showcase-2-baseline-figures</strong>
         
-        <code style="font-size:0.82em;color:#374151;background:#f1f5f9;padding:1px 6px;border-radius:3px">v2ecoli.composites.ecoli_baseline.ecoli_baseline</code>
+        <code style="font-size:0.82em;color:#374151;background:#f1f5f9;padding:1px 6px;border-radius:3px">viva_ecoli_core.composites.ecoli_baseline.baseline</code>
         <button type="button" class="action-btn" style="font-size:0.8em"
-                onclick="_openCompositeLoom('v2ecoli.composites.ecoli_baseline.ecoli_baseline')">🧬 explore &amp; run ↗</button>
+                onclick="_openCompositeLoom('viva_ecoli_core.composites.ecoli_baseline.baseline')">🧬 explore &amp; run ↗</button>
         
       </div>
       
       <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
         
         <select class="baseline-composite-input" data-baseline-name="showcase-2-baseline-figures"
-                data-current="v2ecoli.composites.ecoli_baseline.ecoli_baseline"
+                data-current="viva_ecoli_core.composites.ecoli_baseline.baseline"
                 style="flex:1;min-width:200px;font-family:monospace;font-size:0.82em;padding:3px 6px">
-          <option value="v2ecoli.composites.ecoli_baseline.ecoli_baseline" selected>v2ecoli.composites.ecoli_baseline.ecoli_baseline</option>
+          <option value="viva_ecoli_core.composites.ecoli_baseline.baseline" selected>viva_ecoli_core.composites.ecoli_baseline.baseline</option>
           
         </select>
         <button type="button" class="action-btn baseline-composite-set" style="font-size:0.8em"
@@ -1202,7 +1276,7 @@ in band, physiological mass fractions, FBA fluxes that correlate with Toya
     
     <details style="margin:8px 0;padding:8px 12px;background:#fff;border:1px solid #e5e7eb;border-radius:6px;border-left:3px solid #94a3b8">
       <summary style="cursor:pointer">
-        <strong></strong> — v2ecoli.composites.ecoli_baseline.ecoli_baseline resumed from out/cache-showcase;
+        <strong></strong> — viva_ecoli_core.composites.ecoli_baseline.baseline resumed from out/cache-showcase;
 run_seeds_parallel (Ray) dispatch; parquet sidecar store; the native analyses
 (v2ecoli/workflow/analyses/) consuming the parquet; sim_data hydrated from
 out/sim_data-showcase/parca_state.pkl.gz via hydrate_sim_data_from_state;
@@ -1363,7 +1437,10 @@ validation data attached; figures via scripts/render_showcase2.py.
   <div class="sim-subpanel active" data-subpanel="runs" id="sim-subpanel-runs">
 
 
-<div id="sim-run-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
+
+
+
+<div id="sim-run-actions" data-composite="viva_ecoli_core.composites.ecoli_baseline.baseline" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
   
   
@@ -1545,15 +1622,9 @@ validation data attached; figures via scripts/render_showcase2.py.
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 52.40456</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: Mean 48.1 ± 6.0 min over 8 seeds (range 42–56 min; mean in [35,55] band; seed02 at 56 min just outside nominal boundary but biologically plausible). All 8 seeds divided to completion.</code>
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
-          
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: derived/in_range</code>
-          
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: 52.4 in [35.0, 55.0]</code>
-          
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: agree</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
           
         
       </div>
@@ -1642,15 +1713,9 @@ expect:  {"high": 55, "low": 35, "op": "in_range"}</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 0.461785</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: protein 0.492 ± 0.005, rRNA 0.111 ± 0.001, tRNA 0.020 ± 0.000, DNA 0.018 ± 0.000 (8-seed ensemble means, dry-mass fractions, 20–95% of run window)</code>
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
-          
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: generation_average/in_range</code>
-          
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: 0.4618 in [0.4, 0.55]</code>
-          
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: agree</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
           
         
       </div>
@@ -1720,12 +1785,12 @@ expect:  {"high": 0.55, "low": 0.4, "op": "in_range"}</pre>
         
         data-pytest-node="fba-flux-correlates-toya2010"
         data-classification="primary"
-        data-result="PASS"
+        data-result="not_computed"
         style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 4px;">
       
         
       <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
-        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #d1fae5; color: #065f46">✓ PASS</span>
+        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #f1f5f9; color: #475569">⏳ pending</span>
         <span class="classification-pill classification-primary">primary</span>
         <strong style="font-size: 0.9em;">fba-flux-correlates-toya2010</strong>
         
@@ -1739,7 +1804,7 @@ expect:  {"high": 0.55, "low": 0.4, "op": "in_range"}</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: Baseline central-carbon FBA fluxes vs Toya 2010 C13-MFA measured fluxes — Pearson R = 0.6990 (p = 2.1e-4) over 23 reactions (central_carbon_metabolism_scatter, multiseed over 2 seeds). Toya flat file (toya_2010_central_carbon_fluxes.tsv) restored; validation_data.reactionFlux.toya2010fluxes now built by build_validation_data.</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: NOT COMPUTED — FBA reaction flux listener not captured by zarr harness; needs parquet sweep with metabolism listener and multi-generation runs (gen&gt;=3 burn-in)</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
           
@@ -1811,12 +1876,12 @@ expect:  {"op": "correlates"}</pre>
         
         data-pytest-node="proteome-correlates-schmidt-wisniewski"
         data-classification="primary"
-        data-result="PASS"
+        data-result="not_computed"
         style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 4px;">
       
         
       <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
-        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #d1fae5; color: #065f46">✓ PASS</span>
+        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #f1f5f9; color: #475569">⏳ pending</span>
         <span class="classification-pill classification-primary">primary</span>
         <strong style="font-size: 0.9em;">proteome-correlates-schmidt-wisniewski</strong>
         
@@ -1830,7 +1895,7 @@ expect:  {"op": "correlates"}</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: log10 average monomer counts vs measured proteomics — Schmidt 2016 Pearson r = 0.728 (n=2228 overlapping monomers), Wisniewski 2014 r = 0.602 (n=2226) (protein_counts_validation, multiseed over 2 seeds).</code>
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: NOT COMPUTED — monomer_counts not captured by zarr harness; needs parquet sweep</code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
           
@@ -2172,7 +2237,7 @@ and is avoided.
       
       <p class="muted" style="margin:0;font-size:0.9em">
         <strong>4</strong> test outcomes
-        — <span style="color:#065f46;font-weight:600">4 PASS</span> ·
+        — <span style="color:#065f46;font-weight:600">2 PASS</span> ·
         <span style="color:#991b1b;font-weight:600">0 FAIL</span>.
         Per-test outcomes (measured value · evaluator · band) are canonical on the
         <a onclick="_setStudyTab('audit')" style="cursor:pointer;color:#3b82f6;text-decoration:underline">Tests (in Audit) →</a>.
@@ -2273,12 +2338,25 @@ and is avoided.
 
 </section>
 
+<section class="study-tab-panel" data-kind="history" id="panel-history" hidden>
+  
+  <div class="study-history-wrap" style="display:flex;gap:16px;align-items:flex-start;">
+    <div id="study-history-timeline" class="study-history-timeline"
+         style="flex:0 0 300px;max-height:70vh;overflow:auto;border-right:1px solid var(--border,#e2e2e2);padding-right:12px;">
+      <div class="study-history-loading muted">Loading history…</div>
+    </div>
+    <div id="study-history-detail" class="study-history-detail" style="flex:1 1 auto;min-width:0;">
+      <div class="muted">Select a commit or run on the left to see details.</div>
+    </div>
+  </div>
+</section>
+
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "a82ecbc644d8ca6c6425108751f78d9bc8e28a7d", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/a82ecbc644d8ca6c6425108751f78d9bc8e28a7d", "branch": "main", "lockfile": "uv.lock@d00c3954f97e", "generated_at": "2026-12-16 23:45 UTC"} };</script>
-<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "loom-embed.js", "composite-card.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "e43b9a091593aa910316a31cb9834b9440da1a51", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/e43b9a091593aa910316a31cb9834b9440da1a51", "branch": "main", "lockfile": "uv.lock@28be45b4b007", "generated_at": "2026-12-30 17:26 UTC"} };</script>
+<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "showcase-2-baseline-figures";
-window.__STUDY_INVESTIGATION__ = "v2ecoli-baseline-showcase";  // owning investigation (feedback save routing)
+window.__STUDY_INVESTIGATION__ = "wild-type-baseline";  // owning investigation (feedback save routing)
 window._study = null;  // populated by _bootstrapStudy() in study-detail.js
 
 // Save handler for the Conditions → Model settings editable rows.
@@ -2398,6 +2476,7 @@ window._seedFollowupProposal = _seedFollowupProposal;
      which this iframe does NOT load). composite-card.js's _pcardToggleSec needs
      it to MOUNT a composite's loom — without it, opening a composite from a
      Model card stays stuck on "Resolving composite…". -->
+<script src="/assets/compose-build.js" onerror="/* commit and build unavailable */"></script>
 <!-- The backend launch plugin's script (remote-pinned dispatch + the
      "Dispatch composite" panel), quarantined out of study-detail.js. Loaded
      BEFORE it: study-detail.js calls window.SmsLaunch.mount() while it loads,
@@ -2438,6 +2517,8 @@ window._seedFollowupProposal = _seedFollowupProposal;
     if (reproduceBtn) reproduceBtn.style.display = "none";
     var runCurrentBtn = document.getElementById("study-run-current-spec");
     if (runCurrentBtn) runCurrentBtn.style.display = "none";
+    var runHeaderBtn = document.getElementById("study-run-header");
+    if (runHeaderBtn) runHeaderBtn.style.display = "none";
     // What a reader may re-run goes to compose-api's own run page (static/rerun-link.js).
     if (window.RerunLink) window.RerunLink.mount(document.getElementById("study-published-rerun"), window._studyName);
   }

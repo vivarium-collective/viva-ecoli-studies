@@ -1,1 +1,1 @@
-{"present": true, "stores": [], "run_id": "showcase-2-baseline-figures:showcase2-baseline-ensemble", "run_label": "showcase2-baseline-ensemble", "started_at": null, "completed_at": null, "status": "completed"}
+{"present": false, "run_id": "showcase2-ecoli-core-8seed-regrade-2026-12-22", "reason": "this run has no on-disk store"}
