@@ -146,7 +146,7 @@ behavior_tests:
   measure: "slope of RNA/protein mass ratio vs growth rate"
   pass_if: "positive slope (Bremer-Dennis)"
   expected: "positive"
-  observed: "slope=0.1575 per (1/h): 0.2491(basal) → 0.3448(rich)"
+  observed: "slope=0.1478 per (1/h): 0.2466(basal) → 0.3405(rich)"
   verdict: pass
 
 conclusion: >-
@@ -178,13 +178,13 @@ engine_migration:
     run_date: '2026-12-30'
   ecoli_core_results:
     basal:
-      rna_mass_fg: 55.5
-      protein_mass_fg: 223.0
-      ratio: 0.2491
-      gr: 0.673
+      rna_mass_fg: 53.3
+      protein_mass_fg: 216.2
+      ratio: 0.2466
+      gr: 0.642
     with_aa:
-      rna_mass_fg: 98.4
-      protein_mass_fg: 285.4
-      ratio: 0.3448
-      gr: 1.28
-    slope_per_1_per_h: 0.1575
+      rna_mass_fg: 98.6
+      protein_mass_fg: 289.6
+      ratio: 0.3405
+      gr: 1.277
+    slope_per_1_per_h: 0.1478

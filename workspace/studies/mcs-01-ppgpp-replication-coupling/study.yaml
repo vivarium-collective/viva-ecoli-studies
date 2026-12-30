@@ -222,21 +222,21 @@ behavior_tests:
   measure: "slope of origins_per_cell vs growth_rate across minimal & rich media"
   pass_if: "slope > 0 (origins rise with growth — Cooper-Helmstetter overlapping replication)"
   expected: "positive"
-  observed: "slope=2.774 per (1/h): origins 2.005(basal) → 3.691(rich)"
+  observed: "slope=2.779 per (1/h): origins 1.964(basal) → 3.729(rich)"
   verdict: pass
 - name: ppgpp-anticorrelates-growth
   classification: primary
   measure: "ppgpp_conc, minimal vs rich"
   pass_if: "ppGpp higher at slower growth (stringent response)"
   expected: "anti-correlated with growth"
-  observed: "57.81 (basal) vs 17.63 (rich) — 3.28x higher when starved"
+  observed: "63.83 (basal) vs 19.59 (rich) — 3.26x higher when starved"
   verdict: pass
 - name: initiation-mass-constant
   classification: secondary
   measure: "cell_mass / origins_per_cell across conditions"
   pass_if: "≈ constant (Donachie), CV < ~15%"
   expected: "~constant"
-  observed: "707.4 → 682.9 fg (CV=0.018)"
+  observed: "696.2 → 685.0 fg (CV=0.008)"
   verdict: pass
 
 conclusion: >-
@@ -280,19 +280,19 @@ engine_migration:
     run_date: '2026-12-30'
   ecoli_core_results:
     basal:
-      growth_rate_per_h: 0.673
-      origins_per_cell: 2.005
-      ppgpp_conc: 57.81
-      rela_conc: 0.0919
-      cell_mass_fg: 1418.2
-      initiation_mass_fg: 707.4
+      growth_rate_per_h: 0.642
+      origins_per_cell: 1.964
+      ppgpp_conc: 63.83
+      rela_conc: 0.1328
+      cell_mass_fg: 1367.5
+      initiation_mass_fg: 696.2
     with_aa:
-      growth_rate_per_h: 1.28
-      origins_per_cell: 3.691
-      ppgpp_conc: 17.63
-      rela_conc: 0.0208
-      cell_mass_fg: 2520.4
-      initiation_mass_fg: 682.9
-    origins_growth_slope_per_h: 2.774
-    ppgpp_ratio_basal_over_rich: 3.28
-    initiation_mass_cv: 0.018
+      growth_rate_per_h: 1.277
+      origins_per_cell: 3.729
+      ppgpp_conc: 19.59
+      rela_conc: 0.0371
+      cell_mass_fg: 2554.5
+      initiation_mass_fg: 685.0
+    origins_growth_slope_per_h: 2.779
+    ppgpp_ratio_basal_over_rich: 3.26
+    initiation_mass_cv: 0.008
