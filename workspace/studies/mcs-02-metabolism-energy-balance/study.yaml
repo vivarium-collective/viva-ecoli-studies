@@ -47,7 +47,7 @@ seeded_from:
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params:
       seed: 0
     detail: "Current main, unmodified — reproduces Yxs 0.831, RQ 3.43."
@@ -123,7 +123,7 @@ report_cards:
 
 runs:
 - name: arc2-baseline-invivo-probe
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -142,7 +142,7 @@ runs:
       detail: "RQ 2.94 (physically impossible for pure aerobic respiration, which is <=~1.3); O2:glucose 0.137 — the cell barely respires."
   emitter: parquet
 - name: arc2-maintenance-atp-sweep
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -260,7 +260,7 @@ simulation_set:
 - name: arc2-baseline-invivo-probe
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: FAIL
   pass_fail_tests:
   - biomass-yield-in-measured-band
@@ -269,9 +269,18 @@ simulation_set:
 - name: arc2-maintenance-atp-sweep
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: FAIL
   pass_fail_tests:
   - biomass-yield-in-measured-band
   - rq-approaches-one
   - growth-rate-preserved
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

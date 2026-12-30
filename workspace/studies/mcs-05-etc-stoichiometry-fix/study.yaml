@@ -35,7 +35,7 @@ objective: >-
 # escalate_model) called for.
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {seed: 0}
   variants:
   - name: etc-stoichiometry-corrected
@@ -102,7 +102,7 @@ report_cards:
 
 runs:
 - name: mcs05-etc-atp-budget-diagnostic
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -126,7 +126,7 @@ runs:
       detail: "See the applied-fix run below."
   emitter: parquet
 - name: mcs05-etc-fix-applied
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -157,7 +157,7 @@ runs:
       detail: "HELD-OUT: growth 0.956 -> 0.967/h — preserved. The fix restores respiration WITHOUT costing growth."
   emitter: parquet
 - name: mcs05-etc-fix-refined-and-integrated
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -186,7 +186,7 @@ runs:
       detail: "HELD-OUT: growth 0.974/h — preserved (RQ and growth were NOT tuned; only the yield-centering cap was)."
   emitter: parquet
 - name: mcs05-regression-check
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -386,7 +386,7 @@ simulation_set:
 - name: mcs05-etc-atp-budget-diagnostic
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PARTIAL
   pass_fail_tests:
   - atp-supply-defect-localized
@@ -395,7 +395,7 @@ simulation_set:
 - name: mcs05-etc-fix-applied
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PASS
   pass_fail_tests:
   - atp-supply-defect-localized
@@ -404,7 +404,7 @@ simulation_set:
 - name: mcs05-etc-fix-refined-and-integrated
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PASS
   pass_fail_tests:
   - atp-supply-defect-localized
@@ -413,9 +413,18 @@ simulation_set:
 - name: mcs05-regression-check
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PASS
   pass_fail_tests:
   - atp-supply-defect-localized
   - corrected-yield-in-band
   - growth-physiological-after-fix
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

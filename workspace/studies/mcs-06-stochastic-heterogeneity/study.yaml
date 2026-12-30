@@ -32,7 +32,7 @@ objective: >-
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
   variants:
   - name: stochastic-d-period
@@ -97,19 +97,19 @@ planned_runs:
 - name: mcs06-baseline-ensemble
   status: planned
   n_steps: "6 seeds x 4 gens"
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   details: "Noise OFF (V2E_D_PERIOD_CV unset): the deterministic-D-period reference ensemble."
 - name: mcs06-stochastic-d-period-ensemble
   status: planned
   n_steps: "6 seeds x 4 gens"
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   details: "Noise ON (V2E_D_PERIOD_CV=0.15): re-measure interdivision-time CV and mean generation time."
 
 simulation_set:
 - name: mcs06-stochastic-d-period-ensemble
   kind: simulation
   status: running
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   duration_steps: "4 generations"
   seeds: [30, 31, 32, 33, 34, 35]
   metrics: [interdivision_time_cv, mean_generation_time]
@@ -117,7 +117,7 @@ simulation_set:
 
 runs:
 - name: mcs06-dperiod-noise-ensembles
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -225,3 +225,12 @@ conclusion: >-
   ## Result
 
   The fix WORKS: interdivision-time CV 0.068 -> 0.115 (into the biological 0.10-0.30 band) with the mean generation time approximately preserved (-4.4%). The Arc-3 under-dispersion, structural in origin, is closed by one principled lever. Reaching the upper band would need additional noise sources — a clean next step, not a defect.
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

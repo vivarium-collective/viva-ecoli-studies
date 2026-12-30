@@ -39,7 +39,7 @@ readouts:
   name: "growth rate (1/h) and rRNA/RNA fraction"
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
   variants:
   - {name: minimal-glucose, detail: "basal minimal glucose, growth ~0.90/h"}
@@ -76,7 +76,7 @@ report_cards:
 
 runs:
 - name: mcs08-composition-two-conditions
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: analysis
   canonical: true
   status: completed
@@ -156,7 +156,16 @@ simulation_set:
 - name: mcs08-composition-two-conditions
   kind: analysis
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PASS
   pass_fail_tests:
   - rna-protein-rises-with-growth
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

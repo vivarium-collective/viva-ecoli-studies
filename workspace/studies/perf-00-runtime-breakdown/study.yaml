@@ -181,7 +181,7 @@ simulation_set:
 - name: warmed-tick-profile
   kind: profile
   status: ran
-  base_model: v2ecoli.composites.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline
   details: cProfile of a 120-tick warmed chunk (60-tick warm-up discarded) built from the schema-4 ParCa cache; scripts/profile_baseline.py --composite ecoli_baseline --warm 60 --chunk 120.
   artifacts:
   - evidence/breakdown.json
@@ -201,6 +201,15 @@ units_and_time:
   note: All 'ms' labels are wall-clock measurements, not a calibrated biological rate; the tick->time map is the fixed 1 s v2ecoli step.
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline
     params: {}
   variants: []
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

@@ -33,7 +33,7 @@ objective: >-
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
   variants:
   - name: seed-ensemble-basal
@@ -82,19 +82,19 @@ planned_runs:
 - name: mcs10-ensemble-basal
   status: planned
   n_steps: "6 seeds x 3 gens"
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   details: "Basal seed ensemble (out/cache), seeds 20-25, 3 generations each, parquet hives out/mcs10_basal_seed*."
 - name: mcs10-ensemble-with-aa
   status: planned
   n_steps: "6 seeds x 3 gens"
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   details: "Rich/with_aa seed ensemble (out/cache-with_aa), seeds 20-25, 3 generations each, parquet hives out/mcs10_with_aa_seed*."
 
 simulation_set:
 - name: mcs10-ensemble-basal
   kind: simulation
   status: running
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   duration_steps: "3 generations"
   seeds: [20, 21, 22, 23, 24, 25]
   metrics: [origins_per_cell, ppgpp_conc, growth_rate, ribosome_conc, interdivision_time_cv]
@@ -102,7 +102,7 @@ simulation_set:
 - name: mcs10-ensemble-with-aa
   kind: simulation
   status: running
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   duration_steps: "3 generations"
   seeds: [20, 21, 22, 23, 24, 25]
   metrics: [origins_per_cell, ppgpp_conc, growth_rate, ribosome_conc]
@@ -110,7 +110,7 @@ simulation_set:
 
 runs:
 - name: mcs10-ensemble-analysis
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: analysis
   canonical: true
   status: completed
@@ -191,3 +191,12 @@ conclusion: >-
   ## Result
 
   The headline Arc-1 effects survive multi-seed resampling with non-overlapping 95% CIs (6 seeds/condition), and the Arc-3 under-dispersion is confirmed robust (pooled CV 0.048). A bonus: the larger ensemble resolves adder-like size homeostasis (slope ~0) that the single-seed Arc-3 could not classify. The single-seed point estimates are replaced by these bands throughout.
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

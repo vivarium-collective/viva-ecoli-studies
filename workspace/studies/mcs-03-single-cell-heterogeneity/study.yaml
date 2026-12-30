@@ -33,7 +33,7 @@ objective: >-
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
     detail: "Seed ensemble (>=8 seeds) on basal medium, multi-generation."
   variants:
@@ -98,7 +98,7 @@ report_cards:
 
 runs:
 - name: arc3-seed-ensemble-6x4
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -200,8 +200,17 @@ simulation_set:
 - name: arc3-seed-ensemble-6x4
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: FAIL
   pass_fail_tests:
   - division-time-cv-in-band
   - size-homeostasis-adder
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

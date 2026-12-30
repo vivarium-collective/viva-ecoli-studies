@@ -32,7 +32,7 @@ objective: >-
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
     detail: >-
       Media timeline: rich (with amino acids) for the first phase, then a downshift to
@@ -98,7 +98,7 @@ report_cards:
 
 runs:
 - name: capstone-cross-nutrient-synthesis
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: analysis
   canonical: true
   status: completed
@@ -178,7 +178,16 @@ simulation_set:
 - name: capstone-cross-nutrient-synthesis
   kind: analysis
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PASS
   pass_fail_tests:
   - three-complexities-co-occur
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

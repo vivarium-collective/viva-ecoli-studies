@@ -36,7 +36,7 @@ objective: >-
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
   variants:
   - name: overflow-onset-sweep
@@ -88,19 +88,19 @@ planned_runs:
 - name: mcs11-overflow-onset-sweep
   status: planned
   n_steps: "in-process probe x conditions"
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   details: "ETC fix on; acetate secretion vs growth across conditions — the held-out overflow-onset curve (reuses mcs-05 fix + carbon-ladder caches)."
 - name: mcs11-temporal-downshift
   status: planned
   n_steps: "resume rich->minimal, transient"
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   details: "Resume a with_aa-adapted lineage into basal media; record the ppGpp / flux / growth transient."
 
 simulation_set:
 - name: mcs11-overflow-onset-sweep
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   duration_steps: "in-process probe"
   seeds: [0]
   metrics: [acetate_secretion, growth_rate]
@@ -108,7 +108,7 @@ simulation_set:
 - name: mcs11-temporal-downshift
   kind: simulation
   status: planned
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   duration_steps: "resume transient"
   seeds: [20]
   metrics: [ppgpp_conc, growth_rate]
@@ -116,7 +116,7 @@ simulation_set:
 
 runs:
 - name: mcs11-overflow-onset-heldout
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -255,3 +255,12 @@ conclusion: >-
   ## Root cause (this pass)
 
   The correction was attempted: forcing forward respiration, then a P/O (H+/ATP) stoichiometry change, then blocking the proton source. None works as a parameter/flux fix. The defect is a THERMODYNAMICALLY-INFEASIBLE proton futile cycle (succinate/proton, and others the FBA reroutes to) that generates proton-motive force for free — a missing FBA loop-law constraint. The principled fix is loopless / thermodynamic FBA, a solver-level change. The defect is now root-caused and precisely actionable, not a fitted knob.
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade

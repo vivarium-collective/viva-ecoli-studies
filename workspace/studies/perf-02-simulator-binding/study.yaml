@@ -158,6 +158,15 @@ conclusion_logic:
     block_downstream: true
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline
     params: {}
   variants: []
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: superseded_pending_full_scale_regrade
