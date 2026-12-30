@@ -168,7 +168,7 @@ behavior_tests:
   measure: "ppGpp, origins, growth, glucose uptake — minimal vs rich"
   pass_if: "all shift together across the nutrient change"
   expected: "signaling + cell-cycle + metabolism all respond"
-  observed: "ppGpp 56.17→17.63, origins 1.994→3.691, growth 0.670→1.280 /h"
+  observed: "ppGpp 57.81→17.63, origins 2.005→3.691, growth 0.673→1.280 /h"
   verdict: pass
 
 conclusion: >-
@@ -200,9 +200,9 @@ engine_migration:
     run_date: '2026-12-30'
   ecoli_core_results:
     basal:
-      ppgpp: 56.17
-      origins: 1.994
-      growth_per_h: 0.67
+      ppgpp: 57.81
+      origins: 2.005
+      growth_per_h: 0.673
       glc_mmol_gDW_h: -0.0
     with_aa:
       ppgpp: 17.63

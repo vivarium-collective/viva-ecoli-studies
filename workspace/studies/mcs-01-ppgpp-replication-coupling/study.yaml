@@ -222,21 +222,21 @@ behavior_tests:
   measure: "slope of origins_per_cell vs growth_rate across minimal & rich media"
   pass_if: "slope > 0 (origins rise with growth — Cooper-Helmstetter overlapping replication)"
   expected: "positive"
-  observed: "slope=2.780 per (1/h): origins 1.994(basal) → 3.691(rich)"
+  observed: "slope=2.774 per (1/h): origins 2.005(basal) → 3.691(rich)"
   verdict: pass
 - name: ppgpp-anticorrelates-growth
   classification: primary
   measure: "ppgpp_conc, minimal vs rich"
   pass_if: "ppGpp higher at slower growth (stringent response)"
   expected: "anti-correlated with growth"
-  observed: "56.17 (basal) vs 17.63 (rich) — 3.19x higher when starved"
+  observed: "57.81 (basal) vs 17.63 (rich) — 3.28x higher when starved"
   verdict: pass
 - name: initiation-mass-constant
   classification: secondary
   measure: "cell_mass / origins_per_cell across conditions"
   pass_if: "≈ constant (Donachie), CV < ~15%"
   expected: "~constant"
-  observed: "704.0 → 682.9 fg (CV=0.015)"
+  observed: "707.4 → 682.9 fg (CV=0.018)"
   verdict: pass
 
 conclusion: >-
@@ -280,12 +280,12 @@ engine_migration:
     run_date: '2026-12-30'
   ecoli_core_results:
     basal:
-      growth_rate_per_h: 0.67
-      origins_per_cell: 1.994
-      ppgpp_conc: 56.17
-      rela_conc: 0.0447
-      cell_mass_fg: 1404.0
-      initiation_mass_fg: 704.0
+      growth_rate_per_h: 0.673
+      origins_per_cell: 2.005
+      ppgpp_conc: 57.81
+      rela_conc: 0.0919
+      cell_mass_fg: 1418.2
+      initiation_mass_fg: 707.4
     with_aa:
       growth_rate_per_h: 1.28
       origins_per_cell: 3.691
@@ -293,6 +293,6 @@ engine_migration:
       rela_conc: 0.0208
       cell_mass_fg: 2520.4
       initiation_mass_fg: 682.9
-    origins_growth_slope_per_h: 2.78
-    ppgpp_ratio_basal_over_rich: 3.19
-    initiation_mass_cv: 0.015
+    origins_growth_slope_per_h: 2.774
+    ppgpp_ratio_basal_over_rich: 3.28
+    initiation_mass_cv: 0.018

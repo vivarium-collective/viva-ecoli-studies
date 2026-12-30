@@ -189,7 +189,7 @@ behavior_tests:
   measure: "CV of interdivision time across a 6-seed ensemble"
   pass_if: "0.10–0.30 (biological E. coli range)"
   expected: "0.10–0.30"
-  observed: "CV=0.1053 (noise OFF, basal)"
+  observed: "CV=0.1087 (noise OFF, basal)"
   verdict: pass
 - name: size-homeostasis-adder
   classification: secondary
@@ -228,7 +228,7 @@ engine_migration:
     engine_commit: 10b0542
     run_date: '2026-12-30'
   ecoli_core_results:
-    noise_off_cv: 0.1053
-    noise_off_mean_tau_min: 57.0
-    noise_off_n_cells: 5
-  note: 'Noise OFF: CV=0.1053 (in-band [0.10,0.30]), mean_tau=57.0min, n=5'
+    noise_off_cv: 0.1087
+    noise_off_mean_tau_min: 55.8
+    noise_off_n_cells: 6
+  note: 'Noise OFF: CV=0.1087 (in-band [0.10,0.30]), mean_tau=55.8min, n=6'

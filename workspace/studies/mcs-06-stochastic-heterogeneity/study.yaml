@@ -224,15 +224,15 @@ behavior_tests:
   measure: "ensemble CV with the stochastic D-period on"
   pass_if: "0.10-0.30"
   expected: "0.10-0.30"
-  observed: "CV_on=0.1203 (band [0.10,0.30])"
+  observed: "CV_on=0.1232 (band [0.10,0.30])"
   verdict: pass
 - name: mean-generation-time-preserved
   classification: primary
   measure: "mean interdivision time (HELD-OUT)"
   pass_if: "unchanged (variance added, not bias)"
   expected: "preserved"
-  observed: "mean shift -10.0% (tolerance <10%)"
-  verdict: fail
+  observed: "mean shift -5.0% (tolerance <10%)"
+  verdict: pass
 
 conclusion: >-
   ## Model change
@@ -252,12 +252,12 @@ conclusion: >-
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: partially_regraded
+  verdicts_status: fully_regraded_ecoli_core
   ecoli_core_results:
-    noise_on_cv: 0.1203
-    noise_on_mean_tau_min: 51.3
-    noise_on_n_cells: 4
-    noise_off_cv: 0.1053
-    noise_off_mean_tau_min: 57.0
-    mean_shift_pct: -10.0
+    noise_on_cv: 0.1232
+    noise_on_mean_tau_min: 53.0
+    noise_on_n_cells: 5
+    noise_off_cv: 0.1087
+    noise_off_mean_tau_min: 55.8
+    mean_shift_pct: -5.0
     env_var: VIVA_ECOLI_CORE_D_PERIOD_CV=0.15
