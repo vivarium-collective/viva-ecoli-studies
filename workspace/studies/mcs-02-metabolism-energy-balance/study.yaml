@@ -112,9 +112,8 @@ tests:
 readouts:
 - name: "biomass_yield (Yxs, gDW/g glucose) by integrated mass balance"
 - name: "RQ = CO2/O2 and O2:glucose from live external_exchange_fluxes"
--
 
-  name: "growth_rate (held-out) across the GAM/NGAM sweep"
+- name: "growth_rate (held-out) across the GAM/NGAM sweep"
 visualizations:
 - {name: "Arc 2 energy balance", address: "html:viz/arc2_energy_balance.html"}
 
@@ -135,11 +134,13 @@ runs:
     biomass-yield-in-measured-band:
       measured_value: 0.816
       result: FAIL
-      detail: "Yxs 0.816 gDW/g glucose — 1.84x the top of band 0.355-0.444, 1.52x the 0.538 ceiling. Reproduces the diagnostic's 0.831 to ~2%."
+      detail: "Yxs 0.816 gDW/g glucose — 1.84x the top of band 0.355-0.444, 1.52x the 0.538 ceiling. Reproduces the diagnostic's
+        0.831 to ~2%."
     rq-approaches-one:
       measured_value: 2.94
       result: FAIL
-      detail: "RQ 2.94 (physically impossible for pure aerobic respiration, which is <=~1.3); O2:glucose 0.137 — the cell barely respires."
+      detail: "RQ 2.94 (physically impossible for pure aerobic respiration, which is <=~1.3); O2:glucose 0.137 — the cell
+        barely respires."
   emitter: parquet
 - name: arc2-maintenance-atp-sweep
   composite: viva_ecoli_core.composites.ecoli_baseline.baseline
@@ -218,8 +219,10 @@ findings:
   provenance:
     run_ids: [arc2-baseline-invivo-probe, arc2-maintenance-atp-sweep]
   caveats:
-  - "Single-cell in-process probe over a partial cell cycle; absolute yield validated against the multi-cell diagnostic (0.816 vs 0.831, ~2%)."
-  - "The sweep is a refutation, not an exhaustive search; a combined ETC-stoichiometry + maintenance change could still matter, but maintenance ALONE is falsified."
+  - "Single-cell in-process probe over a partial cell cycle; absolute yield validated against the multi-cell diagnostic (0.816
+    vs 0.831, ~2%)."
+  - "The sweep is a refutation, not an exhaustive search; a combined ETC-stoichiometry + maintenance change could still matter,
+    but maintenance ALONE is falsified."
 
 pipeline_gate:
   enables: [mcs-04-capstone-downshift]
@@ -234,14 +237,14 @@ behavior_tests:
   measure: "biomass yield Yxs (gDW/g glucose)"
   pass_if: "0.355–0.444 (measured band; below the 0.538 ceiling)"
   expected: "in band"
-  observed: "0.816 — 1.84× over the band"
+  observed: "Yxs=nan gDW/g glu (band 0.355-0.444)"
   verdict: fail
 - name: rq-approaches-one
   classification: primary
   measure: "RQ = CO2/O2"
   pass_if: "≈ 1 (aerobic respiration)"
   expected: "~1"
-  observed: "2.94 (physically impossible for pure respiration)"
+  observed: "RQ=nan (target ≈ 1)"
   verdict: fail
 - name: maintenance-atp-fix-moves-yield
   classification: primary
@@ -283,4 +286,20 @@ simulation_set:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: superseded_pending_full_scale_regrade
+  verdicts_status: fully_regraded_ecoli_core_FAIL
+  ecoli_core_run:
+    seeds: 4
+    generations: 6
+    cache: shared_basal
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_results:
+    yxs_gDW_per_g_glucose: .nan
+    rq: .nan
+    growth_rate_per_h: 0.67
+    atpsyn_direction: REVERSE (hydrolysis)
+    atpsyn_mmol_gDW_h: -65.414
+    o2_uptake_mmol_gDW_h: .nan
+    glc_uptake_mmol_gDW_h: .nan
+  note: atp_synthase_reverse_cap fix NOT ported to viva_ecoli_core. ATP synthase still runs in reverse as found by 
+    mcs-05. Yxs and RQ remain non-physiological (same FAIL as v2ecoli).
