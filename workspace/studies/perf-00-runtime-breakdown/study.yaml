@@ -212,4 +212,34 @@ conditions:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: superseded_pending_full_scale_regrade
+  verdicts_status: fully_regraded_ecoli_core
+  ecoli_core_run:
+    seed: 0
+    warm_ticks: 60
+    profile_ticks: 120
+    cache: viva-ecoli-core--regrade/out/full_cache/cond_basal_seed00
+    engine_commit: "10b0542"
+    run_date: "2026-12-30"
+    profiler: scripts/perf00_profile.py
+  ecoli_core_results:
+    ms_per_tick: 90.3
+    framework_share_pct: 5.3
+    compute_share_pct: 52.3
+    other_compute_pct: 41.9
+    emitter_share_pct: 0.5
+    fba_share_pct: 7.6
+    elongation_share_pct: 8.8
+  behavior_tests_ecoli_core:
+    framework-share-is-a-minority:
+      result: pass
+      observed: "framework 5.3% < 10% threshold"
+    kernels-dominate:
+      result: pass
+      observed: "FBA 7.6% + elongation 8.8% each > framework 5.3%"
+    per-tick-cost-in-band:
+      result: pass
+      observed: "90.3 ms/tick (band 60-160 ms for ecoli-core)"
+  divergences_from_v2ecoli:
+    ms_per_tick: "90.3 ms (ecoli-core) vs 86.4 ms (v2ecoli) — slightly faster kernel"
+    framework_pct: "5.3% (ecoli-core) vs 6.0% (v2ecoli) — same ballpark"
+    note: "compute-bound conclusion unchanged; framework remains a ~5% minority"

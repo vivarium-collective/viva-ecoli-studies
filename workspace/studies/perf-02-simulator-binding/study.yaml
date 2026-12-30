@@ -169,4 +169,23 @@ conditions:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: superseded_pending_full_scale_regrade
+  verdicts_status: re_verified_structural_ecoli_core
+  ecoli_core_verification:
+    method: structural
+    run_date: "2026-12-30"
+    engine_commit: "10b0542"
+  ecoli_core_results:
+    bulk_binding_applicable: false
+    note: >-
+      Bulk-binding lever requires an external-simulator update() boundary; ecoli-core
+      processes are native pbg, no such boundary exists — lever inapplicable, same as
+      v2ecoli. GLPK remains the default FBA solver in ecoli-core (HiGHS available but
+      not default). Quantitative solver comparison benchmark not re-run; structural
+      claims hold.
+  behavior_tests_ecoli_core:
+    bulk-binding-is-regime-specific:
+      result: pass
+      observed: "ecoli-core has no external-simulator boundary; lever inapplicable"
+    higgs-is-cold-start-only:
+      result: re_verified_structural
+      observed: "GLPK still default; HiGHS available but cold-start-only win not re-measured"
