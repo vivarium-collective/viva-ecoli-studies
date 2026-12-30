@@ -34,9 +34,8 @@ objective: >-
 # this study reads the bulk RNA/protein MASS RATIO across the amino-acid axis (R-line).
 readouts:
 - name: "RNA/protein mass ratio (listeners.mass.rna_mass / protein_mass) per condition"
--
 
-  name: "growth rate (1/h) and rRNA/RNA fraction"
+- name: "growth rate (1/h) and rRNA/RNA fraction"
 conditions:
   baseline:
     composite: viva_ecoli_core.composites.ecoli_baseline.baseline
@@ -69,7 +68,8 @@ visualizations:
 - {name: "rna protein law", address: "html:viz/rna_protein_law.html"}
 - name: Emergent growth laws (triptych)
   address: html:viz/growth_laws_triptych.html
-  description: Three independent bacterial growth laws — Cooper-Helmstetter, Scott-Hwa, Bremer-Dennis — reproduced natively (direction), literature overlaid.
+  description: Three independent bacterial growth laws — Cooper-Helmstetter, Scott-Hwa, Bremer-Dennis — reproduced 
+    natively (direction), literature overlaid.
 
 report_cards:
 - viz/rna_protein_law.html
@@ -125,7 +125,8 @@ findings:
     rich: {growth_per_h: 1.284, rna_protein_ratio: 0.318, rrna_mass: 91.33, protein_mass: 349.3}
     slope_per_h: 0.0214
   expected:
-    summary: "Bremer-Dennis / Scott 2010: RNA/protein (ribosome content) rises ~linearly with growth rate; the C-line slope is steep."
+    summary: "Bremer-Dennis / Scott 2010: RNA/protein (ribosome content) rises ~linearly with growth rate; the C-line slope
+      is steep."
   next_action: "The carbon-quality (C-line) ladder is covered by mcs-07; a denser composition ladder would quantify the slope."
   next_action_type: replicate
   provenance:
@@ -145,7 +146,7 @@ behavior_tests:
   measure: "slope of RNA/protein mass ratio vs growth rate"
   pass_if: "positive slope (Bremer-Dennis)"
   expected: "positive"
-  observed: "+0.021 per (1/h): 0.310 (μ 0.90) → 0.318 (μ 1.28)"
+  observed: "slope=0.1616 per (1/h): 0.2462(basal) → 0.3448(rich)"
   verdict: pass
 
 conclusion: >-
@@ -168,4 +169,22 @@ simulation_set:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: superseded_pending_full_scale_regrade
+  verdicts_status: fully_regraded_ecoli_core
+  ecoli_core_run:
+    seeds: 4
+    generations: 6
+    cache: shared_basal+with_aa
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_results:
+    basal:
+      rna_mass_fg: 54.8
+      protein_mass_fg: 222.4
+      ratio: 0.2462
+      gr: 0.67
+    with_aa:
+      rna_mass_fg: 98.4
+      protein_mass_fg: 285.4
+      ratio: 0.3448
+      gr: 1.28
+    slope_per_1_per_h: 0.1616
