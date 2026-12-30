@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Interactive, unit-labelled Plotly figures for the v2ecoli-baseline-showcase.
+"""Interactive, unit-labelled Plotly figures for the wild-type-baseline.
 
 Companion to the static Altair/matplotlib figures (scripts/render_showcase2.py):
 this adds self-contained interactive Plotly charts — one HTML file per figure,
