@@ -22,10 +22,14 @@ import duckdb
 
 
 def _div_times(con, parquet_dir: str, gen_min: int) -> np.ndarray:
-    glob = f"{parquet_dir}/**/history/**/*.pq"
+    import glob as glob_mod
+    files = glob_mod.glob(f"{parquet_dir}/**/history/**/*.pq", recursive=True)
+    if not files:
+        raise RuntimeError(f"No history parquet files found in {parquet_dir}")
+    pq = "[" + ", ".join(f"'{f}'" for f in sorted(files)) + "]"
     rows = con.execute(
         f"SELECT lineage_seed, generation, agent_id, max(global_time)-min(global_time) as tau "
-        f"FROM read_parquet('{glob}', hive_partitioning=true) WHERE generation >= {gen_min} "
+        f"FROM read_parquet({pq}, hive_partitioning=true) WHERE generation >= {gen_min} "
         f"GROUP BY lineage_seed, generation, agent_id ORDER BY lineage_seed, generation"
     ).fetchall()
     taus = np.array([r[3]/60.0 for r in rows if r[3] is not None and r[3] > 60])
