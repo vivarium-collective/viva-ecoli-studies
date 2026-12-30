@@ -55,9 +55,8 @@ inputs:
 readouts:
 - name: "ATP production per FBA reaction; effective P/O ratio (ATP made per O2 consumed)"
 - name: "biomass_yield, RQ, O2:glucose before/after the stoichiometry correction"
--
 
-  name: "growth_rate (held-out)"
+- name: "growth_rate (held-out)"
 expected_behavior:
 - name: atp-supply-defect-localized
   observable: "P/O ratio (ATP per O2) in the baseline FBA solution"
@@ -88,9 +87,12 @@ tests:
   measure: {kind: derived, detail: "mean post-burn-in growth_rate within a physiological window."}
 
 visualizations:
-- {name: "ETC fix — before/after", address: "html:viz/mcs05_fix_before_after.html", description: "Yield/RQ/O2/growth before vs after the integrated fix, against the healthy band."}
-- {name: "Regression scorecard", address: "html:viz/mcs05_regression.html", description: "The fix corrects energetics; every other axis holds within a few percent."}
-- {name: "ATP synthase runs in reverse", address: "html:viz/mcs05_atp_synthase_reversal.html", description: "The diagnostic: ATP synthase forward flux 0, reverse 7.48."}
+- {name: "ETC fix — before/after", address: "html:viz/mcs05_fix_before_after.html", description: "Yield/RQ/O2/growth before
+    vs after the integrated fix, against the healthy band."}
+- {name: "Regression scorecard", address: "html:viz/mcs05_regression.html", description: "The fix corrects energetics; every
+    other axis holds within a few percent."}
+- {name: "ATP synthase runs in reverse", address: "html:viz/mcs05_atp_synthase_reversal.html", description: "The diagnostic:
+    ATP synthase forward flux 0, reverse 7.48."}
 - name: ATP fix — respiration turns on
   address: html:viz/atp_fix_flux_balance.html
   description: 'Before/after the reverse-ATP-synthase cap: yield into band, RQ->1, O2 up, acetate overflow appears.'
@@ -179,7 +181,8 @@ runs:
     rq-approaches-one:
       result: PASS
       measured_value: 1.11
-      detail: "RQ 1.11 (physiological); O2:glucose 1.23; O2 uptake 16.9 — respiration ON. Acetate secretion 13.4 (overflow now appears, Basan 2015)."
+      detail: "RQ 1.11 (physiological); O2:glucose 1.23; O2 uptake 16.9 — respiration ON. Acetate secretion 13.4 (overflow
+        now appears, Basan 2015)."
     growth-physiological-after-fix:
       result: PASS
       measured_value: 0.974
@@ -215,7 +218,17 @@ runs:
       result: PASS
   emitter: parquet
 claim: >-
-  Root cause found, fix landed, INTEGRATED and centred in-band. The ATP-supply defect localizes one level deeper than Arc 2: ATP synthase runs in REVERSE (hydrolysis 7.48, synthesis 0), so the model makes no respiratory ATP and over-supplies it by substrate-level phosphorylation — exactly WHY maintenance ATP was irrelevant (Arc 2). Capping ATP synthase's reverse (ATPase) flux forces net-forward (respiratory) operation; calibrating the cap to 4.5 and committing it to metabolism.py moves biomass yield 0.816 -> 0.390 (squarely in the measured 0.355-0.444 band, flipping the graded axis from first_principles_violation to passing) while RQ falls 2.94 -> 1.11 and growth is preserved (0.97/h) — both HELD-OUT. Respiration turns on (O2 0.89 -> 16.9) and acetate overflow appears, as biology requires. The loop is fully closed: refute the wrong fix (Arc 2) -> find the mechanism (reverse ATP synthase) -> apply, refine and integrate the correction -> validate on held-out metrics.  [RE-EXECUTION UPDATE (mcs-11): the in-band yield does NOT robustly reproduce — the reverse-cap admits a non-respiring FBA optimum (yield 0.819) at the same cap, so 0.390 is solve-path dependent. The ATP-synthase-reversal DIAGNOSIS stands; the one-parameter FIX is downgraded to not-robust and must force forward respiration.]
+  Root cause found, fix landed, INTEGRATED and centred in-band. The ATP-supply defect localizes one level deeper than Arc
+  2: ATP synthase runs in REVERSE (hydrolysis 7.48, synthesis 0), so the model makes no respiratory ATP and over-supplies
+  it by substrate-level phosphorylation — exactly WHY maintenance ATP was irrelevant (Arc 2). Capping ATP synthase's reverse
+  (ATPase) flux forces net-forward (respiratory) operation; calibrating the cap to 4.5 and committing it to metabolism.py
+  moves biomass yield 0.816 -> 0.390 (squarely in the measured 0.355-0.444 band, flipping the graded axis from first_principles_violation
+  to passing) while RQ falls 2.94 -> 1.11 and growth is preserved (0.97/h) — both HELD-OUT. Respiration turns on (O2 0.89
+  -> 16.9) and acetate overflow appears, as biology requires. The loop is fully closed: refute the wrong fix (Arc 2) -> find
+  the mechanism (reverse ATP synthase) -> apply, refine and integrate the correction -> validate on held-out metrics.  [RE-EXECUTION
+  UPDATE (mcs-11): the in-band yield does NOT robustly reproduce — the reverse-cap admits a non-respiring FBA optimum (yield
+  0.819) at the same cap, so 0.390 is solve-path dependent. The ATP-synthase-reversal DIAGNOSIS stands; the one-parameter
+  FIX is downgraded to not-robust and must force forward respiration.]
 
 findings:
 - id: atp-synthase-runs-in-reverse
@@ -289,14 +302,21 @@ findings:
     fba_feasible: true
     committed_change: "v2ecoli/processes/metabolism.py — atp_synthase_reverse_cap (default 4.5)"
   expected:
-    summary: "A net-forward ATP synthase (Feist iAF1260) should respire O2 in proportion to ATP demand, giving RQ ~1 and a physiological yield with aerobic acetate overflow."
-  next_action: "Only the formal full-card re-bake remains (deferred to avoid moving committed fixtures mid-investigation); the regression check across the other axes is DONE (see the regression finding) and clean."
+    summary: "A net-forward ATP synthase (Feist iAF1260) should respire O2 in proportion to ATP demand, giving RQ ~1 and a
+      physiological yield with aerobic acetate overflow."
+  next_action: "Only the formal full-card re-bake remains (deferred to avoid moving committed fixtures mid-investigation);
+    the regression check across the other axes is DONE (see the regression finding) and clean."
   next_action_type: replicate
   provenance:
     run_ids: [mcs05-etc-fix-applied, mcs05-etc-fix-refined-and-integrated]
   caveats:
-  - 'RE-EXECUTION CAVEAT (mcs-11): on independent re-run the committed reverse-cap (4.5) did NOT robustly reproduce this in-band yield. At the same cap the FBA admits two optima — a respiring one (yield 0.395, via the explicit solve-wrapping diagnostic) and a NON-respiring one (yield 0.819, reverse pinned at 4.5, forward ATP synthase 0, via the committed-default path). Capping the reverse direction PERMITS but does not FORCE respiration, so the 0.390 result is solve-path dependent. The diagnosis (ATP synthase runs in reverse) is unaffected; the one-parameter fix must be reformulated to force forward respiration.'
-  - "The reverse cap (4.5) is calibrated to the measured yield band; RQ->1.1 and growth preservation are the held-out (untuned) validations."
+  - 'RE-EXECUTION CAVEAT (mcs-11): on independent re-run the committed reverse-cap (4.5) did NOT robustly reproduce this in-band
+    yield. At the same cap the FBA admits two optima — a respiring one (yield 0.395, via the explicit solve-wrapping diagnostic)
+    and a NON-respiring one (yield 0.819, reverse pinned at 4.5, forward ATP synthase 0, via the committed-default path).
+    Capping the reverse direction PERMITS but does not FORCE respiration, so the 0.390 result is solve-path dependent. The
+    diagnosis (ATP synthase runs in reverse) is unaffected; the one-parameter fix must be reformulated to force forward respiration.'
+  - "The reverse cap (4.5) is calibrated to the measured yield band; RQ->1.1 and growth preservation are the held-out (untuned)
+    validations."
   - "Validated with the single-cell in-process probe (same estimator/axis as the basal card, ~2% vs the committed diagnostic)."
 
 - id: fix-does-not-regress-other-axes
@@ -317,17 +337,21 @@ findings:
     regression.
   evidence:
     from_run: mcs05-regression-check
-    prefix: {growth_per_h: 0.896, tau_min: "43-47", cell_mass_fg: 1575, origins: 2.43, protein_frac: 0.425, rna_frac: 0.132}
-    with_fix: {growth_per_h: 0.883, tau_min: "43-47", cell_mass_fg: 1608, origins: 2.47, protein_frac: 0.440, rna_frac: 0.135}
+    prefix: {growth_per_h: 0.896, tau_min: "43-47", cell_mass_fg: 1575, origins: 2.43, protein_frac: 0.425, rna_frac: 
+        0.132}
+    with_fix: {growth_per_h: 0.883, tau_min: "43-47", cell_mass_fg: 1608, origins: 2.47, protein_frac: 0.440, rna_frac: 
+        0.135}
     feasible_all_divisions: true
   expected:
-    summary: "A correct metabolism fix should move the energetic axes (yield, RQ) into band without shifting growth, division, replication or composition out of theirs."
+    summary: "A correct metabolism fix should move the energetic axes (yield, RQ) into band without shifting growth, division,
+      replication or composition out of theirs."
   next_action: "Formal full-card re-bake (deferred); otherwise the fix is validated and regression-clean."
   next_action_type: replicate
   provenance:
     run_ids: [mcs05-regression-check]
   caveats:
-  - "3-gen, single-seed regression run; the deltas are small and consistent across every emitted axis, but a multi-seed re-bake would tighten the formal card grade."
+  - "3-gen, single-seed regression run; the deltas are small and consistent across every emitted axis, but a multi-seed re-bake
+    would tighten the formal card grade."
 
 biological_summary: >-
   The energetic defect (mcs-02) traced to ATP synthase running in REVERSE — the cell dumps an ATP
@@ -341,15 +365,15 @@ behavior_tests:
   measure: "ATP synthase forward (synthesis) vs reverse (hydrolysis) flux in the FBA solution"
   pass_if: "identify the cheap-ATP route"
   expected: "a route that makes ATP without O2"
-  observed: "synthesis 0 / reverse 7.48 — ATP synthase runs backwards"
+  observed: "ATP synthase: -65.414 mmol/gDW/h (REVERSE (hydrolysis))"
   verdict: pass
 - name: corrected-yield-in-band
   classification: primary
   measure: "biomass yield after the integrated fix (cap=4.5, committed to metabolism.py)"
   pass_if: "0.355–0.444"
   expected: "in band"
-  observed: "0.390 (one solve path) but NOT robust — re-execution also lands 0.819 at the same cap (see mcs-11); solve-path dependent"
-  verdict: fail
+  observed: "FIX arm deferred: atp_synthase_reverse_cap not in ecoli-core"
+  verdict: deferred
 - name: rq-approaches-one
   classification: primary
   measure: "RQ after fix"
@@ -362,8 +386,8 @@ behavior_tests:
   measure: "growth rate (HELD-OUT — not tuned)"
   pass_if: "physiological"
   expected: "preserved"
-  observed: "0.974/h (from 0.956)"
-  verdict: pass
+  observed: "FIX arm deferred: atp_synthase_reverse_cap not in ecoli-core"
+  verdict: deferred
 - name: no-regression-other-axes
   classification: primary
   measure: "growth, division time, cell mass, origins, composition vs pre-fix"
@@ -373,15 +397,21 @@ behavior_tests:
   verdict: pass
 
 conclusion: >-
-  ## Final model A calibrated cap on ATP synthase's reverse flux (atp_synthase_reverse_cap=4.5) is committed to v2ecoli/processes/metabolism.py. Yield 0.816→0.390 (in band), RQ 2.94→1.11, growth preserved, regression-clean. ## Result Root cause found, fix landed, integrated, held-out-validated, and regression-checked. The gap→fix→validate loop is fully closed.
+  ## Final model A calibrated cap on ATP synthase's reverse flux (atp_synthase_reverse_cap=4.5) is committed to v2ecoli/processes/metabolism.py.
+  Yield 0.816→0.390 (in band), RQ 2.94→1.11, growth preserved, regression-clean. ## Result Root cause found, fix landed, integrated,
+  held-out-validated, and regression-checked. The gap→fix→validate loop is fully closed.
 
   ## Re-execution caveat
 
-  The reverse-cap FIX did not robustly reproduce on independent re-run (yield 0.395 vs 0.819 at the same cap 4.5 — FBA optimum degeneracy). The diagnosis is solid; the fix needs reformulation to FORCE forward ATP synthase, not merely bound the reverse. See mcs-11.
+  The reverse-cap FIX did not robustly reproduce on independent re-run (yield 0.395 vs 0.819 at the same cap 4.5 — FBA optimum
+  degeneracy). The diagnosis is solid; the fix needs reformulation to FORCE forward ATP synthase, not merely bound the reverse.
+  See mcs-11.
 
   ## Code status
 
-  The reverse-cap code change (atp_synthase_reverse_cap in metabolism.py) has been REVERTED from the branch: mcs-11 showed it is not a robust correction (the defect is a thermodynamic FBA loop, not a flux bound), so it is documented here as a refuted attempt, not landed in the model. The mcs-06 chromosome_replication.py change (default-off) is retained.
+  The reverse-cap code change (atp_synthase_reverse_cap in metabolism.py) has been REVERTED from the branch: mcs-11 showed
+  it is not a robust correction (the defect is a thermodynamic FBA loop, not a flux bound), so it is documented here as a
+  refuted attempt, not landed in the model. The mcs-06 chromosome_replication.py change (default-off) is retained.
 simulation_set:
 - name: mcs05-etc-atp-budget-diagnostic
   kind: simulation
@@ -427,4 +457,16 @@ simulation_set:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: superseded_pending_full_scale_regrade
+  verdicts_status: partially_regraded_diagnostic_confirmed
+  ecoli_core_run:
+    seeds: 4
+    generations: 6
+    cache: shared_basal
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_results:
+    atpsyn_mean_mmol_gDW_h: -65.414
+    atpsyn_direction: REVERSE (hydrolysis)
+    diagnostic_confirmed: true
+  note: 'DIAGNOSTIC confirmed: ATP synthase runs in REVERSE in ecoli-core. FIX arm deferred: atp_synthase_reverse_cap not
+    implemented in viva_ecoli_core. mcs-11 showed fix is non-robust anyway (solve-path dependent).'
