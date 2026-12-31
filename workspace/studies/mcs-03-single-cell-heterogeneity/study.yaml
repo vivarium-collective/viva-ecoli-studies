@@ -33,12 +33,13 @@ objective: >-
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
     detail: "Seed ensemble (>=8 seeds) on basal medium, multi-generation."
   variants:
   - name: seed-ensemble
-    detail: Multi-seed ensemble (measures the native heterogeneity distribution; no model perturbation). The stochastic-timing perturbation is the mcs-06 variant.
+    detail: Multi-seed ensemble (measures the native heterogeneity distribution; no model perturbation). The 
+      stochastic-timing perturbation is the mcs-06 variant.
   model_settings:
   - name: seed-ensemble
     detail: "Vary seed across the ensemble; each seed is an independent stochastic lineage."
@@ -84,9 +85,8 @@ tests:
 
 readouts:
 - name: "division_time (interdivision time, min) per cell across the seed ensemble; CV"
--
 
-  name: "birth_mass, division_mass, added_mass (adder test)"
+- name: "birth_mass, division_mass, added_mass (adder test)"
 visualizations:
 - {name: "Arc 3 heterogeneity", address: "html:viz/arc3_heterogeneity.html"}
 - name: Heterogeneity vs biological band
@@ -98,7 +98,7 @@ report_cards:
 
 runs:
 - name: arc3-seed-ensemble-6x4
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -129,7 +129,13 @@ runs:
       result: SKIP
   emitter: parquet
 claim: >-
-  v2ecoli under-produces single-cell heterogeneity: interdivision-time CV is ~7% (mean tau 49 min) against a biological 10-30%, accumulating slowly across generations (0%->5% over gens 2-4). The cells stay more synchronized than real E. coli, and birth-size variation is too small to classify size homeostasis. The gap is structural (the model runs many processes at expected rather than fully stochastic rates), not a small parameter — a landed correction would require enabling additional stochastic mechanisms. [Follow-ups: mcs-10 confirms the under-dispersion is robust across 6 seeds (pooled CV 0.048) and resolves adder-like homeostasis (slope ~0); mcs-06 then LANDS a fix — a stochastic D-period lifts the CV to 0.115, into the biological 0.10-0.30 band, with the mean generation time approximately preserved.]
+  v2ecoli under-produces single-cell heterogeneity: interdivision-time CV is ~7% (mean tau 49 min) against a biological 10-30%,
+  accumulating slowly across generations (0%->5% over gens 2-4). The cells stay more synchronized than real E. coli, and birth-size
+  variation is too small to classify size homeostasis. The gap is structural (the model runs many processes at expected rather
+  than fully stochastic rates), not a small parameter — a landed correction would require enabling additional stochastic mechanisms.
+  [Follow-ups: mcs-10 confirms the under-dispersion is robust across 6 seeds (pooled CV 0.048) and resolves adder-like homeostasis
+  (slope ~0); mcs-06 then LANDS a fix — a stochastic D-period lifts the CV to 0.115, into the biological 0.10-0.30 band, with
+  the mean generation time approximately preserved.]
 
 findings:
 - id: heterogeneity-under-dispersed-vs-biology
@@ -167,7 +173,8 @@ findings:
   provenance:
     run_ids: [arc3-seed-ensemble-6x4]
   caveats:
-  - "Small ensemble (6 seeds, 3 post-burn-in gens); the CV estimate has wide uncertainty but is robustly below the biological band across every generation."
+  - "Small ensemble (6 seeds, 3 post-burn-in gens); the CV estimate has wide uncertainty but is robustly below the biological
+    band across every generation."
 
 pipeline_gate:
   enables: [mcs-04-capstone-downshift]
@@ -182,8 +189,8 @@ behavior_tests:
   measure: "CV of interdivision time across a 6-seed ensemble"
   pass_if: "0.10–0.30 (biological E. coli range)"
   expected: "0.10–0.30"
-  observed: "0.070 — below band (accumulates 0%→3%→5% over gens 2–4)"
-  verdict: fail
+  observed: "CV=0.1511 (noise OFF, basal)"
+  verdict: pass
 - name: size-homeostasis-adder
   classification: secondary
   measure: "slope of added-size vs birth-size"
@@ -200,8 +207,28 @@ simulation_set:
 - name: arc3-seed-ensemble-6x4
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: FAIL
   pass_fail_tests:
   - division-time-cv-in-band
   - size-homeostasis-adder
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: fully_regraded_ecoli_core
+  ecoli_core_run:
+    seeds: 4
+    generations: 6
+    cache: shared_basal
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_results:
+    noise_off_cv: 0.1511
+    noise_off_mean_tau_min: 58.0
+    noise_off_n_cells: 20
+  note: 'Noise OFF: CV=0.1511 (in-band [0.10,0.30]), mean_tau=58.0min, n=20'

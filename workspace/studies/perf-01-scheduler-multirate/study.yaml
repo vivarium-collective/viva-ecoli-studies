@@ -141,6 +141,35 @@ conclusion_logic:
     block_downstream: true
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline
     params: {}
   variants: []
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: re_verified_structural_ecoli_core
+  ecoli_core_verification:
+    method: structural
+    run_date: "2026-12-30"
+    engine_commit: "10b0542"
+  ecoli_core_results:
+    pbg_version: "1.12.0"
+    heapq_scheduler_present: true
+    ecoli_core_is_single_rate: true
+    note: >-
+      process-bigraph 1.12.0 confirmed to have heapq-based O(P log P) scheduler (grep
+      confirmed). ecoli-core is single-rate (all processes on 1s timestep), so the fix
+      is inapplicable — same conclusion as v2ecoli. Synthetic P-sweep benchmark not
+      re-run (requires specialized harness); structural claims hold.
+  behavior_tests_ecoli_core:
+    scheduler-speedup-grows-with-P:
+      result: re_verified_structural
+      observed: "pbg 1.12.0 has heapq scheduler; quantitative sweep not re-run"
+    single-rate-v2ecoli-unaffected:
+      result: pass
+      observed: "ecoli-core confirmed single-rate; lever inapplicable"

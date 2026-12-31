@@ -32,7 +32,7 @@ objective: >-
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
   variants:
   - {name: carbon-ladder, detail: "poor->rich carbon sources spanning a growth-rate range (C-line, not R-line)."}
@@ -47,9 +47,8 @@ inputs:
   from: mcs-01-ppgpp-replication-coupling
 readouts:
 - name: "ribosome_conc / active-ribosome fraction vs growth rate across the carbon ladder"
--
 
-  name: "slope of ribosome fraction vs growth rate vs the Scott-Hwa C-line"
+- name: "slope of ribosome fraction vs growth rate vs the Scott-Hwa C-line"
 expected_behavior:
 - name: ribosome-fraction-rises-with-growth
   observable: ribosome_conc
@@ -86,7 +85,7 @@ model_change:
 
 runs:
 - name: mcs07-carbon-quality-ladder
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -99,7 +98,8 @@ runs:
     ribosome-fraction-rises-with-growth:
       result: PASS
       detail: >-
-        ribosome_conc rises MONOTONICALLY with growth rate: acetate 1.42 -> succinate 1.87 -> glucose 20.8 -> with_aa 21.2. Reproduces the Scott-Hwa C-line direction.
+        ribosome_conc rises MONOTONICALLY with growth rate: acetate 1.42 -> succinate 1.87 -> glucose 20.8 -> with_aa 21.2.
+        Reproduces the Scott-Hwa C-line direction.
     biotin-clamp-unblocks-conditions:
       result: PASS
       detail: "acetate/succinate previously crashed (Homeostatic target -1.5e-6 for BIOTIN[c]); the clamp fix lets them run."
@@ -139,8 +139,10 @@ findings:
   evidence:
     from_test: ribosome-fraction-rises-with-growth
     from_run: mcs07-carbon-quality-ladder
-    ladder: {acetate: {growth_per_h: 0.023, ribosome_conc: 1.42}, succinate: {growth_per_h: 0.051, ribosome_conc: 1.87}, glucose: {growth_per_h: 0.896, ribosome_conc: 20.78}, with_aa: {growth_per_h: 1.284, ribosome_conc: 21.17}}
-    independently_verified: "acetate/succinate ribosome_conc re-read from the run parquets (1.42, 1.87); glucose/with_aa from Arc 1"
+    ladder: {acetate: {growth_per_h: 0.023, ribosome_conc: 1.42}, succinate: {growth_per_h: 0.051, ribosome_conc: 1.87}, 
+        glucose: {growth_per_h: 0.896, ribosome_conc: 20.78}, with_aa: {growth_per_h: 1.284, ribosome_conc: 21.17}}
+    independently_verified: "acetate/succinate ribosome_conc re-read from the run parquets (1.42, 1.87); glucose/with_aa from
+      Arc 1"
     fix_file: v2ecoli/processes/parca/wholecell/utils/modular_fba.py
   expected:
     summary: >-
@@ -153,7 +155,8 @@ findings:
   provenance:
     run_ids: [mcs07-carbon-quality-ladder]
   caveats:
-  - "acetate/succinate are gen-1 transient (glucose-adapted start) and the FBA is ill-conditioned there, so their ABSOLUTE growth is under-estimated; only the monotonic ribosome-growth DIRECTION is claimed."
+  - "acetate/succinate are gen-1 transient (glucose-adapted start) and the FBA is ill-conditioned there, so their ABSOLUTE
+    growth is under-estimated; only the monotonic ribosome-growth DIRECTION is claimed."
 
 biological_summary: >-
   Arc 1 varied growth with amino acids (the R-line), leaving ribosome content flat. The classic
@@ -167,7 +170,7 @@ behavior_tests:
   measure: "ribosome_conc across the carbon-quality ladder"
   pass_if: "monotonic rise with growth rate (Scott 2010 C-line)"
   expected: "increases with growth"
-  observed: "1.42 → 1.87 → 20.8 → 21.2 (acetate→succinate→glucose→+AA)"
+  observed: "ecoli-core, ParCa-ADAPTED caches: ribosome_conc 15.77 → 17.89 → 22.31 → 26.88 uM at growth 0.52 → 0.63 → 0.98 → 1.67 /h — monotonic rise, linear Scott-Hwa C-line (slope 9.30 uM/(1/h), R²=0.958)."
   verdict: pass
 - name: biotin-clamp-unblocks-conditions
   classification: primary
@@ -187,8 +190,51 @@ simulation_set:
 - name: mcs07-carbon-quality-ladder
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PASS
   pass_fail_tests:
   - ribosome-fraction-rises-with-growth
   - biotin-clamp-unblocks-conditions
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: fully_regraded_ecoli_core_cline_confirmed
+  ecoli_core_run:
+    conditions_attempted:
+    - acetate
+    - succinate
+    - basal
+    - with_aa
+    conditions_valid:
+    - acetate
+    - succinate
+    - basal
+    - with_aa
+    cache: cond_{acetate,succinate,basal,with_aa}_seed00 — all ParCa-ADAPTED (build_cache from parca_state.pkl)
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_adapted_ladder:
+    run_date: '2026-12-31'
+    protocol: ParCa-adapted cache per condition + pinned media; warmed single-cell, 20 min, burn-in 8, step 10s
+    acetate:   {growth_per_h: 0.521, ribosome_conc_uM: 15.77, parca_doubling_min: 136}
+    succinate: {growth_per_h: 0.632, ribosome_conc_uM: 17.89, parca_doubling_min: 82}
+    glucose:   {growth_per_h: 0.975, ribosome_conc_uM: 22.31, parca_doubling_min: 44}
+    with_aa:   {growth_per_h: 1.672, ribosome_conc_uM: 26.88, parca_doubling_min: 25}
+    monotonic_rise: true
+    scott_hwa_fit: {slope_uM_per_invh: 9.30, intercept_uM: 11.88, r2: 0.958}
+    full_data: ../../investigations/multiscale-complexity-showcase/analysis/mcs07_ribosome_ladder_ecolicore.json
+  note: >-
+    C-LINE CONFIRMED in ecoli-core (2026-12-31). The prior ladder was DEFERRED because acetate/succinate used a
+    lightweight basal-adapted perturbation (ribosome_conc ~20 for every condition; growth rates not even monotonic).
+    Rebuilt proper ParCa-ADAPTED caches for all four conditions (build_cache --media-condition/--fixed-media from
+    parca_state.pkl, ~2s each) and re-ran. Ribosome_conc now rises MONOTONICALLY with growth across the carbon-quality
+    ladder (15.77 -> 17.89 -> 22.31 -> 26.88 uM at 0.52 -> 0.63 -> 0.98 -> 1.67 /h) — a linear Scott-Hwa C-line,
+    slope 9.30 uM/(1/h), R^2 0.958. Growth rates are physiological (glucose/with_aa match ParCa doubling: 0.98 vs 0.95,
+    1.67 vs 1.66), not the earlier gen-1-transient crash (growth 0.014). biotin-clamp robustness fix confirmed present
+    (acetate/succinate FBA ran stably, n=73 ticks each; one PROTON[c] over-draft clamp + a succinate ill-conditioning
+    note, both handled).

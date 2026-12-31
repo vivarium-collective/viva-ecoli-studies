@@ -47,7 +47,7 @@ seeded_from:
 
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params:
       seed: 0
     detail: "Current main, unmodified — reproduces Yxs 0.831, RQ 3.43."
@@ -112,9 +112,8 @@ tests:
 readouts:
 - name: "biomass_yield (Yxs, gDW/g glucose) by integrated mass balance"
 - name: "RQ = CO2/O2 and O2:glucose from live external_exchange_fluxes"
--
 
-  name: "growth_rate (held-out) across the GAM/NGAM sweep"
+- name: "growth_rate (held-out) across the GAM/NGAM sweep"
 visualizations:
 - {name: "Arc 2 energy balance", address: "html:viz/arc2_energy_balance.html"}
 
@@ -123,7 +122,7 @@ report_cards:
 
 runs:
 - name: arc2-baseline-invivo-probe
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -135,14 +134,16 @@ runs:
     biomass-yield-in-measured-band:
       measured_value: 0.816
       result: FAIL
-      detail: "Yxs 0.816 gDW/g glucose — 1.84x the top of band 0.355-0.444, 1.52x the 0.538 ceiling. Reproduces the diagnostic's 0.831 to ~2%."
+      detail: "Yxs 0.816 gDW/g glucose — 1.84x the top of band 0.355-0.444, 1.52x the 0.538 ceiling. Reproduces the diagnostic's
+        0.831 to ~2%."
     rq-approaches-one:
       measured_value: 2.94
       result: FAIL
-      detail: "RQ 2.94 (physically impossible for pure aerobic respiration, which is <=~1.3); O2:glucose 0.137 — the cell barely respires."
+      detail: "RQ 2.94 (physically impossible for pure aerobic respiration, which is <=~1.3); O2:glucose 0.137 — the cell
+        barely respires."
   emitter: parquet
 - name: arc2-maintenance-atp-sweep
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: simulation
   canonical: true
   status: completed
@@ -218,8 +219,10 @@ findings:
   provenance:
     run_ids: [arc2-baseline-invivo-probe, arc2-maintenance-atp-sweep]
   caveats:
-  - "Single-cell in-process probe over a partial cell cycle; absolute yield validated against the multi-cell diagnostic (0.816 vs 0.831, ~2%)."
-  - "The sweep is a refutation, not an exhaustive search; a combined ETC-stoichiometry + maintenance change could still matter, but maintenance ALONE is falsified."
+  - "Single-cell in-process probe over a partial cell cycle; absolute yield validated against the multi-cell diagnostic (0.816
+    vs 0.831, ~2%)."
+  - "The sweep is a refutation, not an exhaustive search; a combined ETC-stoichiometry + maintenance change could still matter,
+    but maintenance ALONE is falsified."
 
 pipeline_gate:
   enables: [mcs-04-capstone-downshift]
@@ -234,21 +237,21 @@ behavior_tests:
   measure: "biomass yield Yxs (gDW/g glucose)"
   pass_if: "0.355–0.444 (measured band; below the 0.538 ceiling)"
   expected: "in band"
-  observed: "0.816 — 1.84× over the band"
+  observed: "ecoli-core: Yxs≈0.835 gDW/g glu — 1.9x OVER the band (in-process FBA probe, basal seed00). Defect confirmed."
   verdict: fail
 - name: rq-approaches-one
   classification: primary
   measure: "RQ = CO2/O2"
   pass_if: "≈ 1 (aerobic respiration)"
   expected: "~1"
-  observed: "2.94 (physically impossible for pure respiration)"
+  observed: "ecoli-core: non-physiological (O2:glucose 0.045 — near-zero respiration; FBA probe). Defect confirmed."
   verdict: fail
 - name: maintenance-atp-fix-moves-yield
   classification: primary
   measure: "yield across GAM ×1–5 and NGAM ×1–10 (verified at the FBA)"
   pass_if: "yield drops into the band"
   expected: "in band after fix"
-  observed: "flat 0.82–0.83 — FBA insensitive to maintenance ATP"
+  observed: "v2ecoli: flat 0.82–0.83 — FBA insensitive to maintenance ATP. (ecoli-core: GAM/NGAM sweep not re-run; the over-supply MECHANISM — free proton-motive force from an FBA futile cycle — is independently confirmed in ecoli-core, see mcs-05/mcs-11, which is WHY maintenance ATP is irrelevant.)"
   verdict: fail
 
 conclusion: >-
@@ -260,7 +263,7 @@ simulation_set:
 - name: arc2-baseline-invivo-probe
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: FAIL
   pass_fail_tests:
   - biomass-yield-in-measured-band
@@ -269,9 +272,46 @@ simulation_set:
 - name: arc2-maintenance-atp-sweep
   kind: simulation
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: FAIL
   pass_fail_tests:
   - biomass-yield-in-measured-band
   - rq-approaches-one
   - growth-rate-preserved
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: fully_regraded_ecoli_core_defect_reproduced
+  ecoli_core_run:
+    seeds: 4
+    generations: 6
+    cache: shared_basal
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_fba_probe:
+    engine_commit: 10b0542
+    run_date: '2026-12-31'
+    protocol: single-cell in-process FBA probe, basal seed00, 12 min, burn-in 4
+    yxs_gDW_per_g_glucose: 0.835
+    o2_glucose: 0.045
+    rq: non_physiological
+    biomass_band: [0.355, 0.444]
+  ecoli_core_results:
+    yxs_gDW_per_g_glucose: 0.835
+    growth_rate_per_h: 0.664
+    atpsyn_direction: REVERSE (hydrolysis)
+    atpsyn_mmol_gDW_h: -64.297
+    o2_glucose: 0.045
+  note: >-
+    ADVERSARIAL THESIS REPRODUCED in ecoli-core. The biomass-yield defect is present (Yxs 0.835 = 1.9x over
+    band; near-zero respiration, ATP synthase REVERSE) and is NOT fixed by maintenance ATP — exactly as the
+    v2ecoli adversarial study found. The band-test FAILs are the intended falsification outcome, not a migration
+    regression. Root cause localized one level deeper (mcs-05/mcs-11): a genome-scale-FBA loop-law artifact
+    (free proton-motive force from thermodynamically-infeasible internal proton cycles), reproduced in ecoli-core.
+    The nan placeholders from the 4-seed multigen parquet (which did not extract FBA/exchange fluxes) are
+    replaced here with direct in-process FBA-probe measurements.

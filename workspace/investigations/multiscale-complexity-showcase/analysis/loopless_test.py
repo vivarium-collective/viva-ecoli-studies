@@ -41,11 +41,11 @@ def patch_reaction_stoich(rs: dict) -> int:
 
 
 def run(cache_dir, minutes, burn_in, apply_fix, step_s=10.0):
-    from v2ecoli.composites._helpers import set_null_emitter_override
+    from viva_ecoli_core.composites._helpers import set_null_emitter_override
     set_null_emitter_override(True)
     import copy
-    from v2ecoli.core import load_cache_bundle, build_core
-    from v2ecoli.composites.ecoli_baseline import baseline as baseline_doc
+    from viva_ecoli_core.core import load_cache_bundle, build_core
+    from viva_ecoli_core.composites.ecoli_baseline import baseline as baseline_doc
     from process_bigraph import Composite
 
     core = build_core()

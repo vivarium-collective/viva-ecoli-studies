@@ -28,9 +28,9 @@ def get_met(state):
 
 
 def run(cache_dir, minutes, burn_in, step_s=10.0, apply_fix=True, reverse_max=0.0):
-    from v2ecoli.composites._helpers import set_null_emitter_override
+    from viva_ecoli_core.composites._helpers import set_null_emitter_override
     set_null_emitter_override(True)
-    from v2ecoli import build_composite
+    from viva_ecoli_core import build_composite
     comp = build_composite("ecoli_baseline", cache_dir=cache_dir)
     # build one step to instantiate the FBA, then patch solve
     comp.update({}, step_s)

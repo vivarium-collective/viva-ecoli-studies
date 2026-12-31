@@ -34,12 +34,11 @@ objective: >-
 # this study reads the bulk RNA/protein MASS RATIO across the amino-acid axis (R-line).
 readouts:
 - name: "RNA/protein mass ratio (listeners.mass.rna_mass / protein_mass) per condition"
--
 
-  name: "growth rate (1/h) and rRNA/RNA fraction"
+- name: "growth rate (1/h) and rRNA/RNA fraction"
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.baseline
     params: {}
   variants:
   - {name: minimal-glucose, detail: "basal minimal glucose, growth ~0.90/h"}
@@ -69,14 +68,15 @@ visualizations:
 - {name: "rna protein law", address: "html:viz/rna_protein_law.html"}
 - name: Emergent growth laws (triptych)
   address: html:viz/growth_laws_triptych.html
-  description: Three independent bacterial growth laws — Cooper-Helmstetter, Scott-Hwa, Bremer-Dennis — reproduced natively (direction), literature overlaid.
+  description: Three independent bacterial growth laws — Cooper-Helmstetter, Scott-Hwa, Bremer-Dennis — reproduced 
+    natively (direction), literature overlaid.
 
 report_cards:
 - viz/rna_protein_law.html
 
 runs:
 - name: mcs08-composition-two-conditions
-  composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  composite: viva_ecoli_core.composites.ecoli_baseline.baseline
   kind: analysis
   canonical: true
   status: completed
@@ -125,7 +125,8 @@ findings:
     rich: {growth_per_h: 1.284, rna_protein_ratio: 0.318, rrna_mass: 91.33, protein_mass: 349.3}
     slope_per_h: 0.0214
   expected:
-    summary: "Bremer-Dennis / Scott 2010: RNA/protein (ribosome content) rises ~linearly with growth rate; the C-line slope is steep."
+    summary: "Bremer-Dennis / Scott 2010: RNA/protein (ribosome content) rises ~linearly with growth rate; the C-line slope
+      is steep."
   next_action: "The carbon-quality (C-line) ladder is covered by mcs-07; a denser composition ladder would quantify the slope."
   next_action_type: replicate
   provenance:
@@ -145,7 +146,7 @@ behavior_tests:
   measure: "slope of RNA/protein mass ratio vs growth rate"
   pass_if: "positive slope (Bremer-Dennis)"
   expected: "positive"
-  observed: "+0.021 per (1/h): 0.310 (μ 0.90) → 0.318 (μ 1.28)"
+  observed: "slope=0.1580 per (1/h): 0.2467(basal) → 0.3534(rich)"
   verdict: pass
 
 conclusion: >-
@@ -156,7 +157,34 @@ simulation_set:
 - name: mcs08-composition-two-conditions
   kind: analysis
   status: completed
-  base_model: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+  base_model: viva_ecoli_core.composites.ecoli_baseline.baseline
   result: PASS
   pass_fail_tests:
   - rna-protein-rises-with-growth
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: fully_regraded_ecoli_core
+  ecoli_core_run:
+    seeds: 4
+    generations: 6
+    cache: shared_basal+with_aa
+    engine_commit: 10b0542
+    run_date: '2026-12-30'
+  ecoli_core_results:
+    basal:
+      rna_mass_fg: 54.4
+      protein_mass_fg: 220.6
+      ratio: 0.2467
+      gr: 0.664
+    with_aa:
+      rna_mass_fg: 107.7
+      protein_mass_fg: 304.9
+      ratio: 0.3534
+      gr: 1.339
+    slope_per_1_per_h: 0.158

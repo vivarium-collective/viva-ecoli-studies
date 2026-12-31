@@ -65,13 +65,13 @@ def _build(cache_dir, dark_atp_scale, ngam_scale):
     # We read fluxes in-process, so disable the persisting emitter entirely —
     # avoids parallel probes colliding on the default .pbg/parquet-runs/baseline/
     # hive path (the composite's default decl hardcodes experiment_id=baseline).
-    from v2ecoli.composites._helpers import set_null_emitter_override
+    from viva_ecoli_core.composites._helpers import set_null_emitter_override
     set_null_emitter_override(True)
-    from v2ecoli import build_composite
+    from viva_ecoli_core import build_composite
     if dark_atp_scale == 1.0 and ngam_scale == 1.0:
         return build_composite("ecoli_baseline", cache_dir=cache_dir), {}
-    from v2ecoli.core import load_cache_bundle, build_core
-    from v2ecoli.composites.ecoli_baseline import baseline as baseline_doc
+    from viva_ecoli_core.core import load_cache_bundle, build_core
+    from viva_ecoli_core.composites.ecoli_baseline import baseline as baseline_doc
     from process_bigraph import Composite
     core = build_core()
     bundle = dict(load_cache_bundle(cache_dir))

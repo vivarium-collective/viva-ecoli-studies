@@ -41,6 +41,8 @@ def _parse_override(items):
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cache-dir", required=True)
+    p.add_argument("--condition", default="basal",
+                   help="cache condition name (used to find cond_<condition>_seed<NN> sub-dirs)")
     p.add_argument("--seeds", type=int, default=4, help="number of seeds")
     p.add_argument("--seed-start", type=int, default=0, help="first seed (for parallel shards)")
     p.add_argument("--generations", type=int, default=6)
@@ -61,22 +63,27 @@ def main(argv=None) -> int:
         return 2
 
     overrides = _parse_override(args.config_override)
-    build_kw = dict(cache_dir=args.cache_dir, emitter="null")
+    base_build_kw = dict(emitter="null")
     if args.media:
-        build_kw["media"] = args.media
+        base_build_kw["media"] = args.media
     if args.ppgpp_off:
-        build_kw["ppgpp_regulation"] = False
+        base_build_kw["ppgpp_regulation"] = False
     if overrides:
-        build_kw["config_overrides"] = overrides
+        base_build_kw["config_overrides"] = overrides
 
     max_steps = args.generations * args.steps_per_gen
-    print(f"ensemble: seeds=0..{args.seeds-1}  generations={args.generations}  "
+    print(f"ensemble: seeds={args.seed_start}..{args.seed_start+args.seeds-1}  generations={args.generations}  "
           f"max_steps={max_steps}  out_dir={args.out_dir}")
-    print(f"  build kwargs (ex seed): {build_kw}")
+    print(f"  build kwargs (ex seed/cache_dir): {base_build_kw}")
 
     t0 = time.time()
     for seed in range(args.seed_start, args.seed_start + args.seeds):
         ts = time.time()
+        # Fleet cache: look for cond_<condition>_seed<NN> subdirectory first.
+        fleet_subdir = os.path.join(args.cache_dir, f"cond_{args.condition}_seed{seed:02d}")
+        seed_cache = fleet_subdir if os.path.isdir(fleet_subdir) else args.cache_dir
+        build_kw = {**base_build_kw, "cache_dir": seed_cache}
+        print(f"  seed {seed}: cache_dir={seed_cache}")
         comp = build_composite("ecoli_baseline", seed=seed, **build_kw)
         run_multigen_parquet(
             comp,

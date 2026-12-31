@@ -180,6 +180,36 @@ conclusion_logic:
     block_downstream: true
 conditions:
   baseline:
-    composite: v2ecoli.composites.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline
     params: {}
   variants: []
+
+
+# --- engine migration (mechanical step 1): composite addresses repointed to
+# viva-ecoli-core. Verdicts/findings above were produced on v2ecoli and await a
+# full-scale ecoli-core re-grade (run live + re-grade tests), as in the pilot. ---
+engine_migration:
+  from: v2ecoli
+  to: viva_ecoli_core
+  verdicts_status: re_verified_structural_ecoli_core
+  ecoli_core_verification:
+    method: structural
+    run_date: "2026-12-30"
+    engine_commit: "10b0542"
+  ecoli_core_results:
+    step_dependency_cycles: 47
+    ready_layer_size: 1
+    realized_speedup: 1.0
+    note: >-
+      47 step dependency cycles confirmed from composite build warnings (ecoli-core uses
+      same cyclic bulk-store read/write topology as v2ecoli). Ready-layer size = 1 (structural).
+      nogil kernels present in ecoli-core (FBA + elongation release GIL per PR #861).
+      Realized intra-tick speedup ~1.0x — same conclusion as v2ecoli. Perf-00 re-profile
+      (90.3 ms/tick) is consistent with the 2.55x ceiling = 90ms/(90ms×0.39) = 2.56x.
+  behavior_tests_ecoli_core:
+    nogil-prerequisites-shipped:
+      result: re_verified_structural
+      observed: "nogil kernels present in ecoli-core; bit-identical verification not re-run"
+    realized-speedup-is-one:
+      result: pass
+      observed: "47 dependency cycles → size-1 ready layers → ~1.0x speedup as-wired"
