@@ -270,23 +270,23 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `ecoli_baseline` | `v2ecoli.composites.ecoli_baseline` | 0 | — |
+# | `ecoli_baseline` | `viva_ecoli_core.composites.ecoli_baseline` | 0 | — |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_baseline`** — `spec_viva_ecoli_core_composites_ecoli_baseline` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline')
-describe_spec(spec_v2ecoli_composites_ecoli_baseline)
+spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_baseline)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_baseline['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_baseline = dict(spec_viva_ecoli_core_composites_ecoli_baseline['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_baseline, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_baseline['<parameter>'] = <value>
 
 # ### Run
 #
@@ -308,11 +308,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_baseline if 'ov_viva_ecoli_core_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_baseline['state']}, core=core)
             _comp.run(STEPS_ecoli_baseline)
-        print('ran', 'ecoli_baseline', f'(v2ecoli.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
+        print('ran', 'ecoli_baseline', f'(viva_ecoli_core.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
     except Exception as _e:
         print(f"ecoli_baseline not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -359,23 +359,23 @@ _save_viz('perf-00-runtime-breakdown', 'perf-00-runtime-breakdown', _render_one(
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `ecoli_baseline` | `v2ecoli.composites.ecoli_baseline` | 0 | — |
+# | `ecoli_baseline` | `viva_ecoli_core.composites.ecoli_baseline` | 0 | — |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_baseline`** — `spec_viva_ecoli_core_composites_ecoli_baseline` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline')
-describe_spec(spec_v2ecoli_composites_ecoli_baseline)
+spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_baseline)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_baseline['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_baseline = dict(spec_viva_ecoli_core_composites_ecoli_baseline['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_baseline, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_baseline['<parameter>'] = <value>
 
 # ### Run
 #
@@ -397,11 +397,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_baseline if 'ov_viva_ecoli_core_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_baseline['state']}, core=core)
             _comp.run(STEPS_ecoli_baseline)
-        print('ran', 'ecoli_baseline', f'(v2ecoli.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
+        print('ran', 'ecoli_baseline', f'(viva_ecoli_core.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
     except Exception as _e:
         print(f"ecoli_baseline not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -439,23 +439,23 @@ _save_viz('perf-01-scheduler-multirate', 'perf-01-scheduler-multirate', _render_
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `ecoli_baseline` | `v2ecoli.composites.ecoli_baseline` | 0 | — |
+# | `ecoli_baseline` | `viva_ecoli_core.composites.ecoli_baseline` | 0 | — |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_baseline`** — `spec_viva_ecoli_core_composites_ecoli_baseline` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline')
-describe_spec(spec_v2ecoli_composites_ecoli_baseline)
+spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_baseline)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_baseline['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_baseline = dict(spec_viva_ecoli_core_composites_ecoli_baseline['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_baseline, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_baseline['<parameter>'] = <value>
 
 # ### Run
 #
@@ -477,11 +477,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_baseline if 'ov_viva_ecoli_core_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_baseline['state']}, core=core)
             _comp.run(STEPS_ecoli_baseline)
-        print('ran', 'ecoli_baseline', f'(v2ecoli.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
+        print('ran', 'ecoli_baseline', f'(viva_ecoli_core.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
     except Exception as _e:
         print(f"ecoli_baseline not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -522,23 +522,23 @@ _save_viz('perf-02-simulator-binding', 'perf-02-simulator-binding', _render_one(
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `ecoli_baseline` | `v2ecoli.composites.ecoli_baseline` | 0 | — |
+# | `ecoli_baseline` | `viva_ecoli_core.composites.ecoli_baseline` | 0 | — |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_baseline`** — `spec_viva_ecoli_core_composites_ecoli_baseline` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline')
-describe_spec(spec_v2ecoli_composites_ecoli_baseline)
+spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_baseline)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_baseline['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_baseline = dict(spec_viva_ecoli_core_composites_ecoli_baseline['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_baseline, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_baseline['<parameter>'] = <value>
 
 # ### Run
 #
@@ -560,11 +560,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_baseline if 'ov_viva_ecoli_core_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_baseline['state']}, core=core)
             _comp.run(STEPS_ecoli_baseline)
-        print('ran', 'ecoli_baseline', f'(v2ecoli.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
+        print('ran', 'ecoli_baseline', f'(viva_ecoli_core.composites.ecoli_baseline) for', STEPS_ecoli_baseline, 'steps')
     except Exception as _e:
         print(f"ecoli_baseline not runnable yet: {type(_e).__name__}: {_e}")
 else:
