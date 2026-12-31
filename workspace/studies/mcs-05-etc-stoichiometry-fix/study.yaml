@@ -369,11 +369,11 @@ behavior_tests:
   verdict: pass
 - name: corrected-yield-in-band
   classification: primary
-  measure: "biomass yield after the integrated fix (cap=4.5, committed to metabolism.py)"
+  measure: "biomass yield after the reverse-cap fix (runtime FBA intervention, ecoli-core)"
   pass_if: "0.355–0.444"
   expected: "in band"
-  observed: "FIX arm deferred: atp_synthase_reverse_cap not in ecoli-core"
-  verdict: deferred
+  observed: "ecoli-core: reverse-cap=5 → Yxs 0.429 IN BAND (seed00=seed01), RQ 1.08, respiration on (O2:glc 1.18). Calibration curve monotonic (cap 0→0.242 … 5→0.429 … 6→0.564) — ecoli-core analog of v2ecoli cap=4.5→0.390. BUT non-robust: a single-operating-point bound (GLP_NOFEAS-fragile), and the root cause is an FBA loop-law artifact (mcs-11), not a flux-bound bug."
+  verdict: partial
 - name: rq-approaches-one
   classification: primary
   measure: "RQ after fix"
@@ -386,8 +386,8 @@ behavior_tests:
   measure: "growth rate (HELD-OUT — not tuned)"
   pass_if: "physiological"
   expected: "preserved"
-  observed: "FIX arm deferred: atp_synthase_reverse_cap not in ecoli-core"
-  verdict: deferred
+  observed: "ecoli-core: growth 0.866/h with reverse-cap=5 — preserved (HELD-OUT; only the yield-centring cap was tuned)."
+  verdict: pass
 - name: no-regression-other-axes
   classification: primary
   measure: "growth, division time, cell mass, origins, composition vs pre-fix"
@@ -457,7 +457,7 @@ simulation_set:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: partially_regraded_diagnostic_confirmed
+  verdicts_status: fully_regraded_ecoli_core_fix_arm_run
   ecoli_core_run:
     seeds: 4
     generations: 6
@@ -468,5 +468,23 @@ engine_migration:
     atpsyn_mean_mmol_gDW_h: -64.297
     atpsyn_direction: REVERSE (hydrolysis)
     diagnostic_confirmed: true
-  note: 'DIAGNOSTIC confirmed: ATP synthase runs in REVERSE in ecoli-core. FIX arm deferred: atp_synthase_reverse_cap not
-    implemented in viva_ecoli_core. mcs-11 showed fix is non-robust anyway (solve-path dependent).'
+  ecoli_core_fix_arm:
+    engine_commit: 10b0542
+    run_date: '2026-12-31'
+    protocol: single-cell in-process FBA probe (runtime fba.solve intervention), basal seed00/01, 12 min, burn-in 4
+    baseline_yield: 0.835
+    reverse_cap5_yield_seed00: 0.429
+    reverse_cap5_yield_seed01: 0.429
+    reverse_cap5_rq: 1.08
+    reverse_cap5_growth: 0.86
+    in_band: true
+    robust: false
+    full_data: ../../investigations/multiscale-complexity-showcase/analysis/mcs_etc_ecolicore_regrade.json
+  note: >-
+    DIAGNOSTIC confirmed AND fix arm RUN in ecoli-core (2026-12-31). ATP synthase runs REVERSE (−64.297); a runtime
+    reverse-cap=5 centres biomass yield in-band (0.429, seed00=seed01) with RQ~1 and growth preserved — the ecoli-core
+    analog of v2ecoli's cap=4.5→0.390. This is a single-operating-point flux bound, NOT a robust correction: forward-floor
+    is defeated by the ATP-synthase futile cycle, the H+/ATP stoichiometry change flips direction without restoring
+    respiration, and blocking the succinate/proton futile leg reroutes (mcs-11). Root cause = genome-scale-FBA loop-law
+    artifact; principled fix = loopless/thermodynamic FBA (solver-level, out of migration scope). NO engine change made:
+    the native atp_synthase_reverse_cap was deliberately REVERTED in v2ecoli as non-robust and is not re-introduced here.

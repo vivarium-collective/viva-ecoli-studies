@@ -298,7 +298,7 @@ behavior_tests:
   measure: "acetate secretion vs growth with the ETC fix on (HELD-OUT — cap tuned to yield only)"
   pass_if: "acetate rises with growth (overflow onset emerges)"
   expected: "growth-dependent overflow"
-  observed: "acetate_secretion=nan mmol/gDW/h (no overflow, RQ=nan)"
+  observed: "ecoli-core: no robust overflow. Baseline acetate 0 (non-respiring). Fix attempts reproduce the non-robustness: forward-floor is defeated by the ATP-synthase futile cycle (no respiration); a calibrated reverse-cap=5 centres yield in-band (0.429) but is a single-operating-point bound; blocking the succinate/proton futile leg (TRANS-RXN-300=0) leaves yield 0.835 unchanged (FBA reroutes). No single-parameter fix robustly produces overflow — same held-out falsification as v2ecoli."
   verdict: fail
 - name: downshift-transient-ppgpp-spike
   classification: primary
@@ -331,15 +331,31 @@ conclusion: >-
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: fully_regraded_ecoli_core_FAIL
+  verdicts_status: fully_regraded_ecoli_core_root_cause_reproduced
   ecoli_core_run:
     seeds: 4
     generations: 6
     cache: shared_basal
     engine_commit: 10b0542
     run_date: '2026-12-30'
-  ecoli_core_results:
-    acetate_secretion_mmol_gDW_h: .nan
-    rq: .nan
-    note: 'atp_synthase_reverse_cap not in ecoli-core: acetate=0, RQ~3 as expected (FAIL confirmed)'
-  note: 'Overflow onset FAIL confirmed: acetate=0, RQ non-physiological (same as v2ecoli without fix). Downshift deferred.'
+  ecoli_core_fix_arm_probe:
+    engine_commit: 10b0542
+    run_date: '2026-12-31'
+    protocol: single-cell in-process FBA probe, basal seed00/01, 12 min, burn-in 4
+    baseline: {yield: 0.835, o2_glucose: 0.045, acetate: 0.0}
+    forward_floor_fmin12: {atpsyn_forward: 12.0, atpsyn_reverse: 19.7, o2_glucose: 0.07, yield: 0.855, verdict: fails_futile_cycle}
+    reverse_cap_sweep: {cap0: 0.242, cap4: 0.346, cap5: 0.429, cap6: 0.564}
+    reverse_cap5_calibrated: {yield_seed00: 0.429, yield_seed01: 0.429, rq: 1.08, growth: 0.86, in_band: true, note: single-operating-point bound, GLP_NOFEAS retries near cap}
+    stoichiometry_hplusper3: {atpsyn_synthesis: 7.68, atpsyn_hydrolysis: 0.0, o2_glucose: 0.09, yield: 0.844, verdict: flips_direction_no_respiration}
+    futile_cycle_block_transrxn300: {yield: 0.835, o2_glucose: 0.042, verdict: fba_reroutes_no_change}
+  note: >-
+    HELD-OUT FALSIFICATION + ROOT CAUSE REPRODUCED in ecoli-core. The three fix reformulations all fail exactly
+    as in v2ecoli: forward-floor is defeated by the ATP-synthase futile cycle; a reverse-cap can centre yield at
+    one operating point (cap=5 -> 0.429 in-band, seed00=seed01) but is non-robust (GLP_NOFEAS-fragile); the
+    H+/ATP stoichiometry change flips ATP synthase forward without restoring respiration; and blocking the
+    succinate/proton futile leg (TRANS-RXN-300) leaves yield unchanged because the FBA REROUTES to another
+    free-proton pump. Confirms the root cause: a genome-scale-FBA loop-law artifact (thermodynamically-infeasible
+    internal proton cycles). The principled fix is loopless/thermodynamic FBA — a solver-level change, out of
+    scope for the migration. nan placeholders (un-extracted multigen fluxes) replaced with direct FBA-probe
+    measurements. Full data: ../../investigations/multiscale-complexity-showcase/analysis/mcs_etc_ecolicore_regrade.json.
+    Downshift transient still deferred.

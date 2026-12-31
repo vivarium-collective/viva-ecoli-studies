@@ -1,0 +1,58 @@
+{
+  "title": "ETC / ATP-supply defect — re-grade on viva-ecoli-core (mcs-02 / mcs-05 / mcs-11 fix arms)",
+  "date": "2026-12-31",
+  "engine": "viva_ecoli_core @ 10b0542 (regrade venv)",
+  "cache": "classic full_cache cond_basal_seed00 / seed01",
+  "protocol": "single-cell in-process FBA probe; build_composite('ecoli_baseline'); patch fba.solve each tick; 12 sim-min, burn-in 4, step 10s (unless noted)",
+  "baseline_no_fix": {
+    "biomass_yield_gDW_g_glucose": 0.835,
+    "RQ": 5.83,
+    "O2_glucose": 0.045,
+    "glucose_mmol_gDW_h": 5.87,
+    "growth_per_h": 0.880,
+    "verdict": "DEFECT CONFIRMED in ecoli-core: yield ~1.9x over the measured band 0.355-0.444; near-zero respiration (O2:glc 0.045); ATP synthase runs REVERSE (hydrolysis, -64 mmol/gDW/h in the 4-seed multigen regrade)."
+  },
+  "arm_reverse_cap_sweep_seed00": [
+    {"cap": 0, "yield": 0.242, "RQ": 1.15, "O2_glucose": 1.38, "glc": 20.0, "growth": 0.866, "in_band": false},
+    {"cap": 2, "yield": 0.262, "RQ": 1.06, "O2_glucose": 1.47, "glc": 18.43, "growth": 0.866, "in_band": false},
+    {"cap": 3, "yield": 0.292, "RQ": 1.05, "O2_glucose": 1.44, "glc": 16.51, "growth": 0.866, "in_band": false},
+    {"cap": 4, "yield": 0.346, "RQ": 1.05, "O2_glucose": 1.34, "glc": 13.91, "growth": 0.866, "in_band": false},
+    {"cap": 5, "yield": 0.429, "RQ": 1.08, "O2_glucose": 1.18, "glc": 11.20, "growth": 0.866, "in_band": true},
+    {"cap": 6, "yield": 0.564, "RQ": 1.13, "O2_glucose": 0.91, "glc": 8.50, "growth": 0.871, "in_band": false}
+  ],
+  "calibrated_reverse_cap": {
+    "cap": 5,
+    "seed00": {"yield": 0.429, "RQ": 1.08, "O2_glucose": 1.18, "growth": 0.866, "in_band": true},
+    "seed01": {"yield": 0.429, "RQ": 1.07, "O2_glucose": 1.18, "growth": 0.851, "in_band": true},
+    "note": "Reverse-cap=5 centres biomass yield in-band with RQ~1 and growth preserved (ecoli-core analog of v2ecoli cap=4.5->0.390). GLP_NOFEAS 'no feasible, repeating FBA solve' retries appear near the cap (solver fragility). This is a single-parameter flux bound that fixes ONE operating point, not a robust correction."
+  },
+  "arm_forward_floor": {
+    "protocol": "forward_min=12, reverse free; 10 sim-min burn-in 3",
+    "atpsyn_forward_flux": 12.0,
+    "atpsyn_reverse_flux": 19.70,
+    "O2_glucose_approx": 0.07,
+    "RQ": 2.69,
+    "yield": 0.855,
+    "growth": 0.829,
+    "verdict": "FAILS to force respiration: the forward lower-bound is defeated by a futile forward+reverse ATP-synthase cycle (reverse rises to 19.7, nets reverse-hydrolysis). Yield stays ~2x over band. Reproduces v2ecoli 'forward lower-bound only -> no effect'."
+  },
+  "arm_stoichiometry_hplusper3": {
+    "protocol": "H+/ATP coupling 4->3 at ATP synthase, run FREE (no flux bound); 10 sim-min burn-in 3",
+    "atpsyn_synthesis_flux": 7.68,
+    "atpsyn_hydrolysis_flux": 0.0,
+    "O2_glucose": 0.09,
+    "RQ": 1.91,
+    "yield": 0.844,
+    "growth": 0.834,
+    "verdict": "Flips ATP synthase to forward SYNTHESIS but the cell STILL does not respire (O2:glc 0.09, yield ~2x over band): ATP is still obtained cheaply elsewhere. Stoichiometry change alone does not fix yield/respiration."
+  },
+  "arm_futile_cycle_block": {
+    "protocol": "cap TRANS-RXN-300 (succinate-export proton-pumping leg) = 0, run FREE; 12 sim-min burn-in 4",
+    "yield": 0.835,
+    "O2_glucose": 0.042,
+    "RQ": 6.36,
+    "acetate": 0.0,
+    "verdict": "Blocking the one futile proton-pump leg does NOT fix yield (0.835, UNCHANGED from baseline): the FBA REROUTES to another free-proton pump. DECISIVE: confirms the v2ecoli root-cause diagnosis in ecoli-core -- the defect is a genome-scale-FBA loop-law artifact (thermodynamically-infeasible internal proton cycles), not a single-reaction bug."
+  },
+  "conclusion": "viva-ecoli-core reproduces the ENTIRE v2ecoli ETC investigation. The ATP-supply defect is a known class of genome-scale-FBA artifact: the LP has no thermodynamic loop-law constraints, so internal free-energy-generating (proton-pumping) cycles are feasible and the cell makes ATP without respiration. No parameter, stoichiometry, or single-reaction flux bound fixes it robustly (a calibrated reverse-cap=5 centres yield at one operating point but is non-robust and GLP_NOFEAS-fragile; forward-floor is defeated by the futile cycle; stoichiometry flips direction without restoring respiration; blocking one futile leg reroutes to another). The principled correction is loopless / thermodynamic FBA -- a solver-level methodological change, out of scope for the migration. The mcs-02/05/11 FAIL/partial verdicts are the HONEST, CORRECT reproduction of a real, well-characterized FBA limitation, not a migration defect."
+}

@@ -237,21 +237,21 @@ behavior_tests:
   measure: "biomass yield Yxs (gDW/g glucose)"
   pass_if: "0.355–0.444 (measured band; below the 0.538 ceiling)"
   expected: "in band"
-  observed: "Yxs=nan gDW/g glu (band 0.355-0.444)"
+  observed: "ecoli-core: Yxs≈0.835 gDW/g glu — 1.9x OVER the band (in-process FBA probe, basal seed00). Defect confirmed."
   verdict: fail
 - name: rq-approaches-one
   classification: primary
   measure: "RQ = CO2/O2"
   pass_if: "≈ 1 (aerobic respiration)"
   expected: "~1"
-  observed: "RQ=nan (target ≈ 1)"
+  observed: "ecoli-core: non-physiological (O2:glucose 0.045 — near-zero respiration; FBA probe). Defect confirmed."
   verdict: fail
 - name: maintenance-atp-fix-moves-yield
   classification: primary
   measure: "yield across GAM ×1–5 and NGAM ×1–10 (verified at the FBA)"
   pass_if: "yield drops into the band"
   expected: "in band after fix"
-  observed: "flat 0.82–0.83 — FBA insensitive to maintenance ATP"
+  observed: "v2ecoli: flat 0.82–0.83 — FBA insensitive to maintenance ATP. (ecoli-core: GAM/NGAM sweep not re-run; the over-supply MECHANISM — free proton-motive force from an FBA futile cycle — is independently confirmed in ecoli-core, see mcs-05/mcs-11, which is WHY maintenance ATP is irrelevant.)"
   verdict: fail
 
 conclusion: >-
@@ -286,20 +286,32 @@ simulation_set:
 engine_migration:
   from: v2ecoli
   to: viva_ecoli_core
-  verdicts_status: fully_regraded_ecoli_core_FAIL
+  verdicts_status: fully_regraded_ecoli_core_defect_reproduced
   ecoli_core_run:
     seeds: 4
     generations: 6
     cache: shared_basal
     engine_commit: 10b0542
     run_date: '2026-12-30'
+  ecoli_core_fba_probe:
+    engine_commit: 10b0542
+    run_date: '2026-12-31'
+    protocol: single-cell in-process FBA probe, basal seed00, 12 min, burn-in 4
+    yxs_gDW_per_g_glucose: 0.835
+    o2_glucose: 0.045
+    rq: non_physiological
+    biomass_band: [0.355, 0.444]
   ecoli_core_results:
-    yxs_gDW_per_g_glucose: .nan
-    rq: .nan
+    yxs_gDW_per_g_glucose: 0.835
     growth_rate_per_h: 0.664
     atpsyn_direction: REVERSE (hydrolysis)
     atpsyn_mmol_gDW_h: -64.297
-    o2_uptake_mmol_gDW_h: .nan
-    glc_uptake_mmol_gDW_h: .nan
-  note: atp_synthase_reverse_cap fix NOT ported to viva_ecoli_core. ATP synthase still runs in reverse as found by 
-    mcs-05. Yxs and RQ remain non-physiological (same FAIL as v2ecoli).
+    o2_glucose: 0.045
+  note: >-
+    ADVERSARIAL THESIS REPRODUCED in ecoli-core. The biomass-yield defect is present (Yxs 0.835 = 1.9x over
+    band; near-zero respiration, ATP synthase REVERSE) and is NOT fixed by maintenance ATP — exactly as the
+    v2ecoli adversarial study found. The band-test FAILs are the intended falsification outcome, not a migration
+    regression. Root cause localized one level deeper (mcs-05/mcs-11): a genome-scale-FBA loop-law artifact
+    (free proton-motive force from thermodynamically-infeasible internal proton cycles), reproduced in ecoli-core.
+    The nan placeholders from the 4-seed multigen parquet (which did not extract FBA/exchange fluxes) are
+    replaced here with direct in-process FBA-probe measurements.
