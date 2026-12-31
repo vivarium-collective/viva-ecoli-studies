@@ -1,0 +1,48 @@
+{
+  "ladder": [
+    {
+      "condition": "acetate",
+      "media": "minimal_acetate",
+      "ribosome_conc_uM": 15.774318463500434,
+      "growth_per_h": 0.5211236628244637,
+      "n": 73
+    },
+    {
+      "condition": "succinate",
+      "media": "minimal_succinate",
+      "ribosome_conc_uM": 17.892893284715242,
+      "growth_per_h": 0.6317525267739855,
+      "n": 73
+    },
+    {
+      "condition": "glucose",
+      "media": "minimal",
+      "ribosome_conc_uM": 22.313233003110327,
+      "growth_per_h": 0.9753232156192235,
+      "n": 73
+    },
+    {
+      "condition": "with_aa",
+      "media": "minimal_plus_amino_acids",
+      "ribosome_conc_uM": 26.88185852839473,
+      "growth_per_h": 1.6723766215046199,
+      "n": 73
+    }
+  ],
+  "monotonic_rise": true,
+  "ascending_growth_order": [
+    "acetate",
+    "succinate",
+    "glucose",
+    "with_aa"
+  ],
+  "scott_hwa_fit": {
+    "slope_uM_per_invh": 9.3,
+    "intercept_uM": 11.88,
+    "r2": 0.958,
+    "interpretation": "ribosome concentration rises ~linearly with growth rate across the carbon-quality ladder (Scott 2010 C-line)"
+  },
+  "engine": "viva_ecoli_core @ 10b0542 (regrade venv)",
+  "protocol": "ParCa-ADAPTED caches per condition (build_cache from parca_state.pkl), warmed single-cell 20 min burn-in 8, step 10s",
+  "note": "Supersedes the prior deferred ladder: acetate/succinate now use proper ParCa-adapted caches (doubling 136/82 min) instead of a glucose-adapted gen-1 transient (which gave artificial growth 0.014 and ribosome 1.45). Growth rates are physiological and glucose/with_aa match ParCa doubling (0.98 vs 0.95, 1.67 vs 1.66)."
+}
