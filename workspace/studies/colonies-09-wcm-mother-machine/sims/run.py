@@ -1,4 +1,4 @@
-"""colonies-09 driver — the REAL v2ecoli whole-cell BASELINE in a mother machine.
+"""colonies-09 driver — the REAL viva_ecoli_core whole-cell BASELINE in a mother machine.
 
 Runs the full 55-process EcoliWCM as one whole cell per channel inside the
 mother-machine device geometry (narrow dead-end channels + a flow channel that
@@ -21,7 +21,7 @@ from pathlib import Path
 
 
 def main(*, out_dir=None, n_channels: int = 2, max_ticks: int = 4000, stop_cells: int = 6):
-    from v2ecoli.colony_bench.devices import run_wcm_device
+    from viva_ecoli_core.colony_bench.devices import run_wcm_device
 
     study_dir = Path(__file__).resolve().parent.parent
     out_dir = Path(out_dir) if out_dir else study_dir

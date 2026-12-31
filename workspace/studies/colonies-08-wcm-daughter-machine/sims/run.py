@@ -1,4 +1,4 @@
-"""colonies-08 driver — the REAL v2ecoli whole-cell BASELINE in a daughter machine.
+"""colonies-08 driver — the REAL viva_ecoli_core whole-cell BASELINE in a daughter machine.
 
 Runs the full 55-process EcoliWCM as a single cell inside the daughter-machine
 device geometry (chamber + absorbing wall), letting it grow and divide
@@ -20,7 +20,7 @@ from pathlib import Path
 
 
 def main(*, out_dir=None, max_ticks: int = 5000, stop_cells: int = 4, env_size: float = 30.0):
-    from v2ecoli.colony_bench.devices import run_wcm_device
+    from viva_ecoli_core.colony_bench.devices import run_wcm_device
 
     study_dir = Path(__file__).resolve().parent.parent
     out_dir = Path(out_dir) if out_dir else study_dir

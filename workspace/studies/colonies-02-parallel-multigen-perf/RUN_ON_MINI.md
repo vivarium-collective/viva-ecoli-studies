@@ -1,7 +1,7 @@
 # Mini run brief — colonies-02-parallel-multigen-perf
 
-Autonomous task brief for a headless mini agent (`mct v2ecoli <this file>`).
-Branch: `feat/colonies-parallel-multigen`. Run from the v2ecoli worktree on
+Autonomous task brief for a headless mini agent (`mct viva_ecoli_core <this file>`).
+Branch: `feat/colonies-parallel-multigen`. Run from the viva_ecoli_core worktree on
 that branch; use `.venv/bin/python` (bare `python` lacks `unum`). Verify
 progress via git commits + `runs/*.parquet`, NOT the buffered `-p` log.
 

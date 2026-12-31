@@ -1,6 +1,6 @@
 import psutil, gc, csv, os
 import numpy as np
-from v2ecoli.colony import make_colony
+from viva_ecoli_core.colony import make_colony
 rss=lambda: psutil.Process().memory_info().rss/1048576
 def npmb():
     return sum(o.nbytes for o in gc.get_objects() if isinstance(o,np.ndarray))/1048576

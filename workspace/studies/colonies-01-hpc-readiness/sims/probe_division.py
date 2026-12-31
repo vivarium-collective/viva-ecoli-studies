@@ -1,4 +1,4 @@
-"""Probe natural division: build the bare v2ecoli baseline composite (NOT
+"""Probe natural division: build the bare viva_ecoli_core baseline composite (NOT
 inside the colony bridge), tick it forward, and print the chromosome /
 divide state. The point is to isolate whether natural division fires at
 all in the inner WCM, separately from the colony+bridge integration.
@@ -64,10 +64,10 @@ def main() -> int:
     parser.add_argument("--cache-dir", default="out/cache")
     args = parser.parse_args()
 
-    from v2ecoli.core import build_core
-    from v2ecoli.composites.ecoli_baseline import baseline
+    from viva_ecoli_core.core import build_core
+    from viva_ecoli_core.composites.ecoli_baseline import baseline
     from process_bigraph import Composite
-    import v2ecoli.types  # noqa: F401  -- registers dispatch
+    import viva_ecoli_core.types  # noqa: F401  -- registers dispatch
 
     core = build_core()
     document = baseline(core=core, seed=0, cache_dir=args.cache_dir)

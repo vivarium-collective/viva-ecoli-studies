@@ -1,6 +1,6 @@
 # colonies-09 — Whole-cell baseline in a mother machine (device run)
 
-Runs the **real v2ecoli whole-cell baseline** (full 55-process `EcoliWCM`) as
+Runs the **real viva_ecoli_core whole-cell baseline** (full 55-process `EcoliWCM`) as
 one whole cell per channel inside the **mother-machine** device geometry
 (narrow dead-end channels + flow), growing and dividing naturally, then renders:
 

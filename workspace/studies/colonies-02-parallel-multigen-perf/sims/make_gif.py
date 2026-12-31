@@ -44,7 +44,7 @@ def _snapshot(state: dict) -> dict:
 
 
 def main():
-    from v2ecoli.colony import make_colony
+    from viva_ecoli_core.colony import make_colony
     from viva_munk.plots.multibody_plots import simulation_to_gif
 
     env_size = 30

@@ -8,7 +8,7 @@ footprint. Three numbers were in tension on disk:
   - colonies-02 charts: "~1+ GB/cell, each cell loads its own sim_data";
   - investigation executive: "~1000 cells/node, RSS re-derived from the re-run".
 
-The mechanism (v2ecoli/core.py::_load_cache_bundle_cached, @lru_cache by
+The mechanism (viva_ecoli_core/core.py::_load_cache_bundle_cached, @lru_cache by
 cache_dir; ecoli_baseline.py deep-copies only initial_state) implies sim_data is
 shared BY REFERENCE within a process, so the incremental per-cell cost is the
 deep-copied initial_state + mutable process state, NOT a fresh ~1 GB sim_data.
@@ -24,7 +24,7 @@ churn (~1.6 MB/tick) contributes << the ~450 MB/cell step-up.
 
 Run:
   PYTHONPATH=~/code/v2e-hcolonies/.env-shadow:~/code/v2e-hcolonies \
-    ~/code/v2ecoli/.venv/bin/python \
+    ~/code/viva_ecoli_core/.venv/bin/python \
     workspace/studies/colonies-01-hpc-readiness/sims/percell_rss.py
 """
 import csv
@@ -58,12 +58,12 @@ def sample(label, n, note=""):
     return row
 
 
-# --- baseline: bare process before any v2ecoli import -----------------------
-sample("import0", 0, "after psutil/numpy import, before v2ecoli")
+# --- baseline: bare process before any viva_ecoli_core import -----------------------
+sample("import0", 0, "after psutil/numpy import, before viva_ecoli_core")
 
-from v2ecoli.colony import make_colony  # noqa: E402
+from viva_ecoli_core.colony import make_colony  # noqa: E402
 
-sample("import1", 0, "after v2ecoli import (imports loaded, no sim_data)")
+sample("import1", 0, "after viva_ecoli_core import (imports loaded, no sim_data)")
 
 # --- build N=1 colony (loads + lru-caches sim_data once) ---------------------
 c = make_colony(n_cells=1, cache_dir="out/cache", seed=0,

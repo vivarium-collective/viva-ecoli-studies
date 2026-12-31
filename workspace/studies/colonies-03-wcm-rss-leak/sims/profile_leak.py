@@ -59,7 +59,7 @@ def main(argv=None):
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # Build a single EcoliWCM directly via the bridge (no colony wrapper).
-    from v2ecoli.bridge import EcoliWCM
+    from viva_ecoli_core.bridge import EcoliWCM
     from process_bigraph import allocate_core
 
     print("Building single EcoliWCM…")
