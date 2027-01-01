@@ -1,7 +1,7 @@
 [project]
 name = "viva-ecoli-studies"
 version = "0.1.0"
-description = "Investigations and studies for the v2ecoli whole-cell E. coli model (the simulator lives in the private vivarium-collective/v2ecoli repo)."
+description = "Investigations and studies for the viva-ecoli-core whole-cell E. coli model (the simulator lives in the public vivarium-collective/viva-ecoli-core repo)."
 readme = "README.md"
 # Match the engine's exact interpreter: viva-ecoli-core pins ==3.12.12 (pickled
 # ParCa blobs + SciPy compat shims are sensitive to the minor), so the studies
