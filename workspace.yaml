@@ -5,7 +5,7 @@ name: E. coli studies
 # repo-slug name), so this is what pins the directory tile to "E. coli studies".
 hub:
   name: "E. coli studies"
-  blurb: "Public investigations & analyses of the v2ecoli whole-cell E. coli model (simulator in the private vivarium-collective/v2ecoli)."
+  blurb: "Public investigations & analyses of the viva-ecoli-core whole-cell E. coli model (simulator in vivarium-collective/viva-ecoli-core)."
   tags: [e-coli, whole-cell, studies]
 created: '2026-05-16'
 plugin_version: 0.6.1
