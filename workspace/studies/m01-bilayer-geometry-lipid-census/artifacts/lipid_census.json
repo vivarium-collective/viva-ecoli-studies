@@ -1,0 +1,46 @@
+{
+  "provenance": {
+    "sim_data": "~/code/v2ecoli/out/cache/simData.cPickle",
+    "doubling_time": "44.0 [min]",
+    "condition": "basal",
+    "engine": "viva-ecoli-core (v2ecoli checkout)"
+  },
+  "lipid_classes_tracked": [
+    {
+      "id": "CPD-12819[c]",
+      "name": "PE (phosphatidylethanolamine)",
+      "mw_g_per_mol": 692.0,
+      "compartment_tag": "c"
+    },
+    {
+      "id": "CPD-8260[c]",
+      "name": "PG (phosphatidylglycerol)",
+      "mw_g_per_mol": 722.0,
+      "compartment_tag": "c"
+    },
+    {
+      "id": "CPD-12824[c]",
+      "name": "cardiolipin",
+      "mw_g_per_mol": 1351.8,
+      "compartment_tag": "c"
+    }
+  ],
+  "lipid_model_note": "Count model tracks 3 lumped phospholipid classes as single C16:0 representatives, all cytosol-tagged; no leaflet localization, no acyl-chain diversity, LPS not in molecule_groups.lipids.",
+  "dry_mass_fractions": {
+    "protein": 0.5541,
+    "rna": 0.1728,
+    "lipid": 0.1214,
+    "lps": 0.0444,
+    "murein": 0.0326,
+    "glycogen": 0.0326,
+    "dna": 0.0175,
+    "inorganicIon": 0.0131,
+    "solublePool": 0.0112
+  },
+  "derived": {
+    "phospholipid_to_protein_mass_ratio": 0.219,
+    "membrane_lipid_incl_lps_to_protein": 0.299,
+    "lps_tracked_separately": true,
+    "murein_pg_fraction": 0.0326
+  }
+}

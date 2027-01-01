@@ -2,7 +2,7 @@ schema_version: 2
 name: detailed-envelope
 title: "The E. coli envelope in molecular detail: does the bilayer pack, crowd, and diffuse like a real membrane?"
 created: 2027-01-01
-status: planned
+status: active
 question: |
   structural-ecoli showed the cytoplasmic census physically fits the cell, but it treats the
   envelope as two bare geometric capsule surfaces with no lipid bilayer, flat literature protein
@@ -51,8 +51,13 @@ executive:
     like a real E. coli membrane — with a small coarse-grained MD patch calibrating a
     whole-envelope mesoscale pack. No results yet; the pipeline and acceptance targets below are
     the plan. Execution starts with the m01+m02 spike.
-  verdict: Not yet run — planned investigation.
-  verdict_status: planned
+  verdict: |
+    In progress. m01 (lipid census) first-pass done: the count model tracks the three canonical
+    E. coli phospholipids (PE/PG/cardiolipin) as single C16:0 cytosol-tagged classes with no
+    leaflet localization and no LPS-as-lipid; envelope mass budget extracted (phospholipid:protein
+    0.219, +LPS 0.299). The m02 MD calibration go/no-go is GO — viva-genesis's Martini+OpenMM
+    pipeline already yields area-per-lipid and thickness. m02-m05 not yet run.
+  verdict_status: in-progress
   confidence: n/a
 biological_story: |
   The E. coli envelope is two membranes around a thin peptidoglycan mesh: an inner membrane
@@ -116,7 +121,7 @@ acceptance_criteria:
 - study: m01-bilayer-geometry-lipid-census
   behavior: lipid-to-protein-ratio-and-composition-matches-measured
   classification: primary
-  status: planned
+  status: partial
 - study: m02-cg-patch-md-calibration
   behavior: md-patch-returns-stable-area-per-lipid-thickness-diffusion
   classification: primary
@@ -133,7 +138,8 @@ acceptance_criteria:
   behavior: lateral-diffusion-in-packed-bilayer-matches-md-calibration
   classification: primary
   status: planned
-members: []
+members:
+- m01-bilayer-geometry-lipid-census
 glossary:
 - term: Leaflet-resolved bilayer
   definition: |-
