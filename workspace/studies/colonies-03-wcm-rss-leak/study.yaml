@@ -438,3 +438,49 @@ question: |
   on the Linux HPC target so per-cell RSS budgets are trustworthy? (Answered:
   localized to elongation + mass-listener; small real retention is scipy LSODA
   work arrays; the rest is macOS arena churn; on Linux/glibc it is bounded.)
+
+perf_refresh_2027_01_01:
+  note: |
+    NON-DESTRUCTIVE refresh. Fresh profile_leak.py run from the full-canonical
+    re-sweep on the mini against current viva-ecoli-core main (engine 11af268),
+    per the "record numbers, flag shifts" scope. Does NOT rewrite F-01..F-07, the
+    mechanism, or the conclusion — the shift below is flagged for Eran's review.
+  engine_commit: 11af268
+  machine: mac mini dt-0924408 (macOS)
+  run: single EcoliWCM, 2500 ticks, tracemalloc snapshots every 200 ticks
+  artifacts:
+    - profiling/leak_profile.csv
+    - profiling/top_sites.txt
+  measured:
+    rss_t0_mb: 960.4
+    rss_t2499_mb: 1019.7
+    rss_peak_mb: 1035.2
+    rss_net_growth_mb: 59
+    rss_slope_mb_per_tick: 0.024
+    rss_profile: oscillating/bounded over ticks 0-2499 (no monotonic climb)
+    gc_total_objects: flat ~745k (746281 @ t0 -> 745173 @ t2499)
+    chromosome_history_len: 0 throughout
+    inner_state_keys: 2 throughout
+    top_tracemalloc_site: viva_ecoli_core/library/schema.py:582
+    top_site_growth_kib: 2386 @ t200 -> 6200 @ t2499 (count 8 -> 20; ~1.5 KiB/tick)
+  shift_for_review: |
+    MAJOR (flag, do NOT fold in without Eran): this fresh single-cell profile on
+    current engine main, on the SAME macOS mini, shows RSS essentially FLAT and
+    BOUNDED at +0.024 MB/tick (960 -> 1020 MB over 2500 ticks, oscillating, peak
+    1035). That is ~70x below the ~1.6 MB/tick the F-04/F-05/F-06 narrative
+    attributes to the macOS mini. The merged fixes (inner-emitter 'minimal' #239,
+    scipy<1.17 pin per F-07, emit_cells=False) appear to have largely eliminated
+    the single-cell macOS arena-churn component as well, not just the Linux one.
+    GC object count is flat (no Python object accumulation); the only monotonic
+    grower is tracemalloc top site library/schema.py:582 (2.4 -> 6.2 MB over the
+    run), small relative to the ~1 GB total and worth a glance but not a leak
+    driver.
+
+    This STRENGTHENS, and does not contradict, F-06's "localized + bounded"
+    conclusion — it adds that on current main the macOS single-cell profile is
+    itself now bounded. Whether to fold this into F-06/F-07 (and retire the
+    "~1.6 MB/tick on the macOS mini" framing for current main) is Eran's call.
+    Numbers recorded; interpretation not rewritten. NOTE: this is the single-cell
+    pre-division profile only; the multi-cell/force-divide and natural-division
+    colony paths remain blocked by the separately-traced division bug and were not
+    re-profiled here.

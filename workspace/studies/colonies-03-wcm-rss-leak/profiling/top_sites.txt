@@ -1,0 +1,336 @@
+
+===== tick 0  RSS=960MB  chrom_hist=0  gc_top=[('tuple', 164717), ('function', 120932), ('dict', 90243), ('list', 73173), ('ReferenceType', 27689), ('cell', 26056)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=388 KiB (+388 KiB), count=12393 (+12393), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=224 KiB (+224 KiB), count=7153 (+7153), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/transcript_initiation.py:577: size=37.3 KiB (+37.3 KiB), count=2 (+2), average=18.6 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/steps/derivers/rna_synth_prob.py:133: size=35.6 KiB (+35.6 KiB), count=3 (+3), average=11.9 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/steps/derivers/rna_synth_prob.py:118: size=35.6 KiB (+35.6 KiB), count=3 (+3), average=11.9 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/steps/derivers/rna_synth_prob.py:126: size=35.5 KiB (+35.5 KiB), count=2 (+2), average=17.8 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=388 KiB (+388 KiB), count=12393 (+12393), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=224 KiB (+224 KiB), count=7153 (+7153), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+
+===== tick 200  RSS=988MB  chrom_hist=0  gc_top=[('tuple', 176597), ('function', 120932), ('dict', 90243), ('list', 73174), ('ReferenceType', 27710), ('cell', 26056)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=2386 KiB (+2386 KiB), count=8 (+8), average=298 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=82.0 KiB (+82.0 KiB), count=1500 (+1500), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=67.0 KiB (+67.0 KiB), count=1012 (+1012), average=68 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=60.6 KiB (+60.6 KiB), count=863 (+863), average=72 B
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=2386 KiB (+2386 KiB), count=8 (+8), average=298 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=82.0 KiB (+82.0 KiB), count=1500 (+1500), average=56 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=67.0 KiB (+67.0 KiB), count=1012 (+1011), average=68 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:129: size=54.4 KiB (+54.4 KiB), count=774 (+774), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=42.0 KiB (+42.0 KiB), count=897 (+897), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=60.6 KiB (+38.3 KiB), count=863 (+545), average=72 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=42.8 KiB (+37.4 KiB), count=559 (+482), average=78 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:498: size=36.3 KiB (+36.3 KiB), count=775 (+775), average=48 B
+
+===== tick 400  RSS=1013MB  chrom_hist=0  gc_top=[('tuple', 179797), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=3916 KiB (+3916 KiB), count=12 (+12), average=326 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=250 KiB (+250 KiB), count=4004 (+4004), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+108 KiB), count=1975 (+1975), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=66.1 KiB (+66.1 KiB), count=745 (+745), average=91 B
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=3916 KiB (+1530 KiB), count=12 (+4), average=326 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=250 KiB (+183 KiB), count=4004 (+2992), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+82.0 KiB), count=1975 (+1500), average=56 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=0 B (-82.0 KiB), count=0 (-1500)
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/events.py:194: size=31.8 KiB (+28.1 KiB), count=410 (+358), average=79 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:125: size=24.3 KiB (+24.3 KiB), count=346 (+346), average=72 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=66.1 KiB (+23.4 KiB), count=745 (+186), average=91 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/pint/util.py:992: size=7168 B (-22.3 KiB), count=158 (-475), average=45 B
+
+===== tick 600  RSS=1018MB  chrom_hist=0  gc_top=[('tuple', 178404), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4104 KiB (+4104 KiB), count=12 (+12), average=342 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=251 KiB (+251 KiB), count=4011 (+4011), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=99.5 KiB (+99.5 KiB), count=2122 (+2122), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=90.7 KiB (+90.7 KiB), count=968 (+968), average=96 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4104 KiB (+188 KiB), count=12 (+0), average=342 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=13.2 KiB (-94.8 KiB), count=241 (-1734), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=592 B (-60.6 KiB), count=9 (-862), average=66 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=99.5 KiB (+59.1 KiB), count=2122 (+1261), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=1280 B (-51.9 KiB), count=18 (-738), average=71 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=50.0 KiB (+50.0 KiB), count=914 (+914), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=90.7 KiB (+24.6 KiB), count=968 (+223), average=96 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/fastdispatch.py:92: size=3320 B (-16.1 KiB), count=67 (-217), average=50 B
+
+===== tick 800  RSS=1014MB  chrom_hist=0  gc_top=[('tuple', 180495), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4453 KiB (+4453 KiB), count=12 (+12), average=371 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=112 KiB (+112 KiB), count=1144 (+1144), average=101 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+108 KiB), count=1975 (+1975), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=66.7 KiB (+66.7 KiB), count=1209 (+1209), average=57 B
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4453 KiB (+349 KiB), count=12 (+0), average=371 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=66.7 KiB (-185 KiB), count=1209 (-2802), average=57 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+94.8 KiB), count=1975 (+1734), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=57.9 KiB (+57.3 KiB), count=824 (+815), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=43.1 KiB (-56.3 KiB), count=920 (-1202), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=55.1 KiB (+53.9 KiB), count=784 (+766), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=0 B (-50.0 KiB), count=0 (-914)
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/fastdispatch.py:92: size=25.0 KiB (+21.7 KiB), count=412 (+345), average=62 B
+
+===== tick 1000  RSS=1000MB  chrom_hist=0  gc_top=[('tuple', 131128), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4503 KiB (+4503 KiB), count=12 (+12), average=375 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=252 KiB (+252 KiB), count=4014 (+4014), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=137 KiB (+137 KiB), count=1368 (+1368), average=103 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=100 KiB (+100 KiB), count=2136 (+2136), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=252 KiB (+185 KiB), count=4014 (+2805), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=13.2 KiB (-94.8 KiB), count=242 (-1733), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=592 B (-57.3 KiB), count=9 (-815), average=66 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=100 KiB (+57.0 KiB), count=2136 (+1216), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=1280 B (-53.9 KiB), count=18 (-766), average=71 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4503 KiB (+50.4 KiB), count=12 (+0), average=375 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=50.0 KiB (+50.0 KiB), count=914 (+914), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=137 KiB (+24.7 KiB), count=1368 (+224), average=103 B
+
+===== tick 1200  RSS=1001MB  chrom_hist=0  gc_top=[('tuple', 131798), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4887 KiB (+4887 KiB), count=12 (+12), average=407 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=160 KiB (+160 KiB), count=1560 (+1560), average=105 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+108 KiB), count=1975 (+1975), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=75.1 KiB (+75.1 KiB), count=1201 (+1201), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4887 KiB (+384 KiB), count=12 (+0), average=407 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=66.8 KiB (-185 KiB), count=1210 (-2804), average=57 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+94.8 KiB), count=1975 (+1733), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=57.9 KiB (+57.3 KiB), count=824 (+815), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=43.6 KiB (-56.5 KiB), count=931 (-1205), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=55.1 KiB (+53.9 KiB), count=784 (+766), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=0 B (-50.0 KiB), count=0 (-914)
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=160 KiB (+23.0 KiB), count=1560 (+192), average=105 B
+
+===== tick 1400  RSS=1002MB  chrom_hist=0  gc_top=[('tuple', 182705), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4893 KiB (+4893 KiB), count=14 (+14), average=349 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=251 KiB (+251 KiB), count=4012 (+4012), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=182 KiB (+182 KiB), count=1738 (+1738), average=107 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=101 KiB (+101 KiB), count=2148 (+2148), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=87.6 KiB (+87.6 KiB), count=1401 (+1401), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=251 KiB (+185 KiB), count=4012 (+2802), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=13.2 KiB (-94.8 KiB), count=242 (-1733), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=592 B (-57.3 KiB), count=9 (-815), average=66 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=101 KiB (+57.0 KiB), count=2148 (+1217), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=1280 B (-53.9 KiB), count=18 (-766), average=71 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=50.1 KiB (+50.1 KiB), count=916 (+916), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=182 KiB (+22.3 KiB), count=1738 (+178), average=107 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/fastdispatch.py:92: size=3464 B (-21.6 KiB), count=70 (-342), average=49 B
+
+===== tick 1600  RSS=1025MB  chrom_hist=0  gc_top=[('tuple', 181189), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5185 KiB (+5185 KiB), count=14 (+14), average=370 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=208 KiB (+208 KiB), count=1966 (+1966), average=108 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=100 KiB (+100 KiB), count=1601 (+1601), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=66.9 KiB (+66.9 KiB), count=1212 (+1212), average=57 B
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5185 KiB (+293 KiB), count=14 (+0), average=370 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=66.9 KiB (-184 KiB), count=1212 (-2800), average=57 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=61.2 KiB (+60.6 KiB), count=871 (+862), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=43.8 KiB (-56.9 KiB), count=935 (-1213), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=53.1 KiB (+51.9 KiB), count=756 (+738), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=0 B (-50.1 KiB), count=0 (-916)
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=56.8 KiB (+43.6 KiB), count=1039 (+797), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=208 KiB (+25.4 KiB), count=1966 (+228), average=108 B
+
+===== tick 1800  RSS=1008MB  chrom_hist=0  gc_top=[('tuple', 183936), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5185 KiB (+5185 KiB), count=14 (+14), average=370 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=231 KiB (+231 KiB), count=2167 (+2167), average=109 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=212 KiB (+212 KiB), count=3296 (+3296), average=66 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=113 KiB (+113 KiB), count=1801 (+1801), average=64 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=107 KiB (+107 KiB), count=2284 (+2284), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=212 KiB (+145 KiB), count=3296 (+2084), average=66 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=107 KiB (+63.2 KiB), count=2284 (+1349), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=592 B (-60.6 KiB), count=9 (-862), average=66 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=1280 B (-51.9 KiB), count=18 (-738), average=71 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=50.0 KiB (+50.0 KiB), count=914 (+914), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=12.9 KiB (-43.9 KiB), count=236 (-803), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=231 KiB (+23.5 KiB), count=2167 (+201), average=109 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/fastdispatch.py:92: size=2648 B (-16.3 KiB), count=53 (-220), average=50 B
+
+===== tick 2000  RSS=1029MB  chrom_hist=0  gc_top=[('tuple', 184289), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5694 KiB (+5694 KiB), count=20 (+20), average=285 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=255 KiB (+255 KiB), count=2367 (+2367), average=110 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=125 KiB (+125 KiB), count=2001 (+2001), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+108 KiB), count=1972 (+1972), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5694 KiB (+509 KiB), count=20 (+6), average=285 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=66.6 KiB (-146 KiB), count=1205 (-2091), average=57 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+94.9 KiB), count=1972 (+1736), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=61.2 KiB (+60.6 KiB), count=871 (+862), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=46.5 KiB (-60.6 KiB), count=991 (-1293), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=53.1 KiB (+51.9 KiB), count=756 (+738), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=0 B (-50.0 KiB), count=0 (-914)
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=255 KiB (+23.6 KiB), count=2367 (+200), average=110 B
+
+===== tick 2200  RSS=1035MB  chrom_hist=0  gc_top=[('tuple', 185590), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5694 KiB (+5694 KiB), count=20 (+20), average=285 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=275 KiB (+275 KiB), count=2510 (+2510), average=112 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=252 KiB (+252 KiB), count=4011 (+4011), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=138 KiB (+138 KiB), count=2201 (+2201), average=64 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=102 KiB (+102 KiB), count=2170 (+2170), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=252 KiB (+185 KiB), count=4011 (+2806), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=13.1 KiB (-94.7 KiB), count=240 (-1732), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=592 B (-60.6 KiB), count=9 (-862), average=66 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=102 KiB (+55.3 KiB), count=2170 (+1179), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=1280 B (-51.9 KiB), count=18 (-738), average=71 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=50.1 KiB (+50.1 KiB), count=916 (+916), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/chromosome_structure.py:624: size=25.7 KiB (+25.7 KiB), count=2 (+2), average=12.8 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/chromosome_structure.py:601: size=0 B (-25.7 KiB), count=0 (-2)
+
+===== tick 2400  RSS=1015MB  chrom_hist=0  gc_top=[('tuple', 185335), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5898 KiB (+5898 KiB), count=20 (+20), average=295 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=302 KiB (+302 KiB), count=2776 (+2776), average=111 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=150 KiB (+150 KiB), count=2401 (+2401), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+108 KiB), count=1971 (+1971), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/metabolism.py:734: size=74.0 KiB (+74.0 KiB), count=2 (+2), average=37.0 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5898 KiB (+204 KiB), count=20 (+0), average=295 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=67.0 KiB (-185 KiB), count=1212 (-2799), average=57 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=108 KiB (+94.7 KiB), count=1971 (+1731), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=61.2 KiB (+60.6 KiB), count=871 (+862), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=43.8 KiB (-57.9 KiB), count=934 (-1236), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=53.1 KiB (+51.9 KiB), count=756 (+738), average=72 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=0 B (-50.1 KiB), count=0 (-916)
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=302 KiB (+26.7 KiB), count=2776 (+266), average=111 B
+
+===== tick 2499  RSS=1020MB  chrom_hist=0  gc_top=[('tuple', 186596), ('function', 120905), ('dict', 90009), ('list', 61904), ('ReferenceType', 27709), ('cell', 25966)] =====
+-- cumulative top 12 (vs base) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=6200 KiB (+6200 KiB), count=20 (+20), average=310 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1108: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12494 (+12494), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py:161: size=383 KiB (+383 KiB), count=2 (+2), average=191 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: size=316 KiB (+316 KiB), count=2920 (+2920), average=111 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=251 KiB (+251 KiB), count=4009 (+4009), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1114: size=227 KiB (+227 KiB), count=7264 (+7264), average=32 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/process_bigraph/emitter.py:597: size=156 KiB (+156 KiB), count=2500 (+2500), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/scipy/sparse/_compressed.py:391: size=146 KiB (+146 KiB), count=19 (+19), average=7846 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=101 KiB (+101 KiB), count=2159 (+2159), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/elongation_rates.py:32: size=85.1 KiB (+85.1 KiB), count=6 (+6), average=14.2 KiB
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/fba_fast.py:156: size=74.0 KiB (+74.0 KiB), count=3 (+3), average=24.7 KiB
+-- growth delta top 8 (vs prev snap) --
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=6200 KiB (+302 KiB), count=20 (+0), average=310 KiB
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:558: size=251 KiB (+184 KiB), count=4009 (+2797), average=64 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/metabolism.py:128: size=13.2 KiB (-94.6 KiB), count=241 (-1730), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:688: size=592 B (-60.6 KiB), count=9 (-862), average=66 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/tracemalloc.py:193: size=101 KiB (+57.4 KiB), count=2159 (+1225), average=48 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/bigraph_schema/methods/apply.py:432: size=1280 B (-51.9 KiB), count=18 (-738), average=71 B
+  /Users/eranagmon/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/heapq.py:543: size=50.1 KiB (+50.1 KiB), count=916 (+916), average=56 B
+  /Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/processes/chromosome_structure.py:601: size=25.7 KiB (+25.7 KiB), count=2 (+2), average=12.8 KiB
