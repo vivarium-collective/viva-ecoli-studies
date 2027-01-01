@@ -52,11 +52,15 @@ executive:
     whole-envelope mesoscale pack. No results yet; the pipeline and acceptance targets below are
     the plan. Execution starts with the m01+m02 spike.
   verdict: |
-    In progress. m01 (lipid census) first-pass done: the count model tracks the three canonical
-    E. coli phospholipids (PE/PG/cardiolipin) as single C16:0 cytosol-tagged classes with no
-    leaflet localization and no LPS-as-lipid; envelope mass budget extracted (phospholipid:protein
-    0.219, +LPS 0.299). The m02 MD calibration go/no-go is GO — viva-genesis's Martini+OpenMM
-    pipeline already yields area-per-lipid and thickness. m02-m05 not yet run.
+    In progress; the de-risking spike (m01+m02) is done and the investigation is a GO.
+    m01 (lipid census): the count model tracks the three canonical E. coli phospholipids
+    (PE/PG/cardiolipin) as single C16:0 cytosol-tagged classes with no leaflet localization and no
+    LPS-as-lipid; envelope mass budget extracted (phospholipid:protein 0.219, +LPS 0.299).
+    m02 (MD calibration): GO CONFIRMED empirically — the viva-genesis Martini+OpenMM pipeline
+    returns a physiological area-per-lipid (0.659 nm^2) and thickness (3.14 nm) for a POPE patch in
+    ~77 s, with order-right diffusion; a membrane barostat is essential (without it the area stays
+    at the build lattice). This clears the investment in method A's parsimony membrane ingredient.
+    Remaining: full PE/PG/CL(+LPS) composition, a dedicated NVT diffusion phase, then m03-m05.
   verdict_status: in-progress
   confidence: n/a
 biological_story: |
@@ -125,7 +129,7 @@ acceptance_criteria:
 - study: m02-cg-patch-md-calibration
   behavior: md-patch-returns-stable-area-per-lipid-thickness-diffusion
   classification: primary
-  status: planned
+  status: partial
 - study: m03-structure-grounded-footprints-crowding
   behavior: im-om-protein-area-fraction-within-measured-25-40-percent
   classification: primary
@@ -140,6 +144,7 @@ acceptance_criteria:
   status: planned
 members:
 - m01-bilayer-geometry-lipid-census
+- m02-cg-patch-md-calibration
 glossary:
 - term: Leaflet-resolved bilayer
   definition: |-

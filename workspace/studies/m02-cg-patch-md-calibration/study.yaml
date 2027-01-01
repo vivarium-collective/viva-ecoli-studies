@@ -1,0 +1,72 @@
+schema_version: 2
+name: m02-cg-patch-md-calibration
+investigation: detailed-envelope
+title: Coarse-grained bilayer patch, MD calibration
+created: 2027-01-01
+phase: Evaluate
+status: first-pass
+question: |
+  Can a coarse-grained Martini bilayer patch at E. coli composition be built and run in MD to
+  return stable, physiological membrane observables — area-per-lipid, bilayer thickness, lateral
+  diffusion — that can calibrate the whole-envelope mesoscale pack (method A)? This is the
+  investigation's go/no-go: if the patch does not calibrate, methods A/m03/m05 have no ground
+  truth for their area and diffusion numbers.
+method: |
+  Build a Martini 3 POPE bilayer (viva_genesis.membranes.martini_bilayer.build_pope_bilayer;
+  PE ~75% of the E. coli inner membrane, the baseline lipid) and run it in OpenMM via
+  martini_openmm (viva_openmm): energy minimize, a 2-fs soft-ramp equilibration, a 0.5-ns
+  MonteCarloMembraneBarostat (1 bar, tensionless, XY-isotropic) area-equilibration, then a 1-ns
+  production sampled every 500 steps. Area-per-lipid from the barostat-equilibrated box; bilayer
+  thickness from the PO4 head-bead leaflet separation; lateral diffusion from a PBC-unwrapped,
+  COM-drift-removed MSD of the PO4 beads (D = slope/4 over the late half).
+  (analysis: investigations/detailed-envelope/code/m02_pope_md.py;
+   artifact: artifacts/pope_md_observables.json; platform CPU, ~77 s wall.)
+findings:
+- summary: |
+    GO CONFIRMED 2027-01-01. The viva-genesis Martini + OpenMM pipeline builds and runs an E.
+    coli-lipid bilayer patch end-to-end and returns calibration-grade membrane observables in ~77
+    s on CPU (128 POPE lipids, 64/leaflet). POPE baseline:
+      - area-per-lipid       = 0.659 nm^2   (physiological; experiment/Martini POPE ~0.64-0.68)
+      - bilayer thickness    = 3.14 nm      (PO4-PO4 leaflet separation; reasonable for Martini POPE)
+      - lateral diffusion    ~ 0.13 nm^2/ns = 1.3e-6 cm^2/s
+    The area-per-lipid and thickness are trustworthy; the diffusion is ORDER-RIGHT (Martini POPE
+    is ~3e-7 cm^2/s), about 4x high as expected for a short, barostat-on production.
+- summary: |
+    KEY METHODOLOGICAL FINDINGS for the A+B loop:
+      1. A membrane barostat is essential. Without MonteCarloMembraneBarostat the run is NVT and
+         area-per-lipid stays pinned at the build lattice (1.0 nm^2) instead of relaxing to 0.66 —
+         the first v1 run showed exactly this failure. With the barostat it reaches 0.659 nm^2.
+      2. Diffusion needs a dedicated NVT phase. The membrane barostat's coordinate rescaling and
+         the short (1 ns) window inflate the MSD ~4x; a trustworthy D_lipid needs the box frozen
+         at the equilibrated area, COM-removed, over a longer (>=10 ns) production.
+conditions:
+- name: pope-baseline
+  note: Pure POPE (the ~75% E. coli inner-membrane lipid); the composition baseline before the PE/PG/CL mix.
+acceptance_criteria:
+- name: md-patch-returns-stable-area-per-lipid-thickness-diffusion
+  classification: primary
+  status: partial
+  note: |
+    Area-per-lipid (0.659 nm^2) and thickness (3.14 nm) are stable and physiological -> PASS for
+    those two. Diffusion is order-right but not yet calibration-tight (needs the NVT phase). The
+    patch is pure POPE, not the full E. coli PE/PG/CL + LPS composition from m01.
+followups:
+- id: ecoli-composition-patch
+  rationale: |
+    build_pope_bilayer is POPE-only. Extend it to the m01 composition (PE/PG/cardiolipin ~75/20/5
+    inner-membrane patch; an LPS-asymmetric outer-membrane patch) so the calibration matches the
+    real envelope, not just its dominant lipid.
+- id: dedicated-diffusion-phase
+  rationale: |
+    Add a barostat-off NVT production (>=10 ns, COM-removed, block-averaged) at the equilibrated
+    area to turn the order-right diffusion into a calibration-grade D_lipid for m05.
+- id: calibrate-the-packer
+  rationale: |
+    Feed the equilibrated area-per-lipid (0.66 nm^2) into method A's membrane ingredient as the
+    per-lipid area, so the whole-envelope pack inherits the MD-calibrated crowding.
+conclusion_logic: |
+  Go/no-go decision for the investigation: GO. The MD pipeline is proven to return physiological
+  area-per-lipid and thickness for an E. coli lipid in ~77 s, which is the ground truth method A
+  needs; diffusion is order-right with a clear path to a tight value. Acceptance stays partial
+  until the composition is the full PE/PG/CL(+LPS) mix and the diffusion has its dedicated NVT
+  phase. This clears the investment in method A's parsimony membrane ingredient type.
