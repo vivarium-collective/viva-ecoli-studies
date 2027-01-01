@@ -113,10 +113,17 @@ decisions_needed:
     to a footprint so the numbers are sourced, not invented?
 followups:
 - id: build-parsimony-membrane-ingredient
+  status: specced
   rationale: |
-    Implement the membrane-aware ingredient type in the viva-ecoli-core parsimony packer (leaflet,
-    area-per-molecule, transmembrane footprint/topology) that methods A/m03/m04 depend on. Separate
-    engine PR; gate the full pipeline on the m01+m02 spike first.
+    Implement the membrane-aware ingredient type in the engine (v2ecoli/structural/build.py
+    select_ingredients, ~L960) that methods A/m03/m04 depend on. Full spec in
+    ENGINE_MEMBRANE_INGREDIENT.md. Grounded in the spike: the current model places 4 leaflets of
+    one lumped phospholipid glyph at a hardcoded 0.24M count; the real envelope is ~27M lipids
+    (112x under) at the m02-calibrated 0.66 nm^2 area, split by m01 composition (PE/PG; CL pending),
+    LPS on the OM outer leaflet. KEY DECISION: ~27M lipids can't be packed (s01 placed 2.1M for the
+    whole cell), so the ingredient feeds an ANALYTICAL area budget (like s05 for proteins) for m03
+    crowding, with a down-scaled representative subset placed for the viewer. Protein footprints
+    move to OPM/AlphaFold. Validated where the pinned structural env runs (not the current venv).
 - id: periplasm-and-pg-mesh
   rationale: |
     Optional m06 — represent the periplasmic space and peptidoglycan mesh between the two membranes,
