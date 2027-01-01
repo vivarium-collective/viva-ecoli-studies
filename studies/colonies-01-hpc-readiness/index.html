@@ -910,7 +910,7 @@ is total wall vs realtime per process, which crosses ~1.0 around N≈13.
             <span class="finding-status-glyph">✓</span>
             <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F-03-per-cell-rss].statement" data-edit-value="Per-cell RSS is ADDITIVE and sim_data is shared WITHIN a process: each
 extra cell costs far less than a fresh sim_data load, because
-v2ecoli/core.py::_load_cache_bundle_cached is @lru_cache&#39;d by cache_dir and
+viva_ecoli_core/core.py::_load_cache_bundle_cached is @lru_cache&#39;d by cache_dir and
 ecoli_baseline deep-copies only initial_state per cell. Original N-sweep (commit
 2f950d9, emit_cells=True): ~450 MB/cell atop a ~1 GB baseline → 384 cells/node.
 HARDENING re-measurement (2026-07-27, current main, bounded
@@ -924,7 +924,7 @@ expected.summary), superseding both the stale 384 and the unsupported ~1000 in
 the investigation executive.
 " data-edit-multiline data-edit-label="Finding F-03-per-cell-rss">Per-cell RSS is ADDITIVE and sim_data is shared WITHIN a process: each
 extra cell costs far less than a fresh sim_data load, because
-v2ecoli/core.py::_load_cache_bundle_cached is @lru_cache&#39;d by cache_dir and
+viva_ecoli_core/core.py::_load_cache_bundle_cached is @lru_cache&#39;d by cache_dir and
 ecoli_baseline deep-copies only initial_state per cell. Original N-sweep (commit
 2f950d9, emit_cells=True): ~450 MB/cell atop a ~1 GB baseline → 384 cells/node.
 HARDENING re-measurement (2026-07-27, current main, bounded
@@ -1116,10 +1116,10 @@ and had to be fixed before the Decide phase could run.
             <div class="finding-explanation"><em>Why:</em> (1) viva-munk apply_updates_with_realize unpacked 2 values from
 bigraph_schema.core.realize, which now returns 3 (escape_merges) —
 every structural _add crashed.
-(2) v2ecoli/colony.py wired only mass/volume/exchange outputs on
+(2) viva_ecoli_core/colony.py wired only mass/volume/exchange outputs on
 initial cells; _handle_division writes to `agents` with no wire,
 so mother updates had nowhere to land.
-(3) v2ecoli/bridge.py _handle_division hard-coded `interval=60.0` for
+(3) viva_ecoli_core/bridge.py _handle_division hard-coded `interval=60.0` for
 daughters; `interval` is not in config_schema, so daughters ticked
 once per 60s instead of inheriting the mother&#39;s 1s cadence.
 </div>
@@ -1306,22 +1306,22 @@ tracked in the multi-gen-perf-drift follow-up.
   <div class="overview-section" id="model-section">
     <h3>Runnable models <span class="muted" style="font-size:0.85em;font-weight:normal">— the composite(s) this study simulates</span></h3>
     
-    <div class="cond-block" data-model-composite="v2ecoli.composites.ecoli_colony.ecoli_colony" data-model-overrides='{"cache_dir": "out/cache", "ecoli_interval": 1.0, "env_size": 30, "n_cells": 2, "physics_interval": 1.0, "seed": 0}'>
+    <div class="cond-block" data-model-composite="viva_ecoli_core.composites.ecoli_colony.ecoli_colony" data-model-overrides='{"cache_dir": "out/cache", "ecoli_interval": 1.0, "env_size": 30, "n_cells": 2, "physics_interval": 1.0, "seed": 0}'>
       <div class="cond-block-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <strong>colonies-01-hpc-readiness</strong>
         
-        <code style="font-size:0.82em;color:#374151;background:#f1f5f9;padding:1px 6px;border-radius:3px">v2ecoli.composites.ecoli_colony.ecoli_colony</code>
+        <code style="font-size:0.82em;color:#374151;background:#f1f5f9;padding:1px 6px;border-radius:3px">viva_ecoli_core.composites.ecoli_colony.ecoli_colony</code>
         <button type="button" class="action-btn" style="font-size:0.8em"
-                onclick="_openCompositeLoom('v2ecoli.composites.ecoli_colony.ecoli_colony')">🧬 explore &amp; run ↗</button>
+                onclick="_openCompositeLoom('viva_ecoli_core.composites.ecoli_colony.ecoli_colony')">🧬 explore &amp; run ↗</button>
         
       </div>
       
       <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
         
         <select class="baseline-composite-input" data-baseline-name="colonies-01-hpc-readiness"
-                data-current="v2ecoli.composites.ecoli_colony.ecoli_colony"
+                data-current="viva_ecoli_core.composites.ecoli_colony.ecoli_colony"
                 style="flex:1;min-width:200px;font-family:monospace;font-size:0.82em;padding:3px 6px">
-          <option value="v2ecoli.composites.ecoli_colony.ecoli_colony" selected>v2ecoli.composites.ecoli_colony.ecoli_colony</option>
+          <option value="viva_ecoli_core.composites.ecoli_colony.ecoli_colony" selected>viva_ecoli_core.composites.ecoli_colony.ecoli_colony</option>
           
         </select>
         <button type="button" class="action-btn baseline-composite-set" style="font-size:0.8em"
@@ -1374,7 +1374,7 @@ tracked in the multi-gen-perf-drift follow-up.
   
   <div class="overview-section">
     <h3>Model change</h3>
-    <p><strong>Base model:</strong> <code>v2ecoli.composites.ecoli_colony.ecoli_colony</code></p>
+    <p><strong>Base model:</strong> <code>viva_ecoli_core.composites.ecoli_colony.ecoli_colony</code></p>
     
     
     
@@ -1598,7 +1598,7 @@ so daughters tick normally after division.
 
 
 
-<div id="sim-run-actions" data-composite="v2ecoli.composites.ecoli_colony.ecoli_colony" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
+<div id="sim-run-actions" data-composite="viva_ecoli_core.composites.ecoli_colony.ecoli_colony" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
   
   
@@ -2297,12 +2297,12 @@ Build-phase fixes required to get here:
    structural `_add` crashed. Patched (viva-munk branch
    rename-multi-cell-to-viva-munk, commit &#34;fix: handle 3-tuple return from
    bigraph_schema core.realize&#34;).
-2. v2ecoli/colony.py wired only `mass`/`volume`/`exchange` outputs on initial
+2. viva_ecoli_core/colony.py wired only `mass`/`volume`/`exchange` outputs on initial
    cells. `_handle_division` writes to `agents`, but with no `agents` wire the
    update had nowhere to land, so mothers stayed put. Fixed by mirroring the
    full daughter wiring (`agent_id`/`location`/`angle` inputs, `length`/`agents`
    outputs).
-3. v2ecoli/bridge.py `_handle_division` hard-coded
+3. viva_ecoli_core/bridge.py `_handle_division` hard-coded
    `interval=self.config.get(&#39;interval&#39;, 60.0)` for daughters; `interval` is
    not in `config_schema`, so the fallback always won and daughters ticked once
    per 60s instead of inheriting the mother&#39;s 1s cadence. Fixed by passing
@@ -2368,12 +2368,12 @@ bigraph_schema.core.realize, which now returns 3 (escape_merges), so every
 structural <code>_add</code> crashed. Patched (viva-munk branch
 rename-multi-cell-to-viva-munk, commit &quot;fix: handle 3-tuple return from
 bigraph_schema core.realize&quot;).</li>
-<li>v2ecoli/colony.py wired only <code>mass</code>/<code>volume</code>/<code>exchange</code> outputs on initial
+<li>viva_ecoli_core/colony.py wired only <code>mass</code>/<code>volume</code>/<code>exchange</code> outputs on initial
 cells. <code>_handle_division</code> writes to <code>agents</code>, but with no <code>agents</code> wire the
 update had nowhere to land, so mothers stayed put. Fixed by mirroring the
 full daughter wiring (<code>agent_id</code>/<code>location</code>/<code>angle</code> inputs, <code>length</code>/<code>agents</code>
 outputs).</li>
-<li>v2ecoli/bridge.py <code>_handle_division</code> hard-coded
+<li>viva_ecoli_core/bridge.py <code>_handle_division</code> hard-coded
 <code>interval=self.config.get('interval', 60.0)</code> for daughters; <code>interval</code> is
 not in <code>config_schema</code>, so the fallback always won and daughters ticked once
 per 60s instead of inheriting the mother's 1s cadence. Fixed by passing
@@ -2531,7 +2531,7 @@ more cells/process.
         <button type="button" class="action-btn study-finding-del" data-id="F-03-per-cell-rss" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
         <span>Per-cell RSS is ADDITIVE and sim_data is shared WITHIN a process: each
 extra cell costs far less than a fresh sim_data load, because
-v2ecoli/core.py::_load_cache_bundle_cached is @lru_cache&#39;d by cache_dir and
+viva_ecoli_core/core.py::_load_cache_bundle_cached is @lru_cache&#39;d by cache_dir and
 ecoli_baseline deep-copies only initial_state per cell. Original N-sweep (commit
 2f950d9, emit_cells=True): ~450 MB/cell atop a ~1 GB baseline → 384 cells/node.
 HARDENING re-measurement (2026-07-27, current main, bounded
@@ -2636,7 +2636,7 @@ target the colony&#39;s memory is bounded, so the cells-per-node budget stands; 
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "e868a1f735751f9d957bf51895249d3e70eb7444", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/e868a1f735751f9d957bf51895249d3e70eb7444", "branch": "main", "lockfile": "uv.lock@28be45b4b007", "generated_at": "2026-12-31 07:26 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "37b4ce4c8d9f0d23c394ea640bf67560cb167fec", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/37b4ce4c8d9f0d23c394ea640bf67560cb167fec", "branch": "main", "lockfile": "uv.lock@28be45b4b007", "generated_at": "2027-01-01 01:33 UTC"} };</script>
 <script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "colonies-01-hpc-readiness";

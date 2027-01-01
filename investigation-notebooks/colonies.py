@@ -262,8 +262,8 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 # composite, and how does wall-time / RAM / per-tick cost scale with N on one
 # machine — well enough to project a cells-per-HPC-node budget?
 #
-# **Purpose.** The `colony` composite generator (v2ecoli/composites/colony.py) wires N
-# copies of EcoliWCM (v2ecoli/bridge.py) into a pymunk 2D physics environment.
+# **Purpose.** The `colony` composite generator (viva_ecoli_core/composites/colony.py) wires N
+# copies of EcoliWCM (viva_ecoli_core/bridge.py) into a pymunk 2D physics environment.
 # Each EcoliWCM holds an internal Composite of the 55-process baseline. At cell
 # division the bridge returns a structural update (_remove mother, _add two
 # daughter EcoliWCMs) that the outer composite engine must hydrate. We sweep
@@ -273,23 +273,23 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `colony-pure-wc` | `v2ecoli.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, cache_dir=out/cache, n_cells=2, env_size=30, physics_interval=1.0, ecoli_interval=1.0 |
+# | `colony-pure-wc` | `viva_ecoli_core.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, cache_dir=out/cache, n_cells=2, env_size=30, physics_interval=1.0, ecoli_interval=1.0 |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_colony.ecoli_colony`** — `spec_v2ecoli_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_colony.ecoli_colony`** — `spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony')
-describe_spec(spec_v2ecoli_composites_ecoli_colony_ecoli_colony)
+spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_colony_ecoli_colony = dict(spec_v2ecoli_composites_ecoli_colony_ecoli_colony['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = dict(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
 
 # ### Run
 #
@@ -311,11 +311,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_colony_ecoli_colony if 'ov_v2ecoli_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_colony_ecoli_colony['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony if 'ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['state']}, core=core)
             _comp.run(STEPS_colony_pure_wc)
-        print('ran', 'colony-pure-wc', f'(v2ecoli.composites.ecoli_colony.ecoli_colony) for', STEPS_colony_pure_wc, 'steps')
+        print('ran', 'colony-pure-wc', f'(viva_ecoli_core.composites.ecoli_colony.ecoli_colony) for', STEPS_colony_pure_wc, 'steps')
     except Exception as _e:
         print(f"colony-pure-wc not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -383,8 +383,8 @@ _save_viz('colonies-01-hpc-readiness', 'percell-rss-budget', _render_one('image:
 # (one OS process per cell / sharded actor pool) lift the single-process GIL
 # ceiling colonies-01 measured (~13 cells/process at realtime)?
 #
-# **Purpose.** The `colony` composite (v2ecoli/composites/colony.py) wires N copies of
-# EcoliWCM (v2ecoli/bridge.py) into one pymunk 2D environment from viva-munk.
+# **Purpose.** The `colony` composite (viva_ecoli_core/composites/colony.py) wires N copies of
+# EcoliWCM (viva_ecoli_core/bridge.py) into one pymunk 2D environment from viva-munk.
 # At division the bridge emits a structural update (_remove mother, _add two
 # daughter EcoliWCMs) hydrated natively by the engine (the colonies-01
 # daughter-hydration fix). Sequential runs walk all inner 55-process WCM steps
@@ -397,23 +397,23 @@ _save_viz('colonies-01-hpc-readiness', 'percell-rss-budget', _render_one('image:
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `colony-1cell-natural` | `v2ecoli.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, cache_dir=out/cache, n_cells=1, env_size=30, physics_interval=1.0, ecoli_interval=1.0 |
+# | `colony-1cell-natural` | `viva_ecoli_core.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, cache_dir=out/cache, n_cells=1, env_size=30, physics_interval=1.0, ecoli_interval=1.0 |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_colony.ecoli_colony`** — `spec_v2ecoli_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_colony.ecoli_colony`** — `spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony')
-describe_spec(spec_v2ecoli_composites_ecoli_colony_ecoli_colony)
+spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_colony_ecoli_colony = dict(spec_v2ecoli_composites_ecoli_colony_ecoli_colony['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = dict(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
 
 # ### Run
 #
@@ -435,11 +435,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_colony_ecoli_colony if 'ov_v2ecoli_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_colony_ecoli_colony['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony if 'ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['state']}, core=core)
             _comp.run(STEPS_colony_1cell_natural)
-        print('ran', 'colony-1cell-natural', f'(v2ecoli.composites.ecoli_colony.ecoli_colony) for', STEPS_colony_1cell_natural, 'steps')
+        print('ran', 'colony-1cell-natural', f'(viva_ecoli_core.composites.ecoli_colony.ecoli_colony) for', STEPS_colony_1cell_natural, 'steps')
     except Exception as _e:
         print(f"colony-1cell-natural not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -516,23 +516,23 @@ _save_viz('colonies-02-parallel-multigen-perf', 'memory-decomposition', _render_
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `single-ecoliwcm-long` | `v2ecoli.composites.ecoli_baseline.ecoli_baseline` | 0 | seed=0, cache_dir=out/cache |
+# | `single-ecoliwcm-long` | `viva_ecoli_core.composites.ecoli_baseline.ecoli_baseline` | 0 | seed=0, cache_dir=out/cache |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_baseline.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_baseline.ecoli_baseline`** — `spec_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline.ecoli_baseline')
-describe_spec(spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline)
+spec_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline.ecoli_baseline')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline = dict(spec_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline['<parameter>'] = <value>
 
 # ### Run
 #
@@ -554,11 +554,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline.ecoli_baseline', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline_ecoli_baseline['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline if 'ov_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline = materialize_composite('viva_ecoli_core.composites.ecoli_baseline.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_baseline_ecoli_baseline['state']}, core=core)
             _comp.run(STEPS_single_ecoliwcm_long)
-        print('ran', 'single-ecoliwcm-long', f'(v2ecoli.composites.ecoli_baseline.ecoli_baseline) for', STEPS_single_ecoliwcm_long, 'steps')
+        print('ran', 'single-ecoliwcm-long', f'(viva_ecoli_core.composites.ecoli_baseline.ecoli_baseline) for', STEPS_single_ecoliwcm_long, 'steps')
     except Exception as _e:
         print(f"single-ecoliwcm-long not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -581,7 +581,7 @@ else:
 # growth rate — stay measurable when simple viva-munk agents run in the
 # canonical mother-machine device geometry?
 #
-# **Purpose.** The mother_machine_document geometry (via v2ecoli.colony_bench.devices) is
+# **Purpose.** The mother_machine_document geometry (via viva_ecoli_core.colony_bench.devices) is
 # populated with simple grow/divide agents; colony_bench.phenotypes extracts
 # the uniform phenotype panel over the lineage, and the resulting
 # distributions are the object of study.
@@ -590,23 +590,23 @@ else:
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `mother-machine-simple` | `v2ecoli.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=8 |
+# | `mother-machine-simple` | `viva_ecoli_core.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=8 |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_colony.ecoli_colony`** — `spec_v2ecoli_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_colony.ecoli_colony`** — `spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony')
-describe_spec(spec_v2ecoli_composites_ecoli_colony_ecoli_colony)
+spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_colony_ecoli_colony = dict(spec_v2ecoli_composites_ecoli_colony_ecoli_colony['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = dict(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
 
 # ### Run
 #
@@ -628,11 +628,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_colony_ecoli_colony if 'ov_v2ecoli_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_colony_ecoli_colony['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony if 'ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['state']}, core=core)
             _comp.run(STEPS_mother_machine_simple)
-        print('ran', 'mother-machine-simple', f'(v2ecoli.composites.ecoli_colony.ecoli_colony) for', STEPS_mother_machine_simple, 'steps')
+        print('ran', 'mother-machine-simple', f'(viva_ecoli_core.composites.ecoli_colony.ecoli_colony) for', STEPS_mother_machine_simple, 'steps')
     except Exception as _e:
         print(f"mother-machine-simple not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -645,7 +645,7 @@ else:
 # growth rate — stay measurable when simple viva-munk agents run in the
 # canonical daughter-machine device geometry?
 #
-# **Purpose.** The daughter_machine_document geometry (via v2ecoli.colony_bench.devices) is
+# **Purpose.** The daughter_machine_document geometry (via viva_ecoli_core.colony_bench.devices) is
 # populated with simple grow/divide agents; colony_bench.phenotypes extracts
 # the uniform phenotype panel over the lineage, and the resulting
 # distributions are the object of study.
@@ -654,23 +654,23 @@ else:
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `daughter-machine-simple` | `v2ecoli.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=1 |
+# | `daughter-machine-simple` | `viva_ecoli_core.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=1 |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_colony.ecoli_colony`** — `spec_v2ecoli_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_colony.ecoli_colony`** — `spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony')
-describe_spec(spec_v2ecoli_composites_ecoli_colony_ecoli_colony)
+spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_colony_ecoli_colony = dict(spec_v2ecoli_composites_ecoli_colony_ecoli_colony['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = dict(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
 
 # ### Run
 #
@@ -692,11 +692,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_colony_ecoli_colony if 'ov_v2ecoli_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_colony_ecoli_colony['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony if 'ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['state']}, core=core)
             _comp.run(STEPS_daughter_machine_simple)
-        print('ran', 'daughter-machine-simple', f'(v2ecoli.composites.ecoli_colony.ecoli_colony) for', STEPS_daughter_machine_simple, 'steps')
+        print('ran', 'daughter-machine-simple', f'(viva_ecoli_core.composites.ecoli_colony.ecoli_colony) for', STEPS_daughter_machine_simple, 'steps')
     except Exception as _e:
         print(f"daughter-machine-simple not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -704,7 +704,7 @@ else:
 
 # ## Study: Whole-cell agents in a daughter machine (`colonies-08-wcm-daughter-machine`)
 #
-# **Question.** Run the REAL v2ecoli whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
+# **Question.** Run the REAL viva_ecoli_core whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
 # single cell inside the daughter-machine device geometry (chamber + absorbing
 # wall), letting it grow and divide naturally. This is the highest-fidelity rung
 # of the phenotype ladder (simple viva-munk agent -> growth surrogate -> full
@@ -734,23 +734,23 @@ else:
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `wcm-daughter-machine` | `v2ecoli.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=1 |
+# | `wcm-daughter-machine` | `viva_ecoli_core.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=1 |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_colony.ecoli_colony`** — `spec_v2ecoli_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_colony.ecoli_colony`** — `spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony')
-describe_spec(spec_v2ecoli_composites_ecoli_colony_ecoli_colony)
+spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_colony_ecoli_colony = dict(spec_v2ecoli_composites_ecoli_colony_ecoli_colony['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = dict(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
 
 # ### Run
 #
@@ -772,11 +772,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_colony_ecoli_colony if 'ov_v2ecoli_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_colony_ecoli_colony['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony if 'ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['state']}, core=core)
             _comp.run(STEPS_wcm_daughter_machine)
-        print('ran', 'wcm-daughter-machine', f'(v2ecoli.composites.ecoli_colony.ecoli_colony) for', STEPS_wcm_daughter_machine, 'steps')
+        print('ran', 'wcm-daughter-machine', f'(viva_ecoli_core.composites.ecoli_colony.ecoli_colony) for', STEPS_wcm_daughter_machine, 'steps')
     except Exception as _e:
         print(f"wcm-daughter-machine not runnable yet: {type(_e).__name__}: {_e}")
 else:
@@ -784,7 +784,7 @@ else:
 
 # ## Study: Whole-cell agents in a mother machine (`colonies-09-wcm-mother-machine`)
 #
-# **Question.** Run the REAL v2ecoli whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as
+# **Question.** Run the REAL viva_ecoli_core whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as
 # one whole cell per channel inside the mother-machine device geometry (narrow
 # dead-end channels + a flow channel that washes out cells crossing the top),
 # letting them grow and divide naturally. This is the highest-fidelity rung of
@@ -817,23 +817,23 @@ else:
 #
 # | simulation | composite | steps | params |
 # | --- | --- | --- | --- |
-# | `wcm-mother-machine` | `v2ecoli.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=2 |
+# | `wcm-mother-machine` | `viva_ecoli_core.composites.ecoli_colony.ecoli_colony` | 0 | seed=0, n_cells=2 |
 
 # ### The model & its parameters
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `v2ecoli.composites.ecoli_colony.ecoli_colony`** — `spec_v2ecoli_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
+# **Composite `viva_ecoli_core.composites.ecoli_colony.ecoli_colony`** — `spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony` (materialized from its `@composite_generator`)
 
-spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony')
-describe_spec(spec_v2ecoli_composites_ecoli_colony_ecoli_colony)
+spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony')
+describe_spec(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony)
 
 # === Edit parameters for this composite, then run the Run cell ===
-# ov_v2ecoli_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
+# ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony maps each tunable parameter to its current value (the generator's
 # defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_v2ecoli_composites_ecoli_colony_ecoli_colony = dict(spec_v2ecoli_composites_ecoli_colony_ecoli_colony['_overrides'])
-import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
-# e.g.:  ov_v2ecoli_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
+ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = dict(spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['_overrides'])
+import json as _json; print(_json.dumps(ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony, indent=2, default=str))
+# e.g.:  ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['<parameter>'] = <value>
 
 # ### Run
 #
@@ -855,11 +855,11 @@ if RERUN:
     from process_bigraph import Composite
     try:
         with quiet():  # keep per-step stdout out of the notebook
-            _ov = ov_v2ecoli_composites_ecoli_colony_ecoli_colony if 'ov_v2ecoli_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
-            spec_v2ecoli_composites_ecoli_colony_ecoli_colony = materialize_composite('v2ecoli.composites.ecoli_colony.ecoli_colony', _ov)
-            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_colony_ecoli_colony['state']}, core=core)
+            _ov = ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony if 'ov_viva_ecoli_core_composites_ecoli_colony_ecoli_colony' in dir() else None  # edits from the panel cell, if any
+            spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony = materialize_composite('viva_ecoli_core.composites.ecoli_colony.ecoli_colony', _ov)
+            _comp = Composite({'state': spec_viva_ecoli_core_composites_ecoli_colony_ecoli_colony['state']}, core=core)
             _comp.run(STEPS_wcm_mother_machine)
-        print('ran', 'wcm-mother-machine', f'(v2ecoli.composites.ecoli_colony.ecoli_colony) for', STEPS_wcm_mother_machine, 'steps')
+        print('ran', 'wcm-mother-machine', f'(viva_ecoli_core.composites.ecoli_colony.ecoli_colony) for', STEPS_wcm_mother_machine, 'steps')
     except Exception as _e:
         print(f"wcm-mother-machine not runnable yet: {type(_e).__name__}: {_e}")
 else:
