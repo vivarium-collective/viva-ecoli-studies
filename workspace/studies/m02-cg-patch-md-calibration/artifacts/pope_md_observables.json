@@ -1,0 +1,17 @@
+{
+  "lipid": "POPE",
+  "note": "PE ~75% of E. coli inner membrane; m02 baseline patch (barostat + unwrapped MSD)",
+  "n_lipids": 128,
+  "n_per_leaflet": 64,
+  "n_water": 384,
+  "temperature_K": 310.0,
+  "timestep_fs": 20.0,
+  "prod_ns": 1.0,
+  "barostat": "MonteCarloMembraneBarostat 1 bar, tensionless, XY-isotropic",
+  "com_drift_removed": true,
+  "area_per_lipid_nm2": 0.659,
+  "bilayer_thickness_po4_nm": 3.143,
+  "D_lateral_nm2_per_ns": 0.1272,
+  "D_lateral_um2_per_s": 127.218,
+  "wall_s": 76.2
+}
