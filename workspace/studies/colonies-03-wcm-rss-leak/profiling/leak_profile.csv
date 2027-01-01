@@ -1,0 +1,15 @@
+tick,rss_mb,chromosome_history_len,inner_state_keys,gc_total_objects,top_alloc_site,top_alloc_kb
+0,960.4,0,2,746281,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/.venv/lib/python3.12/site-packages/swiglpk/swiglpk.py:1105: size=390 KiB (+390 KiB), count=12493 (+12493), average=32 B",390.4
+200,988.2,0,2,758490,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=2386 KiB (+2386 KiB), count=8 (+8), average=298 KiB",2386.2
+400,1012.7,0,2,738358,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=3916 KiB (+3916 KiB), count=12 (+12), average=326 KiB",3916.3
+600,1018.2,0,2,736969,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4104 KiB (+4104 KiB), count=12 (+12), average=342 KiB",4103.8
+800,1014.1,0,2,739060,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4453 KiB (+4453 KiB), count=12 (+12), average=371 KiB",4452.6
+1000,1000.4,0,2,689701,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4503 KiB (+4503 KiB), count=12 (+12), average=375 KiB",4503.0
+1200,1000.9,0,2,690357,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4887 KiB (+4887 KiB), count=12 (+12), average=407 KiB",4886.6
+1400,1002.3,0,2,741285,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=4893 KiB (+4893 KiB), count=14 (+14), average=349 KiB",4892.8
+1600,1025.2,0,2,740009,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5185 KiB (+5185 KiB), count=14 (+14), average=370 KiB",5185.4
+1800,1008.3,0,2,742628,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5185 KiB (+5185 KiB), count=14 (+14), average=370 KiB",5185.4
+2000,1028.6,0,2,742882,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5694 KiB (+5694 KiB), count=20 (+20), average=285 KiB",5694.4
+2200,1035.2,0,2,744171,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5694 KiB (+5694 KiB), count=20 (+20), average=285 KiB",5694.4
+2400,1014.9,0,2,743902,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=5898 KiB (+5898 KiB), count=20 (+20), average=295 KiB",5898.2
+2499,1019.7,0,2,745173,"/Users/eranagmon/code/viva-ecoli-core--colony-regrade/viva_ecoli_core/library/schema.py:582: size=6200 KiB (+6200 KiB), count=20 (+20), average=310 KiB",6200.2

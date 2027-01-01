@@ -700,3 +700,45 @@ conditions:
       ecoli_interval: 1.0
   model_settings: []
 question: "Starting from one whole-cell E. coli agent dividing naturally through 3-4\ngenerations (1 → 2 → 4 → 8), does per-cell compute cost (wall + RSS) stay\nflat, or drift as daughter EcoliWCM internal composites accumulate history?\nAnd does running the growing colony under the process-bigraph Ray protocol\n(one OS process per cell / sharded actor pool) lift the single-process GIL\nceiling colonies-01 measured (~13 cells/process at realtime)?\n"
+
+perf_refresh_2027_01_01:
+  note: |
+    NON-DESTRUCTIVE refresh. Fresh measured numbers from the full-canonical
+    re-sweep on the mini against current viva-ecoli-core main (engine 11af268),
+    per the "record numbers, flag shifts" scope. Does NOT rewrite any existing
+    finding, run, or conclusion — shifts are flagged for Eran's review.
+  engine_commit: 11af268
+  machine: mac mini dt-0924408 (macOS)
+  measured:
+    window: 60-tick steady window (sims/nsweep.py -> runs/nsweep.parquet)
+    local:
+      n1: {wall_ms: 60, per_cell_ms: 60, main_rss_mb: 1039, total_py_rss_mb: 1324, realtime_ratio: 0.06}
+      n2: {wall_ms: 123, per_cell_ms: 61, main_rss_mb: 1177, total_py_rss_mb: 1462, realtime_ratio: 0.12}
+      n4: {wall_ms: 252, per_cell_ms: 63, main_rss_mb: 1470, total_py_rss_mb: 1755, realtime_ratio: 0.25}
+      n8: {wall_ms: 499, per_cell_ms: 62, main_rss_mb: 2035, total_py_rss_mb: 2320, realtime_ratio: 0.50}
+    ray:
+      n1: {wall_ms: 62, per_cell_ms: 62, main_rss_mb: 540, total_py_rss_mb: 7990, realtime_ratio: 0.06}
+      n2: {wall_ms: 66, per_cell_ms: 33, main_rss_mb: 536, total_py_rss_mb: 8496, realtime_ratio: 0.07}
+      n4: {wall_ms: 73, per_cell_ms: 18, main_rss_mb: 537, total_py_rss_mb: 9577, realtime_ratio: 0.07}
+      n8: {wall_ms: 79, per_cell_ms: 10, main_rss_mb: 538, total_py_rss_mb: 11730, realtime_ratio: 0.08}
+  confirms: |
+    The parallelism story holds: local wall is linear in N (per-cell flat ~60-63 ms)
+    while Ray wall is FLAT in N (62/66/73/79 ms for N=1/2/4/8) and per-cell drops
+    62->10 ms — Ray lifts the single-process GIL ceiling as designed.
+  shifts_for_review:
+    - id: mem-figures-unreproducible-on-current-main
+      detail: |
+        sims/mem_measure.py (which feeds runs/mem_measure.csv and the three
+        committed charts: 01_rss_vs_tick_by_ncells, 02_footprint_and_leak_by_ncells,
+        03_memory_decomposition) crashes status='error' on the force-divide path
+        (the same traced division bug). Those SVGs cannot be refreshed on current
+        main until the division bug is fixed. The local-vs-ray nsweep numbers above
+        (runs/nsweep.parquet) ARE fresh and committed.
+    - id: ray-worker-footprint-far-below-old-leak-framing
+      detail: |
+        Ray total_py_rss at N=8 is 11.7 GB and main_rss is flat ~540 MB; the old
+        leak framing in colonies-03's description cited ~34 GB for 2 Ray cells
+        before OOM. The current per-worker footprint is far lower and does not grow
+        toward OOM in the 60-tick window — consistent with the refreshed colonies-03
+        finding that the single-cell RSS is now bounded on current main. Whether
+        this revises the historical OOM narrative is Eran's call.

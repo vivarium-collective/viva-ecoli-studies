@@ -770,3 +770,47 @@ conditions:
       ecoli_interval: 1.0
   model_settings: []
 question: "Is the pure whole-cell colony composite ready to scale on HPC? Can N\nparallel EcoliWCMs grow and divide cleanly for ≥2 generations inside one\ncomposite, and how does wall-time / RAM / per-tick cost scale with N on one\nmachine — well enough to project a cells-per-HPC-node budget?\n"
+
+perf_refresh_2027_01_01:
+  note: |
+    NON-DESTRUCTIVE refresh. Records fresh measured numbers from a full-canonical
+    re-sweep on the mini against current viva-ecoli-core main (engine 11af268),
+    per the "record numbers, flag shifts" scope. Does NOT rewrite any existing
+    finding (F-01..F-06), run, or conclusion — shifts are flagged for Eran's
+    review, not folded in.
+  engine_commit: 11af268
+  machine: mac mini dt-0924408 (macOS)
+  measured:
+    window: pre-division steady state, ticks 30-1000 (971 ticks/run)
+    nsweep-n1: {wall_ms: 65.0, per_cell_ms: 64.9, rss_lo_mb: 984, rss_hi_mb: 1339, pymunk_ms: 0.07}
+    nsweep-n2: {wall_ms: 135.6, per_cell_ms: 67.7, rss_lo_mb: 1104, rss_hi_mb: 1510, pymunk_ms: 0.10}
+    nsweep-n4: {wall_ms: 270.7, per_cell_ms: 67.6, rss_lo_mb: 1412, rss_hi_mb: 1623, pymunk_ms: 0.14}
+    nsweep-n8: {wall_ms: 569.2, per_cell_ms: 71.1, rss_lo_mb: 1978, rss_hi_mb: 2235, pymunk_ms: 0.22}
+    n1_rss_slope_mb_per_tick: 0.072
+  confirms: |
+    The core F-01/F-02/F-04 story holds on current main: per-cell wall is flat at
+    ~65-71 ms across N in {1,2,4,8} (orig 70-74 ms at commit 2f950d9), wall scales
+    linearly in N, and pymunk is free (<=0.22 ms/tick at N=8). HPC-readiness
+    qualitative conclusion unchanged.
+  shifts_for_review:
+    - id: division-crash-blocks-runs
+      detail: |
+        All four nsweep runs now terminate status='error' at the first NATURAL
+        division (n_division_events=1, n_cells_final=2x initial) with
+        "TypeError: list indices must be integers or slices, not str". This is the
+        separately-traced engine bug (colony daughter carry-snapshot reads the
+        un-materialized inner-daughter bulk -> empty list []; every bulk['id']
+        reader then throws at the daughter's first tick). NOT migration-caused.
+        The pre-division constant-N per-tick window IS captured and is the source
+        of the measured numbers above.
+    - id: figures-unreproducible-on-current-main
+      detail: |
+        None of this study's committed figures can be regenerated on current main:
+        (a) sims/make_derived_charts.py (01_hpc_sizing / 02_cost_decomposition /
+        03_per_tick_wall_trace) reads only status='ok' runs -> IndexError on the
+        all-errored runs.db; (b) sims/percell_rss.py (charts/percell_rss_budget.svg,
+        the 2026-07-27 ~291 MB/cell hardening figure) crashes on the same division
+        bug (force-divide path). The committed SVGs remain at commit 2f950d9 /
+        2026-07-27 and are now stale relative to the engine. Refreshing them needs
+        either the division-bug fix or a chart-script change to accept pre-division
+        windows from errored runs — Eran's call, not done here.
