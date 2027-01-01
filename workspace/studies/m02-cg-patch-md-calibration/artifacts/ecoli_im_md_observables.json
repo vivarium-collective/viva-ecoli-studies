@@ -1,0 +1,16 @@
+{
+  "composition": "E. coli inner membrane PE/PG 75:25 (cardiolipin ~5% folded into PG; no CL itp)",
+  "n_lipids": 128,
+  "n_POPE": 96,
+  "n_POPG": 32,
+  "n_per_leaflet": 64,
+  "n_water": 384,
+  "temperature_K": 310.0,
+  "prod_ns": 1.0,
+  "barostat": "MonteCarloMembraneBarostat 1 bar tensionless",
+  "area_per_lipid_nm2": 0.683,
+  "bilayer_thickness_po4_nm": 3.066,
+  "D_lateral_nm2_per_ns": 0.0651,
+  "D_lateral_um2_per_s": 65.122,
+  "wall_s": 76.4
+}
