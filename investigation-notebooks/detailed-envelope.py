@@ -256,3 +256,25 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
     if _suffix in ('.html', '.htm'):
         return _p.read_text(encoding='utf-8', errors='replace')
     return f'<p style="color:#6b7280">unsupported figure type: {address}</p>'
+
+# ## Study: Bilayer geometry and lipid census (`m01-bilayer-geometry-lipid-census`)
+#
+# **Question.** What lipids does viva-ecoli-core's count model actually represent, at what abundance, and what
+# does that imply for a leaflet-resolved bilayer and the lipid:protein area budget? This is the
+# foundation the detailed-envelope pipeline builds on: before packing a real bilayer we need the
+# composition, the mass budget, and an honest account of what the count model does and does not
+# track about membrane lipids.
+
+# ### Parameters
+
+# ### Run
+#
+# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
+
+# === Study: m01-bilayer-geometry-lipid-census ===
+STUDY = 'm01-bilayer-geometry-lipid-census'
+STUDY_DIR = REPO / 'workspace/studies' / STUDY
+STUDY_YAML = str(STUDY_DIR / "study.yaml")
+RUNS_DB = str(STUDY_DIR / "runs.db")
+
+print("No baseline composite declared for this study — nothing to build.")
