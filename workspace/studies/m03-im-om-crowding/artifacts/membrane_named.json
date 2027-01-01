@@ -1,0 +1,5741 @@
+{
+ "om": {
+  "EG10669-MONOMER": {
+   "count": 65459,
+   "name": "outer membrane protein A",
+   "uniprot": "P0A910"
+  },
+  "EG10673-MONOMER": {
+   "count": 36154,
+   "name": "DLP12 prophage; omptin family outer membrane protease OmpT",
+   "uniprot": "P09169"
+  },
+  "CPLX0-7534": {
+   "count": 21014,
+   "name": "CPLX0-7534",
+   "uniprot": null
+  },
+  "EG10684-MONOMER": {
+   "count": 18138,
+   "name": "peptidoglycan-associated outer membrane lipoprotein Pal",
+   "uniprot": "P0A912"
+  },
+  "EG12117-MONOMER": {
+   "count": 15821,
+   "name": "outer membrane protein X",
+   "uniprot": "P0A917"
+  },
+  "EG10155-MONOMER": {
+   "count": 6499,
+   "name": "Fe-catecholate outer membrane transporter CirA",
+   "uniprot": "P17315"
+  },
+  "G6881-MONOMER": {
+   "count": 6203,
+   "name": "outer membrane lipoprotein SlyB",
+   "uniprot": "P0A905"
+  },
+  "G6414-MONOMER": {
+   "count": 5916,
+   "name": "Fe catecholate outer membrane transporter Fiu",
+   "uniprot": "P75780"
+  },
+  "G6968-MONOMER": {
+   "count": 2420,
+   "name": "MltA-interacting protein",
+   "uniprot": "P0A908"
+  },
+  "EG10293-MONOMER": {
+   "count": 2419,
+   "name": "ferric enterobactin outer membrane transporter",
+   "uniprot": "P05825"
+  },
+  "FLGG-FLAGELLAR-MOTOR-ROD-PROTEIN": {
+   "count": 2179,
+   "name": "flagellar basal-body rod protein FlgG",
+   "uniprot": null
+  },
+  "G6396-MONOMER": {
+   "count": 1918,
+   "name": "multidrug efflux pump accessory protein AcrZ",
+   "uniprot": "P0AAW9"
+  },
+  "G6841-MONOMER": {
+   "count": 1615,
+   "name": "DUF1283 domain-containing protein YnfB",
+   "uniprot": "P76170"
+  },
+  "G7147-MONOMER": {
+   "count": 1227,
+   "name": "peptidoglycan endopeptidase/peptidoglycan L,D-carboxypeptidase",
+   "uniprot": "P0AFV4"
+  },
+  "EG10302-MONOMER": {
+   "count": 1080,
+   "name": "ferrichrome outer membrane transporter/phage receptor",
+   "uniprot": "P06971"
+  },
+  "MONOMER0-2693": {
+   "count": 946,
+   "name": "LptD oxidative maturation-associated lipoprotein",
+   "uniprot": null
+  },
+  "EG10306-MONOMER": {
+   "count": 832,
+   "name": "ferric coprogen/ferric rhodotorulic acid outer membrane transporter",
+   "uniprot": "P16869"
+  },
+  "EG11164-MONOMER": {
+   "count": 759,
+   "name": "DUF1190 domain-containing protein YgiB",
+   "uniprot": "P0ADT2"
+  },
+  "EG12111-MONOMER": {
+   "count": 672,
+   "name": "murein hydrolase activator NlpD",
+   "uniprot": "P0ADA3"
+  },
+  "EG12875-MONOMER": {
+   "count": 571,
+   "name": "outer membrane lipoprotein YbhC",
+   "uniprot": "P46130"
+  },
+  "EG11569-MONOMER": {
+   "count": 561,
+   "name": "lipopolysaccharide assembly protein LptD",
+   "uniprot": "P31554"
+  },
+  "G7644-MONOMER": {
+   "count": 548,
+   "name": "division and outer membrane stress-associated lipid-binding lipoprotein",
+   "uniprot": "P64596"
+  },
+  "YHBN-MONOMER": {
+   "count": 503,
+   "name": "lipopolysaccharide transport system protein LptA",
+   "uniprot": null
+  },
+  "CPLX0-7533": {
+   "count": 462,
+   "name": "CPLX0-7533",
+   "uniprot": null
+  },
+  "G6565-MONOMER": {
+   "count": 457,
+   "name": "outer membrane lipoprotein - activator of MrcB activity",
+   "uniprot": "P0AB38"
+  },
+  "G6570-MONOMER": {
+   "count": 438,
+   "name": "DUF1471 domain-containing multiple stress resistance outer membrane protein BhsA",
+   "uniprot": "P0AB40"
+  },
+  "G6928-MONOMER": {
+   "count": 363,
+   "name": "acid-inducible putative outer membrane protein YdiY",
+   "uniprot": "P76206"
+  },
+  "EG10280-MONOMER": {
+   "count": 348,
+   "name": "long-chain fatty acid outer membrane channel / bacteriophage T2 receptor",
+   "uniprot": "P10384"
+  },
+  "EG11291-MONOMER": {
+   "count": 308,
+   "name": "metalloprotease LoiP",
+   "uniprot": "P25894"
+  },
+  "EG11712-MONOMER": {
+   "count": 238,
+   "name": "DUF1375 domain-containing putative lipoprotein YidQ",
+   "uniprot": "P0ADM4"
+  },
+  "EG10854-MONOMER": {
+   "count": 213,
+   "name": "rare lipoprotein RlpA",
+   "uniprot": "P10100"
+  },
+  "MYRISTOYLACYLTRAN-MONOMER": {
+   "count": 212,
+   "name": "Lipid A biosynthesis myristoyltransferase",
+   "uniprot": null
+  },
+  "CPLX0-7628": {
+   "count": 210,
+   "name": "CPLX0-7628",
+   "uniprot": null
+  },
+  "G7080-MONOMER": {
+   "count": 208,
+   "name": "CP4-44 prophage; self recognizing antigen 43 (Ag43) autotransporter",
+   "uniprot": "P39180"
+  },
+  "G7642-MONOMER": {
+   "count": 189,
+   "name": "outer membrane lipoprotein - activator of MrcA activity",
+   "uniprot": "P45464"
+  },
+  "EG11035-MONOMER": {
+   "count": 186,
+   "name": "nucleoside-specific channel-forming protein Tsx",
+   "uniprot": "P0A927"
+  },
+  "EG11743-MONOMER": {
+   "count": 164,
+   "name": "putative TonB-dependent receptor YddB",
+   "uniprot": "P31827"
+  },
+  "MONOMER0-2658": {
+   "count": 160,
+   "name": "DLP12 prophage; putative prophage lysis lipoprotein RzoD",
+   "uniprot": null
+  },
+  "G7410-MONOMER": {
+   "count": 151,
+   "name": "membrane-bound lytic murein transglycosylase B",
+   "uniprot": "P41052"
+  },
+  "G6545-MONOMER": {
+   "count": 144,
+   "name": "curli assembly component CsgE",
+   "uniprot": "P0AE95"
+  },
+  "G7533-MONOMER": {
+   "count": 124,
+   "name": "membrane-bound lytic murein transglycosylase C",
+   "uniprot": "P0C066"
+  },
+  "G6990-MONOMER": {
+   "count": 107,
+   "name": "Slp family lipoprotein YeaY",
+   "uniprot": "P0AA91"
+  },
+  "G6785-MONOMER": {
+   "count": 105,
+   "name": "divisome localized glycosyl hydrolase",
+   "uniprot": "P64426"
+  },
+  "EG10950-MONOMER": {
+   "count": 103,
+   "name": "soluble lytic murein transglycosylase",
+   "uniprot": "P0AGC3"
+  },
+  "G7536-MONOMER": {
+   "count": 100,
+   "name": "putative type II secretion system L-type protein YghE",
+   "uniprot": "Q46833"
+  },
+  "CPLX0-2201": {
+   "count": 97,
+   "name": "CPLX0-2201",
+   "uniprot": null
+  },
+  "CPLX0-7944": {
+   "count": 92,
+   "name": "CPLX0-7944",
+   "uniprot": null
+  },
+  "G7802-MONOMER": {
+   "count": 86,
+   "name": "protein YzcX",
+   "uniprot": "P11291"
+  },
+  "EG12137-MONOMER": {
+   "count": 78,
+   "name": "sensor lipoprotein NlpE",
+   "uniprot": "P40710"
+  },
+  "CPLX0-7992": {
+   "count": 75,
+   "name": "CPLX0-7992",
+   "uniprot": null
+  },
+  "G7163-MONOMER": {
+   "count": 72,
+   "name": "putative porin YfaZ",
+   "uniprot": "P76471"
+  },
+  "G7837-MONOMER": {
+   "count": 72,
+   "name": "outer membrane lipocalin protein",
+   "uniprot": "P0A901"
+  },
+  "CPLX0-1942": {
+   "count": 71,
+   "name": "CPLX0-1942",
+   "uniprot": null
+  },
+  "CPLX0-1941": {
+   "count": 68,
+   "name": "CPLX0-1941",
+   "uniprot": null
+  },
+  "CPLX0-8553": {
+   "count": 68,
+   "name": "CPLX0-8553",
+   "uniprot": null
+  },
+  "G7457-MONOMER": {
+   "count": 68,
+   "name": "membrane-bound lytic murein transglycosylase A",
+   "uniprot": "P0A935"
+  },
+  "CPLX0-7952": {
+   "count": 66,
+   "name": "CPLX0-7952",
+   "uniprot": null
+  },
+  "CPLX0-9372": {
+   "count": 63,
+   "name": "CPLX0-9372",
+   "uniprot": null
+  },
+  "FTSX-MONOMER": {
+   "count": 63,
+   "name": "cell division protein FtsX",
+   "uniprot": "P0AC30"
+  },
+  "CPLX0-8541": {
+   "count": 62,
+   "name": "CPLX0-8541",
+   "uniprot": null
+  },
+  "CPLX0-1943": {
+   "count": 55,
+   "name": "CPLX0-1943",
+   "uniprot": null
+  },
+  "G6544-MONOMER": {
+   "count": 52,
+   "name": "curli assembly component CsgF",
+   "uniprot": "P0AE98"
+  },
+  "ABC-54-CPLX": {
+   "count": 48,
+   "name": "ABC-54-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7655": {
+   "count": 46,
+   "name": "CPLX0-7655",
+   "uniprot": null
+  },
+  "EG11488-MONOMER": {
+   "count": 46,
+   "name": "inhibitor of c-type lysozyme, putative lipoprotein",
+   "uniprot": "P28224"
+  },
+  "CPLX0-8011": {
+   "count": 38,
+   "name": "CPLX0-8011",
+   "uniprot": null
+  },
+  "G7538-MONOMER": {
+   "count": 37,
+   "name": "outer membrane pilotin",
+   "uniprot": "Q46835"
+  },
+  "G6762-MONOMER": {
+   "count": 35,
+   "name": "pyrroloquinoline quinone outer membrane transporter",
+   "uniprot": "P76115"
+  },
+  "G6504-MONOMER": {
+   "count": 29,
+   "name": "putative exopolysaccharide export lipoprotein GfcE",
+   "uniprot": "P0A932"
+  },
+  "EG10286-MONOMER": {
+   "count": 26,
+   "name": "ferric citrate outer membrane transporter",
+   "uniprot": "P13036"
+  },
+  "EG12448-MONOMER": {
+   "count": 26,
+   "name": "putative exopolysaccharide secretion system auxiliary component",
+   "uniprot": "P37325"
+  },
+  "EG10311-MONOMER": {
+   "count": 24,
+   "name": "type I fimbriae usher protein",
+   "uniprot": "P30130"
+  },
+  "G7921-MONOMER": {
+   "count": 22,
+   "name": "<i>N</i>-acetylneuraminate outer membrane channel",
+   "uniprot": "P69856"
+  },
+  "EG10671-MONOMER": {
+   "count": 21,
+   "name": "outer membrane porin F",
+   "uniprot": "P02931"
+  },
+  "APP-UBIOX-CPLX": {
+   "count": 17,
+   "name": "APP-UBIOX-CPLX",
+   "uniprot": null
+  },
+  "G6531-MONOMER": {
+   "count": 17,
+   "name": "partially deacetylated poly-&beta;-1,6-<i>N</i>-acetyl-D-glucosamine export outer membrane porin",
+   "uniprot": "P69434"
+  },
+  "EG11124-MONOMER": {
+   "count": 16,
+   "name": "outer membrane protein W",
+   "uniprot": "P0A915"
+  },
+  "G6162-MONOMER": {
+   "count": 15,
+   "name": "putative fimbrial usher protein EcpC",
+   "uniprot": "P77802"
+  },
+  "EG12180-MONOMER": {
+   "count": 14,
+   "name": "Lipid A palmitoyltransferase",
+   "uniprot": "P37001"
+  },
+  "G7256-MONOMER": {
+   "count": 14,
+   "name": "putative outer membrane porin YfeN",
+   "uniprot": "P45564"
+  },
+  "G7316-MONOMER": {
+   "count": 13,
+   "name": "lipoprotein YfgH",
+   "uniprot": "P65290"
+  },
+  "EG12405-MONOMER": {
+   "count": 12,
+   "name": "putative invasin YchO",
+   "uniprot": "P39165"
+  },
+  "CPLX-3945": {
+   "count": 11,
+   "name": "CPLX-3945",
+   "uniprot": null
+  },
+  "EG12288-MONOMER": {
+   "count": 11,
+   "name": "outer membrane protein YiaT",
+   "uniprot": "P37681"
+  },
+  "G6210-MONOMER": {
+   "count": 10,
+   "name": "outer membrane protein YaiO",
+   "uniprot": "Q47534"
+  },
+  "EG11740-MONOMER": {
+   "count": 8,
+   "name": "exopolysaccharide secretion system outer membrane protein NfrA",
+   "uniprot": "P31600"
+  },
+  "G7107-MONOMER": {
+   "count": 7,
+   "name": "outer membrane polysaccharide export protein Wza",
+   "uniprot": "P0A930"
+  },
+  "EG11373-MONOMER": {
+   "count": 5,
+   "name": "membrane-bound lytic murein transglycosylase F",
+   "uniprot": "P0AGC5"
+  },
+  "EG12257-MONOMER": {
+   "count": 5,
+   "name": "cellulose synthase outer membrane channel",
+   "uniprot": "P37650"
+  },
+  "G6543-MONOMER": {
+   "count": 5,
+   "name": "curli secretion channel",
+   "uniprot": "P0AEA2"
+  },
+  "G6866-MONOMER": {
+   "count": 5,
+   "name": "outer membrane porin family protein UidC",
+   "uniprot": "Q47706"
+  },
+  "G7064-MONOMER": {
+   "count": 5,
+   "name": "inverse autotransporter adhesin",
+   "uniprot": "P76347"
+  },
+  "EG11364-MONOMER": {
+   "count": 4,
+   "name": "carbohydrate-specific outer membrane porin",
+   "uniprot": "P26218"
+  },
+  "MONOMER0-2671": {
+   "count": 4,
+   "name": "Rac prophage; putative prophage outer membrane lipoprotein RzoR",
+   "uniprot": null
+  },
+  "G6657-MONOMER": {
+   "count": 3,
+   "name": "outer membrane porin G",
+   "uniprot": "P76045"
+  },
+  "CPLX0-7530": {
+   "count": 2,
+   "name": "CPLX0-7530",
+   "uniprot": null
+  },
+  "EG10528-MONOMER": {
+   "count": 2,
+   "name": "maltose outer membrane channel / phage lambda receptor protein",
+   "uniprot": "P02943"
+  },
+  "G7384-MONOMER": {
+   "count": 2,
+   "name": "DUF5508 domain-containing protein YpjB",
+   "uniprot": "P76612"
+  },
+  "G7814-MONOMER": {
+   "count": 2,
+   "name": "putative outer membrane porin L",
+   "uniprot": "P76773"
+  },
+  "GLCNACPTRANS-MONOMER": {
+   "count": 1,
+   "name": "UDP-<i>N</i>-acetylglucosamine&mdash;undecaprenyl-phosphate <i>N</i>-acetylglucosaminephosphotransferase",
+   "uniprot": null
+  },
+  "MONOMER0-2817": {
+   "count": 1,
+   "name": "cytochrome <i>bd</i>-II accessory subunit AppX",
+   "uniprot": null
+  }
+ },
+ "im": {
+  "EG11037-MONOMER": {
+   "count": 19146,
+   "name": "translation elongation factor Tu 2",
+   "uniprot": "P0CE48"
+  },
+  "G7128-MONOMER": {
+   "count": 6755,
+   "name": "putative tagatose-1,6-bisphosphate aldolase 2 chaperone",
+   "uniprot": "P0C8J8"
+  },
+  "MONOMER0-2696": {
+   "count": 4671,
+   "name": "DUF1435 domain-containing protein YjjZ",
+   "uniprot": null
+  },
+  "CYT-O-UBIOX-CPLX": {
+   "count": 3270,
+   "name": "CYT-O-UBIOX-CPLX",
+   "uniprot": null
+  },
+  "EG12182-MONOMER": {
+   "count": 3094,
+   "name": "putative lipoprotein YajG",
+   "uniprot": "P0ADA5"
+  },
+  "EG11096-MONOMER": {
+   "count": 2768,
+   "name": "Sec translocon accessory complex subunit YajC",
+   "uniprot": "P0ADZ7"
+  },
+  "G6668-MONOMER": {
+   "count": 2699,
+   "name": "DUF2534 domain-containing protein YnaJ",
+   "uniprot": "P64445"
+  },
+  "KGTP-MONOMER": {
+   "count": 2484,
+   "name": "&alpha;-ketoglutarate:H<sup>+</sup> symporter",
+   "uniprot": "P0AEX3"
+  },
+  "HEMEOSYN-MONOMER": {
+   "count": 2311,
+   "name": "null",
+   "uniprot": null
+  },
+  "CYSA-MONOMER": {
+   "count": 1970,
+   "name": "sulfate/thiosulfate ABC transporter ATP binding subunit",
+   "uniprot": "P16676"
+  },
+  "CPLX-157": {
+   "count": 1949,
+   "name": "CPLX-157",
+   "uniprot": null
+  },
+  "G7612-MONOMER": {
+   "count": 1808,
+   "name": "ribosome- and membrane-associated DUF883 domain-containing protein YqjD",
+   "uniprot": "P64581"
+  },
+  "G7681-MONOMER": {
+   "count": 1792,
+   "name": "inner membrane protein YhcB",
+   "uniprot": "P0ADW3"
+  },
+  "G6312-MONOMER": {
+   "count": 1737,
+   "name": "DLP12 prophage; prophage lipoprotein BorD",
+   "uniprot": "P77330"
+  },
+  "CYOD-MONOMER": {
+   "count": 1726,
+   "name": "cytochrome <i>bo</i><sub>3</sub> subunit 4",
+   "uniprot": "P0ABJ6"
+  },
+  "CYOC-MONOMER": {
+   "count": 1659,
+   "name": "cytochrome <i>bo</i><sub>3</sub> subunit 3",
+   "uniprot": "P0ABJ3"
+  },
+  "G7315-MONOMER": {
+   "count": 1623,
+   "name": "Ni/Co stress response protein YfgG",
+   "uniprot": "P64545"
+  },
+  "EG12252-MONOMER": {
+   "count": 1529,
+   "name": "cyclic di-GMP phosphodiesterase PdeH",
+   "uniprot": "P37646"
+  },
+  "EG10608-MONOMER": {
+   "count": 1435,
+   "name": "dynamic cytoskeletal protein MreB",
+   "uniprot": "P0A9X4"
+  },
+  "EG10297-MONOMER": {
+   "count": 1370,
+   "name": "polysaccharide co-polymerase family protein FepE",
+   "uniprot": "P26266"
+  },
+  "G6158-MONOMER": {
+   "count": 1312,
+   "name": "DUF1440 domain-containing inner membrane protein YagU",
+   "uniprot": "P0AAA1"
+  },
+  "SDH-FE-S": {
+   "count": 1256,
+   "name": "succinate:quinone oxidoreductase, [Fe-S] cluster binding protein",
+   "uniprot": null
+  },
+  "SDH-MEMB1": {
+   "count": 1222,
+   "name": "succinate:quinone oxidoreductase, membrane protein SdhC",
+   "uniprot": null
+  },
+  "G6934-MONOMER": {
+   "count": 1136,
+   "name": "cystine/sulfocysteine:cation symporter",
+   "uniprot": "P77529"
+  },
+  "ATPB-MONOMER": {
+   "count": 1127,
+   "name": "ATP synthase F<sub>o</sub> complex subunit a",
+   "uniprot": "P0AB98"
+  },
+  "CPLX0-8103": {
+   "count": 1118,
+   "name": "CPLX0-8103",
+   "uniprot": null
+  },
+  "EG11659-MONOMER": {
+   "count": 1107,
+   "name": "lipoprotein YedD",
+   "uniprot": "P31063"
+  },
+  "G6450-MONOMER": {
+   "count": 1088,
+   "name": "DUF3828 domain-containing lipoprotein YbjP",
+   "uniprot": "P75818"
+  },
+  "CPLX0-8102": {
+   "count": 1046,
+   "name": "CPLX0-8102",
+   "uniprot": null
+  },
+  "DLACTDEHYDROGFAD-MONOMER": {
+   "count": 1007,
+   "name": "quinone-dependent D-lactate dehydrogenase",
+   "uniprot": null
+  },
+  "CYOA-MONOMER": {
+   "count": 958,
+   "name": "cytochrome <i>bo</i><sub>3</sub> subunit 2",
+   "uniprot": "P0ABJ1"
+  },
+  "EG10292-MONOMER": {
+   "count": 952,
+   "name": "ferric citrate regulator FecR",
+   "uniprot": "P23485"
+  },
+  "CPLX0-8104": {
+   "count": 949,
+   "name": "CPLX0-8104",
+   "uniprot": null
+  },
+  "YHJE-MONOMER": {
+   "count": 910,
+   "name": "putative transporter YhjE",
+   "uniprot": "P37643"
+  },
+  "LYSP-MONOMER": {
+   "count": 893,
+   "name": "null",
+   "uniprot": "P25737"
+  },
+  "PNTA-MONOMER": {
+   "count": 848,
+   "name": "pyridine nucleotide transhydrogenase subunit &alpha;",
+   "uniprot": "P07001"
+  },
+  "EG11183-MONOMER": {
+   "count": 835,
+   "name": "cell division protein DamX",
+   "uniprot": "P11557"
+  },
+  "EG12857-MONOMER": {
+   "count": 815,
+   "name": "DUF2279 domain-containing protein YfiM",
+   "uniprot": "P46126"
+  },
+  "EG12297-MONOMER": {
+   "count": 810,
+   "name": "murein hydrolase activator EnvC",
+   "uniprot": "P37690"
+  },
+  "CYTOCHROME-B561-MONOMER": {
+   "count": 809,
+   "name": "superoxide oxidase",
+   "uniprot": null
+  },
+  "ATPSYN-CPLX": {
+   "count": 802,
+   "name": "ATPSYN-CPLX",
+   "uniprot": null
+  },
+  "EG11494-MONOMER": {
+   "count": 795,
+   "name": "endolytic murein transglycosylase",
+   "uniprot": "P28306"
+  },
+  "ABC-8-CPLX": {
+   "count": 780,
+   "name": "ABC-8-CPLX",
+   "uniprot": null
+  },
+  "MOTB-FLAGELLAR-MOTOR-STATOR-PROTEIN": {
+   "count": 764,
+   "name": "motility protein B",
+   "uniprot": null
+  },
+  "MONOMER0-2697": {
+   "count": 758,
+   "name": "DUF1328 domain-containing protein YtjA",
+   "uniprot": null
+  },
+  "G7667-MONOMER": {
+   "count": 748,
+   "name": "protein kinase-like domain-containing protein YrbL",
+   "uniprot": "P64610"
+  },
+  "NADH-DHII-MONOMER": {
+   "count": 741,
+   "name": "NADH:quinone oxidoreductase II",
+   "uniprot": null
+  },
+  "EG10657-MONOMER": {
+   "count": 734,
+   "name": "lipoprotein-28",
+   "uniprot": "P04846"
+  },
+  "CPLX0-7654": {
+   "count": 726,
+   "name": "CPLX0-7654",
+   "uniprot": null
+  },
+  "G7559-MONOMER": {
+   "count": 711,
+   "name": "UPF0114 family protein YqhA",
+   "uniprot": "P67244"
+  },
+  "G6242-MONOMER": {
+   "count": 704,
+   "name": "periplasmic folding chaperone",
+   "uniprot": "P0ADY1"
+  },
+  "PYRNUTRANSHYDROGEN-CPLX": {
+   "count": 669,
+   "name": "PYRNUTRANSHYDROGEN-CPLX",
+   "uniprot": null
+  },
+  "EG10696-MONOMER": {
+   "count": 655,
+   "name": "aminopeptidase N",
+   "uniprot": "P04825"
+  },
+  "ATPC-MONOMER": {
+   "count": 637,
+   "name": "ATP synthase F<sub>1</sub> complex subunit &epsilon;",
+   "uniprot": "P0A6E6"
+  },
+  "EG11977-MONOMER": {
+   "count": 626,
+   "name": "flagellar biosynthesis protein FliR",
+   "uniprot": "P33135"
+  },
+  "EG11975-MONOMER": {
+   "count": 609,
+   "name": "flagellar biosynthesis protein FliP",
+   "uniprot": "P0AC05"
+  },
+  "G6622-MONOMER": {
+   "count": 582,
+   "name": "lytic murein transglycosylase E",
+   "uniprot": "P0C960"
+  },
+  "SDH-MEMB2": {
+   "count": 560,
+   "name": "succinate:quinone oxidoreductase, membrane protein SdhD",
+   "uniprot": null
+  },
+  "MOTA-FLAGELLAR-MOTOR-STATOR-PROTEIN": {
+   "count": 549,
+   "name": "motility protein A",
+   "uniprot": null
+  },
+  "G7357-MONOMER": {
+   "count": 548,
+   "name": "putative component of the Rsx system",
+   "uniprot": "P52119"
+  },
+  "NUPC-MONOMER": {
+   "count": 527,
+   "name": "nucleoside:H<sup>+</sup> symporter NupC",
+   "uniprot": "P0AFF2"
+  },
+  "EG11395-MONOMER": {
+   "count": 517,
+   "name": "DUF1422 domain-containing inner membrane protein YijD",
+   "uniprot": "P0AF40"
+  },
+  "MONOMER0-2663": {
+   "count": 509,
+   "name": "cytochrome <i>bd</i>-I accessory subunit CydX",
+   "uniprot": null
+  },
+  "ABC-7-CPLX": {
+   "count": 505,
+   "name": "ABC-7-CPLX",
+   "uniprot": null
+  },
+  "DCUA-MONOMER": {
+   "count": 505,
+   "name": "C4-dicarboxylate transporter DcuA",
+   "uniprot": "P0ABN5"
+  },
+  "G6250-MONOMER": {
+   "count": 495,
+   "name": "PF09619 family lipoprotein YbaY",
+   "uniprot": "P77717"
+  },
+  "G6403-MONOMER": {
+   "count": 480,
+   "name": "Bax1-I family protein YbhL",
+   "uniprot": "P0AAC4"
+  },
+  "G7002-MONOMER": {
+   "count": 467,
+   "name": "PhoQ kinase inhibitor",
+   "uniprot": "P64512"
+  },
+  "DSBBPROT-MONOMER": {
+   "count": 461,
+   "name": "protein thiol:quinone oxidoreductase DsbB",
+   "uniprot": null
+  },
+  "EG10956-MONOMER": {
+   "count": 453,
+   "name": "S49 peptidase family protein",
+   "uniprot": "P0AG14"
+  },
+  "GLNQ-MONOMER": {
+   "count": 445,
+   "name": "L-glutamine ABC transporter ATP binding subunit",
+   "uniprot": "P10346"
+  },
+  "G7461-MONOMER": {
+   "count": 432,
+   "name": "DUF903 domain-containing lipoprotein YgdR",
+   "uniprot": "P65294"
+  },
+  "CODB-MONOMER": {
+   "count": 430,
+   "name": "null",
+   "uniprot": "P0AA82"
+  },
+  "G6361-MONOMER": {
+   "count": 427,
+   "name": "CorC-HlyC family protein YbeX",
+   "uniprot": "P0AE78"
+  },
+  "G7321-MONOMER": {
+   "count": 422,
+   "name": "ancillary SecYEG translocon subunit",
+   "uniprot": "P76576"
+  },
+  "G6451-MONOMER": {
+   "count": 421,
+   "name": "putative heavy metal binding protein YbjQ",
+   "uniprot": "P0A8C1"
+  },
+  "YHBG-MONOMER": {
+   "count": 421,
+   "name": "lipopolysaccharide transport system ATP binding protein LptB",
+   "uniprot": null
+  },
+  "EG11724-MONOMER": {
+   "count": 420,
+   "name": "adenine:H<sup>+</sup> symporter",
+   "uniprot": "P31466"
+  },
+  "G6447-MONOMER": {
+   "count": 397,
+   "name": "protein YbjN",
+   "uniprot": "P0AAY6"
+  },
+  "YEEF-MONOMER": {
+   "count": 397,
+   "name": "null",
+   "uniprot": null
+  },
+  "YICE-MONOMER": {
+   "count": 393,
+   "name": "null",
+   "uniprot": null
+  },
+  "SHIA-MONOMER": {
+   "count": 390,
+   "name": "null",
+   "uniprot": "P76350"
+  },
+  "EG10015-MONOMER": {
+   "count": 387,
+   "name": "cytoskeleton protein RodZ",
+   "uniprot": "P27434"
+  },
+  "EG10246-MONOMER": {
+   "count": 384,
+   "name": "membrane-bound lytic murein transglycosylase D",
+   "uniprot": "P0AEZ7"
+  },
+  "G6955-MONOMER": {
+   "count": 363,
+   "name": "DUF1496 domain-containing protein YnjH",
+   "uniprot": "P76227"
+  },
+  "EG11914-MONOMER": {
+   "count": 353,
+   "name": "phosphoethanolamine transferase EptC",
+   "uniprot": "P0CB39"
+  },
+  "CPLX0-8281": {
+   "count": 335,
+   "name": "CPLX0-8281",
+   "uniprot": null
+  },
+  "EG11521-MONOMER": {
+   "count": 326,
+   "name": "DUF2517 domain-containing protein YbfA",
+   "uniprot": "P0AAU2"
+  },
+  "G7595-MONOMER": {
+   "count": 326,
+   "name": "aerotaxis receptor",
+   "uniprot": "P50466"
+  },
+  "EG11939-MONOMER": {
+   "count": 317,
+   "name": "guanine/hypoxanthine transporter GhxP",
+   "uniprot": "P0AF52"
+  },
+  "YLID-MONOMER": {
+   "count": 316,
+   "name": "glutathione ABC transporter membrane subunit GsiD",
+   "uniprot": null
+  },
+  "G7189-MONOMER": {
+   "count": 315,
+   "name": "PF04217 family membrane protein YfbV",
+   "uniprot": "P0A8D9"
+  },
+  "YFEP-MONOMER": {
+   "count": 307,
+   "name": "Mn(2+):H(+) symporter",
+   "uniprot": null
+  },
+  "G6742-MONOMER": {
+   "count": 304,
+   "name": "DUF3313 domain-containing lipoprotein YdcL",
+   "uniprot": "P64451"
+  },
+  "EG11345-MONOMER": {
+   "count": 302,
+   "name": "lysogenization regulator",
+   "uniprot": "P25746"
+  },
+  "G7220-MONOMER": {
+   "count": 301,
+   "name": "CPS-53 (KpLE1) prophage; bactoprenol glucosyl transferase",
+   "uniprot": "P77293"
+  },
+  "GLYCEROL-3-P-ACYLTRANSFER-MONOMER": {
+   "count": 297,
+   "name": "glycerol-3-phosphate 1-<i>O</i>-acyltransferase",
+   "uniprot": null
+  },
+  "CYCA-MONOMER": {
+   "count": 288,
+   "name": "D-serine/alanine/glycine:H<sup>+</sup>symporter",
+   "uniprot": "P0AAE0"
+  },
+  "G7453-MONOMER": {
+   "count": 287,
+   "name": "DUF903 domain-containing lipoprotein YgdI",
+   "uniprot": "P65292"
+  },
+  "ABC-22-CPLX": {
+   "count": 286,
+   "name": "ABC-22-CPLX",
+   "uniprot": null
+  },
+  "PSD-MONOMER": {
+   "count": 286,
+   "name": "phosphatidylserine decarboxylase proenzyme",
+   "uniprot": "P0A8K1"
+  },
+  "MONOMER0-2685": {
+   "count": 285,
+   "name": "PF13980 family protein YpfN",
+   "uniprot": null
+  },
+  "G6253-MONOMER": {
+   "count": 283,
+   "name": "putative inner membrane protein",
+   "uniprot": "P0AAS0"
+  },
+  "G7617-MONOMER": {
+   "count": 283,
+   "name": "putative inner membrane protein",
+   "uniprot": "P64590"
+  },
+  "EG11886-MONOMER": {
+   "count": 280,
+   "name": "osmoregulated periplasmic glucans biosynthesis protein H",
+   "uniprot": "P62517"
+  },
+  "EG12110-MONOMER": {
+   "count": 280,
+   "name": "DUF218 domain-containing protein YdcF",
+   "uniprot": "P34209"
+  },
+  "DPPF-MONOMER": {
+   "count": 274,
+   "name": "dipeptide ABC transporter ATP binding subunit DppF",
+   "uniprot": "P37313"
+  },
+  "GALP-MONOMER": {
+   "count": 273,
+   "name": "galactose:H<sup>+</sup> symporter",
+   "uniprot": "P0AEP1"
+  },
+  "OPPF-MONOMER": {
+   "count": 273,
+   "name": "murein tripeptide ABC transporter / oligopeptide ABC transporter ATP binding subunit OppF",
+   "uniprot": "P77737"
+  },
+  "EG11117-MONOMER": {
+   "count": 270,
+   "name": "putative lipid-binding lipoprotein YceB",
+   "uniprot": "P0AB26"
+  },
+  "NHAB-MONOMER": {
+   "count": 267,
+   "name": "Na<sup>+</sup>:H<sup>+</sup> antiporter NhaB",
+   "uniprot": "P0AFA7"
+  },
+  "ABC-12-CPLX": {
+   "count": 266,
+   "name": "ABC-12-CPLX",
+   "uniprot": null
+  },
+  "PNUC-MONOMER": {
+   "count": 261,
+   "name": "null",
+   "uniprot": "P0AFK2"
+  },
+  "G7528-MONOMER": {
+   "count": 259,
+   "name": "uncharacterized protein YggT",
+   "uniprot": "P64564"
+  },
+  "PHOSPHAGLYPSYN-MONOMER": {
+   "count": 258,
+   "name": "CDP-diacylglycerol&mdash;glycerol-3-phosphate 3-phosphatidyltransferase",
+   "uniprot": null
+  },
+  "EG12264-MONOMER": {
+   "count": 252,
+   "name": "putative cellulose biosynthesis protein BcsF",
+   "uniprot": "P0ADJ5"
+  },
+  "EG11533-MONOMER": {
+   "count": 246,
+   "name": "stress-induced protein",
+   "uniprot": "P0AB49"
+  },
+  "EG11660-MONOMER": {
+   "count": 246,
+   "name": "putative selenium transporter YedE",
+   "uniprot": "P31064"
+  },
+  "MONOMER0-2885": {
+   "count": 246,
+   "name": "uncharacterized protein YmiA",
+   "uniprot": null
+  },
+  "EG12707-MONOMER": {
+   "count": 243,
+   "name": "DUF3561 domain-containing inner membrane protein YgbE",
+   "uniprot": "P46141"
+  },
+  "EG11133-MONOMER": {
+   "count": 242,
+   "name": "NlpC/P60 family lipoprotein NlpC",
+   "uniprot": "P23898"
+  },
+  "HEMX-MONOMER": {
+   "count": 241,
+   "name": "PF04375 family protein HemX",
+   "uniprot": "P09127"
+  },
+  "YGJU-MONOMER": {
+   "count": 234,
+   "name": "null",
+   "uniprot": null
+  },
+  "G6555-MONOMER": {
+   "count": 233,
+   "name": "DUF2770 domain-containing protein YceO",
+   "uniprot": "P64442"
+  },
+  "EG11400-MONOMER": {
+   "count": 231,
+   "name": "inner membrane protein YhiD",
+   "uniprot": "P0AFV2"
+  },
+  "G6980-MONOMER": {
+   "count": 226,
+   "name": "diguanylate cyclase DgcP",
+   "uniprot": "P76245"
+  },
+  "EG12128-MONOMER": {
+   "count": 224,
+   "name": "null",
+   "uniprot": "P60955"
+  },
+  "G6758-MONOMER": {
+   "count": 222,
+   "name": "putative transport protein YdcZ",
+   "uniprot": "P76111"
+  },
+  "G7221-MONOMER": {
+   "count": 212,
+   "name": "CPS-53 (KpLE1) prophage; serotype-specific glucosyl transferase YfdI",
+   "uniprot": "P76507"
+  },
+  "EG10434-MONOMER": {
+   "count": 211,
+   "name": "protein HemY",
+   "uniprot": "P0ACB7"
+  },
+  "EG11895-MONOMER": {
+   "count": 210,
+   "name": "thiosulfate transporter",
+   "uniprot": "P33015"
+  },
+  "SEC-SECRETION-CPLX": {
+   "count": 210,
+   "name": "SEC-SECRETION-CPLX",
+   "uniprot": null
+  },
+  "G7258-MONOMER": {
+   "count": 208,
+   "name": "cell division protein ZipA",
+   "uniprot": "P77173"
+  },
+  "PSTB-MONOMER": {
+   "count": 208,
+   "name": "phosphate ABC transporter ATP binding subunit",
+   "uniprot": "P0AAH0"
+  },
+  "EG10003-MONOMER": {
+   "count": 202,
+   "name": "null",
+   "uniprot": "P0A6J3"
+  },
+  "YBDA-MONOMER": {
+   "count": 198,
+   "name": "null",
+   "uniprot": null
+  },
+  "EG12341-MONOMER": {
+   "count": 197,
+   "name": "anti-sigma-E factor RseA",
+   "uniprot": "P0AFX7"
+  },
+  "G7613-MONOMER": {
+   "count": 197,
+   "name": "inner membrane protein YqjE",
+   "uniprot": "P64585"
+  },
+  "G7001-MONOMER": {
+   "count": 192,
+   "name": "uncharacterized protein YebO",
+   "uniprot": "P64499"
+  },
+  "MONOMER0-1603": {
+   "count": 192,
+   "name": "small toxic polypeptide LdrC",
+   "uniprot": null
+  },
+  "EG10397-MONOMER": {
+   "count": 190,
+   "name": "rhomboid protease GlpG",
+   "uniprot": "P09391"
+  },
+  "G6603-MONOMER": {
+   "count": 190,
+   "name": "blue light- and temperature-regulated antirepressor BluF",
+   "uniprot": "P75990"
+  },
+  "EG11122-MONOMER": {
+   "count": 188,
+   "name": "inner membrane protein YciB",
+   "uniprot": "P0A710"
+  },
+  "EG11123-MONOMER": {
+   "count": 187,
+   "name": "putative inner membrane protein",
+   "uniprot": "P21365"
+  },
+  "EG11424-MONOMER": {
+   "count": 186,
+   "name": "O-antigen ligase",
+   "uniprot": "P27243"
+  },
+  "CPLX0-8247": {
+   "count": 185,
+   "name": "CPLX0-8247",
+   "uniprot": null
+  },
+  "MONOMER0-2676": {
+   "count": 181,
+   "name": "uncharacterized protein YobH",
+   "uniprot": null
+  },
+  "MONOMER0-1601": {
+   "count": 177,
+   "name": "small toxic polypeptide LdrA",
+   "uniprot": null
+  },
+  "GLTL-MONOMER": {
+   "count": 174,
+   "name": "glutamate/aspartate ABC transporter ATP binding subunit",
+   "uniprot": "P0AAG3"
+  },
+  "HISP-MONOMER": {
+   "count": 174,
+   "name": "lysine/arginine/ornithine ABC transporter / histidine ABC transporter, ATP binding subunit",
+   "uniprot": "P07109"
+  },
+  "EG12212-MONOMER": {
+   "count": 171,
+   "name": "DUF1145 domain-containing protein YhhL",
+   "uniprot": "P37614"
+  },
+  "EG12867-MONOMER": {
+   "count": 168,
+   "name": "peptidoglycan DD-carboxypeptidase/peptidoglycan DD-endopeptidase",
+   "uniprot": "P0AD70"
+  },
+  "EG10167-MONOMER": {
+   "count": 167,
+   "name": "pyruvate transporter CstA",
+   "uniprot": "P15078"
+  },
+  "EG12115-MONOMER": {
+   "count": 166,
+   "name": "pyrimidine 5'-nucleotidase YjjG",
+   "uniprot": "P0A8Y1"
+  },
+  "ABC-15-CPLX": {
+   "count": 165,
+   "name": "ABC-15-CPLX",
+   "uniprot": null
+  },
+  "EG10530-MONOMER": {
+   "count": 165,
+   "name": "signal peptidase I",
+   "uniprot": "P00803"
+  },
+  "EG10984-MONOMER": {
+   "count": 165,
+   "name": "cell division inhibitor SulA",
+   "uniprot": "P0AFZ5"
+  },
+  "EG11209-MONOMER": {
+   "count": 164,
+   "name": "putative phosphate starvation-inducible protein PsiE",
+   "uniprot": "P0A7C8"
+  },
+  "G370-MONOMER": {
+   "count": 163,
+   "name": "flagellar biosynthesis protein FlhA",
+   "uniprot": "P76298"
+  },
+  "EG12251-MONOMER": {
+   "count": 162,
+   "name": "AsmA family protein YhjG",
+   "uniprot": "P37645"
+  },
+  "YJCH-MONOMER": {
+   "count": 162,
+   "name": "DUF485 domain-containing inner membrane protein YjcH",
+   "uniprot": "P0AF54"
+  },
+  "ABC-304-CPLX": {
+   "count": 161,
+   "name": "ABC-304-CPLX",
+   "uniprot": null
+  },
+  "EG11665-MONOMER": {
+   "count": 160,
+   "name": "undecaprenyl pyrophosphate phosphatase",
+   "uniprot": "P60932"
+  },
+  "MODF-MONOMER": {
+   "count": 160,
+   "name": "ABC family protein ModF",
+   "uniprot": "P31060"
+  },
+  "G7355-MONOMER": {
+   "count": 159,
+   "name": "cytochrome <i>c</i> assembly family protein",
+   "uniprot": "P64432"
+  },
+  "YGGA-MONOMER": {
+   "count": 158,
+   "name": "L-arginine exporter",
+   "uniprot": null
+  },
+  "FEOB-MONOMER": {
+   "count": 157,
+   "name": "Fe<sup>2+</sup> transporter FeoB",
+   "uniprot": "P33650"
+  },
+  "G6637-MONOMER": {
+   "count": 157,
+   "name": "lipopolysaccharide assembly protein A",
+   "uniprot": "P0ACV4"
+  },
+  "G7015-MONOMER": {
+   "count": 157,
+   "name": "putative carbon-nitrogen hydrolase family protein YobB",
+   "uniprot": "P76280"
+  },
+  "TATABCE-CPLX": {
+   "count": 155,
+   "name": "TATABCE-CPLX",
+   "uniprot": null
+  },
+  "EG10272-MONOMER": {
+   "count": 153,
+   "name": "Ton complex subunit ExbD",
+   "uniprot": "P0ABV2"
+  },
+  "CHAA-MONOMER": {
+   "count": 152,
+   "name": "Na<sup>+</sup>/K<sup>+</sup>:H<sup>+</sup> antiporter ChaA",
+   "uniprot": "P31801"
+  },
+  "G7028-MONOMER": {
+   "count": 151,
+   "name": "flagellar biosynthesis protein FlhB",
+   "uniprot": "P76299"
+  },
+  "EG12375-MONOMER": {
+   "count": 146,
+   "name": "metallo-&beta;-lactamase superfamily inner membrane protein YcaI",
+   "uniprot": "P37443"
+  },
+  "FECD-MONOMER": {
+   "count": 146,
+   "name": "ferric citrate ABC transporter membrane subunit FecD",
+   "uniprot": "P15029"
+  },
+  "EG11937-MONOMER": {
+   "count": 145,
+   "name": "uncharacterized protein YjcB",
+   "uniprot": "P32700"
+  },
+  "FECC-MONOMER": {
+   "count": 145,
+   "name": "ferric citrate ABC transporter membrane subunit FecC",
+   "uniprot": "P15030"
+  },
+  "EG10169-MONOMER": {
+   "count": 144,
+   "name": "colicin V production protein",
+   "uniprot": "P08550"
+  },
+  "YDDA-MONOMER": {
+   "count": 144,
+   "name": "ABC transporter family protein YddA",
+   "uniprot": "P31826"
+  },
+  "G6701-MONOMER": {
+   "count": 143,
+   "name": "putative pyruvate-flavodoxin oxidoreductase",
+   "uniprot": "P52647"
+  },
+  "G7219-MONOMER": {
+   "count": 143,
+   "name": "CPS-53 (KpLE1) prophage; putative bactoprenol-linked glucose translocase",
+   "uniprot": "P77682"
+  },
+  "CPLX0-8105": {
+   "count": 142,
+   "name": "CPLX0-8105",
+   "uniprot": null
+  },
+  "PD01379": {
+   "count": 142,
+   "name": "DNA-binding transcriptional dual regulator CsgD",
+   "uniprot": null
+  },
+  "EG11010-MONOMER": {
+   "count": 141,
+   "name": "Tol-Pal system protein TolQ",
+   "uniprot": "P0ABU9"
+  },
+  "EG10548-MONOMER": {
+   "count": 140,
+   "name": "lipoprotein signal peptidase",
+   "uniprot": "P00804"
+  },
+  "EG12270-MONOMER": {
+   "count": 139,
+   "name": "peptidyl-lysine <i>N</i>-acetyltransferase YiaC",
+   "uniprot": "P37664"
+  },
+  "EG11422-MONOMER": {
+   "count": 138,
+   "name": "putative lipopolysaccharide kinase InaA",
+   "uniprot": "P27294"
+  },
+  "EG12213-MONOMER": {
+   "count": 136,
+   "name": "DUF2500 domain-containing protein YhhM",
+   "uniprot": "P37615"
+  },
+  "CPLX0-8271": {
+   "count": 135,
+   "name": "CPLX0-8271",
+   "uniprot": null
+  },
+  "EG10607-MONOMER": {
+   "count": 135,
+   "name": "peptidoglycan glycosyltransferase MrdB",
+   "uniprot": "P0ABG7"
+  },
+  "YJIZ-MONOMER": {
+   "count": 135,
+   "name": "null",
+   "uniprot": null
+  },
+  "CPLX0-10367": {
+   "count": 134,
+   "name": "CPLX0-10367",
+   "uniprot": null
+  },
+  "CPLX0-8152": {
+   "count": 134,
+   "name": "CPLX0-8152",
+   "uniprot": null
+  },
+  "MONOMER0-2681": {
+   "count": 133,
+   "name": "UPF0387 family protein YohO",
+   "uniprot": null
+  },
+  "EG10218-MONOMER": {
+   "count": 132,
+   "name": "cell division protein DedD",
+   "uniprot": "P09549"
+  },
+  "G6264-MONOMER": {
+   "count": 132,
+   "name": "NfeD-like family protein YbbJ",
+   "uniprot": "P0AAS3"
+  },
+  "YHES-MONOMER": {
+   "count": 131,
+   "name": "ATP-binding protein YheS",
+   "uniprot": "P63389"
+  },
+  "EG12265-MONOMER": {
+   "count": 130,
+   "name": "cellulose phosphoethanolamine transferase",
+   "uniprot": "P37659"
+  },
+  "G7051-MONOMER": {
+   "count": 130,
+   "name": "cell division protein DrpB",
+   "uniprot": "P76334"
+  },
+  "CPLX-167": {
+   "count": 129,
+   "name": "CPLX-167",
+   "uniprot": null
+  },
+  "RFBX-MONOMER": {
+   "count": 128,
+   "name": "polyisoprenol-linked O16-antigen repeat unit flippase",
+   "uniprot": "P37746"
+  },
+  "CPLX0-7525": {
+   "count": 127,
+   "name": "CPLX0-7525",
+   "uniprot": null
+  },
+  "EG10779-MONOMER": {
+   "count": 127,
+   "name": "phage shock protein D",
+   "uniprot": "P0AFV8"
+  },
+  "G7609-MONOMER": {
+   "count": 127,
+   "name": "DedA family protein YqjA",
+   "uniprot": "P0AA63"
+  },
+  "EG11529-MONOMER": {
+   "count": 125,
+   "name": "cell division protein FtsN",
+   "uniprot": "P29131"
+  },
+  "G6255-MONOMER": {
+   "count": 125,
+   "name": "potassium dependent, small conductance mechanosensitive channel",
+   "uniprot": "P77338"
+  },
+  "G6931-MONOMER": {
+   "count": 125,
+   "name": "uncharacterized protein YniB",
+   "uniprot": "P76208"
+  },
+  "RSTB-MONOMER": {
+   "count": 125,
+   "name": "sensor histidine kinase RstB",
+   "uniprot": "P18392"
+  },
+  "YRBF-MONOMER": {
+   "count": 124,
+   "name": "intermembrane phospholipid transport system, ATP binding subunit MlaF",
+   "uniprot": null
+  },
+  "EG11824-MONOMER": {
+   "count": 123,
+   "name": "DedA family protein YghB",
+   "uniprot": "P0AA60"
+  },
+  "EG11152-MONOMER": {
+   "count": 121,
+   "name": "lipoprotein YfiB",
+   "uniprot": "P07021"
+  },
+  "EG12843-MONOMER": {
+   "count": 121,
+   "name": "DUF454 domain-containing inner membrane protein YbaN",
+   "uniprot": "P0AAR5"
+  },
+  "G6458-MONOMER": {
+   "count": 121,
+   "name": "L-lysine/thialysine exporter",
+   "uniprot": "P75826"
+  },
+  "1-ACYLGLYCEROL-3-P-ACYLTRANSFER-MONOMER": {
+   "count": 120,
+   "name": "1-acylglycerol-3-phosphate <i>O</i>-acyltransferase PlsC",
+   "uniprot": null
+  },
+  "ANGLYC3PDEHYDROG-CPLX": {
+   "count": 119,
+   "name": "ANGLYC3PDEHYDROG-CPLX",
+   "uniprot": null
+  },
+  "G6863-MONOMER": {
+   "count": 118,
+   "name": "GlpM family protein",
+   "uniprot": "P0ACX0"
+  },
+  "GLND-MONOMER": {
+   "count": 118,
+   "name": "protein-PII uridylyltransferase/uridylyl-removing enzyme",
+   "uniprot": "P27249"
+  },
+  "L-LACTDEHYDROGFMN-MONOMER": {
+   "count": 118,
+   "name": "L-lactate dehydrogenase",
+   "uniprot": null
+  },
+  "EG11793-MONOMER": {
+   "count": 117,
+   "name": "DUF423 domain-containing inner membrane protein YgdD",
+   "uniprot": "P0ADR2"
+  },
+  "G6325-MONOMER": {
+   "count": 117,
+   "name": "DUF1158 domain-containing protein YbdJ",
+   "uniprot": "P77506"
+  },
+  "G7013-MONOMER": {
+   "count": 117,
+   "name": "CopD family protein",
+   "uniprot": "P76278"
+  },
+  "FEPD-MONOMER": {
+   "count": 116,
+   "name": "ferric enterobactin ABC transporter membrane subunit FebD",
+   "uniprot": "P23876"
+  },
+  "G6756-MONOMER": {
+   "count": 116,
+   "name": "orphan toxin OrtT",
+   "uniprot": "P64453"
+  },
+  "DIACYLGLYKIN-CPLX": {
+   "count": 115,
+   "name": "DIACYLGLYKIN-CPLX",
+   "uniprot": null
+  },
+  "CYST-MONOMER": {
+   "count": 114,
+   "name": "sulfate/thiosulfate ABC transporter inner membrane subunit CysU",
+   "uniprot": null
+  },
+  "G7645-MONOMER": {
+   "count": 114,
+   "name": "permease family protein YraQ",
+   "uniprot": "P45468"
+  },
+  "PITA-MONOMER": {
+   "count": 114,
+   "name": "metal phosphate:H<sup>+</sup> symporter PitA",
+   "uniprot": "P0AFJ7"
+  },
+  "B1296-MONOMER": {
+   "count": 113,
+   "name": "null",
+   "uniprot": null
+  },
+  "G6914-MONOMER": {
+   "count": 113,
+   "name": "putative transporter YdiK",
+   "uniprot": "P0AFS7"
+  },
+  "FEPG-MONOMER": {
+   "count": 112,
+   "name": "ferric enterobactin ABC transporter membrane subunit FepG",
+   "uniprot": "P23877"
+  },
+  "TEHA-MONOMER": {
+   "count": 112,
+   "name": "tellurite resistance protein",
+   "uniprot": "P25396"
+  },
+  "BRNQ-MONOMER": {
+   "count": 111,
+   "name": "branched chain amino acid transporter BrnQ",
+   "uniprot": "P0AD99"
+  },
+  "EG10216-MONOMER": {
+   "count": 110,
+   "name": "DedA family protein DedA",
+   "uniprot": "P0ABP6"
+  },
+  "EG11674-MONOMER": {
+   "count": 110,
+   "name": "putative glycerol-3-phosphate acyltransferase",
+   "uniprot": "P60782"
+  },
+  "F-1-CPLX": {
+   "count": 108,
+   "name": "F-1-CPLX",
+   "uniprot": null
+  },
+  "ABC-21-CPLX": {
+   "count": 107,
+   "name": "ABC-21-CPLX",
+   "uniprot": null
+  },
+  "CDPDIGLYSYN-MONOMER": {
+   "count": 107,
+   "name": "CDP-diglyceride synthetase",
+   "uniprot": null
+  },
+  "G7687-MONOMER": {
+   "count": 106,
+   "name": "DUF1656 domain-containing protein AaeX",
+   "uniprot": "P46478"
+  },
+  "EG12214-MONOMER": {
+   "count": 105,
+   "name": "PF07947 family protein YhhN",
+   "uniprot": "P0ADI9"
+  },
+  "PPX-CPLX": {
+   "count": 105,
+   "name": "PPX-CPLX",
+   "uniprot": null
+  },
+  "EG10013-MONOMER": {
+   "count": 104,
+   "name": "peptidoglycan endopeptidase MepM",
+   "uniprot": "P0AFS9"
+  },
+  "EG10679-MONOMER": {
+   "count": 104,
+   "name": "osmotically-inducible lipoprotein OsmB",
+   "uniprot": "P0ADA7"
+  },
+  "EG12376-MONOMER": {
+   "count": 104,
+   "name": "putative solute:Na<sup>+</sup> symporter",
+   "uniprot": "P39836"
+  },
+  "AROP-MONOMER": {
+   "count": 101,
+   "name": "aromatic amino acid:H<sup>+</sup> symporter AroP",
+   "uniprot": "P15993"
+  },
+  "CORA-MONOMER": {
+   "count": 100,
+   "name": "Ni(2+)/Co(2+)/Mg(2+) transporter",
+   "uniprot": "P0ABI4"
+  },
+  "CPLX0-8160": {
+   "count": 99,
+   "name": "CPLX0-8160",
+   "uniprot": null
+  },
+  "G7146-MONOMER": {
+   "count": 99,
+   "name": "lipid A-core phosphotransferase",
+   "uniprot": "P76445"
+  },
+  "ABC-10-CPLX": {
+   "count": 98,
+   "name": "ABC-10-CPLX",
+   "uniprot": null
+  },
+  "B1596-MONOMER": {
+   "count": 98,
+   "name": "putative transporter YnfM",
+   "uniprot": null
+  },
+  "EG11985-MONOMER": {
+   "count": 97,
+   "name": "putative glycosyltransferase WbbK",
+   "uniprot": "P37751"
+  },
+  "G6265-MONOMER": {
+   "count": 97,
+   "name": "PHB domain-containing protein QmcA",
+   "uniprot": "P0AA53"
+  },
+  "EG11110-MONOMER": {
+   "count": 96,
+   "name": "esterase/thioesterase",
+   "uniprot": "P0A8Z3"
+  },
+  "EG11512-MONOMER": {
+   "count": 96,
+   "name": "acetate/succinate:H<sup>+</sup> symporter",
+   "uniprot": "P0AC98"
+  },
+  "YOJI-MONOMER": {
+   "count": 96,
+   "name": "ABC transporter family protein / microcin J25 efflux protein",
+   "uniprot": "P33941"
+  },
+  "DPPC-MONOMER": {
+   "count": 94,
+   "name": "dipeptide ABC transporter membrane subunit DppC",
+   "uniprot": "P0AEG1"
+  },
+  "G6439-MONOMER": {
+   "count": 94,
+   "name": "undecaprenyl pyrophosphate phosphatase",
+   "uniprot": "P75806"
+  },
+  "G6496-MONOMER": {
+   "count": 94,
+   "name": "PF03733 family inner membrane protein YccF",
+   "uniprot": "P0AB12"
+  },
+  "PGPPHOSPHAA-MONOMER": {
+   "count": 93,
+   "name": "phosphatidylglycerophosphatase A",
+   "uniprot": null
+  },
+  "G7484-MONOMER": {
+   "count": 92,
+   "name": "amidase activator",
+   "uniprot": "Q46798"
+  },
+  "MONOMER0-2876": {
+   "count": 92,
+   "name": "uncharacterized membrane protein YoaK",
+   "uniprot": null
+  },
+  "POTI-MONOMER": {
+   "count": 92,
+   "name": "putrescine ABC transporter membrane subunit PotI",
+   "uniprot": "P0AFL1"
+  },
+  "CPLX0-2921": {
+   "count": 89,
+   "name": "CPLX0-2921",
+   "uniprot": null
+  },
+  "EG11371-MONOMER": {
+   "count": 89,
+   "name": "phosphatidylglycerophosphatase C",
+   "uniprot": "P0AD42"
+  },
+  "NACGLCTRANS-MONOMER": {
+   "count": 89,
+   "name": "null",
+   "uniprot": null
+  },
+  "POTH-MONOMER": {
+   "count": 89,
+   "name": "putrescine ABC transporter membrane subunit PotH",
+   "uniprot": "P31135"
+  },
+  "YBAL-MONOMER": {
+   "count": 89,
+   "name": "putative transporter YbaL",
+   "uniprot": "P39830"
+  },
+  "EG10606-MONOMER": {
+   "count": 88,
+   "name": "peptidoglycan DD-transpeptidase MrdA",
+   "uniprot": "P0AD65"
+  },
+  "OPPB-MONOMER": {
+   "count": 88,
+   "name": "murein tripeptide ABC transporter / oligopeptide ABC transporter inner membrane subunit OppB",
+   "uniprot": "P0AFH2"
+  },
+  "G7535-MONOMER": {
+   "count": 85,
+   "name": "putative type II secretion system M-type protein YghD",
+   "uniprot": "Q46832"
+  },
+  "LIVH-MONOMER": {
+   "count": 85,
+   "name": "branched chain amino acid/phenylalanine ABC transporter membrane subunit LivH",
+   "uniprot": "P0AEX7"
+  },
+  "MONOMER0-2692": {
+   "count": 85,
+   "name": "membrane protein insertion efficiency factor",
+   "uniprot": null
+  },
+  "CPLX0-3970": {
+   "count": 84,
+   "name": "CPLX0-3970",
+   "uniprot": null
+  },
+  "EG11688-MONOMER": {
+   "count": 84,
+   "name": "putative transporter YicL",
+   "uniprot": "P31437"
+  },
+  "G6956-MONOMER": {
+   "count": 84,
+   "name": "DUF1266 domain-containing protein YnjI",
+   "uniprot": "P76228"
+  },
+  "G7347-MONOMER": {
+   "count": 84,
+   "name": "regulatory protein RseC",
+   "uniprot": "P46187"
+  },
+  "B2975-MONOMER": {
+   "count": 83,
+   "name": "glycolate/lactate:H<sup>+</sup> symporter GlcA",
+   "uniprot": null
+  },
+  "G7693-MONOMER": {
+   "count": 82,
+   "name": "DUF997 domain-containing protein YhdT",
+   "uniprot": "P45566"
+  },
+  "ABC-18-CPLX": {
+   "count": 81,
+   "name": "ABC-18-CPLX",
+   "uniprot": null
+  },
+  "B0752-MONOMER": {
+   "count": 81,
+   "name": "Zn<sup>2+</sup>/Cd<sup>2+</sup>/Ni<sup>2+</sup>/Cu<sup>2+</sup> exporter",
+   "uniprot": null
+  },
+  "EG11296-MONOMER": {
+   "count": 81,
+   "name": "DNA recombination protein",
+   "uniprot": "P24554"
+  },
+  "EG11991-MONOMER": {
+   "count": 81,
+   "name": "DUF2574 domain-containing protein YehE",
+   "uniprot": "P33344"
+  },
+  "EG12709-MONOMER": {
+   "count": 81,
+   "name": "DUF808 domain-containing inner membrane protein YedI",
+   "uniprot": "P46125"
+  },
+  "G6880-MONOMER": {
+   "count": 81,
+   "name": "anhydro-<i>N</i>-acetylmuramic acid kinase",
+   "uniprot": "P77570"
+  },
+  "RHTB-MONOMER": {
+   "count": 81,
+   "name": "L-homoserine/L-homoserine lactone/L-threonine exporter",
+   "uniprot": "P0AG34"
+  },
+  "YHHJ-MONOMER": {
+   "count": 81,
+   "name": "ABC transporter family protein YhhJ",
+   "uniprot": "P0AGH1"
+  },
+  "EG11570-MONOMER": {
+   "count": 80,
+   "name": "co-chaperone protein DjlA",
+   "uniprot": "P31680"
+  },
+  "PROY-MONOMER": {
+   "count": 80,
+   "name": "putative transporter ProY",
+   "uniprot": "P0AAE2"
+  },
+  "SECF": {
+   "count": 80,
+   "name": "Sec translocon accessory complex subunit SecF",
+   "uniprot": "P0AG93"
+  },
+  "DPPD-MONOMER": {
+   "count": 79,
+   "name": "dipeptide ABC transporter ATP binding subunit DppD",
+   "uniprot": "P0AAG0"
+  },
+  "G6674-MONOMER": {
+   "count": 79,
+   "name": "Zn<sup>2+</sup>:H<sup>+</sup> symporter",
+   "uniprot": "P64423"
+  },
+  "PUTP-MONOMER": {
+   "count": 79,
+   "name": "proline:Na<sup>+</sup> symporter",
+   "uniprot": "P07117"
+  },
+  "YBBL-MONOMER": {
+   "count": 79,
+   "name": "putative iron ABC exporter ATP-binding subunit FetA",
+   "uniprot": null
+  },
+  "G6870-MONOMER": {
+   "count": 78,
+   "name": "DUF2569 domain-containing inner membrane protein YdgK",
+   "uniprot": "P76180"
+  },
+  "YHJV-MONOMER": {
+   "count": 77,
+   "name": "putative transporter YhjV",
+   "uniprot": "P37660"
+  },
+  "CPLX0-8617": {
+   "count": 76,
+   "name": "CPLX0-8617",
+   "uniprot": null
+  },
+  "EG12395-MONOMER": {
+   "count": 73,
+   "name": "PF09600 family protein YbgE",
+   "uniprot": "P0AAV0"
+  },
+  "G6445-MONOMER": {
+   "count": 73,
+   "name": "putative transport protein YbjL",
+   "uniprot": "P60869"
+  },
+  "G7337-MONOMER": {
+   "count": 73,
+   "name": "putative inner membrane protein",
+   "uniprot": "P0AD47"
+  },
+  "ABC-24-CPLX": {
+   "count": 72,
+   "name": "ABC-24-CPLX",
+   "uniprot": null
+  },
+  "B0260-MONOMER": {
+   "count": 72,
+   "name": "CP4-6 prophage; <i>S</i>-methyl-L-methionine transporter",
+   "uniprot": null
+  },
+  "G7844-MONOMER": {
+   "count": 72,
+   "name": "DUF2065 domain-containing protein YjeT",
+   "uniprot": "P0AF73"
+  },
+  "EG12224-MONOMER": {
+   "count": 71,
+   "name": "putative membrane fusion protein YhiI",
+   "uniprot": "P37626"
+  },
+  "EG12248-MONOMER": {
+   "count": 71,
+   "name": "putative transporter YhjD",
+   "uniprot": "P37642"
+  },
+  "YHFC-MONOMER": {
+   "count": 71,
+   "name": "putative transporter TsgA",
+   "uniprot": null
+  },
+  "DINF-MONOMER": {
+   "count": 70,
+   "name": "DNA damage-inducible protein F",
+   "uniprot": "P28303"
+  },
+  "FSR-MONOMER": {
+   "count": 70,
+   "name": "null",
+   "uniprot": "P52067"
+  },
+  "COBS-MONOMER": {
+   "count": 68,
+   "name": "null",
+   "uniprot": "P36561"
+  },
+  "EG11875-MONOMER": {
+   "count": 68,
+   "name": "DUF805 domain-containing protein YiiR",
+   "uniprot": "P0AF34"
+  },
+  "ABC-14-CPLX": {
+   "count": 67,
+   "name": "ABC-14-CPLX",
+   "uniprot": null
+  },
+  "ABC-3-CPLX": {
+   "count": 67,
+   "name": "ABC-3-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7648": {
+   "count": 66,
+   "name": "CPLX0-7648",
+   "uniprot": null
+  },
+  "EG11726-MONOMER": {
+   "count": 66,
+   "name": "putative inner membrane protein",
+   "uniprot": "P31468"
+  },
+  "G7460-MONOMER": {
+   "count": 66,
+   "name": "PF03741 family inner membrane protein YgdQ",
+   "uniprot": "P67127"
+  },
+  "G7927-MONOMER": {
+   "count": 66,
+   "name": "uncharacterized protein YjiH",
+   "uniprot": "P39379"
+  },
+  "MODC-MONOMER": {
+   "count": 66,
+   "name": "molybdate ABC transporter ATP binding subunit",
+   "uniprot": "P09833"
+  },
+  "ABC-6-CPLX": {
+   "count": 65,
+   "name": "ABC-6-CPLX",
+   "uniprot": null
+  },
+  "G6408-MONOMER": {
+   "count": 65,
+   "name": "inner membrane protein YbhQ",
+   "uniprot": "P0AAW5"
+  },
+  "G6554-MONOMER": {
+   "count": 65,
+   "name": "putative cytochrome b561 YceJ",
+   "uniprot": "P75925"
+  },
+  "BAES-MONOMER": {
+   "count": 64,
+   "name": "sensor histidine kinase BaeS",
+   "uniprot": "P30847"
+  },
+  "CPLX0-8198": {
+   "count": 64,
+   "name": "CPLX0-8198",
+   "uniprot": null
+  },
+  "CPLX0-8270": {
+   "count": 64,
+   "name": "CPLX0-8270",
+   "uniprot": null
+  },
+  "DALADEHYDROG-CPLX": {
+   "count": 64,
+   "name": "DALADEHYDROG-CPLX",
+   "uniprot": null
+  },
+  "EG10229-MONOMER": {
+   "count": 64,
+   "name": "putative flagella assembly protein",
+   "uniprot": "P15286"
+  },
+  "EG11011-MONOMER": {
+   "count": 64,
+   "name": "Tol-Pal system protein TolR",
+   "uniprot": "P0ABV6"
+  },
+  "FRUB-MONOMER": {
+   "count": 64,
+   "name": "fructose-specific PTS multiphosphoryl transfer protein FruB",
+   "uniprot": "P69811"
+  },
+  "G7718-MONOMER": {
+   "count": 64,
+   "name": "putative hydrolase YheT",
+   "uniprot": "P45524"
+  },
+  "YDHE-MONOMER": {
+   "count": 64,
+   "name": "multidrug efflux pump MdtK",
+   "uniprot": null
+  },
+  "CDPDIGLYPYPHOSPHA-MONOMER": {
+   "count": 63,
+   "name": "null",
+   "uniprot": null
+  },
+  "G7800-MONOMER": {
+   "count": 63,
+   "name": "TDP-<i>N</i>-acetylfucosamine:lipid II <i>N</i>-acetylfucosaminyltransferase",
+   "uniprot": null
+  },
+  "PHEP-MONOMER": {
+   "count": 63,
+   "name": "null",
+   "uniprot": "P24207"
+  },
+  "YEJB-MONOMER": {
+   "count": 63,
+   "name": "putative oligopeptide ABC transporter membrane subunit YejB",
+   "uniprot": "P0AFU0"
+  },
+  "CPLX0-1924": {
+   "count": 62,
+   "name": "CPLX0-1924",
+   "uniprot": null
+  },
+  "EG10042-MONOMER": {
+   "count": 62,
+   "name": "protein AmpE",
+   "uniprot": "P0AE14"
+  },
+  "EG12017-MONOMER": {
+   "count": 61,
+   "name": "DedA family protein YohD",
+   "uniprot": "P33366"
+  },
+  "G6551-MONOMER": {
+   "count": 61,
+   "name": "cardiolipin synthase C",
+   "uniprot": "P75919"
+  },
+  "G6807-MONOMER": {
+   "count": 61,
+   "name": "PF01062 family inner membrane protein YneE",
+   "uniprot": "P76146"
+  },
+  "G6883-MONOMER": {
+   "count": 61,
+   "name": "DUF1656 domain-containing protein YdhI",
+   "uniprot": "P64471"
+  },
+  "G7512-MONOMER": {
+   "count": 61,
+   "name": "transmembrane homeostasis protein A",
+   "uniprot": "P67153"
+  },
+  "CPLX0-1621": {
+   "count": 60,
+   "name": "CPLX0-1621",
+   "uniprot": null
+  },
+  "CPLX0-7458": {
+   "count": 60,
+   "name": "CPLX0-7458",
+   "uniprot": null
+  },
+  "EG11295-MONOMER": {
+   "count": 60,
+   "name": "enterobacterial common antigen polysaccharide co-polymerase",
+   "uniprot": "P0AG00"
+  },
+  "EG12436-MONOMER": {
+   "count": 60,
+   "name": "intramembrane zinc metalloprotease RseP",
+   "uniprot": "P0AEH1"
+  },
+  "2-OCTAPRENYLPHENOL-HYDROX-MONOMER": {
+   "count": 59,
+   "name": "ubiquinone biosynthesis protein UbiB",
+   "uniprot": null
+  },
+  "EG11354-MONOMER": {
+   "count": 59,
+   "name": "multidrug efflux pump membrane fusion protein EmrA",
+   "uniprot": "P27303"
+  },
+  "G7108-MONOMER": {
+   "count": 59,
+   "name": "inner membrane protein YegH",
+   "uniprot": "P76389"
+  },
+  "G7251-MONOMER": {
+   "count": 59,
+   "name": "putative transport protein YfeO",
+   "uniprot": "P67729"
+  },
+  "G7695-MONOMER": {
+   "count": 59,
+   "name": "lipoprotein YhdV",
+   "uniprot": "P64622"
+  },
+  "BCR-MONOMER": {
+   "count": 58,
+   "name": "multidrug efflux pump Bcr",
+   "uniprot": "P28246"
+  },
+  "CPLX-169": {
+   "count": 58,
+   "name": "CPLX-169",
+   "uniprot": null
+  },
+  "EG11353-MONOMER": {
+   "count": 58,
+   "name": "UDP-glucose:(glucosyl)LPS &alpha;-1,2-glucosyltransferase",
+   "uniprot": "P27129"
+  },
+  "G6975-MONOMER": {
+   "count": 58,
+   "name": "DUF441 domain-containing inner membrane protein YeaL",
+   "uniprot": "P0ACY6"
+  },
+  "GLTP-MONOMER": {
+   "count": 57,
+   "name": "glutamate/aspartate : H<sup>+</sup> symporter GltP",
+   "uniprot": "P21345"
+  },
+  "YADG-MONOMER": {
+   "count": 57,
+   "name": "putative ABC transporter ATP-binding protein YadG",
+   "uniprot": "P36879"
+  },
+  "CPLX0-7642": {
+   "count": 56,
+   "name": "CPLX0-7642",
+   "uniprot": null
+  },
+  "CPLX0-8255": {
+   "count": 56,
+   "name": "CPLX0-8255",
+   "uniprot": null
+  },
+  "DMK-MONOMER": {
+   "count": 56,
+   "name": "null",
+   "uniprot": null
+  },
+  "EG11426-MONOMER": {
+   "count": 56,
+   "name": "lipopolysaccharide core biosynthesis protein WaaZ",
+   "uniprot": "P27241"
+  },
+  "EG11684-MONOMER": {
+   "count": 56,
+   "name": "AsmA family protein YicH",
+   "uniprot": "P31433"
+  },
+  "G7873-MONOMER": {
+   "count": 56,
+   "name": "putative cadaverine/putrescine exporter",
+   "uniprot": "P0AE45"
+  },
+  "ABC-45-CPLX": {
+   "count": 55,
+   "name": "ABC-45-CPLX",
+   "uniprot": null
+  },
+  "EG11425-MONOMER": {
+   "count": 55,
+   "name": "lipopolysaccharide core heptose (II) kinase",
+   "uniprot": "P27240"
+  },
+  "EG12217-MONOMER": {
+   "count": 55,
+   "name": "queuosine precursor transporter",
+   "uniprot": "P37619"
+  },
+  "G6229-MONOMER": {
+   "count": 55,
+   "name": "DUF2754 domain-containing protein YaiZ",
+   "uniprot": "P0AAQ0"
+  },
+  "G6561-MONOMER": {
+   "count": 55,
+   "name": "lipid II flippase MurJ",
+   "uniprot": "P0AF16"
+  },
+  "G7509-MONOMER": {
+   "count": 55,
+   "name": "protein YgfX",
+   "uniprot": "Q46824"
+  },
+  "XASA-MONOMER": {
+   "count": 55,
+   "name": "null",
+   "uniprot": null
+  },
+  "YHIH-MONOMER": {
+   "count": 55,
+   "name": "ribosome-associated ATPase",
+   "uniprot": null
+  },
+  "CPLX0-8120": {
+   "count": 54,
+   "name": "CPLX0-8120",
+   "uniprot": null
+  },
+  "EG11339-MONOMER": {
+   "count": 54,
+   "name": "lipopolysaccharide glucosyltransferase I",
+   "uniprot": "P25740"
+  },
+  "EG11639-MONOMER": {
+   "count": 54,
+   "name": "cysteine/<i>O</i>-acetylserine exporter EamA",
+   "uniprot": "P31125"
+  },
+  "PD00345": {
+   "count": 54,
+   "name": "DNA-binding transcriptional activator GutM",
+   "uniprot": null
+  },
+  "EG11982-MONOMER": {
+   "count": 53,
+   "name": "O-antigen polymerase",
+   "uniprot": "P37748"
+  },
+  "TRKH-MONOMER": {
+   "count": 53,
+   "name": "null",
+   "uniprot": "P0AFZ7"
+  },
+  "ABC-62-CPLX": {
+   "count": 52,
+   "name": "ABC-62-CPLX",
+   "uniprot": null
+  },
+  "CPLX-166": {
+   "count": 52,
+   "name": "CPLX-166",
+   "uniprot": null
+  },
+  "EG10610-MONOMER": {
+   "count": 52,
+   "name": "cell shape determining protein MreD",
+   "uniprot": "P0ABH4"
+  },
+  "EG11806-MONOMER": {
+   "count": 52,
+   "name": "DUF533 domain-containing inner membrane protein YebE",
+   "uniprot": "P33218"
+  },
+  "G6443-MONOMER": {
+   "count": 52,
+   "name": "inner membrane protein YbjJ",
+   "uniprot": "P75810"
+  },
+  "G6552-MONOMER": {
+   "count": 52,
+   "name": "osmoregulated periplasmic glucans (OPG) biosynthesis protein C",
+   "uniprot": "P75920"
+  },
+  "G7852-MONOMER": {
+   "count": 52,
+   "name": "DUF1471 domain-containing putative lipoprotein BsmA",
+   "uniprot": "P39297"
+  },
+  "YHHO-MONOMER": {
+   "count": 52,
+   "name": "Zn<sup>2+</sup>/Cd<sup>2+</sup>/Pb<sup>2+</sup> exporting P-type ATPase",
+   "uniprot": null
+  },
+  "ABC-9-CPLX": {
+   "count": 51,
+   "name": "ABC-9-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7684": {
+   "count": 51,
+   "name": "CPLX0-7684",
+   "uniprot": null
+  },
+  "EG11361-MONOMER": {
+   "count": 51,
+   "name": "putative assembly protein AsmA",
+   "uniprot": "P28249"
+  },
+  "EG11471-MONOMER": {
+   "count": 51,
+   "name": "biotin transporter",
+   "uniprot": "P0ADP5"
+  },
+  "EG11671-MONOMER": {
+   "count": 50,
+   "name": "short chain fatty acid transporter",
+   "uniprot": "P76460"
+  },
+  "G7825-MONOMER": {
+   "count": 50,
+   "name": "DUF2238 domain-containing inner membrane protein YjdF",
+   "uniprot": "P39270"
+  },
+  "PANF-MONOMER": {
+   "count": 50,
+   "name": "null",
+   "uniprot": "P16256"
+  },
+  "G6407-MONOMER": {
+   "count": 49,
+   "name": "endonuclease/exonuclease/phosphatase domain-containing protein YbhP",
+   "uniprot": "P0AAW1"
+  },
+  "AAS-MONOMER": {
+   "count": 48,
+   "name": "fused 2-acylglycerophospho-ethanolamine acyltransferase/acyl-acyl carrier protein synthetase",
+   "uniprot": "P31119"
+  },
+  "CPLX0-7811": {
+   "count": 48,
+   "name": "CPLX0-7811",
+   "uniprot": null
+  },
+  "G6267-MONOMER": {
+   "count": 48,
+   "name": "putative iron ABC exporter membrane subunit FetB",
+   "uniprot": "P77307"
+  },
+  "G6840-MONOMER": {
+   "count": 48,
+   "name": "putative transporter YnfA",
+   "uniprot": "P76169"
+  },
+  "G7839-MONOMER": {
+   "count": 48,
+   "name": "DUF2645 domain-containing inner membrane protein YjeO",
+   "uniprot": "P39284"
+  },
+  "PGLYCEROLTRANSI-MONOMER": {
+   "count": 48,
+   "name": "phosphoglycerol transferase I",
+   "uniprot": null
+  },
+  "PHOSPHO-BASS-FE+3-CPLX": {
+   "count": 48,
+   "name": "PHOSPHO-BASS-FE+3-CPLX",
+   "uniprot": null
+  },
+  "POTA-MONOMER": {
+   "count": 48,
+   "name": "spermidine preferential ABC transporter ATP binding subunit",
+   "uniprot": "P69874"
+  },
+  "4OHBENZOATE-OCTAPRENYLTRANSFER-MONOMER": {
+   "count": 47,
+   "name": "null",
+   "uniprot": null
+  },
+  "B1657-MONOMER": {
+   "count": 47,
+   "name": "putative transporter YdhP",
+   "uniprot": null
+  },
+  "EG12049-MONOMER": {
+   "count": 47,
+   "name": "lipopolysaccharide signal transducer LapC",
+   "uniprot": "P0AD27"
+  },
+  "G7356-MONOMER": {
+   "count": 47,
+   "name": "UPF0053 family inner membrane protein YfjD",
+   "uniprot": null
+  },
+  "G7753-MONOMER": {
+   "count": 47,
+   "name": "MarC family putative inner membrane protein YhgN",
+   "uniprot": "P67143"
+  },
+  "EG11696-MONOMER": {
+   "count": 46,
+   "name": "DUF202 domain-containing inner membrane protein YidH",
+   "uniprot": "P0ADM0"
+  },
+  "G6846-MONOMER": {
+   "count": 46,
+   "name": "putative selenate reductase YnfF",
+   "uniprot": "P77783"
+  },
+  "G6998-MONOMER": {
+   "count": 46,
+   "name": "DUF986 domain-containing inner membrane protein YobD",
+   "uniprot": "P67601"
+  },
+  "YJCE-MONOMER": {
+   "count": 46,
+   "name": "putative transporter YjcE",
+   "uniprot": "P32703"
+  },
+  "CYDD-MONOMER": {
+   "count": 45,
+   "name": "heme ABC transporter subunit CydD",
+   "uniprot": "P29018"
+  },
+  "G7310-MONOMER": {
+   "count": 45,
+   "name": "putative transporter YfgO",
+   "uniprot": "P0AFI9"
+  },
+  "ABC-11-CPLX": {
+   "count": 44,
+   "name": "ABC-11-CPLX",
+   "uniprot": null
+  },
+  "DXPREDISOM-CPLX": {
+   "count": 44,
+   "name": "DXPREDISOM-CPLX",
+   "uniprot": null
+  },
+  "EG11350-MONOMER": {
+   "count": 44,
+   "name": "lipopolysaccharide core biosynthesis protein WaaS",
+   "uniprot": "P27126"
+  },
+  "G6384-MONOMER": {
+   "count": 44,
+   "name": "putative regulator",
+   "uniprot": "P75747"
+  },
+  "SAPF-MONOMER": {
+   "count": 44,
+   "name": "putrescine ABC exporter ATP binding protein SapF",
+   "uniprot": "P0AAH8"
+  },
+  "XYLE-MONOMER": {
+   "count": 44,
+   "name": "D-xylose:H<sup>+</sup> symporter",
+   "uniprot": "P0AGF4"
+  },
+  "ATPE-CPLX": {
+   "count": 43,
+   "name": "ATPE-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7641": {
+   "count": 43,
+   "name": "CPLX0-7641",
+   "uniprot": null
+  },
+  "EG12347-MONOMER": {
+   "count": 43,
+   "name": "cystine ABC transporter ATP binding subunit",
+   "uniprot": "P37774"
+  },
+  "EG12713-MONOMER": {
+   "count": 43,
+   "name": "amino acid exporter YddG",
+   "uniprot": "P46136"
+  },
+  "OPPC-MONOMER": {
+   "count": 43,
+   "name": "murein tripeptide ABC transporter / oligopeptide ABC transporter inner membrane subunit OppC",
+   "uniprot": "P0AFH6"
+  },
+  "YICM-MONOMER": {
+   "count": 43,
+   "name": "purine ribonucleoside exporter",
+   "uniprot": null
+  },
+  "EG11495-MONOMER": {
+   "count": 42,
+   "name": "acid-resistance membrane protein",
+   "uniprot": "P0AET5"
+  },
+  "EG11697-MONOMER": {
+   "count": 42,
+   "name": "putative inner membrane protein YidI",
+   "uniprot": "P31446"
+  },
+  "G7741-MONOMER": {
+   "count": 42,
+   "name": "inner membrane protein involved in phosphorelay system",
+   "uniprot": "P45800"
+  },
+  "YDEA-MONOMER": {
+   "count": 42,
+   "name": "putative exporter YdeA",
+   "uniprot": null
+  },
+  "ABC-4-CPLX": {
+   "count": 41,
+   "name": "ABC-4-CPLX",
+   "uniprot": null
+  },
+  "EG12166-MONOMER": {
+   "count": 41,
+   "name": "envelope biogenesis factor",
+   "uniprot": "P0AB01"
+  },
+  "YDEF-MONOMER": {
+   "count": 41,
+   "name": "dipeptide exporter",
+   "uniprot": null
+  },
+  "EG10344-MONOMER": {
+   "count": 40,
+   "name": "peptidoglycan glycosyltransferase FtsW",
+   "uniprot": "P0ABG4"
+  },
+  "G6309-MONOMER": {
+   "count": 40,
+   "name": "DLP12 prophage; putative phage lysis protein",
+   "uniprot": "P0A9R2"
+  },
+  "G6947-MONOMER": {
+   "count": 40,
+   "name": "DedA family protein YdjZ",
+   "uniprot": "P76221"
+  },
+  "NANT-MONOMER": {
+   "count": 40,
+   "name": "<i>N</i>-acetylneuraminate:H<sup>+</sup> symporter",
+   "uniprot": "P41036"
+  },
+  "ABC-19-CPLX": {
+   "count": 39,
+   "name": "ABC-19-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7695": {
+   "count": 39,
+   "name": "CPLX0-7695",
+   "uniprot": null
+  },
+  "G6371-MONOMER": {
+   "count": 39,
+   "name": "lipoprotein ChiQ",
+   "uniprot": "P75734"
+  },
+  "G6495-MONOMER": {
+   "count": 39,
+   "name": "putative transporter YccS",
+   "uniprot": "P75870"
+  },
+  "YLIA-MONOMER": {
+   "count": 39,
+   "name": "glutathione ABC transporter ATP binding subunit GsiA",
+   "uniprot": null
+  },
+  "YRBE-MONOMER": {
+   "count": 39,
+   "name": "intermembrane phospholipid transport system, integral membrane subunit MlaE",
+   "uniprot": null
+  },
+  "ABC-49-CPLX": {
+   "count": 38,
+   "name": "ABC-49-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-10852": {
+   "count": 38,
+   "name": "CPLX0-10852",
+   "uniprot": null
+  },
+  "EG11919-MONOMER": {
+   "count": 38,
+   "name": "putative inorganic phosphate export protein YjbB",
+   "uniprot": "P0AF43"
+  },
+  "G6421-MONOMER": {
+   "count": 38,
+   "name": "putative transporter YbiR",
+   "uniprot": "P75788"
+  },
+  "G6454-MONOMER": {
+   "count": 38,
+   "name": "putative NAD(P)-binding protein YbjT",
+   "uniprot": "P75822"
+  },
+  "G6876-MONOMER": {
+   "count": 38,
+   "name": "SoxR [2Fe-2S] reducing system protein RsxE",
+   "uniprot": "P77179"
+  },
+  "MELB-MONOMER": {
+   "count": 38,
+   "name": "melibiose:H<sup>+</sup>/Na<sup>+</sup>/Li<sup>+</sup> symporter",
+   "uniprot": "P02921"
+  },
+  "YIDT-MONOMER": {
+   "count": 38,
+   "name": "D-galactonate:H<sup>+</sup> symporter",
+   "uniprot": null
+  },
+  "CPLX-155": {
+   "count": 37,
+   "name": "CPLX-155",
+   "uniprot": null
+  },
+  "G6228-MONOMER": {
+   "count": 37,
+   "name": "DUF2755 domain-containing inner membrane protein YaiY",
+   "uniprot": "P0AAP7"
+  },
+  "G6412-MONOMER": {
+   "count": 37,
+   "name": "HlyD_D23 family protein YbhG",
+   "uniprot": "P75777"
+  },
+  "G6948-MONOMER": {
+   "count": 37,
+   "name": "AhpD-like domain-containing protein YnjA",
+   "uniprot": "P76222"
+  },
+  "G7138-MONOMER": {
+   "count": 37,
+   "name": "Ni<sup>2+</sup>/Co<sup>2+</sup> exporter",
+   "uniprot": "P76425"
+  },
+  "G7167-MONOMER": {
+   "count": 37,
+   "name": "null",
+   "uniprot": "P77757"
+  },
+  "SAPC-MONOMER": {
+   "count": 37,
+   "name": "putrescine ABC exporter membrane protein SapC",
+   "uniprot": "P0AGH5"
+  },
+  "YCFV-MONOMER": {
+   "count": 37,
+   "name": "lipoprotein release complex - ATP binding subunit",
+   "uniprot": null
+  },
+  "AERGLYC3PDEHYDROG-CPLX": {
+   "count": 36,
+   "name": "AERGLYC3PDEHYDROG-CPLX",
+   "uniprot": null
+  },
+  "EG11851-MONOMER": {
+   "count": 36,
+   "name": "PF03631 family membrane protein YihY",
+   "uniprot": "P0A8K8"
+  },
+  "G6405-MONOMER": {
+   "count": 36,
+   "name": "PF03706 family inner membrane protein YbhN",
+   "uniprot": "P75770"
+  },
+  "G6953-MONOMER": {
+   "count": 36,
+   "name": "CDP-alcohol phosphatidyltransferase domain-containing protein YnjF",
+   "uniprot": "P76226"
+  },
+  "G7148-MONOMER": {
+   "count": 36,
+   "name": "putative c-di-GMP phosphodiesterase PdeN",
+   "uniprot": "P76446"
+  },
+  "G7694-MONOMER": {
+   "count": 36,
+   "name": "DUF2556 domain-containing protein YhdU",
+   "uniprot": "P64619"
+  },
+  "ABC-13-CPLX": {
+   "count": 35,
+   "name": "ABC-13-CPLX",
+   "uniprot": null
+  },
+  "B2098-MONOMER": {
+   "count": 35,
+   "name": "putative transporter YegT",
+   "uniprot": null
+  },
+  "CPLX0-7963": {
+   "count": 35,
+   "name": "CPLX0-7963",
+   "uniprot": null
+  },
+  "G6446-MONOMER": {
+   "count": 35,
+   "name": "putative inner membrane protein",
+   "uniprot": "P64439"
+  },
+  "G7170-MONOMER": {
+   "count": 35,
+   "name": "null",
+   "uniprot": "P76473"
+  },
+  "G7483-MONOMER": {
+   "count": 35,
+   "name": "putative lipoprotein YgeQ",
+   "uniprot": "Q46797"
+  },
+  "GNTT-MONOMER": {
+   "count": 35,
+   "name": "high-affinity gluconate transporter",
+   "uniprot": "P39835"
+  },
+  "HISM-MONOMER": {
+   "count": 35,
+   "name": "lysine/arginine/ornithine ABC transporter / histidine ABC transporter, membrane subunit HisM",
+   "uniprot": "P0AEU3"
+  },
+  "KUP-MONOMER": {
+   "count": 35,
+   "name": "K<sup>+</sup>:H<sup>+</sup> symporter Kup",
+   "uniprot": "P63183"
+  },
+  "YCGO-MONOMER": {
+   "count": 35,
+   "name": "putative K<sup>+</sup>:H<sup>+</sup> antiporter",
+   "uniprot": null
+  },
+  "ARCB-OXYGEN-CPLX": {
+   "count": 34,
+   "name": "ARCB-OXYGEN-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7720": {
+   "count": 34,
+   "name": "CPLX0-7720",
+   "uniprot": null
+  },
+  "FLIM-FLAGELLAR-C-RING-SWITCH": {
+   "count": 34,
+   "name": "flagellar motor switch protein FliM",
+   "uniprot": null
+  },
+  "G7808-MONOMER": {
+   "count": 34,
+   "name": "twin arginine protein translocation system - TatB protein",
+   "uniprot": "P69425"
+  },
+  "G7933-MONOMER": {
+   "count": 34,
+   "name": "DUF445 domain-containing protein YjiN",
+   "uniprot": "P39385"
+  },
+  "ABC-27-CPLX": {
+   "count": 33,
+   "name": "ABC-27-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7976": {
+   "count": 33,
+   "name": "CPLX0-7976",
+   "uniprot": null
+  },
+  "EG11695-MONOMER": {
+   "count": 33,
+   "name": "inner membrane protein YidG",
+   "uniprot": "P0ADL6"
+  },
+  "EG12027-MONOMER": {
+   "count": 33,
+   "name": "PF03601 family inner membrane protein YeiH",
+   "uniprot": "P62723"
+  },
+  "EG12874-MONOMER": {
+   "count": 33,
+   "name": "putative lipoprotein YajI",
+   "uniprot": "P46122"
+  },
+  "G6845-MONOMER": {
+   "count": 33,
+   "name": "putative selenate reductase YnfE",
+   "uniprot": "P77374"
+  },
+  "G7717-MONOMER": {
+   "count": 33,
+   "name": "glutathione-regulated potassium-efflux system ancillary protein KefG",
+   "uniprot": "P0A756"
+  },
+  "ABC-70-CPLX": {
+   "count": 32,
+   "name": "ABC-70-CPLX",
+   "uniprot": null
+  },
+  "EIISGC": {
+   "count": 32,
+   "name": "EIISGC",
+   "uniprot": null
+  },
+  "TYRP-MONOMER": {
+   "count": 32,
+   "name": "null",
+   "uniprot": "P0AAD4"
+  },
+  "ABC-40-CPLX": {
+   "count": 31,
+   "name": "ABC-40-CPLX",
+   "uniprot": null
+  },
+  "B1791-MONOMER": {
+   "count": 31,
+   "name": "2-nitroimidazole exporter",
+   "uniprot": null
+  },
+  "CPLX0-8213": {
+   "count": 31,
+   "name": "CPLX0-8213",
+   "uniprot": null
+  },
+  "CPLX0-8218": {
+   "count": 31,
+   "name": "CPLX0-8218",
+   "uniprot": null
+  },
+  "CPLX0-8612": {
+   "count": 31,
+   "name": "CPLX0-8612",
+   "uniprot": null
+  },
+  "EG11833-MONOMER": {
+   "count": 31,
+   "name": "1-acylglycerol-3-phosphate <i>O</i>-acyltransferase YihG",
+   "uniprot": "P32129"
+  },
+  "EG12016-MONOMER": {
+   "count": 31,
+   "name": "putative inner membrane protein",
+   "uniprot": "P0AD17"
+  },
+  "EG12220-MONOMER": {
+   "count": 31,
+   "name": "putative transporter YhhT",
+   "uniprot": "P0AGM0"
+  },
+  "G6434-MONOMER": {
+   "count": 31,
+   "name": "putative diguanylate cyclase DgcI",
+   "uniprot": "P75801"
+  },
+  "G6945-MONOMER": {
+   "count": 31,
+   "name": "DedA family protein YdjX",
+   "uniprot": "P76219"
+  },
+  "G7297-MONOMER": {
+   "count": 31,
+   "name": "tRNA<sup>Met</sup> cytidine acetyltransferase",
+   "uniprot": "P76562"
+  },
+  "PHOQ-CA+2-CPLX": {
+   "count": 31,
+   "name": "PHOQ-CA+2-CPLX",
+   "uniprot": null
+  },
+  "YHHS-MONOMER": {
+   "count": 31,
+   "name": "putative transporter YhhS",
+   "uniprot": "P37621"
+  },
+  "ABC-29-CPLX": {
+   "count": 30,
+   "name": "ABC-29-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7823": {
+   "count": 30,
+   "name": "CPLX0-7823",
+   "uniprot": null
+  },
+  "CPLX0-8288": {
+   "count": 30,
+   "name": "CPLX0-8288",
+   "uniprot": null
+  },
+  "EG11342-MONOMER": {
+   "count": 30,
+   "name": "MarC family putative inner membrane protein YchE",
+   "uniprot": "P25743"
+  },
+  "G6508-MONOMER": {
+   "count": 30,
+   "name": "threonine-rich inner membrane protein GfcA",
+   "uniprot": "P75885"
+  },
+  "G7243-MONOMER": {
+   "count": 30,
+   "name": "sensor histidine kinase PyrS",
+   "uniprot": "P0AA93"
+  },
+  "G7504-MONOMER": {
+   "count": 30,
+   "name": "guanine/hypoxanthine transporter GhxQ",
+   "uniprot": null
+  },
+  "MONOMER0-2689": {
+   "count": 30,
+   "name": "putative lipoprotein YsaB",
+   "uniprot": null
+  },
+  "YGFO-MONOMER": {
+   "count": 30,
+   "name": "null",
+   "uniprot": null
+  },
+  "CPLX-158": {
+   "count": 29,
+   "name": "CPLX-158",
+   "uniprot": null
+  },
+  "CPLX0-8219": {
+   "count": 29,
+   "name": "CPLX0-8219",
+   "uniprot": null
+  },
+  "EG10341-MONOMER": {
+   "count": 29,
+   "name": "peptidoglycan DD-transpeptidase FtsI",
+   "uniprot": "P0AD68"
+  },
+  "YBBA-MONOMER": {
+   "count": 29,
+   "name": "putative ABC transporter ATP-binding protein YbbA",
+   "uniprot": "P0A9T8"
+  },
+  "CPLX0-8199": {
+   "count": 28,
+   "name": "CPLX0-8199",
+   "uniprot": null
+  },
+  "EG12880-MONOMER": {
+   "count": 28,
+   "name": "diguanylate cyclase DgcN",
+   "uniprot": "P46139"
+  },
+  "G6126-MONOMER": {
+   "count": 28,
+   "name": "CP4-6 prophage; inner membrane lipoprotein YafY",
+   "uniprot": "P77365"
+  },
+  "G6532-MONOMER": {
+   "count": 28,
+   "name": "probable diguanylate cyclase DgcT",
+   "uniprot": "P75908"
+  },
+  "G6586-MONOMER": {
+   "count": 28,
+   "name": "e14 prophage; putative protein YmfH",
+   "uniprot": "P75971"
+  },
+  "G7874-MONOMER": {
+   "count": 28,
+   "name": "translocation and assembly module subunit TamA",
+   "uniprot": "P0ADE4"
+  },
+  "RPOA-MONOMER": {
+   "count": 28,
+   "name": "D-alanyl-D-alanine carboxypeptidase DacD",
+   "uniprot": "P0A7Z4"
+  },
+  "YDHC-MONOMER": {
+   "count": 28,
+   "name": "purine nucleoside transporter PunC",
+   "uniprot": null
+  },
+  "EG12333-MONOMER": {
+   "count": 27,
+   "name": "PF03458 family protein YadS",
+   "uniprot": "P0AFP0"
+  },
+  "EG12445-MONOMER": {
+   "count": 27,
+   "name": "cysteine/<i>O</i>-acetylserine exporter EamB",
+   "uniprot": "P38101"
+  },
+  "G6433-MONOMER": {
+   "count": 27,
+   "name": "cyclic di-GMP synthase PdeI",
+   "uniprot": "P75800"
+  },
+  "G6639-MONOMER": {
+   "count": 27,
+   "name": "cyclic di-GMP phosphodiesterase PdeR",
+   "uniprot": "P77334"
+  },
+  "G7405-MONOMER": {
+   "count": 27,
+   "name": "L-valine exporter, YgaZ component",
+   "uniprot": "P76630"
+  },
+  "G7930-MONOMER": {
+   "count": 27,
+   "name": "PF06977 family protein YjiK",
+   "uniprot": "P39382"
+  },
+  "MALX-MONOMER": {
+   "count": 27,
+   "name": "PTS enzyme IIBC component MalX",
+   "uniprot": "P19642"
+  },
+  "MONOMER0-2691": {
+   "count": 27,
+   "name": "uncharacterized protein YicS",
+   "uniprot": null
+  },
+  "YCHM-MONOMER": {
+   "count": 27,
+   "name": "aerobic C4-dicarboxylate transporter DauA",
+   "uniprot": null
+  },
+  "ABC-63-CPLX": {
+   "count": 26,
+   "name": "ABC-63-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7975": {
+   "count": 26,
+   "name": "CPLX0-7975",
+   "uniprot": null
+  },
+  "EG12138-MONOMER": {
+   "count": 26,
+   "name": "peptidase C92 family protein YaeF",
+   "uniprot": "P37056"
+  },
+  "G7377-MONOMER": {
+   "count": 26,
+   "name": "CP4-57 prophage; uncharacterized protein YfjW",
+   "uniprot": "P52138"
+  },
+  "G7615-MONOMER": {
+   "count": 26,
+   "name": "DoxX family protein",
+   "uniprot": "P42619"
+  },
+  "YCAD-MONOMER": {
+   "count": 26,
+   "name": "putative transporter YcaD",
+   "uniprot": "P21503"
+  },
+  "YJIO-MONOMER": {
+   "count": 26,
+   "name": "multidrug efflux pump / bile salt:H<sup>+</sup> antiporter / Na<sup>+</sup>:H<sup>+</sup> antiporter / K<sup>+</sup>:H<sup>+</sup> antiporter",
+   "uniprot": null
+  },
+  "ABC-25-CPLX": {
+   "count": 25,
+   "name": "ABC-25-CPLX",
+   "uniprot": null
+  },
+  "B2246-MONOMER": {
+   "count": 25,
+   "name": "putative transporter YfaV",
+   "uniprot": null
+  },
+  "BETT-MONOMER": {
+   "count": 25,
+   "name": "null",
+   "uniprot": "P0ABC9"
+  },
+  "CPLX0-7934": {
+   "count": 25,
+   "name": "CPLX0-7934",
+   "uniprot": null
+  },
+  "EG10342-MONOMER": {
+   "count": 25,
+   "name": "cell division protein FtsQ",
+   "uniprot": "P06136"
+  },
+  "EXUT-MONOMER": {
+   "count": 25,
+   "name": "hexuronate transporter",
+   "uniprot": "P0AA78"
+  },
+  "FLIF-FLAGELLAR-MS-RING": {
+   "count": 25,
+   "name": "flagellar basal-body MS-ring and collar protein",
+   "uniprot": null
+  },
+  "G6418-MONOMER": {
+   "count": 25,
+   "name": "null",
+   "uniprot": "P75785"
+  },
+  "G7265-MONOMER": {
+   "count": 25,
+   "name": "penicillin binding protein 4B",
+   "uniprot": "P77619"
+  },
+  "G7608-MONOMER": {
+   "count": 25,
+   "name": "inner membrane protein YgjV",
+   "uniprot": "P42603"
+  },
+  "G7946-MONOMER": {
+   "count": 25,
+   "name": "putative succinate exporter YjjP",
+   "uniprot": "P0ADD5"
+  },
+  "KEFB-MONOMER": {
+   "count": 25,
+   "name": "null",
+   "uniprot": "P45522"
+  },
+  "YHCL-MONOMER": {
+   "count": 25,
+   "name": "putative transporter DcuD",
+   "uniprot": null
+  },
+  "CPLX0-2121": {
+   "count": 24,
+   "name": "CPLX0-2121",
+   "uniprot": null
+  },
+  "CPLX0-7939": {
+   "count": 24,
+   "name": "CPLX0-7939",
+   "uniprot": null
+  },
+  "EG12053-MONOMER": {
+   "count": 24,
+   "name": "thiol:disulfide oxidoreductase CcmG",
+   "uniprot": "P0AA86"
+  },
+  "EG12134-MONOMER": {
+   "count": 24,
+   "name": "L-threonine/L-homoserine exporter",
+   "uniprot": "P0AA67"
+  },
+  "G7668-MONOMER": {
+   "count": 24,
+   "name": "peptidoglycan glycosyltransferase MtgA",
+   "uniprot": "P46022"
+  },
+  "GLTJ-MONOMER": {
+   "count": 24,
+   "name": "glutamate/aspartate ABC transporter membrane subunit GltJ",
+   "uniprot": "P0AER3"
+  },
+  "MONOMER0-2675": {
+   "count": 24,
+   "name": "uncharacterized protein YniD",
+   "uniprot": null
+  },
+  "TRKG-MONOMER": {
+   "count": 24,
+   "name": "Rac prophage; Na<sup>+</sup>-dependent K<sup>+</sup> transporter TrkG",
+   "uniprot": "P23849"
+  },
+  "YAAJ-MONOMER": {
+   "count": 24,
+   "name": "putative transporter YaaJ",
+   "uniprot": "P30143"
+  },
+  "YJCW-MONOMER": {
+   "count": 24,
+   "name": "D-allose ABC transporter ATP binding subunit",
+   "uniprot": null
+  },
+  "YJHF-MONOMER": {
+   "count": 24,
+   "name": "KpLE2 phage-like element; putative transporter YjhF",
+   "uniprot": "P39357"
+  },
+  "YRBG-MONOMER": {
+   "count": 24,
+   "name": "putative transport protein YrbG",
+   "uniprot": "P45394"
+  },
+  "AMPG-MONOMER": {
+   "count": 23,
+   "name": "muropeptide:H<sup>+</sup> symporter",
+   "uniprot": "P0AE16"
+  },
+  "CPLX0-10853": {
+   "count": 23,
+   "name": "CPLX0-10853",
+   "uniprot": null
+  },
+  "EG11536-MONOMER": {
+   "count": 23,
+   "name": "putative transport protein YidE",
+   "uniprot": "P60872"
+  },
+  "EG12024-MONOMER": {
+   "count": 23,
+   "name": "putative 3-hydroxypropanoate export protein YohK",
+   "uniprot": "P0AD19"
+  },
+  "EG12106-MONOMER": {
+   "count": 23,
+   "name": "T2SSE family protein",
+   "uniprot": "P36645"
+  },
+  "G6087-MONOMER": {
+   "count": 23,
+   "name": "DUF2575 domain-containing protein YaaY",
+   "uniprot": "P75620"
+  },
+  "G6703-MONOMER": {
+   "count": 23,
+   "name": "putative intermembrane phospholipid transport protein YdbH",
+   "uniprot": "P52645"
+  },
+  "G7019-MONOMER": {
+   "count": 23,
+   "name": "MAPEG family inner membrane protein YecN",
+   "uniprot": "P64515"
+  },
+  "G7295-MONOMER": {
+   "count": 23,
+   "name": "DUF1176 domain-containing protein YpfG",
+   "uniprot": "P76559"
+  },
+  "GLTS-MONOMER": {
+   "count": 23,
+   "name": "glutamate:sodium symporter",
+   "uniprot": "P0AER8"
+  },
+  "TNAB-MONOMER": {
+   "count": 23,
+   "name": "null",
+   "uniprot": "P23173"
+  },
+  "CPLX0-7994": {
+   "count": 22,
+   "name": "CPLX0-7994",
+   "uniprot": null
+  },
+  "EG10106-MONOMER": {
+   "count": 22,
+   "name": "ATP synthase accessory factor AtpI",
+   "uniprot": "P0ABC0"
+  },
+  "EG11798-MONOMER": {
+   "count": 22,
+   "name": "inner membrane protein HofC",
+   "uniprot": "P36646"
+  },
+  "G7049-MONOMER": {
+   "count": 22,
+   "name": "diguanylate cyclase DgcQ",
+   "uniprot": "P76330"
+  },
+  "G7370-MONOMER": {
+   "count": 22,
+   "name": "CP4-57 prophage; uncharacterized protein YpjK",
+   "uniprot": "P52134"
+  },
+  "B2077-MONOMER": {
+   "count": 21,
+   "name": "putative multidrug efflux pump MdtD",
+   "uniprot": null
+  },
+  "CPLX0-8302": {
+   "count": 21,
+   "name": "CPLX0-8302",
+   "uniprot": null
+  },
+  "EG10778-MONOMER": {
+   "count": 21,
+   "name": "phage shock protein C",
+   "uniprot": "P0AFN2"
+  },
+  "EG11683-MONOMER": {
+   "count": 21,
+   "name": "PF03458 family inner membrane protein YicG",
+   "uniprot": "P0AGM2"
+  },
+  "EG12231-MONOMER": {
+   "count": 21,
+   "name": "universal stress protein B",
+   "uniprot": "P0A8S5"
+  },
+  "G7721-MONOMER": {
+   "count": 21,
+   "name": "putative transporter YhfK",
+   "uniprot": "P45537"
+  },
+  "YJDL-MONOMER": {
+   "count": 21,
+   "name": "dipeptide/tripeptide:H<sup>+</sup> symporter DtpC",
+   "uniprot": null
+  },
+  "YJGT-MONOMER": {
+   "count": 21,
+   "name": "L-idonate/5-ketogluconate/gluconate transporter",
+   "uniprot": null
+  },
+  "ZNUC-MONOMER": {
+   "count": 21,
+   "name": "Zn<sup>2+</sup> ABC transporter ATP binding subunit",
+   "uniprot": "P0A9X1"
+  },
+  "B0709-MONOMER": {
+   "count": 20,
+   "name": "dipeptide:H<sup>+</sup> symporter DtpD",
+   "uniprot": null
+  },
+  "B4141-MONOMER": {
+   "count": 20,
+   "name": "L-methionine/branched chain amino acid exporter",
+   "uniprot": null
+  },
+  "CPLX0-7955": {
+   "count": 20,
+   "name": "CPLX0-7955",
+   "uniprot": null
+  },
+  "EG10145-MONOMER": {
+   "count": 20,
+   "name": "putative inner membrane protein CreD",
+   "uniprot": "P08369"
+  },
+  "EG11215-MONOMER": {
+   "count": 20,
+   "name": "putative succinate exporter YjjB",
+   "uniprot": "P0ADD2"
+  },
+  "EG11765-MONOMER": {
+   "count": 20,
+   "name": "DUF3302 domain-containing protein YibI",
+   "uniprot": "P32108"
+  },
+  "EG12081-MONOMER": {
+   "count": 20,
+   "name": "prepilin-type N-terminal cleavage/methylation domain-containing protein PpdA",
+   "uniprot": "P33554"
+  },
+  "G6579-MONOMER": {
+   "count": 20,
+   "name": "putative inner membrane protein YmfA",
+   "uniprot": "P75962"
+  },
+  "G6594-MONOMER": {
+   "count": 20,
+   "name": "e14 prophage; IPR020297 domain-containing protein YmfR",
+   "uniprot": "P75979"
+  },
+  "G7268-MONOMER": {
+   "count": 20,
+   "name": "putative inner membrane protein",
+   "uniprot": "P76538"
+  },
+  "G7534-MONOMER": {
+   "count": 20,
+   "name": "DUF554 domain-containing protein YqgA",
+   "uniprot": "Q46831"
+  },
+  "G7929-MONOMER": {
+   "count": 20,
+   "name": "putative transporter YjiJ",
+   "uniprot": "P39381"
+  },
+  "MTR-MONOMER": {
+   "count": 20,
+   "name": "tryptophan:H<sup>+</sup> symporter Mtr",
+   "uniprot": "P0AAD2"
+  },
+  "NARX-CPLX": {
+   "count": 20,
+   "name": "NARX-CPLX",
+   "uniprot": null
+  },
+  "YHDZ-MONOMER": {
+   "count": 20,
+   "name": "putative ABC transporter ATP-binding subunit YhdZ",
+   "uniprot": "P45769"
+  },
+  "ABC-46-CPLX": {
+   "count": 19,
+   "name": "ABC-46-CPLX",
+   "uniprot": null
+  },
+  "B1065-MONOMER": {
+   "count": 19,
+   "name": "multidrug efflux pump MdtH",
+   "uniprot": null
+  },
+  "B1634-MONOMER": {
+   "count": 19,
+   "name": "dipeptide/tripeptide:H<sup>+</sup> symporter DtpA",
+   "uniprot": null
+  },
+  "CMR-MONOMER": {
+   "count": 19,
+   "name": "multidrug efflux pump MdfA / Na<sup>+</sup>:H<sup>+</sup> antiporter / K<sup>+</sup>:H<sup>+</sup> antiporter",
+   "uniprot": null
+  },
+  "EG12274-MONOMER": {
+   "count": 19,
+   "name": "<i>O</i>-acetyltransferase WecH",
+   "uniprot": "P37669"
+  },
+  "EG12329-MONOMER": {
+   "count": 19,
+   "name": "RNA-dependent NTPase HrpB",
+   "uniprot": "P37024"
+  },
+  "G7371-MONOMER": {
+   "count": 19,
+   "name": "CP4-57 prophage; inner membrane lipoprotein YfjS",
+   "uniprot": "O52982"
+  },
+  "G7618-MONOMER": {
+   "count": 19,
+   "name": "putative inner membrane protein",
+   "uniprot": "P64592"
+  },
+  "G7690-MONOMER": {
+   "count": 19,
+   "name": "phospholipid transport factor YhdP",
+   "uniprot": null
+  },
+  "GNTP-MONOMER": {
+   "count": 19,
+   "name": "fructuronate transporter",
+   "uniprot": "P0AC94"
+  },
+  "POTB-MONOMER": {
+   "count": 19,
+   "name": "spermidine preferential ABC transporter membrane subunit PotB",
+   "uniprot": "P0AFK4"
+  },
+  "SAPD-MONOMER": {
+   "count": 19,
+   "name": "putrescine ABC exporter ATP binding protein SapD",
+   "uniprot": "P0AAH4"
+  },
+  "YDEY-MONOMER": {
+   "count": 19,
+   "name": "Autoinducer-2 ABC transporter membrane subunit LsrC",
+   "uniprot": null
+  },
+  "YHIP-MONOMER": {
+   "count": 19,
+   "name": "dipeptide/tripeptide:H<sup>+</sup> symporter DtpB",
+   "uniprot": null
+  },
+  "B1433-MONOMER": {
+   "count": 18,
+   "name": "putative transport protein YdcO",
+   "uniprot": null
+  },
+  "CCMB-MONOMER": {
+   "count": 18,
+   "name": "cytochrome <i>c</i> maturation protein B",
+   "uniprot": "P0ABL8"
+  },
+  "CPLX0-4": {
+   "count": 18,
+   "name": "CPLX0-4",
+   "uniprot": null
+  },
+  "CPLX0-8097": {
+   "count": 18,
+   "name": "CPLX0-8097",
+   "uniprot": null
+  },
+  "EG11891-MONOMER": {
+   "count": 18,
+   "name": "putative transporter YeeA",
+   "uniprot": "P33011"
+  },
+  "EG11938-MONOMER": {
+   "count": 18,
+   "name": "cyclic di-GMP phosphodiesterase PdeC",
+   "uniprot": "P32701"
+  },
+  "EG12666-MONOMER": {
+   "count": 18,
+   "name": "null",
+   "uniprot": "P43341"
+  },
+  "G6374-MONOMER": {
+   "count": 18,
+   "name": "lipoprotein YbfP",
+   "uniprot": "P75737"
+  },
+  "G6490-MONOMER": {
+   "count": 18,
+   "name": "intermembrane transport protein PqiA",
+   "uniprot": "P0AFL9"
+  },
+  "G6885-MONOMER": {
+   "count": 18,
+   "name": "putative transporter YdhK",
+   "uniprot": "P76186"
+  },
+  "G7006-MONOMER": {
+   "count": 18,
+   "name": "intermembrane transport protein LetA",
+   "uniprot": "P0AD03"
+  },
+  "G7541-MONOMER": {
+   "count": 18,
+   "name": "putative mayloidogenic protein",
+   "uniprot": null
+  },
+  "GLPT-MONOMER": {
+   "count": 18,
+   "name": "null",
+   "uniprot": "P08194"
+  },
+  "MGTA-MONOMER": {
+   "count": 18,
+   "name": "Mg<sup>2+</sup> importing P-type ATPase",
+   "uniprot": "P0ABB8"
+  },
+  "YCEE-MONOMER": {
+   "count": 18,
+   "name": "efflux pump MdtG",
+   "uniprot": null
+  },
+  "YHDX-MONOMER": {
+   "count": 18,
+   "name": "putative ABC transporter membrane subunit YhdX",
+   "uniprot": "P45767"
+  },
+  "ABC-42-CPLX": {
+   "count": 17,
+   "name": "ABC-42-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7674": {
+   "count": 17,
+   "name": "CPLX0-7674",
+   "uniprot": null
+  },
+  "CPLX0-7985": {
+   "count": 17,
+   "name": "CPLX0-7985",
+   "uniprot": null
+  },
+  "EG12455-MONOMER": {
+   "count": 17,
+   "name": "lysophospholipid transporter",
+   "uniprot": "P39196"
+  },
+  "EG12708-MONOMER": {
+   "count": 17,
+   "name": "PF04307 family inner membrane protein YbcI",
+   "uniprot": "P45570"
+  },
+  "G7081-MONOMER": {
+   "count": 17,
+   "name": "CP4-44 prophage; inner membrane protein YeeR",
+   "uniprot": "P76361"
+  },
+  "G7607-MONOMER": {
+   "count": 17,
+   "name": "Mn<sup>2+</sup> exporter Alx",
+   "uniprot": "P42601"
+  },
+  "G7738-MONOMER": {
+   "count": 17,
+   "name": "DNA utilization protein HofN",
+   "uniprot": "P64634"
+  },
+  "HYDROG3-CPLX": {
+   "count": 17,
+   "name": "HYDROG3-CPLX",
+   "uniprot": null
+  },
+  "YEHY-MONOMER": {
+   "count": 17,
+   "name": "glycine betaine ABC transporter membrane subunit YehY",
+   "uniprot": "P33361"
+  },
+  "YICJ-MONOMER": {
+   "count": 17,
+   "name": "putative xyloside transporter YicJ",
+   "uniprot": "P31435"
+  },
+  "ABC-57-CPLX": {
+   "count": 16,
+   "name": "ABC-57-CPLX",
+   "uniprot": null
+  },
+  "B2322-MONOMER": {
+   "count": 16,
+   "name": "putative transporter YfcJ",
+   "uniprot": null
+  },
+  "B2845-MONOMER": {
+   "count": 16,
+   "name": "putative transporter YqeG",
+   "uniprot": null
+  },
+  "EG11995-MONOMER": {
+   "count": 16,
+   "name": "DUF4132 domain-containing protein YehI",
+   "uniprot": "P33346"
+  },
+  "G6252-MONOMER": {
+   "count": 16,
+   "name": "cyclic di-GMP phosphodiesterase PdeB",
+   "uniprot": "P77473"
+  },
+  "G7505-MONOMER": {
+   "count": 16,
+   "name": "putative electron transport protein YgfS",
+   "uniprot": "Q46819"
+  },
+  "G7631-MONOMER": {
+   "count": 16,
+   "name": "putative tagatose-1,6-bisphosphate aldolase 1 chaperone",
+   "uniprot": "P0C8K0"
+  },
+  "UHPB-MONOMER": {
+   "count": 16,
+   "name": "sensor histidine kinase UhpB",
+   "uniprot": "P09835"
+  },
+  "YAGC-MONOMER": {
+   "count": 16,
+   "name": "CP4-6 prophage; ABC transporter ATP-binding protein AfuC",
+   "uniprot": null
+  },
+  "YDEZ-MONOMER": {
+   "count": 16,
+   "name": "Autoinducer-2 ABC transporter membrane subunit LsrD",
+   "uniprot": null
+  },
+  "YJHB-MONOMER": {
+   "count": 16,
+   "name": "2,7-anhydro-<i>N</i>-acetylneuraminate transporter NanX",
+   "uniprot": null
+  },
+  "B0427-MONOMER": {
+   "count": 15,
+   "name": "putative transport protein YajR",
+   "uniprot": null
+  },
+  "B2775-MONOMER": {
+   "count": 15,
+   "name": "putative transport protein YqcE",
+   "uniprot": null
+  },
+  "EG11290-MONOMER": {
+   "count": 15,
+   "name": "DUF418 domain-containing protein YeiB",
+   "uniprot": "P25747"
+  },
+  "EG11472-MONOMER": {
+   "count": 15,
+   "name": "putative recombination limiting protein RmuC",
+   "uniprot": "P0AG71"
+  },
+  "EG11522-MONOMER": {
+   "count": 15,
+   "name": "uncharacterized protein YbfB",
+   "uniprot": "P0AAU5"
+  },
+  "EG12267-MONOMER": {
+   "count": 15,
+   "name": "phosphoethanolamine transferase EptB",
+   "uniprot": "P37661"
+  },
+  "EG12385-MONOMER": {
+   "count": 15,
+   "name": "RcsD phosphotransferase",
+   "uniprot": "P39838"
+  },
+  "G6111-MONOMER": {
+   "count": 15,
+   "name": "NlpC/P60 family protein YafL",
+   "uniprot": "Q47151"
+  },
+  "G6872-MONOMER": {
+   "count": 15,
+   "name": "SoxR [2Fe-2S] reducing system protein RsxB",
+   "uniprot": "P77223"
+  },
+  "G7737-MONOMER": {
+   "count": 15,
+   "name": "DNA utilization protein HofO",
+   "uniprot": "P45751"
+  },
+  "RHAT-MONOMER": {
+   "count": 15,
+   "name": "rhamnose/lyxose:H<sup>+</sup> symporter",
+   "uniprot": "P27125"
+  },
+  "ABC-48-CPLX": {
+   "count": 14,
+   "name": "ABC-48-CPLX",
+   "uniprot": null
+  },
+  "ANSP-MONOMER": {
+   "count": 14,
+   "name": "null",
+   "uniprot": "P77610"
+  },
+  "ARAJ-MONOMER": {
+   "count": 14,
+   "name": "putative transport protein AraJ",
+   "uniprot": "P23910"
+  },
+  "ARTP-MONOMER": {
+   "count": 14,
+   "name": "L-arginine ABC transporter ATP binding subunit",
+   "uniprot": "P0AAF6"
+  },
+  "B1828-MONOMER": {
+   "count": 14,
+   "name": "putative transporter YebQ",
+   "uniprot": null
+  },
+  "CPLX0-7819": {
+   "count": 14,
+   "name": "CPLX0-7819",
+   "uniprot": null
+  },
+  "CPLX0-8109": {
+   "count": 14,
+   "name": "CPLX0-8109",
+   "uniprot": null
+  },
+  "DSDX-MONOMER": {
+   "count": 14,
+   "name": "null",
+   "uniprot": "P08555"
+  },
+  "EG11145-MONOMER": {
+   "count": 14,
+   "name": "putative cyclic di-GMP phosphodiesterase PdeA",
+   "uniprot": "P23842"
+  },
+  "EG11486-MONOMER": {
+   "count": 14,
+   "name": "lipid III<sub>ECA</sub> flippase",
+   "uniprot": "P0AAA7"
+  },
+  "EG11571-MONOMER": {
+   "count": 14,
+   "name": "DedA family protein YabI",
+   "uniprot": "P30149"
+  },
+  "EG11933-MONOMER": {
+   "count": 14,
+   "name": "phage shock protein G",
+   "uniprot": "P32696"
+  },
+  "FORMATEDEHYDROGO-CPLX": {
+   "count": 14,
+   "name": "FORMATEDEHYDROGO-CPLX",
+   "uniprot": null
+  },
+  "G6171-MONOMER": {
+   "count": 14,
+   "name": "DUF417 domain-containing inner membrane protein RclC",
+   "uniprot": "P75685"
+  },
+  "G6355-MONOMER": {
+   "count": 14,
+   "name": "DUF1266 domain-containing protein YbeU",
+   "uniprot": "P77427"
+  },
+  "G6578-MONOMER": {
+   "count": 14,
+   "name": "putative inner membrane protein YcfZ",
+   "uniprot": "P75961"
+  },
+  "G7240-MONOMER": {
+   "count": 14,
+   "name": "DUF2545 domain-containing protein YfdY",
+   "uniprot": "P76521"
+  },
+  "G7424-MONOMER": {
+   "count": 14,
+   "name": "cell division protein FtsB",
+   "uniprot": "P0A6S5"
+  },
+  "HYBC-MONOMER": {
+   "count": 14,
+   "name": "hydrogenase 2 large subunit",
+   "uniprot": "P0ACE0"
+  },
+  "LCTP-MONOMER": {
+   "count": 14,
+   "name": "lactate/glycolate:H<sup>+</sup> symporter LldP",
+   "uniprot": null
+  },
+  "TDCC-MONOMER": {
+   "count": 14,
+   "name": "threonine/serine:H<sup>+</sup> symporter TdcC",
+   "uniprot": "P0AAD8"
+  },
+  "YEIM-MONOMER": {
+   "count": 14,
+   "name": "null",
+   "uniprot": null
+  },
+  "ABC-41-CPLX": {
+   "count": 13,
+   "name": "ABC-41-CPLX",
+   "uniprot": null
+  },
+  "B2740-MONOMER": {
+   "count": 13,
+   "name": "putative transporter YgbN",
+   "uniprot": null
+  },
+  "CPLX0-7981": {
+   "count": 13,
+   "name": "CPLX0-7981",
+   "uniprot": null
+  },
+  "EG11950-MONOMER": {
+   "count": 13,
+   "name": "putative formate-dependent nitrite reductase complex subunit NrfG",
+   "uniprot": "P32712"
+  },
+  "G6583-MONOMER": {
+   "count": 13,
+   "name": "e14 prophage; uncharacterized protein YmfE",
+   "uniprot": "P75968"
+  },
+  "G7307-MONOMER": {
+   "count": 13,
+   "name": "putative hydrogenase 4 assembly protein",
+   "uniprot": "P77453"
+  },
+  "G7491-MONOMER": {
+   "count": 13,
+   "name": "putative peptidase YgeY",
+   "uniprot": "P65807"
+  },
+  "YEEO-MONOMER": {
+   "count": 13,
+   "name": "FMN/FAD exporter",
+   "uniprot": "P76352"
+  },
+  "YEHX-MONOMER": {
+   "count": 13,
+   "name": "glycine betaine ABC transporter ATP binding subunit YehX",
+   "uniprot": "P33360"
+  },
+  "YHDY-MONOMER": {
+   "count": 13,
+   "name": "putative ABC transporter membrane subunit YhdY",
+   "uniprot": "P45768"
+  },
+  "ABC-51-CPLX": {
+   "count": 12,
+   "name": "ABC-51-CPLX",
+   "uniprot": null
+  },
+  "ABC-61-CPLX": {
+   "count": 12,
+   "name": "ABC-61-CPLX",
+   "uniprot": null
+  },
+  "CPLX0-7802": {
+   "count": 12,
+   "name": "CPLX0-7802",
+   "uniprot": null
+  },
+  "CPLX0-7843": {
+   "count": 12,
+   "name": "CPLX0-7843",
+   "uniprot": null
+  },
+  "CPLX0-8168": {
+   "count": 12,
+   "name": "CPLX0-8168",
+   "uniprot": null
+  },
+  "CPLX0-8555": {
+   "count": 12,
+   "name": "CPLX0-8555",
+   "uniprot": null
+  },
+  "EG10951-MONOMER": {
+   "count": 12,
+   "name": "probable inner membrane protein Smp",
+   "uniprot": "P0AGC7"
+  },
+  "EG11267-MONOMER": {
+   "count": 12,
+   "name": "PF05360 family inner membrane protein YiaB",
+   "uniprot": "P11286"
+  },
+  "EG11832-MONOMER": {
+   "count": 12,
+   "name": "DUF945 domain-containing protein YihF",
+   "uniprot": "P32128"
+  },
+  "EG12658-MONOMER": {
+   "count": 12,
+   "name": "sensor histidine kinase QseC",
+   "uniprot": "P40719"
+  },
+  "G7062-MONOMER": {
+   "count": 12,
+   "name": "putative cytochrome b561 YodB",
+   "uniprot": "P76345"
+  },
+  "G7537-MONOMER": {
+   "count": 12,
+   "name": "putative type II secretion system C-type protein YghF",
+   "uniprot": "Q46834"
+  },
+  "G7545-MONOMER": {
+   "count": 12,
+   "name": "glycolate dehydrogenase, predicted FAD-linked subunit",
+   "uniprot": "P0AEP9"
+  },
+  "MONOMER0-2682": {
+   "count": 12,
+   "name": "undecaprenyl-phosphate-&alpha;-L-Ara4N flippase - ArnE subunit",
+   "uniprot": null
+  },
+  "TAUB-MONOMER": {
+   "count": 12,
+   "name": "taurine ABC transporter ATP binding subunit",
+   "uniprot": "Q47538"
+  },
+  "YHJX-MONOMER": {
+   "count": 12,
+   "name": "putative transporter YhjX",
+   "uniprot": "P37662"
+  },
+  "YIDY-MONOMER": {
+   "count": 12,
+   "name": "efflux pump MdtL",
+   "uniprot": null
+  },
+  "ABC-35-CPLX": {
+   "count": 11,
+   "name": "ABC-35-CPLX",
+   "uniprot": null
+  },
+  "ABC-58-CPLX": {
+   "count": 11,
+   "name": "ABC-58-CPLX",
+   "uniprot": null
+  },
+  "CPLX-153": {
+   "count": 11,
+   "name": "CPLX-153",
+   "uniprot": null
+  },
+  "CPLX0-3821": {
+   "count": 11,
+   "name": "CPLX0-3821",
+   "uniprot": null
+  },
+  "CPLX0-7961": {
+   "count": 11,
+   "name": "CPLX0-7961",
+   "uniprot": null
+  },
+  "EG11707-MONOMER": {
+   "count": 11,
+   "name": "putative DNA-binding transcriptional regulator YidL",
+   "uniprot": "P31449"
+  },
+  "G6898-MONOMER": {
+   "count": 11,
+   "name": "putative cytochrome YdhU",
+   "uniprot": "P77409"
+  },
+  "G6921-MONOMER": {
+   "count": 11,
+   "name": "putative electron transfer flavoprotein subunit YdiR",
+   "uniprot": "P77378"
+  },
+  "G6925-MONOMER": {
+   "count": 11,
+   "name": "anti-FlhDC factor RflP",
+   "uniprot": "P76204"
+  },
+  "G6972-MONOMER": {
+   "count": 11,
+   "name": "diguanylate cyclase DgcJ",
+   "uniprot": "P76237"
+  },
+  "G7239-MONOMER": {
+   "count": 11,
+   "name": "colanic acid synthesis putative lipoprotein YpdI",
+   "uniprot": "O32528"
+  },
+  "G7544-MONOMER": {
+   "count": 11,
+   "name": "glycolate dehydrogenase, predicted FAD-binding subunit",
+   "uniprot": null
+  },
+  "G7588-MONOMER": {
+   "count": 11,
+   "name": "DUF1449 domain-containing inner membrane protein YqiJ",
+   "uniprot": "P76657"
+  },
+  "HCAT-MONOMER": {
+   "count": 11,
+   "name": "putative 3-phenylpropionate transporter",
+   "uniprot": "Q47142"
+  },
+  "TRANS-CPLX-204": {
+   "count": 11,
+   "name": "TRANS-CPLX-204",
+   "uniprot": null
+  },
+  "YCAM": {
+   "count": 11,
+   "name": "putative transporter YcaM",
+   "uniprot": "P75835"
+  },
+  "YDDO-MONOMER": {
+   "count": 11,
+   "name": "putative D,D-dipeptide ABC transporter ATP-binding subunit DdpF",
+   "uniprot": null
+  },
+  "ABGT-MONOMER": {
+   "count": 10,
+   "name": "<i>p</i>-aminobenzoyl glutamate:H<sup>+</sup> symporter",
+   "uniprot": "P46133"
+  },
+  "B2789-MONOMER": {
+   "count": 10,
+   "name": "galactarate/D-glucarate transporter GudP",
+   "uniprot": null
+  },
+  "CPLX0-11302": {
+   "count": 10,
+   "name": "CPLX0-11302",
+   "uniprot": null
+  },
+  "CPLX0-7870": {
+   "count": 10,
+   "name": "CPLX0-7870",
+   "uniprot": null
+  },
+  "CPLX0-8263": {
+   "count": 10,
+   "name": "CPLX0-8263",
+   "uniprot": null
+  },
+  "DIMESULFREDUCT-CPLX": {
+   "count": 10,
+   "name": "DIMESULFREDUCT-CPLX",
+   "uniprot": null
+  },
+  "EG10463-MONOMER": {
+   "count": 10,
+   "name": "periplasmic serine endoprotease DegP",
+   "uniprot": "P0C0V0"
+  },
+  "EG11465-MONOMER": {
+   "count": 10,
+   "name": "inner membrane protein YigG",
+   "uniprot": "P27843"
+  },
+  "EG11499-MONOMER": {
+   "count": 10,
+   "name": "putative transporter YhbE",
+   "uniprot": "P0AA73"
+  },
+  "EG12259-MONOMER": {
+   "count": 10,
+   "name": "cellulose synthase periplasmic subunit",
+   "uniprot": "P37652"
+  },
+  "EG12870-MONOMER": {
+   "count": 10,
+   "name": "DUF697 domain-containing inner membrane protein YcjF",
+   "uniprot": "P0A8R7"
+  },
+  "G6215-MONOMER": {
+   "count": 10,
+   "name": "putative glucosyltransferase",
+   "uniprot": "Q47536"
+  },
+  "G6630-MONOMER": {
+   "count": 10,
+   "name": "SirB family protein YchQ",
+   "uniprot": "Q46755"
+  },
+  "G7731-MONOMER": {
+   "count": 10,
+   "name": "putative hydrolase",
+   "uniprot": "P45548"
+  },
+  "YIDK-MONOMER": {
+   "count": 10,
+   "name": "putative transporter YidK",
+   "uniprot": "P31448"
+  },
+  "YJFU-MONOMER": {
+   "count": 10,
+   "name": "L-ascorbate specific PTS enzyme IIA component",
+   "uniprot": null
+  },
+  "ABC-32-CPLX": {
+   "count": 9,
+   "name": "ABC-32-CPLX",
+   "uniprot": null
+  },
+  "B0486-MONOMER": {
+   "count": 9,
+   "name": "putative transporter YbaT",
+   "uniprot": null
+  },
+  "B1006-MONOMER": {
+   "count": 9,
+   "name": "pyrimidine:H<sup>+</sup> symporter",
+   "uniprot": null
+  },
+  "B1775-MONOMER": {
+   "count": 9,
+   "name": "putative transporter YdjK",
+   "uniprot": null
+  },
+  "CPLX0-7": {
+   "count": 9,
+   "name": "CPLX0-7",
+   "uniprot": null
+  },
+  "CYSW-MONOMER": {
+   "count": 9,
+   "name": "sulfate/thiosulfate ABC transporter inner membrane subunit CysW",
+   "uniprot": "P0AEB0"
+  },
+  "EG11445-MONOMER": {
+   "count": 9,
+   "name": "methylmalonyl-CoA mutase-interacting GTPase YgfD",
+   "uniprot": "P27254"
+  },
+  "EG11861-MONOMER": {
+   "count": 9,
+   "name": "putative DNA-binding transcriptional regulator FrvR",
+   "uniprot": "P32152"
+  },
+  "EG12004-MONOMER": {
+   "count": 9,
+   "name": "DUF1307 domain-containing lipoprotein YehR",
+   "uniprot": "P33354"
+  },
+  "EG12154-MONOMER": {
+   "count": 9,
+   "name": "Rac prophage; phage superinfection exclusion protein",
+   "uniprot": "P38392"
+  },
+  "FOCB-MONOMER": {
+   "count": 9,
+   "name": "formate channel FocB",
+   "uniprot": "P77733"
+  },
+  "G6356-MONOMER": {
+   "count": 9,
+   "name": "co-chaperone DjlC",
+   "uniprot": "P77359"
+  },
+  "G6507-MONOMER": {
+   "count": 9,
+   "name": "lipoprotein GfcB",
+   "uniprot": "P75884"
+  },
+  "G6572-MONOMER": {
+   "count": 9,
+   "name": "inner membrane protein YcfT",
+   "uniprot": "P75955"
+  },
+  "G6636-MONOMER": {
+   "count": 9,
+   "name": "DUF2207 domain-containing protein YciQ",
+   "uniprot": "P45848"
+  },
+  "G6871-MONOMER": {
+   "count": 9,
+   "name": "SoxR [2Fe-2S] reducing system protein RsxA",
+   "uniprot": "P0A766"
+  },
+  "G6875-MONOMER": {
+   "count": 9,
+   "name": "SoxR [2Fe-2S] reducing system flavoprotein RsxG",
+   "uniprot": "P77285"
+  },
+  "G7111-MONOMER": {
+   "count": 9,
+   "name": "protein-serine/threonine phosphatase PphC",
+   "uniprot": "P76395"
+  },
+  "G7283-MONOMER": {
+   "count": 9,
+   "name": "putative alcohol dehydrogenase EutG",
+   "uniprot": "P76553"
+  },
+  "MDLB-MONOMER": {
+   "count": 9,
+   "name": "ABC transporter family protein MdlB",
+   "uniprot": "P0AAG5"
+  },
+  "MHPT-MONOMER": {
+   "count": 9,
+   "name": "3-hydroxyphenylpropionate/3-hydroxycinnamate:H<sup>+</sup> symporter",
+   "uniprot": "P77589"
+  },
+  "MONOMER0-141": {
+   "count": 9,
+   "name": "hydrogenase 4 component D",
+   "uniprot": null
+  },
+  "MONOMER0-4369": {
+   "count": 9,
+   "name": "Qin prophage; putative lipoprotein RzoQ",
+   "uniprot": null
+  },
+  "NUPG-MONOMER": {
+   "count": 9,
+   "name": "nucleoside:H<sup>+</sup> symporter NupG",
+   "uniprot": "P0AFF4"
+  },
+  "YTFT-MONOMER": {
+   "count": 9,
+   "name": "galactofuranose ABC transporter putative membrane subunit YtfT",
+   "uniprot": "P39328"
+  },
+  "B0270-MONOMER": {
+   "count": 8,
+   "name": "CP4-6 prophage; putative D-xylonate transporter YagG",
+   "uniprot": null
+  },
+  "CPLX-9493": {
+   "count": 8,
+   "name": "CPLX-9493",
+   "uniprot": null
+  },
+  "CPLX0-10815": {
+   "count": 8,
+   "name": "CPLX0-10815",
+   "uniprot": null
+  },
+  "CPLX0-250": {
+   "count": 8,
+   "name": "CPLX0-250",
+   "uniprot": null
+  },
+  "CPLX0-7535": {
+   "count": 8,
+   "name": "CPLX0-7535",
+   "uniprot": null
+  },
+  "CPLX0-8535": {
+   "count": 8,
+   "name": "CPLX0-8535",
+   "uniprot": null
+  },
+  "DCUC-MONOMER": {
+   "count": 8,
+   "name": "anaerobic C4-dicarboxylate transporter DcuC",
+   "uniprot": "P0ABP3"
+  },
+  "EG10513-MONOMER": {
+   "count": 8,
+   "name": "K<sup>+</sup> transporting P-type ATPase subunit KdpA",
+   "uniprot": "P03959"
+  },
+  "EG11764-MONOMER": {
+   "count": 8,
+   "name": "inner membrane protein YibH",
+   "uniprot": "P0AFV0"
+  },
+  "EG11925-MONOMER": {
+   "count": 8,
+   "name": "capsule biosynthesis GfcC family protein YjbG",
+   "uniprot": "P32688"
+  },
+  "G6193-MONOMER": {
+   "count": 8,
+   "name": "putative amino acid exporter YahN",
+   "uniprot": "P75693"
+  },
+  "G6404-MONOMER": {
+   "count": 8,
+   "name": "Bax1-I family protein YbhM",
+   "uniprot": "P75769"
+  },
+  "G6448-MONOMER": {
+   "count": 8,
+   "name": "putative inner membrane protein",
+   "uniprot": "P0AAZ0"
+  },
+  "G7098-MONOMER": {
+   "count": 8,
+   "name": "UDP-glucose:undecaprenyl-phosphate glucose-1-phosphate transferase",
+   "uniprot": "P71241"
+  },
+  "G7549-MONOMER": {
+   "count": 8,
+   "name": "putative transport protein YghQ",
+   "uniprot": "Q46841"
+  },
+  "GNTU-MONOMER": {
+   "count": 8,
+   "name": "low-affinity gluconate transporter",
+   "uniprot": "P0AC96"
+  },
+  "HYBA-MONOMER": {
+   "count": 8,
+   "name": "hydrogenase 2 [Fe-S] protein",
+   "uniprot": "P0AAJ8"
+  },
+  "KDPB-MONOMER": {
+   "count": 8,
+   "name": "K<sup>+</sup> transporting P-type ATPase subunit KdpB",
+   "uniprot": "P03960"
+  },
+  "MGLA-MONOMER": {
+   "count": 8,
+   "name": "D-galactose/methyl-galactoside ABC transporter ATP binding subunit",
+   "uniprot": "P0AAG8"
+  },
+  "MONOMER0-153": {
+   "count": 8,
+   "name": "hydrogenase 4 component B",
+   "uniprot": null
+  },
+  "YIHO-MONOMER": {
+   "count": 8,
+   "name": "putative sulfoquinovose transporter",
+   "uniprot": "P32136"
+  },
+  "YIHP-MONOMER": {
+   "count": 8,
+   "name": "putative 2,3-dihydroxypropane-1-sulfonate export protein",
+   "uniprot": "P32137"
+  },
+  "YNJD-MONOMER": {
+   "count": 8,
+   "name": "putative ABC transporter ATP-binding protein YnjD",
+   "uniprot": "P76909"
+  },
+  "ABC-59-CPLX": {
+   "count": 7,
+   "name": "ABC-59-CPLX",
+   "uniprot": null
+  },
+  "ARAE-MONOMER": {
+   "count": 7,
+   "name": "arabinose:H<sup>+</sup> symporter",
+   "uniprot": "P0AE24"
+  },
+  "B1543-MONOMER": {
+   "count": 7,
+   "name": "putative transporter YdfJ",
+   "uniprot": null
+  },
+  "B2372-MONOMER": {
+   "count": 7,
+   "name": "putative transport protein YfdV",
+   "uniprot": null
+  },
+  "CPLX0-10308": {
+   "count": 7,
+   "name": "CPLX0-10308",
+   "uniprot": null
+  },
+  "CPLX0-1601": {
+   "count": 7,
+   "name": "CPLX0-1601",
+   "uniprot": null
+  },
+  "CPLX0-3241": {
+   "count": 7,
+   "name": "CPLX0-3241",
+   "uniprot": null
+  },
+  "CPLX0-7629": {
+   "count": 7,
+   "name": "CPLX0-7629",
+   "uniprot": null
+  },
+  "CPLX0-8551": {
+   "count": 7,
+   "name": "CPLX0-8551",
+   "uniprot": null
+  },
+  "CREC-CPLX": {
+   "count": 7,
+   "name": "CREC-CPLX",
+   "uniprot": null
+  },
+  "CYNX-MONOMER": {
+   "count": 7,
+   "name": "null",
+   "uniprot": "P17583"
+  },
+  "DMSC-MONOMER": {
+   "count": 7,
+   "name": "dimethyl sulfoxide reductase subunit C",
+   "uniprot": "P18777"
+  },
+  "EG10515-MONOMER": {
+   "count": 7,
+   "name": "K<sup>+</sup> transporting P-type ATPase subunit KdpC",
+   "uniprot": "P03961"
+  },
+  "EG11464-MONOMER": {
+   "count": 7,
+   "name": "DUF2628 domain-containing protein YigF",
+   "uniprot": "P27842"
+  },
+  "EG11613-MONOMER": {
+   "count": 7,
+   "name": "phosphoethanolamine transferase EptA",
+   "uniprot": "P30845"
+  },
+  "EG11924-MONOMER": {
+   "count": 7,
+   "name": "lipoprotein YjbF",
+   "uniprot": "P32687"
+  },
+  "EG11926-MONOMER": {
+   "count": 7,
+   "name": "putative lipoprotein YjbH",
+   "uniprot": "P32689"
+  },
+  "EG11948-MONOMER": {
+   "count": 7,
+   "name": "putative cytochrome c-type biogenesis protein NrfE",
+   "uniprot": "P32710"
+  },
+  "EG12244-MONOMER": {
+   "count": 7,
+   "name": "cytochrome <I>c</i> peroxidase",
+   "uniprot": "P37197"
+  },
+  "G6608-MONOMER": {
+   "count": 7,
+   "name": "putative cyclic di-GMP phosphodiesterase PdeG",
+   "uniprot": "P75995"
+  },
+  "G6933-MONOMER": {
+   "count": 7,
+   "name": "inner membrane protein YdjM",
+   "uniprot": "P64481"
+  },
+  "G7436-MONOMER": {
+   "count": 7,
+   "name": "putative flavoprotein",
+   "uniprot": "Q46908"
+  },
+  "G7705-MONOMER": {
+   "count": 7,
+   "name": "type II secretion system protein GspF",
+   "uniprot": "P41441"
+  },
+  "G7942-MONOMER": {
+   "count": 7,
+   "name": "pyruvate:H<sup>+</sup> symporter",
+   "uniprot": "P39396"
+  },
+  "HYCC-MONOMER": {
+   "count": 7,
+   "name": "hydrogenase 3 membrane subunit HycC",
+   "uniprot": "P16429"
+  },
+  "HYCD-MONOMER": {
+   "count": 7,
+   "name": "hydrogenase 3 membrane subunit HycD",
+   "uniprot": "P16430"
+  },
+  "MONOMER0-144": {
+   "count": 7,
+   "name": "hydrogenase 4 component H",
+   "uniprot": null
+  },
+  "MONOMER0-4425": {
+   "count": 7,
+   "name": "Qin prophage; protein YnfT",
+   "uniprot": null
+  },
+  "PD00436": {
+   "count": 7,
+   "name": "DNA-binding transcriptional activator CadC",
+   "uniprot": null
+  },
+  "TRANS-CPLX-203": {
+   "count": 7,
+   "name": "TRANS-CPLX-203",
+   "uniprot": null
+  },
+  "YAAU-MONOMER": {
+   "count": 7,
+   "name": "putative transporter YaaU",
+   "uniprot": "P31679"
+  },
+  "YCJO-MONOMER": {
+   "count": 7,
+   "name": "putative ABC transporter membrane subunit YcjO",
+   "uniprot": "P0AFR7"
+  },
+  "YGJE-MONOMER": {
+   "count": 7,
+   "name": "null",
+   "uniprot": null
+  },
+  "YHFM-MONOMER": {
+   "count": 7,
+   "name": "fructoselysine/psicoselysine transporter",
+   "uniprot": null
+  },
+  "YIHN-MONOMER": {
+   "count": 7,
+   "name": "putative transporter YihN",
+   "uniprot": "P32135"
+  },
+  "ABC-56-CPLX": {
+   "count": 6,
+   "name": "ABC-56-CPLX",
+   "uniprot": null
+  },
+  "CPLX-168": {
+   "count": 6,
+   "name": "CPLX-168",
+   "uniprot": null
+  },
+  "CPLX-9494": {
+   "count": 6,
+   "name": "CPLX-9494",
+   "uniprot": null
+  },
+  "CPLX0-1841": {
+   "count": 6,
+   "name": "CPLX0-1841",
+   "uniprot": null
+  },
+  "CPLX0-7653": {
+   "count": 6,
+   "name": "CPLX0-7653",
+   "uniprot": null
+  },
+  "CPLX0-8556": {
+   "count": 6,
+   "name": "CPLX0-8556",
+   "uniprot": null
+  },
+  "EG11186-MONOMER": {
+   "count": 6,
+   "name": "PF05360 family inner membrane protein YiaA",
+   "uniprot": "P0ADJ8"
+  },
+  "EG11520-MONOMER": {
+   "count": 6,
+   "name": "PF15631 family protein YhhH",
+   "uniprot": "P28911"
+  },
+  "EG11949-MONOMER": {
+   "count": 6,
+   "name": "putative formate-dependent nitrite reductase complex subunit NrfF",
+   "uniprot": "P32711"
+  },
+  "EG12357-MONOMER": {
+   "count": 6,
+   "name": "medium-chain-fatty-acid&mdash;CoA ligase",
+   "uniprot": "P38135"
+  },
+  "EIISGA": {
+   "count": 6,
+   "name": "EIISGA",
+   "uniprot": null
+  },
+  "G6417-MONOMER": {
+   "count": 6,
+   "name": "moderate conductance mechanosensitive channel YbiO",
+   "uniprot": "P75783"
+  },
+  "G6505-MONOMER": {
+   "count": 6,
+   "name": "putative lipoprotein GfcD",
+   "uniprot": "P75882"
+  },
+  "G6727-MONOMER": {
+   "count": 6,
+   "name": "CDP-alcohol phosphatidyltransferase domain-containing protein YnbA",
+   "uniprot": "P76090"
+  },
+  "G6728-MONOMER": {
+   "count": 6,
+   "name": "putative CDP-diglyceride synthase",
+   "uniprot": "P76091"
+  },
+  "G7467-MONOMER": {
+   "count": 6,
+   "name": "putative transcriptional regulator YqeI",
+   "uniprot": "Q46942"
+  },
+  "G7745-MONOMER": {
+   "count": 6,
+   "name": "putative transport protein YhgE",
+   "uniprot": "P45804"
+  },
+  "GLVB-MONOMER": {
+   "count": 6,
+   "name": "putative PTS enzyme II component GlvB",
+   "uniprot": "P69789"
+  },
+  "GLVC-MONOMER": {
+   "count": 6,
+   "name": "putative PTS enzyme II component GlvC",
+   "uniprot": "P31452"
+  },
+  "MDLA-MONOMER": {
+   "count": 6,
+   "name": "ABC transporter family protein MdlA",
+   "uniprot": "P77265"
+  },
+  "NIRC-MONOMER": {
+   "count": 6,
+   "name": "null",
+   "uniprot": "P0AC26"
+  },
+  "UIDB-MONOMER": {
+   "count": 6,
+   "name": "glucuronide:H<sup>+</sup> symporter",
+   "uniprot": "P0CE44"
+  },
+  "YDCV-MONOMER": {
+   "count": 6,
+   "name": "putative ABC transporter membrane subunit YdcV",
+   "uniprot": "P0AFR9"
+  },
+  "YJEM-MONOMER": {
+   "count": 6,
+   "name": "putative transporter YjeM",
+   "uniprot": "P39282"
+  },
+  "ABC-20-CPLX": {
+   "count": 5,
+   "name": "ABC-20-CPLX",
+   "uniprot": null
+  },
+  "ABC-33-CPLX": {
+   "count": 5,
+   "name": "ABC-33-CPLX",
+   "uniprot": null
+  },
+  "ATPE-MONOMER": {
+   "count": 5,
+   "name": "ATP synthase F<sub>o</sub> complex subunit c",
+   "uniprot": "P68699"
+  },
+  "B2076-MONOMER": {
+   "count": 5,
+   "name": "multidrug efflux pump RND permease subunit MdtC",
+   "uniprot": null
+  },
+  "B3659-MONOMER": {
+   "count": 5,
+   "name": "putative exporter SetC",
+   "uniprot": null
+  },
+  "CPLX0-7805": {
+   "count": 5,
+   "name": "CPLX0-7805",
+   "uniprot": null
+  },
+  "CPLX0-7982": {
+   "count": 5,
+   "name": "CPLX0-7982",
+   "uniprot": null
+  },
+  "CPLX0-8238": {
+   "count": 5,
+   "name": "CPLX0-8238",
+   "uniprot": null
+  },
+  "DCUB-MONOMER": {
+   "count": 5,
+   "name": "anaerobic C4-dicarboxylate transporter DcuB",
+   "uniprot": "P0ABN9"
+  },
+  "FRVB-MONOMER": {
+   "count": 5,
+   "name": "putative PTS enzyme IIBC component FrvB",
+   "uniprot": "P32154"
+  },
+  "G6513-MONOMER": {
+   "count": 5,
+   "name": "putative electron transport protein YccM",
+   "uniprot": "P52636"
+  },
+  "G6999-MONOMER": {
+   "count": 5,
+   "name": "null",
+   "uniprot": "P76264"
+  },
+  "G7007-MONOMER": {
+   "count": 5,
+   "name": "lipophilic envelope spanning tunnel",
+   "uniprot": "P76272"
+  },
+  "G7101-MONOMER": {
+   "count": 5,
+   "name": "colanic acid polymerase",
+   "uniprot": "P71238"
+  },
+  "G7156-MONOMER": {
+   "count": 5,
+   "name": "DUF1175 domain-containing protein YfaT",
+   "uniprot": "P76466"
+  },
+  "G7186-MONOMER": {
+   "count": 5,
+   "name": "putative transporter YfbS",
+   "uniprot": "P0AFU2"
+  },
+  "G7190-MONOMER": {
+   "count": 5,
+   "name": "putative transporter YfcC",
+   "uniprot": "P39263"
+  },
+  "G7407-MONOMER": {
+   "count": 5,
+   "name": "DedA family protein YqaA",
+   "uniprot": "P0ADR0"
+  },
+  "G7539-MONOMER": {
+   "count": 5,
+   "name": "prepilin peptidase",
+   "uniprot": "Q46836"
+  },
+  "G7634-MONOMER": {
+   "count": 5,
+   "name": "putative galactosamine-6-phosphate deaminase/isomerase",
+   "uniprot": "P42907"
+  },
+  "G7655-MONOMER": {
+   "count": 5,
+   "name": "putative hydrolase YhbX",
+   "uniprot": "P42640"
+  },
+  "G7704-MONOMER": {
+   "count": 5,
+   "name": "type II secretion system ATPase GspE",
+   "uniprot": "P45759"
+  },
+  "G7867-MONOMER": {
+   "count": 5,
+   "name": "inner membrane protein YtfF",
+   "uniprot": "P39314"
+  },
+  "HYCG-MONOMER": {
+   "count": 5,
+   "name": "hydrogenase 3 [Fe-S] protein HycG",
+   "uniprot": "P16433"
+  },
+  "MONOMER0-2141": {
+   "count": 5,
+   "name": "division septum component YmgF",
+   "uniprot": null
+  },
+  "NARU-MONOMER": {
+   "count": 5,
+   "name": "nitrate/nitrite transporter NarU",
+   "uniprot": "P37758"
+  },
+  "YDDR-MONOMER": {
+   "count": 5,
+   "name": "putative D,D-dipeptide ABC transporter membrane subunit DdpB",
+   "uniprot": null
+  },
+  "ABC-60-CPLX": {
+   "count": 4,
+   "name": "ABC-60-CPLX",
+   "uniprot": null
+  },
+  "CPLX-154": {
+   "count": 4,
+   "name": "CPLX-154",
+   "uniprot": null
+  },
+  "CPLX-156": {
+   "count": 4,
+   "name": "CPLX-156",
+   "uniprot": null
+  },
+  "CPLX-170": {
+   "count": 4,
+   "name": "CPLX-170",
+   "uniprot": null
+  },
+  "CPLX-7": {
+   "count": 4,
+   "name": "CPLX-7",
+   "uniprot": null
+  },
+  "CPLX-9495": {
+   "count": 4,
+   "name": "CPLX-9495",
+   "uniprot": null
+  },
+  "CPLX0-8245": {
+   "count": 4,
+   "name": "CPLX0-8245",
+   "uniprot": null
+  },
+  "CPLX0-8791": {
+   "count": 4,
+   "name": "CPLX0-8791",
+   "uniprot": null
+  },
+  "EG12291-MONOMER": {
+   "count": 4,
+   "name": "DUF3302 domain-containing protein YiaW",
+   "uniprot": "P0ADK4"
+  },
+  "EG12799-MONOMER": {
+   "count": 4,
+   "name": "intermembrane phospholipid transport system, substrate binding protein MlaD",
+   "uniprot": "P64604"
+  },
+  "G6101-MONOMER": {
+   "count": 4,
+   "name": "lipoprotein YafT",
+   "uniprot": "P77339"
+  },
+  "G6529-MONOMER": {
+   "count": 4,
+   "name": "poly-<i>N</i>-acetyl-D-glucosamine synthase subunit PgaC",
+   "uniprot": "P75905"
+  },
+  "G7282-MONOMER": {
+   "count": 4,
+   "name": "putative ethanolamine permease EutH",
+   "uniprot": "P76552"
+  },
+  "G7702-MONOMER": {
+   "count": 4,
+   "name": "type II secretion system protein GspC",
+   "uniprot": "P45757"
+  },
+  "G7706-MONOMER": {
+   "count": 4,
+   "name": "type II secretion system major pseudopilin GspG",
+   "uniprot": "P41442"
+  },
+  "G7708-MONOMER": {
+   "count": 4,
+   "name": "type II secretion system minor pseudopilin GspI",
+   "uniprot": "P45760"
+  },
+  "G7710-MONOMER": {
+   "count": 4,
+   "name": "type II secretion system minor pseudopilin GspK",
+   "uniprot": "P45762"
+  },
+  "G7887-MONOMER": {
+   "count": 4,
+   "name": "inner membrane protein YjgN",
+   "uniprot": "P39338"
+  },
+  "MONOMER0-142": {
+   "count": 4,
+   "name": "hydrogenase 4 component E",
+   "uniprot": null
+  },
+  "MONOMER0-6": {
+   "count": 4,
+   "name": "putative PTS enzyme IIC component FryC",
+   "uniprot": null
+  },
+  "PGPPHOSPHAB-MONOMER": {
+   "count": 4,
+   "name": "phosphatidylglycerophosphatase B",
+   "uniprot": null
+  },
+  "YDCT-MONOMER": {
+   "count": 4,
+   "name": "putative ABC transporter ATP-binding protein YdcT",
+   "uniprot": "P77795"
+  },
+  "YEHW-MONOMER": {
+   "count": 4,
+   "name": "glycine betaine ABC transporter membrane subunit YehW",
+   "uniprot": "P33359"
+  },
+  "YEJE-MONOMER": {
+   "count": 4,
+   "name": "putative oligopeptide ABC transporter membrane subunit YejE",
+   "uniprot": "P33915"
+  },
+  "YIEO-MONOMER": {
+   "count": 4,
+   "name": "putative transporter HsrA",
+   "uniprot": null
+  },
+  "YJFF-MONOMER": {
+   "count": 4,
+   "name": "galactofuranose ABC transporter putative membrane subunit YjtF",
+   "uniprot": "P37772"
+  },
+  "YTFR-MONOMER": {
+   "count": 4,
+   "name": "galactofuranose ABC transporter putative ATP binding subunit",
+   "uniprot": "Q6BEX0"
+  },
+  "B0511-MONOMER": {
+   "count": 3,
+   "name": "allantoin transporter",
+   "uniprot": null
+  },
+  "CADB-MONOMER": {
+   "count": 3,
+   "name": "lysine:cadaverine antiporter",
+   "uniprot": "P0AAE8"
+  },
+  "CCME-MONOMER": {
+   "count": 3,
+   "name": "periplasmic heme chaperone",
+   "uniprot": "P69490"
+  },
+  "CPLX0-3932": {
+   "count": 3,
+   "name": "CPLX0-3932",
+   "uniprot": null
+  },
+  "CPLX0-7983": {
+   "count": 3,
+   "name": "CPLX0-7983",
+   "uniprot": null
+  },
+  "CPLX0-8119": {
+   "count": 3,
+   "name": "CPLX0-8119",
+   "uniprot": null
+  },
+  "CPLX0-8189": {
+   "count": 3,
+   "name": "CPLX0-8189",
+   "uniprot": null
+  },
+  "CPLX0-8762": {
+   "count": 3,
+   "name": "CPLX0-8762",
+   "uniprot": null
+  },
+  "DHPDIOXYGEN-MONOMER": {
+   "count": 3,
+   "name": "3-carboxyethylcatechol 2,3-dioxygenase",
+   "uniprot": null
+  },
+  "EG11310-MONOMER": {
+   "count": 3,
+   "name": "DUF2773 domain-containing protein YdbD",
+   "uniprot": "P25907"
+  },
+  "EG12052-MONOMER": {
+   "count": 3,
+   "name": "holocytochrome <I>c</I> synthase CcmH component",
+   "uniprot": "P0ABM9"
+  },
+  "EG12173-MONOMER": {
+   "count": 3,
+   "name": "type II secretion system protein GspM",
+   "uniprot": "P36678"
+  },
+  "G6180-MONOMER": {
+   "count": 3,
+   "name": "uncharacterized protein YkgH",
+   "uniprot": "P77180"
+  },
+  "G6182-MONOMER": {
+   "count": 3,
+   "name": "uncharacterized protein YahC",
+   "uniprot": "P77219"
+  },
+  "G6353-MONOMER": {
+   "count": 3,
+   "name": "J domain-containing protein DjlB",
+   "uniprot": "P77381"
+  },
+  "G6829-MONOMER": {
+   "count": 3,
+   "name": "Qin prophage; putative prophage lysis protein EssQ",
+   "uniprot": "P77237"
+  },
+  "G6984-MONOMER": {
+   "count": 3,
+   "name": "leucine exporter",
+   "uniprot": "P76249"
+  },
+  "G7178-MONOMER": {
+   "count": 3,
+   "name": "putative peptidase YfbL",
+   "uniprot": "P76482"
+  },
+  "G7444-MONOMER": {
+   "count": 3,
+   "name": "TPM domain-containing protein YgcG",
+   "uniprot": "P55140"
+  },
+  "G7577-MONOMER": {
+   "count": 3,
+   "name": "DUF2645 domain-containing inner membrane protein YgiZ",
+   "uniprot": "Q46867"
+  },
+  "G7849-MONOMER": {
+   "count": 3,
+   "name": "DUF350 domain-containing inner membrane protein YjfL",
+   "uniprot": "P0AF80"
+  },
+  "G7926-MONOMER": {
+   "count": 3,
+   "name": "Gate family protein YjiG",
+   "uniprot": "P0AEH8"
+  },
+  "HYAC-MONOMER": {
+   "count": 3,
+   "name": "hydrogenase 1 cytochrome <i>b</i> subunit",
+   "uniprot": "P0AAM1"
+  },
+  "NAPC-MONOMER": {
+   "count": 3,
+   "name": "periplasmic nitrate reductase cytochrome c protein",
+   "uniprot": "P0ABL5"
+  },
+  "NARQ-CPLX": {
+   "count": 3,
+   "name": "NARQ-CPLX",
+   "uniprot": null
+  },
+  "YBHF-MONOMER": {
+   "count": 3,
+   "name": "ABC exporter ATP binding subunit YbhF",
+   "uniprot": "P0A9U1"
+  },
+  "YCJN-MONOMER": {
+   "count": 3,
+   "name": "putative ABC transporter substrate binding lipoprotein YcjN",
+   "uniprot": "P76042"
+  },
+  "YDDQ-MONOMER": {
+   "count": 3,
+   "name": "putative D,D-dipeptide ABC transporter membrane subunit DdpC",
+   "uniprot": null
+  },
+  "YDGEF-CPLX": {
+   "count": 3,
+   "name": "YDGEF-CPLX",
+   "uniprot": null
+  },
+  "YDJE-MONOMER": {
+   "count": 3,
+   "name": "putative transporter YdjE",
+   "uniprot": "P38055"
+  },
+  "YEAV-MONOMER": {
+   "count": 3,
+   "name": "putative transporter YeaV",
+   "uniprot": "P0ABD1"
+  },
+  "ACRD-MONOMER": {
+   "count": 2,
+   "name": "multidrug efflux pump RND permease AcrD",
+   "uniprot": "P24177"
+  },
+  "AGAD-MONOMER": {
+   "count": 2,
+   "name": "galactosamine-specific PTS enzyme IID component",
+   "uniprot": "P42911"
+  },
+  "ARTQ-MONOMER": {
+   "count": 2,
+   "name": "L-arginine ABC transporter membrane subunit ArtQ",
+   "uniprot": "P0AE34"
+  },
+  "ATPASE-1-CPLX": {
+   "count": 2,
+   "name": "ATPASE-1-CPLX",
+   "uniprot": null
+  },
+  "B1690-MONOMER": {
+   "count": 2,
+   "name": "putative exporter YdiM",
+   "uniprot": null
+  },
+  "B1691-MONOMER": {
+   "count": 2,
+   "name": "putative transporter YdiN",
+   "uniprot": null
+  },
+  "B2771-MONOMER": {
+   "count": 2,
+   "name": "putative transporter YgcS",
+   "uniprot": null
+  },
+  "CPLX-159": {
+   "count": 2,
+   "name": "CPLX-159",
+   "uniprot": null
+  },
+  "CPLX-160": {
+   "count": 2,
+   "name": "CPLX-160",
+   "uniprot": null
+  },
+  "CPLX0-2161": {
+   "count": 2,
+   "name": "CPLX0-2161",
+   "uniprot": null
+  },
+  "CPLX0-3382": {
+   "count": 2,
+   "name": "CPLX0-3382",
+   "uniprot": null
+  },
+  "CPLX0-7807": {
+   "count": 2,
+   "name": "CPLX0-7807",
+   "uniprot": null
+  },
+  "CPLX0-7906": {
+   "count": 2,
+   "name": "CPLX0-7906",
+   "uniprot": null
+  },
+  "CPLX0-8581": {
+   "count": 2,
+   "name": "CPLX0-8581",
+   "uniprot": null
+  },
+  "DHPDIOXYGEN-CPLX": {
+   "count": 2,
+   "name": "DHPDIOXYGEN-CPLX",
+   "uniprot": null
+  },
+  "DIACYLGLYKIN-MONOMER": {
+   "count": 2,
+   "name": "diacylglycerol kinase",
+   "uniprot": null
+  },
+  "EG10271-MONOMER": {
+   "count": 2,
+   "name": "Ton complex subunit ExbB",
+   "uniprot": "P0ABU7"
+  },
+  "EG11263-MONOMER": {
+   "count": 2,
+   "name": "type II secretion system protein GspB",
+   "uniprot": "P03825"
+  },
+  "EG11359-MONOMER": {
+   "count": 2,
+   "name": "type II secretion system prepilin peptidase",
+   "uniprot": "P25960"
+  },
+  "EG11691-MONOMER": {
+   "count": 2,
+   "name": "adenine transporter",
+   "uniprot": "P31440"
+  },
+  "EG12209-MONOMER": {
+   "count": 2,
+   "name": "F<sup>-</sup> channel",
+   "uniprot": "P37002"
+  },
+  "EG12290-MONOMER": {
+   "count": 2,
+   "name": "putative membrane fusion protein YiaV",
+   "uniprot": "P37683"
+  },
+  "EMRY-MONOMER": {
+   "count": 2,
+   "name": "tripartite efflux pump membrane subunit EmrY",
+   "uniprot": "P52600"
+  },
+  "FHUB-MONOMER": {
+   "count": 2,
+   "name": "Fe(3+) hydroxamate ABC transporter membrane subunit",
+   "uniprot": "P06972"
+  },
+  "FLIG-FLAGELLAR-SWITCH-PROTEIN": {
+   "count": 2,
+   "name": "flagellar motor switch protein FliG",
+   "uniprot": null
+  },
+  "FOCA-MONOMER": {
+   "count": 2,
+   "name": "formate channel FocA",
+   "uniprot": "P0AC23"
+  },
+  "G6536-MONOMER": {
+   "count": 2,
+   "name": "uncharacterized protein YcdU",
+   "uniprot": "P75910"
+  },
+  "G7097-MONOMER": {
+   "count": 2,
+   "name": "null",
+   "uniprot": "P77377"
+  },
+  "G7105-MONOMER": {
+   "count": 2,
+   "name": "protein-tyrosine kinase Wzc",
+   "uniprot": "P76387"
+  },
+  "G7281-MONOMER": {
+   "count": 2,
+   "name": "ethanolamine ammonia-lyase reactivase EutA",
+   "uniprot": "P76551"
+  },
+  "G7707-MONOMER": {
+   "count": 2,
+   "name": "type II secretion system minor pseudopilin GspH",
+   "uniprot": "P41443"
+  },
+  "G7711-MONOMER": {
+   "count": 2,
+   "name": "type II secretion system protein GspL",
+   "uniprot": "P45763"
+  },
+  "G7729-MONOMER": {
+   "count": 2,
+   "name": "uncharacterized protein YhfT",
+   "uniprot": "P45546"
+  },
+  "GUTA-MONOMER": {
+   "count": 2,
+   "name": "sorbitol-specific PTS enzyme IIBC<sub>1</sub> component",
+   "uniprot": null
+  },
+  "HYAA-MONOMER": {
+   "count": 2,
+   "name": "hydrogenase 1 small subunit",
+   "uniprot": "P69739"
+  },
+  "MONOMER0-151": {
+   "count": 2,
+   "name": "hydrogenase 4 catalytic subunit HyfI",
+   "uniprot": null
+  },
+  "MONOMER0-2489": {
+   "count": 2,
+   "name": "inner membrane protein YhiM",
+   "uniprot": null
+  },
+  "NARK-MONOMER": {
+   "count": 2,
+   "name": "nitrate:nitrite antiporter NarK",
+   "uniprot": "P10903"
+  },
+  "NIKB-MONOMER": {
+   "count": 2,
+   "name": "Ni(2+) ABC transporter membrane subunit NikB",
+   "uniprot": "P33591"
+  },
+  "NIKD-MONOMER": {
+   "count": 2,
+   "name": "Ni(2+) ABC transporter ATP binding subunit NikD",
+   "uniprot": "P33593"
+  },
+  "NIKE-MONOMER": {
+   "count": 2,
+   "name": "Ni(2+) ABC transporter ATP binding subunit NikE",
+   "uniprot": "P33594"
+  },
+  "NRFD-MONOMER": {
+   "count": 2,
+   "name": "putative menaquinol-cytochrome <i>c</i> reductase subunit NrfD",
+   "uniprot": "P32709"
+  },
+  "POTE-MONOMER": {
+   "count": 2,
+   "name": "putrescine transporter PotE",
+   "uniprot": "P0AAF1"
+  },
+  "PROTOPORGENOXI-MONOMER": {
+   "count": 2,
+   "name": "protoporphyrinogen oxidase",
+   "uniprot": null
+  },
+  "SUCC-DEHASE": {
+   "count": 2,
+   "name": "SUCC-DEHASE",
+   "uniprot": null
+  },
+  "YCJP-MONOMER": {
+   "count": 2,
+   "name": "putative ABC transporter membrane subunit YcjP",
+   "uniprot": "P77716"
+  },
+  "YEIJ-MONOMER": {
+   "count": 2,
+   "name": "putative nucleoside transporter",
+   "uniprot": null
+  },
+  "YPHD-MONOMER": {
+   "count": 2,
+   "name": "putative ABC transporter membrane subunit YphD",
+   "uniprot": "P77315"
+  },
+  "ABC-64-CPLX": {
+   "count": 1,
+   "name": "ABC-64-CPLX",
+   "uniprot": null
+  },
+  "AERGLYC3PDEHYDROG-MONOMER": {
+   "count": 1,
+   "name": "aerobic glycerol 3-phosphate dehydrogenase",
+   "uniprot": null
+  },
+  "AQPZ-MONOMER": {
+   "count": 1,
+   "name": "water channel AqpZ",
+   "uniprot": "P60844"
+  },
+  "ARCB-CPLX": {
+   "count": 1,
+   "name": "ARCB-CPLX",
+   "uniprot": null
+  },
+  "ARCB-MONOMER": {
+   "count": 1,
+   "name": "sensor histidine kinase ArcB",
+   "uniprot": "P0AEC3"
+  },
+  "ATPF-MONOMER": {
+   "count": 1,
+   "name": "ATP synthase F<sub>o</sub> complex subunit b",
+   "uniprot": "P0ABA0"
+  },
+  "B0770-MONOMER": {
+   "count": 1,
+   "name": "putative tricarboxylate transporter",
+   "uniprot": null
+  },
+  "B1600-MONOMER": {
+   "count": 1,
+   "name": "multidrug/spermidine efflux pump membrane subunit MdtJ",
+   "uniprot": null
+  },
+  "B2075-MONOMER": {
+   "count": 1,
+   "name": "multidrug efflux pump RND permease subunit MdtB",
+   "uniprot": null
+  },
+  "BARA-MONOMER": {
+   "count": 1,
+   "name": "sensor histidine kinase BarA",
+   "uniprot": "P0AEC5"
+  },
+  "CAIT-MONOMER": {
+   "count": 1,
+   "name": "L-carnitine:&gamma;-butyrobetaine antiporter",
+   "uniprot": "P31553"
+  },
+  "CCMA-MONOMER": {
+   "count": 1,
+   "name": "cytochrome <i>c</i> maturation protein A",
+   "uniprot": "P33931"
+  },
+  "CPLX0-8125": {
+   "count": 1,
+   "name": "CPLX0-8125",
+   "uniprot": null
+  },
+  "CPLX0-8167": {
+   "count": 1,
+   "name": "CPLX0-8167",
+   "uniprot": null
+  },
+  "CREC-MONOMER": {
+   "count": 1,
+   "name": "sensory histidine kinase CreC",
+   "uniprot": "P08401"
+  },
+  "DMSB-MONOMER": {
+   "count": 1,
+   "name": "dimethyl sulfoxide reductase subunit B",
+   "uniprot": "P18776"
+  },
+  "EG10018-MONOMER": {
+   "count": 1,
+   "name": "regulator of CsrB and CsrC decay",
+   "uniprot": "P13518"
+  },
+  "EG11167-MONOMER": {
+   "count": 1,
+   "name": "divalent metal ion transporter ZupT",
+   "uniprot": "P0A8H3"
+  },
+  "EG11548-MONOMER": {
+   "count": 1,
+   "name": "ATP-dependent helicase Lhr",
+   "uniprot": "P30015"
+  },
+  "EG12256-MONOMER": {
+   "count": 1,
+   "name": "c-di-GMP phosphodiesterase PdeK",
+   "uniprot": "P37649"
+  },
+  "EG12396-MONOMER": {
+   "count": 1,
+   "name": "diguanylate cyclase DgcE",
+   "uniprot": "P38097"
+  },
+  "EMRE-MONOMER": {
+   "count": 1,
+   "name": "DLP12 prophage; multidrug/betaine/choline efflux transporter EmrE",
+   "uniprot": "P23895"
+  },
+  "FEPC-MONOMER": {
+   "count": 1,
+   "name": "ferric enterobactin ABC transporter ATP binding subunit",
+   "uniprot": "P23878"
+  },
+  "FORMHYDROGI-CPLX": {
+   "count": 1,
+   "name": "FORMHYDROGI-CPLX",
+   "uniprot": null
+  },
+  "FRUA-MONOMER": {
+   "count": 1,
+   "name": "fructose-specific PTS multiphosphoryl transfer protein FruA",
+   "uniprot": "P20966"
+  },
+  "G6318-MONOMER": {
+   "count": 1,
+   "name": "sensor histidine kinase CusS",
+   "uniprot": "P77485"
+  },
+  "G6323-MONOMER": {
+   "count": 1,
+   "name": "miniconductance mechanosensitive channel YbdG",
+   "uniprot": "P0AAT4"
+  },
+  "G6345-MONOMER": {
+   "count": 1,
+   "name": "sensor histidine kinase DpiB",
+   "uniprot": "P77510"
+  },
+  "G6542-MONOMER": {
+   "count": 1,
+   "name": "inner membrane protein YcdZ",
+   "uniprot": "P75916"
+  },
+  "G6730-MONOMER": {
+   "count": 1,
+   "name": "phosphatase domain-containing protein YnbD",
+   "uniprot": "P76093"
+  },
+  "G6865-MONOMER": {
+   "count": 1,
+   "name": "DUF945 domain-containing protein YdgA",
+   "uniprot": "P77804"
+  },
+  "G6971-MONOMER": {
+   "count": 1,
+   "name": "putative c-di-GMP binding protein CdgI",
+   "uniprot": "P76236"
+  },
+  "G7398-MONOMER": {
+   "count": 1,
+   "name": "thiosulfate sulfurtransferase YgaP",
+   "uniprot": "P55734"
+  },
+  "G7840-MONOMER": {
+   "count": 1,
+   "name": "miniconductance mechanosensitive channel MscM",
+   "uniprot": "P39285"
+  },
+  "GLNP-MONOMER": {
+   "count": 1,
+   "name": "L-glutamine ABC transporter membrane subunit",
+   "uniprot": "P0AEQ6"
+  },
+  "GLPF-MONOMER": {
+   "count": 1,
+   "name": "glycerol facilitator",
+   "uniprot": "P0AER0"
+  },
+  "HYAB-MONOMER": {
+   "count": 1,
+   "name": "hydrogenase 1 large subunit",
+   "uniprot": "P0ACD8"
+  },
+  "KEFC-MONOMER": {
+   "count": 1,
+   "name": "K<sup>+</sup> : H<sup>+</sup> antiporter KefC",
+   "uniprot": "P03819"
+  },
+  "MEND-MONOMER": {
+   "count": 1,
+   "name": "2-succinyl-5-enolpyruvyl-6-hydroxy-3-cyclohexene-1-carboxylate synthase",
+   "uniprot": "P17109"
+  },
+  "MGLC-MONOMER": {
+   "count": 1,
+   "name": "D-galactose/methyl-galactoside ABC transporter membrane subunit",
+   "uniprot": "P23200"
+  },
+  "MONOMER0-1604": {
+   "count": 1,
+   "name": "toxin HokB",
+   "uniprot": null
+  },
+  "MONOMER0-2812": {
+   "count": 1,
+   "name": "uncharacterized protein YkfM",
+   "uniprot": null
+  },
+  "MONOMER0-2830": {
+   "count": 1,
+   "name": "putative lipoprotein YtcA",
+   "uniprot": null
+  },
+  "MONOMER0-422": {
+   "count": 1,
+   "name": "2,3-diketo-L-gulonate:Na<sup>+</sup> symporter - membrane subunit",
+   "uniprot": null
+  },
+  "MONOMER0-82": {
+   "count": 1,
+   "name": "small conductance mechanosensitive channel YnaI",
+   "uniprot": null
+  },
+  "NAGE-MONOMER": {
+   "count": 1,
+   "name": "N-acetylglucosamine-specific PTS enzyme IIABC component",
+   "uniprot": "P09323"
+  },
+  "NHAA-MONOMER": {
+   "count": 1,
+   "name": "Na<sup>+</sup>:H<sup>+</sup> antiporter NhaA",
+   "uniprot": "P13738"
+  },
+  "OPPD-MONOMER": {
+   "count": 1,
+   "name": "murein tripeptide ABC transporter / oligopeptide ABC transporter ATP binding subunit OppD",
+   "uniprot": "P76027"
+  },
+  "PHNC-MONOMER": {
+   "count": 1,
+   "name": "phosphonate/phosphate ABC transporter ATP binding subunit",
+   "uniprot": "P16677"
+  },
+  "PHOSPHO-PHOQ": {
+   "count": 1,
+   "name": "PHOSPHO-PHOQ",
+   "uniprot": null
+  },
+  "PPX-MONOMER": {
+   "count": 1,
+   "name": "exopolyphosphatase",
+   "uniprot": "P0AFL6"
+  },
+  "PROP-MONOMER": {
+   "count": 1,
+   "name": "osmolyte:H<sup>+</sup> symporter ProP",
+   "uniprot": "P0C0L7"
+  },
+  "PTSG-MONOMER": {
+   "count": 1,
+   "name": "glucose-specific PTS enzyme IIBC component",
+   "uniprot": "P69786"
+  },
+  "SBMA-MONOMER": {
+   "count": 1,
+   "name": "peptide antibiotic/peptide nucleic acid transporter",
+   "uniprot": "P0AFY6"
+  },
+  "SFUB-MONOMER": {
+   "count": 1,
+   "name": "thiamine ABC transporter membrane subunit",
+   "uniprot": null
+  },
+  "TAUC-MONOMER": {
+   "count": 1,
+   "name": "taurine ABC transporter membrane subunit",
+   "uniprot": "Q47539"
+  },
+  "TRANS-CPLX-202": {
+   "count": 1,
+   "name": "TRANS-CPLX-202",
+   "uniprot": null
+  },
+  "TSR-MONOMER": {
+   "count": 1,
+   "name": "methyl-accepting chemotaxis protein Tsr",
+   "uniprot": "P02942"
+  },
+  "URAA-MONOMER": {
+   "count": 1,
+   "name": "uracil:H<sup>+</sup> symporter UraA",
+   "uniprot": "P0AGM7"
+  },
+  "YADQ-MONOMER": {
+   "count": 1,
+   "name": "chloride:H<sup>+</sup> antiporter ClcA",
+   "uniprot": null
+  },
+  "YDEX-MONOMER": {
+   "count": 1,
+   "name": "Autoinducer-2 ABC transporter ATP binding subunit",
+   "uniprot": null
+  },
+  "YJCG-MONOMER": {
+   "count": 1,
+   "name": "acetate/glycolate:cation symporter",
+   "uniprot": null
+  }
+ }
+}
