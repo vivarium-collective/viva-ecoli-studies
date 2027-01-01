@@ -278,3 +278,25 @@ STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
 print("No baseline composite declared for this study — nothing to build.")
+
+# ## Study: Coarse-grained bilayer patch, MD calibration (`m02-cg-patch-md-calibration`)
+#
+# **Question.** Can a coarse-grained Martini bilayer patch at E. coli composition be built and run in MD to
+# return stable, physiological membrane observables — area-per-lipid, bilayer thickness, lateral
+# diffusion — that can calibrate the whole-envelope mesoscale pack (method A)? This is the
+# investigation's go/no-go: if the patch does not calibrate, methods A/m03/m05 have no ground
+# truth for their area and diffusion numbers.
+
+# ### Parameters
+
+# ### Run
+#
+# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
+
+# === Study: m02-cg-patch-md-calibration ===
+STUDY = 'm02-cg-patch-md-calibration'
+STUDY_DIR = REPO / 'workspace/studies' / STUDY
+STUDY_YAML = str(STUDY_DIR / "study.yaml")
+RUNS_DB = str(STUDY_DIR / "runs.db")
+
+print("No baseline composite declared for this study — nothing to build.")
