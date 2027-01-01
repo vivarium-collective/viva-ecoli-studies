@@ -5,7 +5,7 @@ title: "Pack the cell in 3D at birth and before division"
 created: '2026-07-25'
 
 # --- canonical lifecycle axes (reproducible 2026-11-01) ---
-# The pack pipeline now RUNS end-to-end in canonical v2ecoli after migrating the
+# The pack pipeline now RUNS end-to-end in canonical viva-ecoli-core after migrating the
 # engine into v2ecoli/structural/ and pinning pbg-parsimony to a1a99014 (the commit
 # with the compartment/envelope/surface_offset + multi-chromosome API the builder
 # requires); the `parsimony` mesh/pack binary resolves via PARSIMONY_HOME. Both
@@ -19,7 +19,7 @@ implementation_status: complete
 simulation_status: ran            # reproducible: pbg-parsimony @ a1a99014 + PARSIMONY_HOME=<parsimony repo>; packs built from data/*.npz
 evaluation_status: evaluated      # end-to-end pack gate PASSES (both-written, conservation=1.000, no-overpack, growth-direction)
 expert_review_status: not_requested
-status: ran                       # first reproducible 3D pack in canonical v2ecoli (2026-11-01)
+status: ran                       # first reproducible 3D pack in canonical viva-ecoli-core (2026-11-01)
 
 question: |
   Pack the simulated whole-cell molecular state into a 3D cell at ~10 s
@@ -27,7 +27,7 @@ question: |
   can show both declared-time snapshots for this study.
 
 conclusion: |
-  REPRODUCED 2026-11-01 in canonical v2ecoli (pbg-parsimony @ a1a99014,
+  REPRODUCED 2026-11-01 in canonical viva-ecoli-core (pbg-parsimony @ a1a99014,
   PARSIMONY_HOME set, packed from the committed data/*.npz state fixtures at
   top_n=40, scale=1.0 — true abundance, every molecule copy placed once):
 
@@ -71,7 +71,7 @@ behavior_tests:
   classification: primary
   acceptance_form: quantitative_range
   status: passed
-  description: v2ecoli's counts -> ingredient selection (build.select_ingredients) conserves every selected species' count EXACTLY (0 mismatches), caps auto-expanded monomers at top_n, and is deterministic. Verified via a permissive Ingredient shim so it does not depend on the stale installed pbg_parsimony API. This is the reproducible core of "packed counts conserve the simulation's counts".
+  description: viva-ecoli-core's counts -> ingredient selection (build.select_ingredients) conserves every selected species' count EXACTLY (0 mismatches), caps auto-expanded monomers at top_n, and is deterministic. Verified via a permissive Ingredient shim so it does not depend on the stale installed pbg_parsimony API. This is the reproducible core of "packed counts conserve the simulation's counts".
   measure: {kind: selection_conservation, ref: v2ecoli.structural.acceptance.check_selection_conservation}
   pass_if: {op: count_mismatches_at_most, value: 0}
   units: species
