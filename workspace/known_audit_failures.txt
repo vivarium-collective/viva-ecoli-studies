@@ -38,7 +38,7 @@ metabolism_redux_with_aa:canonical-model-schema  # multi_baseline_needs_human (W
 statistical:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
 parca:canonical-model-schema  # multi_baseline_needs_human (WCM-comparison two-arm; user decision)
 
-# --- vecoli-v2ecoli-comparison three-arm (vEcoli reference + two v2ecoli builds) ---
+# --- whole-cell-model-comparison Thread B three-arm (vEcoli reference + two v2ecoli builds) ---
 # Same pattern as the WCM-comparison entries above: a cross-engine comparison declares one
 # baseline per arm, which the schema check flags for a human decision. Here the arms are
 # upstream vEcoli, v2ecoli main, and v2ecoli with commit c44e0132 reverted; collapsing them to

@@ -6,5 +6,5 @@
     "3 seeds per arm; both engine contrasts sit just inside p = 0.05, so the gate on them is a regression pin, not an acceptance criterion.",
     "The reverted arm is a whole-commit revert of c44e0132, not a one-reaction deletion: it also drops a DnaA+ADP rate row absent before that commit, pinning DnaA-ATP at 99.85 %, so the WITH-vs-reverted null is expected by construction."
   ],
-  "provenance": "Rendered by scripts/plot_calibration_baseline.py from investigations/vecoli-v2ecoli-comparison/inputs/datasets/calibration_series.json alone. Reproduces the pre-vendoring figure pixel-for-pixel (0 of 3,090,528 pixels differ)."
+  "provenance": "Rendered by scripts/plot_calibration_baseline.py from investigations/whole-cell-model-comparison/inputs/datasets/calibration_series.json alone. Reproduces the pre-vendoring figure pixel-for-pixel (0 of 3,090,528 pixels differ)."
 }

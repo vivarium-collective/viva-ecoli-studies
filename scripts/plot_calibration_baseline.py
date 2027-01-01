@@ -31,7 +31,7 @@ COL = {"upstream": ["#1d4ed8", "#0ea5e9", "#1e3a8a"],
        "pre":      ["#15803d", "#4ade80", "#14532d"]}
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INV = os.path.join(HERE, "workspace", "investigations", "vecoli-v2ecoli-comparison")
+INV = os.path.join(HERE, "workspace", "investigations", "whole-cell-model-comparison")
 DATA = os.path.join(INV, "inputs", "datasets", "calibration_series.json")
 CHARTS = os.path.join(HERE, "workspace", "studies",
                       "vecoli-cmp-01-calibration-baseline", "charts")
