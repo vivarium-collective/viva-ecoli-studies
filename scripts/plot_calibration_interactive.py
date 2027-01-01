@@ -24,7 +24,7 @@ from scipy import stats
 
 LO, HI = 44.0, 60.1
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(HERE, "workspace", "investigations", "vecoli-v2ecoli-comparison",
+DATA = os.path.join(HERE, "workspace", "investigations", "whole-cell-model-comparison",
                     "inputs", "datasets", "calibration_series.json")
 OUT = os.path.join(HERE, "workspace", "studies", "vecoli-cmp-01-calibration-baseline",
                    "charts", "01_calibration_interactive.html")

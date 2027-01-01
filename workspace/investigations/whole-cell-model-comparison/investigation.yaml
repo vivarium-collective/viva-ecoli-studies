@@ -1,7 +1,11 @@
 schema_version: 2
 name: whole-cell-model-comparison
-title: "Matching vEcoli across growth media"
-question: Does v2ecoli reproduce vEcoli across nutrient conditions and metabolism process swaps?
+title: "viva-ecoli-core vs vEcoli: cross-media parity and multi-generation lineage timing"
+question: |
+  How does viva-ecoli-core compare to upstream vEcoli? Two threads. (A) Does it reproduce
+  vEcoli's masses and growth across nutrient conditions and metabolism-process swaps at single
+  generation? (B) Over a settled multi-generation lineage in glucose minimal, does it reach its
+  declared doubling time and match vEcoli's replication-origin cycling?
 # Member studies (one per comparison config) — the dashboard/linkage lists an
 # investigation's studies from `members:`, so without this the study dirs on disk
 # (each with `investigation: whole-cell-model-comparison`) never appear in the UI.
@@ -18,6 +22,10 @@ members:
 - metabolism_redux_succinate
 - metabolism_redux_no_oxygen
 - statistical
+# — Thread B: multi-generation lineage timing (absorbed 2027-01-01 from the
+#   retired vecoli-v2ecoli-comparison investigation) —
+- vecoli-cmp-01-calibration-baseline
+- vecoli-cmp-03-trigger-instrumentation
 comparison:
   candidate: v2ecoli
   reference:
@@ -63,11 +71,30 @@ comparison:
   - name: metabolism_redux_no_oxygen
     config: configs/metabolism_redux_no_oxygen.json
     condition: no_oxygen
+# Thread-B dataset, moved here with the absorbed lineage studies so
+# vecoli-cmp-01's calibration-baseline figure keeps resolving it by name.
+inputs:
+  datasets:
+  - name: calibration_series
+    path: inputs/datasets/calibration_series.json
+    supports_claims:
+    - "Per-generation doubling time and oriC path for all 9 Thread-B lineages
+       (3 arms x 3 seeds x 21 generations); 189 rows. Renders vecoli-cmp-01's
+       calibration-baseline figure from this file alone."
 executive:
   what_is_this: |
-    Does v2ecoli reproduce vEcoli across nutrient conditions when both engines swap FBA Metabolism for MetabolismRedux? Five studies (basal, with_aa, succinate, no_oxygen, acetate) run both engines from matched ParCa initial states, single generation, 6 seeds requested per condition (5 effective vEcoli seeds; 4 for acetate), and grade v2ecoli against a live vEcoli reference on cell, dry, protein and RNA mass, and growth rate.
+    How viva-ecoli-core compares to upstream vEcoli, along two orthogonal axes. THREAD A
+    (cross-media parity, 12 studies, single generation): does viva-ecoli-core match vEcoli's
+    masses and growth across five nutrient conditions, including MetabolismRedux swaps? THREAD B
+    (multi-generation lineage timing, 2 studies, glucose minimal): over a 21-generation lineage,
+    does it reach its declared 44-min doubling time and match vEcoli's replication-origin cycling?
+    The threads reach DIFFERENT verdicts -- A: the engines MATCH on instantaneous physiology;
+    B: they DIVERGE on multi-generation timing -- and together they say viva-ecoli-core reproduces
+    vEcoli's per-generation state while inheriting and amplifying a lineage-timing deficit.
 
-    HEADLINE: v2ecoli reproduces genuine vEcoli under the MetabolismRedux swap across all five nutrient conditions. PARCA (t=0 initial-state match): within_tol on ALL five conditions -- both engines start from identical states. STATISTICAL (Welch t-test, gen-1): all four masses (cell, dry, protein, rna) are within_tol on ALL five conditions; no condition is graded a mismatch. Per-condition overall statistical verdict is within_tol on every axis for with_aa; basal, succinate, no_oxygen and acetate are graded drift, driven solely by the instantaneous growth-rate axis (active_RNAP/active_ribosome are ungraded -- not in the local reader's observable set).
+    THREAD A -- cross-media parity. Does viva-ecoli-core reproduce vEcoli across nutrient conditions when both engines swap FBA Metabolism for MetabolismRedux? Five studies (basal, with_aa, succinate, no_oxygen, acetate) run both engines from matched ParCa initial states, single generation, 6 seeds requested per condition (5 effective vEcoli seeds; 4 for acetate), and grade viva-ecoli-core against a live vEcoli reference on cell, dry, protein and RNA mass, and growth rate.
+
+    HEADLINE: viva-ecoli-core reproduces genuine vEcoli under the MetabolismRedux swap across all five nutrient conditions. PARCA (t=0 initial-state match): within_tol on ALL five conditions -- both engines start from identical states. STATISTICAL (Welch t-test, gen-1): all four masses (cell, dry, protein, rna) are within_tol on ALL five conditions; no condition is graded a mismatch. Per-condition overall statistical verdict is within_tol on every axis for with_aa; basal, succinate, no_oxygen and acetate are graded drift, driven solely by the instantaneous growth-rate axis (active_RNAP/active_ribosome are ungraded -- not in the local reader's observable set).
 
     RESULT (matched gen-1 median |delta|, standard card):
       basal      cell 0.14%  dry 0.15%  protein 0.09%  rna 0.60%  growth 10.4%
@@ -77,9 +104,29 @@ executive:
       acetate    cell 0.53%  dry 0.53%  protein 1.09%  rna 2.19%  growth 12.1%
 
     INTERPRETATION: masses are within tolerance everywhere and initial states are identical (parca within_tol on all five conditions); the only residual is a growth-rate DRIFT (amber, not a mismatch) on 4 of 5 conditions, plausibly the noisy per-tick instantaneous-growth-rate derivative at single-generation shape with ~5 seeds. Multi-generation was deferred: a pbg division bug surfaces with injected processes, so this run is single-generation by design, not by failure.
+
+    THREAD B -- multi-generation lineage timing (absorbed 2027-01-01 from the retired vecoli-v2ecoli-comparison investigation; full record in vecoli-cmp-01 / vecoli-cmp-03). Over a 3-arm x 3-seed x 21-generation lineage in glucose minimal (vEcoli; viva-ecoli-core main; viva-ecoli-core with the DnaA hydrolysis commit reverted), the engines SEPARATE COMPLETELY on both doubling time and clean 2->4 origin cycling: no viva-ecoli-core lineage is as fast, or cycles origins as cleanly, as any vEcoli lineage (Mann-Whitney p=0.0119 / 0.0134, the floor for a 3-vs-6 design). Both engines miss the 44.0 min they each declare -- vEcoli by 20%, viva-ecoli-core by ~34% -- so the shortfall against target is inherited from the shared calibration while the gap BETWEEN engines is viva-ecoli-core's own. What separates them is origin cycling, not bulk growth: across 126 viva-ecoli-core generations a cell born at 2 origins divides in <=60.0 min and one born at 1 takes >=60.1 min, and viva-ecoli-core is born at a single origin about three times as often as vEcoli (34% vs 10%). CAVEAT: 3 seeds per arm -- the direction is consistent across every seed but under-powered, so Thread B's engine contrast is recorded as a regression pin, not an accepted causal claim (see decisions_needed).
+  decisions_needed:
+  - question: |
+      Is Thread B's 3-seed vEcoli-vs-viva-ecoli-core contrast strong enough to carry the
+      doubling-time / origin-cycling gap as a causal claim, or should each arm be raised to a
+      larger seed count first?
+    context: |
+      Both engine contrasts sit just inside p=0.05 on 3 seeds per arm; the direction is consistent
+      across every seed but below the replication floor a causal claim needs, so it is recorded as
+      a regression pin rather than acceptance. Inherited from the absorbed vecoli-v2ecoli-comparison.
+  - question: |
+      Now that the colony-division crash is fixed in viva-ecoli-core (engine PR #30), can Thread A's
+      deferred multi-generation cross-media parity finally run, or does the separate
+      injected-process lineage division path still block it?
+    context: |
+      Thread A is single-generation by design because "a pbg division bug surfaces with injected
+      processes." The colony-division fix may not cover the lineage + injected-process path (a
+      separate lineage.py issue), so this needs verifying before multi-generation parity is
+      attempted -- the natural next step for the merged investigation.
 scientific_argument:
   main_claim: |
-    v2ecoli reproduces a live vEcoli reference across all five nutrient
+    viva-ecoli-core reproduces a live vEcoli reference across all five nutrient
     conditions (basal, with_aa, succinate, no_oxygen, acetate) under the
     MetabolismRedux swap. Initial states match at t=0 (ParCa within_tol on every
     condition) and all four masses — cell, dry, protein and RNA — are within
@@ -87,20 +134,21 @@ scientific_argument:
     DRIFT on 4 of 5 conditions, consistent with the noisy single-generation
     instantaneous-growth-rate derivative at ~5 seeds, not a biological mismatch.
   caveats:
-  - "Single-generation by design: a process-bigraph division bug surfaces with injected processes, so multi-generation parity is deferred (not a failure)."
+  - "Thread A is single-generation by design: a process-bigraph division bug surfaces with injected processes, so multi-generation parity is deferred (not a failure). The colony-division path was since fixed in engine PR #30; whether that unblocks this injected-process lineage path is untested (see decisions_needed)."
   - "Growth-rate is the only axis driving the amber drift verdicts; active_RNAP/active_ribosome are ungraded (not in the local reader's observable set)."
   - "~5 effective vEcoli seeds per condition (4 for acetate); the multi-seed statistical (Welch) card plus the ParCa t=0 card are the gold standard, not the single-seed trajectory."
+  - "Thread B rests on 3 seeds per arm (3 vEcoli vs 6 viva-ecoli-core lineages); both p-values sit at the design floor, so the ordering is unambiguous but the effect size is not well estimated. The separation on doubling time has a 0.3-min margin (fragile); the clean 2->4 cycling separation (5.6 points) is the sturdier statistic and should carry the claim."
 biological_story: |-
-  v2ecoli and vEcoli are two implementations of the same idea: a mechanistic whole-cell model of E. coli that simulates metabolism, gene expression, replication, and division for a single cell over its cycle. vEcoli is the established Covert-lab process-bigraph model; v2ecoli is the reimplementation this workspace develops.
+  viva-ecoli-core and vEcoli are two implementations of the same idea: a mechanistic whole-cell model of E. coli that simulates metabolism, gene expression, replication, and division for a single cell over its cycle. vEcoli is the established Covert-lab process-bigraph model; viva-ecoli-core is the reimplementation this workspace develops.
 
-  Because both descend from the same underlying biology and parameter pipeline (ParCa / sim_data), a faithful v2ecoli should reproduce vEcoli's growth and mass trajectories when both start from matched initial states and run the same medium -- differences then point to implementation divergences, not biology. This investigation grades v2ecoli against a live vEcoli reference on cell, dry, protein and RNA mass and growth rate across nutrient conditions, treating vEcoli as the standard the newer engine must match.
+  Because both descend from the same underlying biology and parameter pipeline (ParCa / sim_data), a faithful viva-ecoli-core should reproduce vEcoli's growth and mass trajectories when both start from matched initial states and run the same medium -- differences then point to implementation divergences, not biology. This investigation grades viva-ecoli-core against a live vEcoli reference on cell, dry, protein and RNA mass and growth rate across nutrient conditions, treating vEcoli as the standard the newer engine must match.
 how_to_read: |-
-  Grade v2ecoli against vEcoli on the multi-seed STATISTICAL card (a Welch t-test over seeds) together with the ParCa t=0 card -- those are the gold standard. The single-seed card is illustrative only: single-cell runs are stochastic, so one matched or mismatched trajectory is not evidence either way.
+  Grade viva-ecoli-core against vEcoli on the multi-seed STATISTICAL card (a Welch t-test over seeds) together with the ParCa t=0 card -- those are the gold standard. The single-seed card is illustrative only: single-cell runs are stochastic, so one matched or mismatched trajectory is not evidence either way.
 glossary:
 - term: vEcoli
   definition: |-
     The established Covert-lab process-bigraph whole-cell E. coli model used here as the live reference standard.
-- term: v2ecoli
+- term: viva-ecoli-core
   definition: |-
     The whole-cell E. coli model developed in this workspace, graded against vEcoli for parity.
 - term: ParCa t=0 card
@@ -111,10 +159,19 @@ glossary:
     The gold-standard grade -- a Welch t-test comparing the two engines' observables across multiple seeds, so parity is judged statistically rather than on one trajectory.
 - term: Welch t-test
   definition: |-
-    A two-sample test for equal means without assuming equal variances, used to decide whether v2ecoli and vEcoli distributions agree.
+    A two-sample test for equal means without assuming equal variances, used to decide whether viva-ecoli-core and vEcoli distributions agree.
 - term: MetabolismRedux
   definition: |-
     An alternative metabolism process both engines can swap in; one study checks parity when both use it instead of the default FBA metabolism.
 - term: Nutrient condition (basal)
   definition: |-
     A defined growth medium (e.g. basal / minimal) under which the two engines are compared; parity must hold across conditions.
+- term: Clean 2->4 origin cycling
+  definition: |-
+    Thread B's discriminating observable: whether a cell born with two replication origins doubles them to four before dividing. viva-ecoli-core achieves this far less often than vEcoli, and that -- not bulk growth rate -- is what separates the engines over a lineage.
+- term: C + D (replication ceiling)
+  definition: |-
+    Time to replicate the chromosome (C) plus segregate it and divide (D), about 60.1 min under these conditions. A cell born with a single origin cannot divide faster than this; a cell born with two can.
+- term: Declared doubling time
+  definition: |-
+    nutrient_to_doubling_time['minimal'] = 44.0 min, the value the shared ParCa pipeline fits the model to. Both engines declare it in glucose minimal (Thread B); neither reaches it.
