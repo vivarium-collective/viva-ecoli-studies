@@ -33,7 +33,7 @@ purpose:
     growth rate — stay measurable when simple viva-munk agents run in the
     canonical mother-machine device geometry?
   mechanism: |
-    The mother_machine_document geometry (via v2ecoli.colony_bench.devices) is
+    The mother_machine_document geometry (via viva_ecoli_core.colony_bench.devices) is
     populated with simple grow/divide agents; colony_bench.phenotypes extracts
     the uniform phenotype panel over the lineage, and the resulting
     distributions are the object of study.
@@ -70,11 +70,11 @@ inputs:
 conditions:
   baseline:
     name: mother-machine-simple
-    composite: v2ecoli.composites.ecoli_colony.ecoli_colony
+    composite: viva_ecoli_core.composites.ecoli_colony.ecoli_colony
     params:
       seed: 0
       n_cells: 8
-    note: "Nominal composite for the workbench catalog. The actual run drives the\nviva-munk mother_machine_document (via v2ecoli.colony_bench.devices) with\nsimple grow/divide agents — the canonical device geometry, not the free\ncolony. Phenotypes are extracted uniformly by colony_bench.phenotypes.\n"
+    note: "Nominal composite for the workbench catalog. The actual run drives the\nviva-munk mother_machine_document (via viva_ecoli_core.colony_bench.devices) with\nsimple grow/divide agents — the canonical device geometry, not the free\ncolony. Phenotypes are extracted uniformly by colony_bench.phenotypes.\n"
   model_settings: []
 question: |
   Do the core emergent single-cell phenotypes — size-at-division,

@@ -427,7 +427,7 @@ inputs:
 conditions:
   baseline:
     name: single-ecoliwcm-long
-    composite: v2ecoli.composites.ecoli_baseline.ecoli_baseline
+    composite: viva_ecoli_core.composites.ecoli_baseline.ecoli_baseline
     params:
       seed: 0
       cache_dir: out/cache

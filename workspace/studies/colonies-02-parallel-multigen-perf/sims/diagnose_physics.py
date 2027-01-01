@@ -44,7 +44,7 @@ def _loc(cell):
 
 def run_setting(jitter, init_mass, ticks, cache_dir, seed=0):
     """Run one (jitter, init_mass) setting; return list of per-tick rows."""
-    from v2ecoli.colony import make_colony
+    from viva_ecoli_core.colony import make_colony
 
     label = f"jitter={jitter:g} init_mass={init_mass}"
     print(f"\n=== {label} ===")

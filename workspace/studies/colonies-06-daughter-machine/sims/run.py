@@ -18,7 +18,7 @@ from pathlib import Path
 
 
 def main(*, n_steps: int = 800, out_dir=None, env_size: float = 30.0):
-    from v2ecoli.colony_bench.devices import run_device_study
+    from viva_ecoli_core.colony_bench.devices import run_device_study
 
     study_dir = Path(__file__).resolve().parent.parent
     out_dir = Path(out_dir) if out_dir else study_dir

@@ -35,7 +35,7 @@ STUDY_DIR = Path(__file__).resolve().parent.parent
 STUDY_YAML = STUDY_DIR / "study.yaml"
 DEFAULT_DB = STUDY_DIR / "runs.db"
 
-# Make sure the worktree's v2ecoli wins over any system-installed copy.
+# Make sure the worktree's viva_ecoli_core wins over any system-installed copy.
 # When invoked as `python studies/…/sims/run.py`, sys.path[0] is this
 # script's dir, not the worktree root.
 _WORKTREE_ROOT = STUDY_DIR.parent.parent
@@ -96,7 +96,7 @@ def install_timers() -> dict:
     """Monkey-patch EcoliWCM.update + PymunkProcess.update to capture
     per-call wall time. Returns a mutable dict the caller can reset per
     tick to read the cumulative cost."""
-    from v2ecoli.bridge import EcoliWCM
+    from viva_ecoli_core.bridge import EcoliWCM
     from viva_munk.processes.multibody import PymunkProcess
 
     timings = {"ecoli_ms": 0.0, "pymunk_ms": 0.0}
@@ -170,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     proc = psutil.Process()
 
     # Lazy import to keep --help fast.
-    from v2ecoli.colony import make_colony
+    from viva_ecoli_core.colony import make_colony
 
     note = ""
     n_div_events = 0

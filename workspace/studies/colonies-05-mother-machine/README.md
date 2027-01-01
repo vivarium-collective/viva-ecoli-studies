@@ -12,4 +12,4 @@ simple grow/divide agents, then renders:
 Run: `.venv/bin/python sims/run.py --steps 500 --channels 8`
 
 Simulations run now; **conclusions are held for experimental mother-machine
-data** (planned comparison study). Phenotypes via `v2ecoli.colony_bench`.
+data** (planned comparison study). Phenotypes via `viva_ecoli_core.colony_bench`.

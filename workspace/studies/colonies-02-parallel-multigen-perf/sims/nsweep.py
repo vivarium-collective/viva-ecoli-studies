@@ -83,7 +83,7 @@ def main(argv=None) -> int:
     parallel = args.transport == "ray"
     print(f"[nsweep] transport={args.transport} n={args.n} ticks={args.ticks}")
 
-    from v2ecoli.colony import make_colony
+    from viva_ecoli_core.colony import make_colony
     proc = psutil.Process()
 
     t_build = time.perf_counter()

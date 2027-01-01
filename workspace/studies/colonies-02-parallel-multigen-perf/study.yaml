@@ -78,7 +78,7 @@ visualizations:
       '
 purpose:
   question: "Starting from one whole-cell E. coli agent dividing naturally through 3-4\ngenerations (1 → 2 → 4 → 8), does per-cell compute cost (wall + RSS) stay\nflat, or drift as daughter EcoliWCM internal composites accumulate history?\nAnd does running the growing colony under the process-bigraph Ray protocol\n(one OS process per cell / sharded actor pool) lift the single-process GIL\nceiling colonies-01 measured (~13 cells/process at realtime)?\n"
-  mechanism: "The `colony` composite (v2ecoli/composites/colony.py) wires N copies of\nEcoliWCM (v2ecoli/bridge.py) into one pymunk 2D environment from viva-munk.\nAt division the bridge emits a structural update (_remove mother, _add two\ndaughter EcoliWCMs) hydrated natively by the engine (the colonies-01\ndaughter-hydration fix). Sequential runs walk all inner 55-process WCM steps\non one GIL-bound thread. The Ray protocol (process_bigraph/protocols/ray.py —\nRayProtocol sharded actor pool via `ray:EcoliWCM` + Composite\nparallel_processes=True) runs each cell's update in its own OS process, so\nindependent cells solve concurrently across cores.\n"
+  mechanism: "The `colony` composite (viva_ecoli_core/composites/colony.py) wires N copies of\nEcoliWCM (viva_ecoli_core/bridge.py) into one pymunk 2D environment from viva-munk.\nAt division the bridge emits a structural update (_remove mother, _add two\ndaughter EcoliWCMs) hydrated natively by the engine (the colonies-01\ndaughter-hydration fix). Sequential runs walk all inner 55-process WCM steps\non one GIL-bound thread. The Ray protocol (process_bigraph/protocols/ray.py —\nRayProtocol sharded actor pool via `ray:EcoliWCM` + Composite\nparallel_processes=True) runs each cell's update in its own OS process, so\nindependent cells solve concurrently across cores.\n"
   expected_outcome: '(H1, drift) Per-cell wall drifts <=20% across gens 0-3; if >20%, the inner
 
     composite is accumulating dead nodes / growing allocations (resolves F-06).
@@ -690,7 +690,7 @@ inputs:
 conditions:
   baseline:
     name: colony-1cell-natural
-    composite: v2ecoli.composites.ecoli_colony.ecoli_colony
+    composite: viva_ecoli_core.composites.ecoli_colony.ecoli_colony
     params:
       seed: 0
       cache_dir: out/cache

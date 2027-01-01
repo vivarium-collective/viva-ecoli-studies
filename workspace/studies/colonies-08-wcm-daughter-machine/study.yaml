@@ -3,7 +3,7 @@ name: colonies-08-wcm-daughter-machine
 investigation: colonies
 title: "Whole-cell agents in a daughter machine"
 description: |
-  Run the REAL v2ecoli whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
+  Run the REAL viva_ecoli_core whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
   single cell inside the daughter-machine device geometry (chamber + absorbing
   wall), letting it grow and divide naturally. This is the highest-fidelity rung
   of the phenotype ladder (simple viva-munk agent -> growth surrogate -> full
@@ -67,14 +67,14 @@ inputs:
 conditions:
   baseline:
     name: wcm-daughter-machine
-    composite: v2ecoli.composites.ecoli_colony.ecoli_colony
+    composite: viva_ecoli_core.composites.ecoli_colony.ecoli_colony
     params:
       seed: 0
       n_cells: 1
-    note: "The whole-cell (EcoliWCM) tier placed into the daughter-machine geometry via\nv2ecoli.colony_bench (build_bench_core('wcm') + geometries.daughter_machine).\nBounded natural-division run; phenotypes extracted by colony_bench.phenotypes,\nfigures by colony_bench.viz — the same pipeline as colonies-05/06.\n"
+    note: "The whole-cell (EcoliWCM) tier placed into the daughter-machine geometry via\nviva_ecoli_core.colony_bench (build_bench_core('wcm') + geometries.daughter_machine).\nBounded natural-division run; phenotypes extracted by colony_bench.phenotypes,\nfigures by colony_bench.viz — the same pipeline as colonies-05/06.\n"
   model_settings: []
 question: |
-  Run the REAL v2ecoli whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
+  Run the REAL viva_ecoli_core whole-cell BASELINE \u2014 the full 55-process EcoliWCM \u2014 as a
   single cell inside the daughter-machine device geometry (chamber + absorbing
   wall), letting it grow and divide naturally. This is the highest-fidelity rung
   of the phenotype ladder (simple viva-munk agent -> growth surrogate -> full

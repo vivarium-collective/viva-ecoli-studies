@@ -12,4 +12,4 @@ wall) with simple grow/divide agents, then renders:
 Run: `.venv/bin/python sims/run.py --steps 800`
 
 Simulations run now; **conclusions are held for experimental data** (planned
-comparison study). Phenotypes via `v2ecoli.colony_bench`.
+comparison study). Phenotypes via `viva_ecoli_core.colony_bench`.

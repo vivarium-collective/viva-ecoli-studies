@@ -1,6 +1,6 @@
 # Mini run brief — colonies-03-wcm-rss-leak
 
-Autonomous brief (`mct v2ecoli <this file>`). Branch `feat/colonies-parallel-multigen`.
+Autonomous brief (`mct viva_ecoli_core <this file>`). Branch `feat/colonies-parallel-multigen`.
 Use an isolated worktree + `.venv/bin/python` (as the colonies-02 run did);
 do NOT disturb the main clone's branch. Verify via git commits, not the log.
 

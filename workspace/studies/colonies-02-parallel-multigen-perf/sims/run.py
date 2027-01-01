@@ -105,7 +105,7 @@ def _atomic_write(df: pl.DataFrame, path: Path) -> None:
 def install_timers() -> dict:
     """Monkey-patch EcoliWCM.update + PymunkProcess.update for per-call wall.
     Under transport=ray the EcoliWCM patch is inert (update runs remotely)."""
-    from v2ecoli.bridge import EcoliWCM
+    from viva_ecoli_core.bridge import EcoliWCM
     from viva_munk.processes.multibody import PymunkProcess
 
     timings = {"ecoli_ms": 0.0, "pymunk_ms": 0.0}
@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     timings = install_timers()
     proc = psutil.Process()
 
-    from v2ecoli.colony import make_colony
+    from viva_ecoli_core.colony import make_colony
 
     note = f"transport={transport}; "
     n_div_events = 0
