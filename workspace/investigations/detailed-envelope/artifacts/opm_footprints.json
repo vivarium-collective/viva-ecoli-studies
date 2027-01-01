@@ -1,0 +1,225 @@
+{
+  "method": "OPM midplane convex-hull per-chain cross-section (excluded-area footprint)",
+  "slab_halfwidth_A": 5.0,
+  "note": "per-protein \u00b130-50%; see script docstring for caveats",
+  "proteins": [
+    {
+      "label": "OmpA",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "2jmm",
+      "opm_name": "OMPA with engineered loops",
+      "thickness_A": 23.9,
+      "n_spanning_chains": 1,
+      "footprint_nm2_per_chain": 4.94,
+      "chain_spread_cv": 0.0,
+      "confidence": "med"
+    },
+    {
+      "label": "OmpF",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "7fdy",
+      "opm_name": "Porin OmpF1",
+      "thickness_A": 23.8,
+      "n_spanning_chains": 3,
+      "footprint_nm2_per_chain": 12.7,
+      "chain_spread_cv": 0.0,
+      "confidence": "ok"
+    },
+    {
+      "label": "OmpC",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "2ixx",
+      "opm_name": "Osmoporin OMPC,  isoform 1",
+      "thickness_A": 26.2,
+      "n_spanning_chains": 3,
+      "footprint_nm2_per_chain": 13.12,
+      "chain_spread_cv": 0.0,
+      "confidence": "ok"
+    },
+    {
+      "label": "OmpX",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "1qj8",
+      "opm_name": "Outer membrane protein X (OMPX)",
+      "thickness_A": 23.6,
+      "n_spanning_chains": 1,
+      "footprint_nm2_per_chain": 4.02,
+      "chain_spread_cv": 0.0,
+      "confidence": "med"
+    },
+    {
+      "label": "PhoE",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "1pho",
+      "opm_name": "Phosphoporin PhoE",
+      "thickness_A": 24.1,
+      "n_spanning_chains": 3,
+      "footprint_nm2_per_chain": 12.7,
+      "chain_spread_cv": 0.0,
+      "confidence": "ok"
+    },
+    {
+      "label": "LamB maltoporin",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "1af6",
+      "opm_name": "Maltoporin",
+      "thickness_A": 25.1,
+      "n_spanning_chains": 3,
+      "footprint_nm2_per_chain": 14.66,
+      "chain_spread_cv": 0.0,
+      "confidence": "ok"
+    },
+    {
+      "label": "TolC",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "1ek9",
+      "opm_name": "Outer membrane protein TolC",
+      "thickness_A": 24.6,
+      "n_spanning_chains": 3,
+      "footprint_nm2_per_chain": 4.95,
+      "chain_spread_cv": 0.0,
+      "confidence": "ok"
+    },
+    {
+      "label": "BtuB",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "1nqe",
+      "opm_name": "Outer membrane cobalamin transporter BtuB",
+      "thickness_A": 23.4,
+      "n_spanning_chains": 2,
+      "footprint_nm2_per_chain": 12.14,
+      "chain_spread_cv": 0.67,
+      "confidence": "low"
+    },
+    {
+      "label": "FhuA",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "1qfg",
+      "opm_name": "Ferric hydroxamate uptake receptor FhuA",
+      "thickness_A": 24.7,
+      "n_spanning_chains": 2,
+      "footprint_nm2_per_chain": 9.39,
+      "chain_spread_cv": 0.95,
+      "confidence": "low"
+    },
+    {
+      "label": "FepA",
+      "membrane": "OM",
+      "status": "ok",
+      "pdbid": "1fep",
+      "opm_name": "Ferric enterobactin receptor FepA",
+      "thickness_A": 24.3,
+      "n_spanning_chains": 1,
+      "footprint_nm2_per_chain": 20.37,
+      "chain_spread_cv": 0.0,
+      "confidence": "low",
+      "flag": "single-chain outlier (>18 nm^2; likely plug domain / mis-orientation)"
+    },
+    {
+      "label": "AcrB efflux",
+      "membrane": "IM",
+      "status": "ok",
+      "pdbid": "2gif",
+      "opm_name": "Multidrug efflux transporter AcrB, asymmetric 1",
+      "thickness_A": 29.0,
+      "n_spanning_chains": 3,
+      "footprint_nm2_per_chain": 14.13,
+      "chain_spread_cv": 0.03,
+      "confidence": "ok"
+    },
+    {
+      "label": "GlpF aquaglyceroporin",
+      "membrane": "IM",
+      "status": "ok",
+      "pdbid": "1ldf",
+      "opm_name": "Glycerol uptake facilitator, GlpF",
+      "thickness_A": 30.1,
+      "n_spanning_chains": 4,
+      "footprint_nm2_per_chain": 7.71,
+      "chain_spread_cv": 0.0,
+      "confidence": "ok"
+    },
+    {
+      "label": "LacY permease",
+      "membrane": "IM",
+      "status": "ok",
+      "pdbid": "2cfq",
+      "opm_name": "Lactose permease LacY, structure 1",
+      "thickness_A": 31.9,
+      "n_spanning_chains": 1,
+      "footprint_nm2_per_chain": 14.32,
+      "chain_spread_cv": 0.0,
+      "confidence": "med"
+    },
+    {
+      "label": "MscS channel",
+      "membrane": "IM",
+      "status": "ok",
+      "pdbid": "7n4t",
+      "opm_name": "Low conductance mechanosensitive channel YnaI",
+      "thickness_A": 30.3,
+      "n_spanning_chains": 7,
+      "footprint_nm2_per_chain": 2.07,
+      "chain_spread_cv": 0.04,
+      "confidence": "ok"
+    },
+    {
+      "label": "AqpZ aquaporin",
+      "membrane": "IM",
+      "status": "ok",
+      "pdbid": "8h1d",
+      "opm_name": "Aquaporin Z, solid state NMR model",
+      "thickness_A": 30.0,
+      "n_spanning_chains": 1,
+      "footprint_nm2_per_chain": 8.51,
+      "chain_spread_cv": 0.0,
+      "confidence": "med"
+    },
+    {
+      "label": "EmrE",
+      "membrane": "IM",
+      "status": "ok",
+      "pdbid": "7t00",
+      "opm_name": "EmrE-D3 with monobody and benzyltrimethylammonium",
+      "thickness_A": 29.6,
+      "n_spanning_chains": 2,
+      "footprint_nm2_per_chain": 5.07,
+      "chain_spread_cv": 0.07,
+      "confidence": "ok"
+    },
+    {
+      "label": "F-ATPase c-ring",
+      "membrane": "IM",
+      "status": "ok",
+      "pdbid": "2khk",
+      "opm_name": "ATP synthase subunit b, peptide 30-82",
+      "thickness_A": 1.9,
+      "n_spanning_chains": 1,
+      "footprint_nm2_per_chain": 6.56,
+      "chain_spread_cv": 0.0,
+      "confidence": "med"
+    }
+  ],
+  "excluded": [
+    {
+      "label": "SecYEG translocon",
+      "reason": "no isolated E. coli OPM entry (only ribosome-bound complexes); literature TM footprint ~7 nm^2"
+    }
+  ],
+  "summary": {
+    "resolved": 17,
+    "total": 17,
+    "OM_median_nm2": 12.4,
+    "IM_median_nm2": 7.7,
+    "low_confidence_count": 3
+  }
+}
