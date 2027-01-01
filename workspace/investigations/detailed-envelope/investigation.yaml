@@ -1,0 +1,163 @@
+schema_version: 2
+name: detailed-envelope
+title: "The E. coli envelope in molecular detail: does the bilayer pack, crowd, and diffuse like a real membrane?"
+created: 2027-01-01
+status: planned
+question: |
+  structural-ecoli showed the cytoplasmic census physically fits the cell, but it treats the
+  envelope as two bare geometric capsule surfaces with no lipid bilayer, flat literature protein
+  footprints, and no leaflet structure (s05 came back qualified on the surface budget and refuted
+  on landmark localization). This investigation asks the membrane analog of the structural
+  question, in molecular detail: when viva-ecoli-core's envelope census is built as a real
+  leaflet-resolved bilayer with structure-grounded protein footprints, does it reach physiological
+  membrane crowding, the measured lipid:protein ratio and composition, the correct bilayer-spanning
+  complexes with outer-membrane asymmetry, and realistic lateral diffusion? A small coarse-grained
+  MD patch calibrates a whole-envelope mesoscale pack (the A+B loop), so the accurate local physics
+  grounds the cell-scale quantification.
+description: |
+  Successor to structural-ecoli, scoped to the envelope. Two coupled methods:
+
+    A (structure-grounded bilayer packer) — extend the parsimony packing engine with a
+      membrane-aware ingredient type: leaflet-resolved lipids as area-per-molecule patches and
+      integral membrane proteins with OPM/AlphaFold-derived transmembrane footprints, packed on
+      the inner- and outer-membrane surfaces. Turns the envelope from a surface into a real 3D
+      quantifiable object and replaces s05's ~9x-overestimating 3D-proxy footprints.
+
+    B (coarse-grained MD calibration) — build a representative Martini bilayer patch at the
+      measured E. coli composition and crowding, run it on the viva-genesis vesicle-MD engine, and
+      measure area-per-lipid, thickness and lateral diffusion. Full-envelope MD is infeasible by
+      design; the patch is the standard mesoscale-calibration move — its numbers are the ground
+      truth the cell-scale pack (A) must reproduce.
+
+  Planned study pipeline (content generated when each runs — not authored here):
+    m01  bilayer geometry + lipid census   — leaflet-resolved surfaces; lipid counts/composition
+                                              from sim_data; lipid:protein area budget
+    m02  CG patch + MD calibration         — Martini patch MD -> area-per-lipid, thickness,
+                                              D_lipid; the calibration constants for A
+    m03  structure-grounded footprints     — OPM/AlphaFold transmembrane cross-sections;
+         + IM/OM area crowding               leaflet-aware pack; true IM/OM area fraction
+    m04  spanning complexes + asymmetry    — divisome, SecYEG, respiratory chain/ATP synthase,
+                                              AcrAB-TolC with correct topology; OM LPS asymmetry
+    m05  membrane diffusion / function     — lateral diffusion + accessibility in the packed
+                                              crowded bilayer, calibrated by m02 (analog of s06)
+
+  FIRST: a de-risking spike of m01 + m02 together, to prove the single riskiest link (that the
+  viva-genesis MD engine yields usable area/diffusion numbers at E. coli composition) before
+  investing in the engine's membrane ingredient type. Technical build spec: see DESIGN.md.
+executive:
+  what_is_this: |
+    A planned, not-yet-run investigation. It turns viva-ecoli-core's envelope census into a
+    molecularly detailed, leaflet-resolved bilayer and asks whether it packs, crowds, and diffuses
+    like a real E. coli membrane — with a small coarse-grained MD patch calibrating a
+    whole-envelope mesoscale pack. No results yet; the pipeline and acceptance targets below are
+    the plan. Execution starts with the m01+m02 spike.
+  verdict: Not yet run — planned investigation.
+  verdict_status: planned
+  confidence: n/a
+biological_story: |
+  The E. coli envelope is two membranes around a thin peptidoglycan mesh: an inner membrane
+  (phospholipids — mostly phosphatidylethanolamine, with phosphatidylglycerol and cardiolipin)
+  packed with the cell's transporters, respiratory chain and ATP synthase, and an asymmetric outer
+  membrane whose outer leaflet is lipopolysaccharide and whose proteome is dominated by porins and
+  the abundant murein lipoprotein. Both membranes are extremely crowded — roughly a quarter to
+  two-fifths of the area is protein — and that crowding sets how fast lipids and proteins diffuse
+  and how transport and division machinery assemble.
+
+  A whole-cell model produces counts of every lipid and membrane protein, but says nothing about
+  whether those molecules physically fit the available membrane area, sit in the right leaflet, or
+  leave room to move. structural-ecoli answered the cytoplasmic version of that question; this
+  investigation answers it for the envelope, where the bilayer and its asymmetry make the geometry
+  genuinely two-dimensional and the accurate local physics (from a small MD patch) has to anchor
+  the cell-scale numbers.
+how_to_read: |
+  Nothing here is graded yet. Read the acceptance_criteria as the pre-registered targets each study
+  will be held to (measured membrane crowding, lipid:protein ratio and composition, spanning-complex
+  topology and OM asymmetry, lateral diffusion), and decisions_needed as the open design choices the
+  spike has to settle before the full pipeline is worth building. When studies run, their findings
+  and verdicts will be generated from the runs, not written here.
+decisions_needed:
+- id: md-engine-feasibility-at-ecoli-composition
+  status: open
+  question: |
+    Can the viva-genesis vesicle-MD (Martini) engine build and equilibrate a bilayer patch at the
+    real E. coli composition (PE/PG/cardiolipin inner; LPS-asymmetric outer) and return stable
+    area-per-lipid, thickness and lateral-diffusion numbers? This is the spike's go/no-go: if the
+    patch does not calibrate, methods A's area/diffusion quantities have no ground truth and the
+    pipeline is re-scoped to the analytical budget upgrade instead.
+- id: calibration-patch-scope
+  status: open
+  question: |
+    What patch(es) does m02 actually simulate — inner-membrane PL patch, outer-membrane
+    LPS-asymmetric patch, protein-free vs protein-embedded — and at what size/time, to be both
+    affordable and representative enough that its constants transfer to the cell-scale pack?
+- id: parsimony-membrane-ingredient-design
+  status: open
+  question: |
+    What is the minimal membrane-aware ingredient type the parsimony engine needs (leaflet tag,
+    area-per-molecule, transmembrane footprint + topology) so method A packs lipids and proteins on
+    a surface leaflet-aware? Engine work lives in viva-ecoli-core; this investigation consumes it.
+- id: structure-data-provenance
+  status: open
+  question: |
+    Which databases supply the transmembrane footprints and topologies — OPM for membrane
+    boundaries, AlphaFold for structures absent from the PDB — and how is each protein class mapped
+    to a footprint so the numbers are sourced, not invented?
+followups:
+- id: build-parsimony-membrane-ingredient
+  rationale: |
+    Implement the membrane-aware ingredient type in the viva-ecoli-core parsimony packer (leaflet,
+    area-per-molecule, transmembrane footprint/topology) that methods A/m03/m04 depend on. Separate
+    engine PR; gate the full pipeline on the m01+m02 spike first.
+- id: periplasm-and-pg-mesh
+  rationale: |
+    Optional m06 — represent the periplasmic space and peptidoglycan mesh between the two membranes,
+    which the current two-capsule model omits, once the bilayers themselves are trusted.
+acceptance_criteria:
+- study: m01-bilayer-geometry-lipid-census
+  behavior: lipid-to-protein-ratio-and-composition-matches-measured
+  classification: primary
+  status: planned
+- study: m02-cg-patch-md-calibration
+  behavior: md-patch-returns-stable-area-per-lipid-thickness-diffusion
+  classification: primary
+  status: planned
+- study: m03-structure-grounded-footprints-crowding
+  behavior: im-om-protein-area-fraction-within-measured-25-40-percent
+  classification: primary
+  status: planned
+- study: m04-spanning-complexes-asymmetry
+  behavior: spanning-complexes-placed-with-correct-topology-and-om-lps-asymmetry
+  classification: primary
+  status: planned
+- study: m05-membrane-diffusion-function
+  behavior: lateral-diffusion-in-packed-bilayer-matches-md-calibration
+  classification: primary
+  status: planned
+members: []
+glossary:
+- term: Leaflet-resolved bilayer
+  definition: |-
+    A membrane represented as two distinct lipid leaflets rather than one surface, so composition
+    and asymmetry (e.g. LPS only on the outer leaflet of the outer membrane) can be modeled and
+    quantified.
+- term: Area-per-lipid
+  definition: |-
+    The mean membrane area each lipid occupies (~0.6-0.7 nm^2 for E. coli phospholipids). Sets how
+    many lipids fit a given surface and, with protein footprints, the membrane's crowding.
+- term: Transmembrane footprint
+  definition: |-
+    The cross-sectional membrane area an integral protein occupies, taken from its structure
+    (OPM/AlphaFold) rather than a 3D enclosing radius — the fix for s05's ~9x over-estimate.
+- term: Mesoscale pack calibrated by MD (A+B)
+  definition: |-
+    A whole-envelope pack (method A) whose per-lipid area and diffusion constants are set by a small
+    coarse-grained MD patch (method B), so cell-scale quantification inherits accurate local physics
+    without simulating the whole membrane atomistically.
+- term: Outer-membrane asymmetry
+  definition: |-
+    The E. coli outer membrane's leaflets differ — phospholipid inner, lipopolysaccharide (LPS)
+    outer. A detailed model must place LPS only on the outer leaflet.
+- term: IM / OM area crowding
+  definition: |-
+    The fraction of inner- or outer-membrane area occupied by protein (measured ~25-40%). The
+    membrane analog of cytoplasmic macromolecular crowding from structural-ecoli.
