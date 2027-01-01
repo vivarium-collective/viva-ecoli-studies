@@ -17,15 +17,27 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Matching vEcoli across growth media
+# # viva-ecoli-core vs vEcoli: cross-media parity and multi-generation lineage timing
 #
 # _Investigation `whole-cell-model-comparison` — coder reproduction notebook._
 #
-# **Question.** Does v2ecoli reproduce vEcoli across nutrient conditions and metabolism process swaps?
+# **Question.** How does viva-ecoli-core compare to upstream vEcoli? Two threads. (A) Does it reproduce
+# vEcoli's masses and growth across nutrient conditions and metabolism-process swaps at single
+# generation? (B) Over a settled multi-generation lineage in glucose minimal, does it reach its
+# declared doubling time and match vEcoli's replication-origin cycling?
 #
-# Does v2ecoli reproduce vEcoli across nutrient conditions when both engines swap FBA Metabolism for MetabolismRedux? Five studies (basal, with_aa, succinate, no_oxygen, acetate) run both engines from matched ParCa initial states, single generation, 6 seeds requested per condition (5 effective vEcoli seeds; 4 for acetate), and grade v2ecoli against a live vEcoli reference on cell, dry, protein and RNA mass, and growth rate.
+# How viva-ecoli-core compares to upstream vEcoli, along two orthogonal axes. THREAD A
+# (cross-media parity, 12 studies, single generation): does viva-ecoli-core match vEcoli's
+# masses and growth across five nutrient conditions, including MetabolismRedux swaps? THREAD B
+# (multi-generation lineage timing, 2 studies, glucose minimal): over a 21-generation lineage,
+# does it reach its declared 44-min doubling time and match vEcoli's replication-origin cycling?
+# The threads reach DIFFERENT verdicts -- A: the engines MATCH on instantaneous physiology;
+# B: they DIVERGE on multi-generation timing -- and together they say viva-ecoli-core reproduces
+# vEcoli's per-generation state while inheriting and amplifying a lineage-timing deficit.
 #
-# HEADLINE: v2ecoli reproduces genuine vEcoli under the MetabolismRedux swap across all five nutrient conditions. PARCA (t=0 initial-state match): within_tol on ALL five conditions -- both engines start from identical states. STATISTICAL (Welch t-test, gen-1): all four masses (cell, dry, protein, rna) are within_tol on ALL five conditions; no condition is graded a mismatch. Per-condition overall statistical verdict is within_tol on every axis for with_aa; basal, succinate, no_oxygen and acetate are graded drift, driven solely by the instantaneous growth-rate axis (active_RNAP/active_ribosome are ungraded -- not in the local reader's observable set).
+# THREAD A -- cross-media parity. Does viva-ecoli-core reproduce vEcoli across nutrient conditions when both engines swap FBA Metabolism for MetabolismRedux? Five studies (basal, with_aa, succinate, no_oxygen, acetate) run both engines from matched ParCa initial states, single generation, 6 seeds requested per condition (5 effective vEcoli seeds; 4 for acetate), and grade viva-ecoli-core against a live vEcoli reference on cell, dry, protein and RNA mass, and growth rate.
+#
+# HEADLINE: viva-ecoli-core reproduces genuine vEcoli under the MetabolismRedux swap across all five nutrient conditions. PARCA (t=0 initial-state match): within_tol on ALL five conditions -- both engines start from identical states. STATISTICAL (Welch t-test, gen-1): all four masses (cell, dry, protein, rna) are within_tol on ALL five conditions; no condition is graded a mismatch. Per-condition overall statistical verdict is within_tol on every axis for with_aa; basal, succinate, no_oxygen and acetate are graded drift, driven solely by the instantaneous growth-rate axis (active_RNAP/active_ribosome are ungraded -- not in the local reader's observable set).
 #
 # RESULT (matched gen-1 median |delta|, standard card):
 #   basal      cell 0.14%  dry 0.15%  protein 0.09%  rna 0.60%  growth 10.4%
@@ -35,6 +47,8 @@ if _os.environ.get("PYTHONUTF8") != "1":
 #   acetate    cell 0.53%  dry 0.53%  protein 1.09%  rna 2.19%  growth 12.1%
 #
 # INTERPRETATION: masses are within tolerance everywhere and initial states are identical (parca within_tol on all five conditions); the only residual is a growth-rate DRIFT (amber, not a mismatch) on 4 of 5 conditions, plausibly the noisy per-tick instantaneous-growth-rate derivative at single-generation shape with ~5 seeds. Multi-generation was deferred: a pbg division bug surfaces with injected processes, so this run is single-generation by design, not by failure.
+#
+# THREAD B -- multi-generation lineage timing (absorbed 2027-01-01 from the retired vecoli-v2ecoli-comparison investigation; full record in vecoli-cmp-01 / vecoli-cmp-03). Over a 3-arm x 3-seed x 21-generation lineage in glucose minimal (vEcoli; viva-ecoli-core main; viva-ecoli-core with the DnaA hydrolysis commit reverted), the engines SEPARATE COMPLETELY on both doubling time and clean 2->4 origin cycling: no viva-ecoli-core lineage is as fast, or cycles origins as cleanly, as any vEcoli lineage (Mann-Whitney p=0.0119 / 0.0134, the floor for a 3-vs-6 design). Both engines miss the 44.0 min they each declare -- vEcoli by 20%, viva-ecoli-core by ~34% -- so the shortfall against target is inherited from the shared calibration while the gap BETWEEN engines is viva-ecoli-core's own. What separates them is origin cycling, not bulk growth: across 126 viva-ecoli-core generations a cell born at 2 origins divides in <=60.0 min and one born at 1 takes >=60.1 min, and viva-ecoli-core is born at a single origin about three times as often as vEcoli (34% vs 10%). CAVEAT: 3 seeds per arm -- the direction is consistent across every seed but under-powered, so Thread B's engine contrast is recorded as a regression pin, not an accepted causal claim (see decisions_needed).
 #
 # ---
 #
@@ -257,7 +271,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 
 # ## Study: Initial state matches vEcoli (ParCa) (`parca`)
 #
-# **Question.** Do v2ecoli and vEcoli start from the same ParCa-fit initial state (basal)?
+# **Question.** Do viva-ecoli-core and vEcoli start from the same ParCa-fit initial state (basal)?
 
 # ### Parameters
 #
@@ -345,7 +359,7 @@ else:
 
 # ## Study: Basal-medium growth matches vEcoli (`basal`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on the basal condition?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on the basal condition?
 
 # ### Parameters
 #
@@ -440,7 +454,7 @@ else:
 
 # ## Study: Amino-acid-rich growth matches vEcoli (`with_aa`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on the with_aa condition?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on the with_aa condition?
 
 # ### Parameters
 #
@@ -535,7 +549,7 @@ else:
 
 # ## Study: Acetate growth matches vEcoli (`acetate`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on the acetate condition?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on the acetate condition?
 
 # ### Parameters
 #
@@ -630,7 +644,7 @@ else:
 
 # ## Study: Succinate growth matches vEcoli (`succinate`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on the succinate condition?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on the succinate condition?
 
 # ### Parameters
 #
@@ -725,7 +739,7 @@ else:
 
 # ## Study: Anaerobic growth matches vEcoli (`no_oxygen`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on the no_oxygen condition?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on the no_oxygen condition?
 
 # ### Parameters
 #
@@ -820,7 +834,7 @@ else:
 
 # ## Study: Basal medium matches vEcoli (MetabolismRedux) (`metabolism_redux_basal`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on basal when both engines swap FBA Metabolism for MetabolismRedux?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on basal when both engines swap FBA Metabolism for MetabolismRedux?
 
 # ### Parameters
 #
@@ -915,7 +929,7 @@ else:
 
 # ## Study: Amino-acid-rich matches vEcoli (MetabolismRedux) (`metabolism_redux_with_aa`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on with_aa when both engines swap FBA Metabolism for MetabolismRedux?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on with_aa when both engines swap FBA Metabolism for MetabolismRedux?
 
 # ### Parameters
 #
@@ -1010,7 +1024,7 @@ else:
 
 # ## Study: Acetate matches vEcoli (MetabolismRedux) (`metabolism_redux_acetate`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on acetate when both engines swap FBA Metabolism for MetabolismRedux?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on acetate when both engines swap FBA Metabolism for MetabolismRedux?
 
 # ### Parameters
 #
@@ -1105,7 +1119,7 @@ else:
 
 # ## Study: Succinate matches vEcoli (MetabolismRedux) (`metabolism_redux_succinate`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on succinate when both engines swap FBA Metabolism for MetabolismRedux?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on succinate when both engines swap FBA Metabolism for MetabolismRedux?
 
 # ### Parameters
 #
@@ -1200,7 +1214,7 @@ else:
 
 # ## Study: Anaerobic matches vEcoli (MetabolismRedux) (`metabolism_redux_no_oxygen`)
 #
-# **Question.** Does v2ecoli reproduce vEcoli on no_oxygen when both engines swap FBA Metabolism for MetabolismRedux?
+# **Question.** Does viva-ecoli-core reproduce vEcoli on no_oxygen when both engines swap FBA Metabolism for MetabolismRedux?
 
 # ### Parameters
 #
@@ -1295,7 +1309,7 @@ else:
 
 # ## Study: Statistical equivalence to vEcoli (basal, 4 seeds) (`statistical`)
 #
-# **Question.** Is v2ecoli statistically equivalent to vEcoli on basal across 4 seeds?
+# **Question.** Is viva-ecoli-core statistically equivalent to vEcoli on basal across 4 seeds?
 
 # ### Parameters
 #
@@ -1381,3 +1395,272 @@ else:
 # | --- | --- | --- |
 # | config-vs-vecoli _(primary)_ |  |  |
 # | statistical-vs-vecoli _(primary)_ | kind=report_card_axis card=docs/report_cards/whole-cell-model-comparison/statistical group=statistical |  |
+
+# ## Study: Lineages run slow: doubling time and origin cycling vs vEcoli (`vecoli-cmp-01-calibration-baseline`)
+#
+# **Question.** Over a settled mass-gated lineage in glucose minimal, does either engine reach the 44.0 min
+# doubling time both declare, and do the two engines agree with each other?
+#
+# **Purpose.** Two independent implementations of the same whole-cell model, both fitted by the same ParCa
+# pipeline and both declaring nutrient_to_doubling_time['minimal'] = 44.0, are run as mass-gated
+# lineages so that doubling time is an output rather than an input. A third arm reverts commit
+# c44e0132 (see mechanism_equations) to test whether the result depends on how DnaA nucleotide
+# state is handled.
+#
+# **Claim.** viva-ecoli-core and vEcoli separate completely in glucose minimal: every one of the three vEcoli
+# lineages divides faster than every one of the six viva-ecoli-core lineages, and every viva-ecoli-core lineage
+# achieves clean origin doubling less often than every vEcoli lineage. The separation is in
+# origin cycling, not in bulk growth. Both engines nonetheless miss the 44.0 min they each
+# declare, so the shortfall from target is inherited from the shared calibration while the gap
+# BETWEEN the engines is viva-ecoli-core's own.
+
+# ### Parameters
+#
+# | simulation | composite | steps | params |
+# | --- | --- | --- | --- |
+# | `vecoli` | `v2ecoli.composites.vecoli` | 0 | condition=basal |
+# | `v2ecoli_with_hydrolysis` | `v2ecoli.composites.ecoli_baseline` | 0 | match_condition=basal, n_generations=21, n_seeds=3 |
+# | `v2ecoli_hydrolysis_reverted` | `v2ecoli.composites.ecoli_baseline` | 0 | match_condition=basal, n_generations=21, n_seeds=3 |
+#
+# Declared parameter sets (`study.yaml` variants):
+#
+# - **reference** — `match_condition=basal`, `n_generations=21`, `n_seeds=3`, `division=mass-gated`
+
+# ### The model & its parameters
+#
+# Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
+
+# **Composite `v2ecoli.composites.vecoli`** — `spec_v2ecoli_composites_vecoli` (materialized from its `@composite_generator`)
+
+spec_v2ecoli_composites_vecoli = materialize_composite('v2ecoli.composites.vecoli')
+describe_spec(spec_v2ecoli_composites_vecoli)
+
+# === Edit parameters for this composite, then run the Run cell ===
+# ov_v2ecoli_composites_vecoli maps each tunable parameter to its current value (the generator's
+# defaults). Edit any entry; the Run cell rebuilds the composite with it.
+ov_v2ecoli_composites_vecoli = dict(spec_v2ecoli_composites_vecoli['_overrides'])
+import json as _json; print(_json.dumps(ov_v2ecoli_composites_vecoli, indent=2, default=str))
+# e.g.:  ov_v2ecoli_composites_vecoli['<parameter>'] = <value>
+
+# **Composite `v2ecoli.composites.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline` (materialized from its `@composite_generator`)
+
+spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline')
+describe_spec(spec_v2ecoli_composites_ecoli_baseline)
+
+# === Edit parameters for this composite, then run the Run cell ===
+# ov_v2ecoli_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
+# defaults). Edit any entry; the Run cell rebuilds the composite with it.
+ov_v2ecoli_composites_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline['_overrides'])
+import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline, indent=2, default=str))
+# e.g.:  ov_v2ecoli_composites_ecoli_baseline['<parameter>'] = <value>
+
+# ### Run
+#
+# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
+
+# === Study: vecoli-cmp-01-calibration-baseline ===
+STUDY = 'vecoli-cmp-01-calibration-baseline'
+STUDY_DIR = REPO / 'workspace/studies' / STUDY
+STUDY_YAML = str(STUDY_DIR / "study.yaml")
+RUNS_DB = str(STUDY_DIR / "runs.db")
+
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_vecoli = 100
+INTERVAL_vecoli = 1.0
+STEPS_v2ecoli_with_hydrolysis = 100
+INTERVAL_v2ecoli_with_hydrolysis = 1.0
+STEPS_v2ecoli_hydrolysis_reverted = 100
+INTERVAL_v2ecoli_hydrolysis_reverted = 1.0
+
+if RERUN:
+    from process_bigraph import Composite
+    try:
+        with quiet():  # keep per-step stdout out of the notebook
+            _ov = ov_v2ecoli_composites_vecoli if 'ov_v2ecoli_composites_vecoli' in dir() else None  # edits from the panel cell, if any
+            spec_v2ecoli_composites_vecoli = materialize_composite('v2ecoli.composites.vecoli', _ov)
+            _comp = Composite({'state': spec_v2ecoli_composites_vecoli['state']}, core=core)
+            _comp.run(STEPS_vecoli)
+        print('ran', 'vecoli', f'(v2ecoli.composites.vecoli) for', STEPS_vecoli, 'steps')
+    except Exception as _e:
+        print(f"vecoli not runnable yet: {type(_e).__name__}: {_e}")
+    try:
+        with quiet():  # keep per-step stdout out of the notebook
+            _ov = ov_v2ecoli_composites_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline['state']}, core=core)
+            _comp.run(STEPS_v2ecoli_with_hydrolysis)
+        print('ran', 'v2ecoli_with_hydrolysis', f'(v2ecoli.composites.ecoli_baseline) for', STEPS_v2ecoli_with_hydrolysis, 'steps')
+    except Exception as _e:
+        print(f"v2ecoli_with_hydrolysis not runnable yet: {type(_e).__name__}: {_e}")
+    try:
+        with quiet():  # keep per-step stdout out of the notebook
+            _ov = ov_v2ecoli_composites_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline['state']}, core=core)
+            _comp.run(STEPS_v2ecoli_hydrolysis_reverted)
+        print('ran', 'v2ecoli_hydrolysis_reverted', f'(v2ecoli.composites.ecoli_baseline) for', STEPS_v2ecoli_hydrolysis_reverted, 'steps')
+    except Exception as _e:
+        print(f"v2ecoli_hydrolysis_reverted not runnable yet: {type(_e).__name__}: {_e}")
+else:
+    print("RERUN=False — not re-simulating.")
+
+# ### Visualizations
+#
+# _Results are shown by the figures below, produced by the run above._
+
+# **00_calibration_baseline**
+
+def _save_viz(study, slug, html):
+    d = REPO / 'reports/notebooks/figures' / study
+    d.mkdir(parents=True, exist_ok=True)
+    out = d / (slug + '.html')
+    out.write_text(html, encoding='utf-8')
+    print('  wrote', out)
+
+
+# 00_calibration_baseline
+_save_viz('vecoli-cmp-01-calibration-baseline', '00_calibration_baseline', _render_one('image:charts/00_calibration_baseline.png', {}, RUNS_DB, STUDY_YAML))
+
+# **01_calibration_interactive**
+
+# 01_calibration_interactive
+_save_viz('vecoli-cmp-01-calibration-baseline', '01_calibration_interactive', _render_one('html:charts/01_calibration_interactive.html', {}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | tau_window_compared_to_declared_target _(hard)_ | kind=derived statistic=pooled_mean_tau description=pooled mean tau over generations 4-21, per arm source=calibration_series.json | the comparison is reported for all three arms against the 44-60.1 min window |
+# | oric_at_birth_separates_tau_at_CD _(hard)_ | kind=derived statistic=tau_separation_by_oric_at_birth description=max tau among born-at-2 generations vs min tau among born-at-1 generations source=calibration_series.json | max(tau | born at 2) < min(tau | born at 1) |
+# | vecoli_v2ecoli_separate_completely _(hard)_ | kind=derived statistic=complete_rank_separation description=per-seed means, generations 4-21: max(vEcoli tau) vs min(viva-ecoli-core tau), and min(vEcoli clean 2->4) vs max(viva-ecoli-core clean 2->4) source=calibration_series.json | the vEcoli and viva-ecoli-core per-seed ranges do not overlap on either observable |
+# | v2ecoli_tau_exceeds_vecoli _(soft)_ | kind=derived statistic=delta_tau_seed_level_ttest description=difference in per-seed mean tau, generations 4-21, Student t-test (3 vs 3) source=calibration_series.json | both viva-ecoli-core arms exceed vEcoli with p < 0.05 |
+# | hydrolysis_revert_does_not_change_tau _(soft)_ | kind=derived statistic=delta_tau_seed_level_ttest description=difference in per-seed mean tau between the WITH and reverted arms, Student t-test source=calibration_series.json | the two viva-ecoli-core arms do not differ at p < 0.05 |
+# | clean_origin_doubling_falls_in_v2ecoli _(soft)_ | kind=derived statistic=clean_oric_fraction description=percentage of generations whose oriC path is exactly 2->4 source=calibration_series.json | reported for all three arms |
+
+# ### Literature anchors
+#
+# | expectation | model observable | source | status |
+# | --- | --- | --- | --- |
+# |  |  |  |  |
+
+# ## Study: Instrument the replication-initiation trigger in both models (`vecoli-cmp-03-trigger-instrumentation`)
+#
+# **Question.** Can we read the replication-initiation trigger's inputs and outputs — M_cell, M_critical,
+# mass-per-origin, origin count, replisome and dNTP availability, fork position — from BOTH
+# engines over a cell cycle, using the existing comparison harness rather than new wrapping?
+#
+# **Purpose.** Both engines already emit the replication listeners; the comparison harness
+# (scripts/_compare, VivariumEcoliProcess._select_observables) simply never selected them. This
+# study extends the captured observable set to the replication path and supplies a pinned
+# vEcoli<->viva-ecoli-core listener-name adapter. No process is wrapped and no mechanism is changed:
+# this is the instrument, built from existing infrastructure.
+
+# ### Parameters
+#
+# | simulation | composite | steps | params |
+# | --- | --- | --- | --- |
+# | `vecoli` | `v2ecoli.composites.vecoli` | 0 | condition=basal |
+# | `v2ecoli` | `v2ecoli.composites.ecoli_baseline` | 0 | match_condition=basal, n_generations=21, n_seeds=3 |
+#
+# Declared parameter sets (`study.yaml` variants):
+#
+# - **reference** — `match_condition=basal`, `n_generations=21`, `n_seeds=3`
+
+# ### The model & its parameters
+#
+# Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
+
+# **Composite `v2ecoli.composites.vecoli`** — `spec_v2ecoli_composites_vecoli` (materialized from its `@composite_generator`)
+
+spec_v2ecoli_composites_vecoli = materialize_composite('v2ecoli.composites.vecoli')
+describe_spec(spec_v2ecoli_composites_vecoli)
+
+# === Edit parameters for this composite, then run the Run cell ===
+# ov_v2ecoli_composites_vecoli maps each tunable parameter to its current value (the generator's
+# defaults). Edit any entry; the Run cell rebuilds the composite with it.
+ov_v2ecoli_composites_vecoli = dict(spec_v2ecoli_composites_vecoli['_overrides'])
+import json as _json; print(_json.dumps(ov_v2ecoli_composites_vecoli, indent=2, default=str))
+# e.g.:  ov_v2ecoli_composites_vecoli['<parameter>'] = <value>
+
+# **Composite `v2ecoli.composites.ecoli_baseline`** — `spec_v2ecoli_composites_ecoli_baseline` (materialized from its `@composite_generator`)
+
+spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline')
+describe_spec(spec_v2ecoli_composites_ecoli_baseline)
+
+# === Edit parameters for this composite, then run the Run cell ===
+# ov_v2ecoli_composites_ecoli_baseline maps each tunable parameter to its current value (the generator's
+# defaults). Edit any entry; the Run cell rebuilds the composite with it.
+ov_v2ecoli_composites_ecoli_baseline = dict(spec_v2ecoli_composites_ecoli_baseline['_overrides'])
+import json as _json; print(_json.dumps(ov_v2ecoli_composites_ecoli_baseline, indent=2, default=str))
+# e.g.:  ov_v2ecoli_composites_ecoli_baseline['<parameter>'] = <value>
+
+# ### Run
+#
+# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
+
+# === Study: vecoli-cmp-03-trigger-instrumentation ===
+STUDY = 'vecoli-cmp-03-trigger-instrumentation'
+STUDY_DIR = REPO / 'workspace/studies' / STUDY
+STUDY_YAML = str(STUDY_DIR / "study.yaml")
+RUNS_DB = str(STUDY_DIR / "runs.db")
+
+# This study has no *recorded* runs yet. RERUN builds its declared
+# composite(s) live and runs them; a composite whose module processes
+# are not implemented yet reports the error instead of crashing.
+STEPS_vecoli = 100
+INTERVAL_vecoli = 1.0
+STEPS_v2ecoli = 100
+INTERVAL_v2ecoli = 1.0
+
+if RERUN:
+    from process_bigraph import Composite
+    try:
+        with quiet():  # keep per-step stdout out of the notebook
+            _ov = ov_v2ecoli_composites_vecoli if 'ov_v2ecoli_composites_vecoli' in dir() else None  # edits from the panel cell, if any
+            spec_v2ecoli_composites_vecoli = materialize_composite('v2ecoli.composites.vecoli', _ov)
+            _comp = Composite({'state': spec_v2ecoli_composites_vecoli['state']}, core=core)
+            _comp.run(STEPS_vecoli)
+        print('ran', 'vecoli', f'(v2ecoli.composites.vecoli) for', STEPS_vecoli, 'steps')
+    except Exception as _e:
+        print(f"vecoli not runnable yet: {type(_e).__name__}: {_e}")
+    try:
+        with quiet():  # keep per-step stdout out of the notebook
+            _ov = ov_v2ecoli_composites_ecoli_baseline if 'ov_v2ecoli_composites_ecoli_baseline' in dir() else None  # edits from the panel cell, if any
+            spec_v2ecoli_composites_ecoli_baseline = materialize_composite('v2ecoli.composites.ecoli_baseline', _ov)
+            _comp = Composite({'state': spec_v2ecoli_composites_ecoli_baseline['state']}, core=core)
+            _comp.run(STEPS_v2ecoli)
+        print('ran', 'v2ecoli', f'(v2ecoli.composites.ecoli_baseline) for', STEPS_v2ecoli, 'steps')
+    except Exception as _e:
+        print(f"v2ecoli not runnable yet: {type(_e).__name__}: {_e}")
+else:
+    print("RERUN=False — not re-simulating.")
+
+# ### Visualizations
+#
+# _Results are shown by the figures below, produced by the run above._
+
+# **PLANNED — trigger internals over the cell cycle, both engines (mockup)**
+
+# PLANNED — trigger internals over the cell cycle, both engines (mockup)
+_save_viz('vecoli-cmp-03-trigger-instrumentation', 'PLANNED_trigger_internals_over_the_cell_cycle_both_engines_mockup', _render_one('planned:trigger-internals-cycle-overlay', {'title': 'PLANNED: M_cell, critical_mass_per_oriC, n_oriC and fork position vs normalized cycle age, vEcoli vs viva-ecoli-core overlaid'}, RUNS_DB, STUDY_YAML))
+
+# ### Acceptance criteria
+#
+# _Pre-registered checks (criteria/thresholds only — run the cells above to evaluate them)._
+#
+# | test | measures | passes if |
+# | --- | --- | --- |
+# | observables_do_not_perturb_the_sim _(hard)_ | kind=derived statistic=trajectory_equality description=cmp-01 observables with vs without the expanded selection source=distilled per-tick series | tau and clean-2->4 shares are byte-identical to vecoli-cmp-01 |
+# | trigger_internals_captured_on_both_engines _(hard)_ | kind=derived statistic=coverage_check description=presence + sanity of each selected leaf on both engines source=newly-selected replication listeners | all mapped quantities present and non-degenerate on both engines, 3 seeds |
+
+# ## Open decisions
+# - Is Thread B's 3-seed vEcoli-vs-viva-ecoli-core contrast strong enough to carry the
+# doubling-time / origin-cycling gap as a causal claim, or should each arm be raised to a
+# larger seed count first?
+# - Now that the colony-division crash is fixed in viva-ecoli-core (engine PR #30), can Thread A's
+# deferred multi-generation cross-media parity finally run, or does the separate
+# injected-process lineage division path still block it?

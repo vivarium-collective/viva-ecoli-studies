@@ -41,7 +41,7 @@
         <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'vecoli-cmp-03-trigger-instrumentation')">Download HTML</button>
         <div class="study-export-sec">Notebook</div>
         <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'vecoli-cmp-03-trigger-instrumentation')">Open in browser</button>
-        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'vecoli-cmp-03-trigger-instrumentation', 'vecoli-v2ecoli-comparison')">Download .ipynb</button>
+        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'vecoli-cmp-03-trigger-instrumentation', 'whole-cell-model-comparison')">Download .ipynb</button>
         <div class="study-export-sec">Figures</div>
         <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'vecoli-cmp-03-trigger-instrumentation')">Open in browser</button>
         <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'vecoli-cmp-03-trigger-instrumentation')">Download (zip)</button>
@@ -51,7 +51,7 @@
     <button type="button" id="study-run-header" class="btn-mini" title="Run this study's current baseline spec"
             onclick="var _b=document.getElementById('study-run-current-spec'); if(_b){ _b.click(); }">&#9654; Run</button>
     
-    <span id="study-nav" class="study-nav" data-investigation="vecoli-v2ecoli-comparison" style="display:none">
+    <span id="study-nav" class="study-nav" data-investigation="whole-cell-model-comparison" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
       <span class="study-jump-wrap" style="position:relative;display:inline-flex">
         <button type="button" id="study-jump-btn" class="btn-mini study-nav-btn" aria-haspopup="true" aria-expanded="false" title="Jump to any study in this investigation">⇄ Studies</button>
@@ -701,7 +701,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
       <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="Can we read the replication-initiation trigger&#39;s inputs and outputs — M_cell, M_critical,
 mass-per-origin, origin count, replisome and dNTP availability, fork position — from BOTH
 engines over a cell cycle, using the existing comparison harness rather than new wrapping?
-" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">Expose, on both vEcoli and v2ecoli, the per-tick quantities that drive the shared initiation
+" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">Expose, on both vEcoli and viva-ecoli-core, the per-tick quantities that drive the shared initiation
 rule M_cell / n_oriC &gt;= M_critical(tau), so the next study can find where they first diverge.
 </span></p>
     </div>
@@ -909,10 +909,10 @@ first-divergence analysis on real data.
             <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[origin-cycling-gap-narrowed-byproduct].statement" data-edit-value="Byproduct for provenance (the adjudication is cmp-04/cmp-01&#39;s, not this instrument&#39;s): on
 current main the v2ecoli-vs-vEcoli origin-cycling separation has NARROWED vs cmp-01&#39;s June
 baseline. Settled window (generations &gt;=4, tau &gt;=25 min), 54 generations/arm:
-  v2ecoli:  mean tau 57.1 min, born-single-origin 24.1%
+  viva-ecoli-core:  mean tau 57.1 min, born-single-origin 24.1%
   vEcoli :  mean tau 52.4 min, born-single-origin 14.8%
-Gap: tau +4.7 min; single-origin-birth +9.3 pts (v2ecoli 24% vs vEcoli 15%). cmp-01&#39;s June
-baseline reported ~34% vs ~10% (gap ~+24 pts) and a larger tau separation — so v2ecoli&#39;s
+Gap: tau +4.7 min; single-origin-birth +9.3 pts (viva-ecoli-core 24% vs vEcoli 15%). cmp-01&#39;s June
+baseline reported ~34% vs ~10% (gap ~+24 pts) and a larger tau separation — so viva-ecoli-core&#39;s
 born-single-origin fell ~34%-&gt;24% and the gap roughly halved. Neither engine reaches the
 declared 44 min (the inherited ParCa deficit persists, as cmp-01 framed). Caveat: June figures
 are cmp-01&#39;s reported findings, not recomputed with this loader, and vEcoli&#39;s own single-origin
@@ -920,10 +920,10 @@ moved 10%-&gt;15% (3-seed / minor-method variation), so treat the deltas as dire
 " data-edit-multiline data-edit-label="Finding origin-cycling-gap-narrowed-byproduct">Byproduct for provenance (the adjudication is cmp-04/cmp-01&#39;s, not this instrument&#39;s): on
 current main the v2ecoli-vs-vEcoli origin-cycling separation has NARROWED vs cmp-01&#39;s June
 baseline. Settled window (generations &gt;=4, tau &gt;=25 min), 54 generations/arm:
-  v2ecoli:  mean tau 57.1 min, born-single-origin 24.1%
+  viva-ecoli-core:  mean tau 57.1 min, born-single-origin 24.1%
   vEcoli :  mean tau 52.4 min, born-single-origin 14.8%
-Gap: tau +4.7 min; single-origin-birth +9.3 pts (v2ecoli 24% vs vEcoli 15%). cmp-01&#39;s June
-baseline reported ~34% vs ~10% (gap ~+24 pts) and a larger tau separation — so v2ecoli&#39;s
+Gap: tau +4.7 min; single-origin-birth +9.3 pts (viva-ecoli-core 24% vs vEcoli 15%). cmp-01&#39;s June
+baseline reported ~34% vs ~10% (gap ~+24 pts) and a larger tau separation — so viva-ecoli-core&#39;s
 born-single-origin fell ~34%-&gt;24% and the gap roughly halved. Neither engine reaches the
 declared 44 min (the inherited ParCa deficit persists, as cmp-01 framed). Caveat: June figures
 are cmp-01&#39;s reported findings, not recomputed with this loader, and vEcoli&#39;s own single-origin
@@ -1818,7 +1818,7 @@ pass_if: "all mapped quantities present and non-degenerate on both engines, 3 se
     <div class="overview-section">
       <h3 class="overview-label">Key assumptions</h3>
       <ul style="margin:0 0 0 18px;padding:0;font-size:0.93em">
-        <li style="margin:2px 0">Both engines already emit the replication listeners; selecting them does not change dynamics.</li><li style="margin:2px 0">The listener-name adapter is pinned against local vEcoli / v2ecoli sources, not inferred at runtime.</li><li style="margin:2px 0">tau and the oriC path are read from the distilled per-tick series on both arms, one loader — as in vecoli-cmp-01.</li>
+        <li style="margin:2px 0">Both engines already emit the replication listeners; selecting them does not change dynamics.</li><li style="margin:2px 0">The listener-name adapter is pinned against local vEcoli / viva-ecoli-core sources, not inferred at runtime.</li><li style="margin:2px 0">tau and the oriC path are read from the distilled per-tick series on both arms, one loader — as in vecoli-cmp-01.</li>
       </ul>
     </div>
     
@@ -1883,10 +1883,10 @@ first-divergence analysis on real data.
         <span>Byproduct for provenance (the adjudication is cmp-04/cmp-01&#39;s, not this instrument&#39;s): on
 current main the v2ecoli-vs-vEcoli origin-cycling separation has NARROWED vs cmp-01&#39;s June
 baseline. Settled window (generations &gt;=4, tau &gt;=25 min), 54 generations/arm:
-  v2ecoli:  mean tau 57.1 min, born-single-origin 24.1%
+  viva-ecoli-core:  mean tau 57.1 min, born-single-origin 24.1%
   vEcoli :  mean tau 52.4 min, born-single-origin 14.8%
-Gap: tau +4.7 min; single-origin-birth +9.3 pts (v2ecoli 24% vs vEcoli 15%). cmp-01&#39;s June
-baseline reported ~34% vs ~10% (gap ~+24 pts) and a larger tau separation — so v2ecoli&#39;s
+Gap: tau +4.7 min; single-origin-birth +9.3 pts (viva-ecoli-core 24% vs vEcoli 15%). cmp-01&#39;s June
+baseline reported ~34% vs ~10% (gap ~+24 pts) and a larger tau separation — so viva-ecoli-core&#39;s
 born-single-origin fell ~34%-&gt;24% and the gap roughly halved. Neither engine reaches the
 declared 44 min (the inherited ParCa deficit persists, as cmp-01 framed). Caveat: June figures
 are cmp-01&#39;s reported findings, not recomputed with this loader, and vEcoli&#39;s own single-origin
@@ -1950,11 +1950,11 @@ moved 10%-&gt;15% (3-seed / minor-method variation), so treat the deltas as dire
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "08769a91755cb5dbe1b11e0ef02078c399581bb8", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/08769a91755cb5dbe1b11e0ef02078c399581bb8", "branch": "main", "lockfile": "uv.lock@28be45b4b007", "generated_at": "2027-01-01 17:31 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "e733f1921dbf43f15ad3b2cf2da23d01f7fd4995", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/e733f1921dbf43f15ad3b2cf2da23d01f7fd4995", "branch": "main", "lockfile": "uv.lock@28be45b4b007", "generated_at": "2027-01-01 18:04 UTC"} };</script>
 <script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "vecoli-cmp-03-trigger-instrumentation";
-window.__STUDY_INVESTIGATION__ = "vecoli-v2ecoli-comparison";  // owning investigation (feedback save routing)
+window.__STUDY_INVESTIGATION__ = "whole-cell-model-comparison";  // owning investigation (feedback save routing)
 window._study = null;  // populated by _bootstrapStudy() in study-detail.js
 
 // Save handler for the Conditions → Model settings editable rows.

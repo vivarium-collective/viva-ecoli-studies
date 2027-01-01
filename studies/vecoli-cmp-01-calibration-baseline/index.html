@@ -41,7 +41,7 @@
         <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'vecoli-cmp-01-calibration-baseline')">Download HTML</button>
         <div class="study-export-sec">Notebook</div>
         <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'vecoli-cmp-01-calibration-baseline')">Open in browser</button>
-        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'vecoli-cmp-01-calibration-baseline', 'vecoli-v2ecoli-comparison')">Download .ipynb</button>
+        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'vecoli-cmp-01-calibration-baseline', 'whole-cell-model-comparison')">Download .ipynb</button>
         <div class="study-export-sec">Figures</div>
         <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'vecoli-cmp-01-calibration-baseline')">Open in browser</button>
         <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'vecoli-cmp-01-calibration-baseline')">Download (zip)</button>
@@ -51,7 +51,7 @@
     <button type="button" id="study-run-header" class="btn-mini" title="Run this study's current baseline spec"
             onclick="var _b=document.getElementById('study-run-current-spec'); if(_b){ _b.click(); }">&#9654; Run</button>
     
-    <span id="study-nav" class="study-nav" data-investigation="vecoli-v2ecoli-comparison" style="display:none">
+    <span id="study-nav" class="study-nav" data-investigation="whole-cell-model-comparison" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
       <span class="study-jump-wrap" style="position:relative;display:inline-flex">
         <button type="button" id="study-jump-btn" class="btn-mini study-nav-btn" aria-haspopup="true" aria-expanded="false" title="Jump to any study in this investigation">⇄ Studies</button>
@@ -708,18 +708,18 @@ doubling time both declare, and do the two engines agree with each other?
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="v2ecoli and vEcoli separate completely in glucose minimal: every one of the three vEcoli
-lineages divides faster than every one of the six v2ecoli lineages, and every v2ecoli lineage
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="viva-ecoli-core and vEcoli separate completely in glucose minimal: every one of the three vEcoli
+lineages divides faster than every one of the six viva-ecoli-core lineages, and every viva-ecoli-core lineage
 achieves clean origin doubling less often than every vEcoli lineage. The separation is in
 origin cycling, not in bulk growth. Both engines nonetheless miss the 44.0 min they each
 declare, so the shortfall from target is inherited from the shared calibration while the gap
-BETWEEN the engines is v2ecoli&#39;s own.
-" data-edit-multiline data-edit-label="Claim">v2ecoli and vEcoli separate completely in glucose minimal: every one of the three vEcoli
-lineages divides faster than every one of the six v2ecoli lineages, and every v2ecoli lineage
+BETWEEN the engines is viva-ecoli-core&#39;s own.
+" data-edit-multiline data-edit-label="Claim">viva-ecoli-core and vEcoli separate completely in glucose minimal: every one of the three vEcoli
+lineages divides faster than every one of the six viva-ecoli-core lineages, and every viva-ecoli-core lineage
 achieves clean origin doubling less often than every vEcoli lineage. The separation is in
 origin cycling, not in bulk growth. Both engines nonetheless miss the 44.0 min they each
 declare, so the shortfall from target is inherited from the shared calibration while the gap
-BETWEEN the engines is v2ecoli&#39;s own.
+BETWEEN the engines is viva-ecoli-core&#39;s own.
 </p>
       
       <div class="ctr-context">A growing E. coli cell must copy a chromosome that takes a fixed time to replicate and
@@ -729,7 +729,7 @@ the current one finishes, so a newborn cell inherits two origins rather than one
 is what lets a cell divide faster than it can copy its chromosome: born with two origins it
 can finish inside C+D, born with one it cannot. Neither engine reaches the 44 min its own
 calibration asks for, and the reason is not uniform sluggishness -- it is that a third of
-v2ecoli generations are born with a single origin and are then forced past C+D. The
+viva-ecoli-core generations are born with a single origin and are then forced past C+D. The
 generations that skip initiation look healthy at 50-59 min; their daughters pay for it.
 </div>
       
@@ -757,8 +757,8 @@ generations that skip initiation look healthy at 50-59 min; their daughters pay 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Result</h2>
       
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result">vEcoli and v2ecoli separate completely in glucose minimal: no v2ecoli lineage is as fast as
-any vEcoli lineage, and no v2ecoli lineage cycles origins as cleanly as any vEcoli lineage.
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result">vEcoli and viva-ecoli-core separate completely in glucose minimal: no viva-ecoli-core lineage is as fast as
+any vEcoli lineage, and no viva-ecoli-core lineage cycles origins as cleanly as any vEcoli lineage.
 </p>
       
       
@@ -813,10 +813,10 @@ any vEcoli lineage, and no v2ecoli lineage cycles origins as cleanly as any vEco
         <details class="finding-details">
           <summary class="finding-row">
             <span class="finding-status-glyph">✓</span>
-            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F-01].statement" data-edit-value="vEcoli and v2ecoli separate completely in glucose minimal: no v2ecoli lineage is as fast as
-any vEcoli lineage, and no v2ecoli lineage cycles origins as cleanly as any vEcoli lineage.
-" data-edit-multiline data-edit-label="Finding F-01">vEcoli and v2ecoli separate completely in glucose minimal: no v2ecoli lineage is as fast as
-any vEcoli lineage, and no v2ecoli lineage cycles origins as cleanly as any vEcoli lineage.
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F-01].statement" data-edit-value="vEcoli and viva-ecoli-core separate completely in glucose minimal: no viva-ecoli-core lineage is as fast as
+any vEcoli lineage, and no viva-ecoli-core lineage cycles origins as cleanly as any vEcoli lineage.
+" data-edit-multiline data-edit-label="Finding F-01">vEcoli and viva-ecoli-core separate completely in glucose minimal: no viva-ecoli-core lineage is as fast as
+any vEcoli lineage, and no viva-ecoli-core lineage cycles origins as cleanly as any vEcoli lineage.
 </span>
             
             <span class="finding-chip">via <code>vecoli_v2ecoli_separate_completely</code></span>
@@ -831,7 +831,7 @@ any vEcoli lineage, and no v2ecoli lineage cycles origins as cleanly as any vEco
             
             
             <div class="finding-evidence">
-              <strong>observed:</strong> clean 2-&gt;4: vEcoli 77.8-100.0 % vs v2ecoli 22.2-72.2 %, no overlap, 5.6-point margin (p = 0.0134). tau: vEcoli 50.4-55.5 min vs v2ecoli 55.8-62.0 min, no overlap but only a 0.3 min margin (p = 0.0119). min; percent · 
+              <strong>observed:</strong> clean 2-&gt;4: vEcoli 77.8-100.0 % vs viva-ecoli-core 22.2-72.2 %, no overlap, 5.6-point margin (p = 0.0134). tau: vEcoli 50.4-55.5 min vs viva-ecoli-core 55.8-62.0 min, no overlap but only a 0.3 min margin (p = 0.0119). min; percent · 
               
               via test <a href="#bt-vecoli_v2ecoli_separate_completely" onclick="_gotoStudyTab('audit','bt-vecoli_v2ecoli_separate_completely');return false;"><code>vecoli_v2ecoli_separate_completely</code></a> · 
               
@@ -851,7 +851,7 @@ any vEcoli lineage, and no v2ecoli lineage cycles origins as cleanly as any vEco
             
             
             
-            <div class="pass_if-band muted small" style="font-size:0.82em;padding:2px 10px">judged against <code>pass_if: the vEcoli and v2ecoli per-seed ranges do not overlap on either observable</code></div>
+            <div class="pass_if-band muted small" style="font-size:0.82em;padding:2px 10px">judged against <code>pass_if: the vEcoli and viva-ecoli-core per-seed ranges do not overlap on either observable</code></div>
             
             
             
@@ -867,7 +867,7 @@ should be interleaved rather than rank-separated.
             
             
             <div class="finding-next"><strong>→ Next:</strong> The DIRECTION is confirmed -- perfect rank separation on two independent observables, across
-two independently built v2ecoli configurations that do not differ from each other
+two independently built viva-ecoli-core configurations that do not differ from each other
 (p = 0.621). Two things it does NOT establish. First, magnitude: both p-values sit at or near
 the floor for a 3-versus-6 design (1 / C(9,3) = 0.0119), so they evidence ordering, not
 effect size (see F-03, still under-powered). Second, robustness on tau specifically: that
@@ -938,7 +938,7 @@ calibration, not introduced by v2ecoli.
               
               
             </div>
-            <div class="finding-exp-summary"><em>Reference says:</em> If the deficit originated in v2ecoli, the upstream model should reach the 44.0 min that
+            <div class="finding-exp-summary"><em>Reference says:</em> If the deficit originated in viva-ecoli-core, the upstream model should reach the 44.0 min that
 both engines&#39; calibration declares.
 </div>
             
@@ -961,10 +961,10 @@ both engines&#39; calibration declares.
         <details class="finding-details">
           <summary class="finding-row">
             <span class="finding-status-glyph">◐</span>
-            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F-03].statement" data-edit-value="v2ecoli runs slower than upstream vEcoli, and the gap reproduces across two independently
-built v2ecoli configurations.
-" data-edit-multiline data-edit-label="Finding F-03">v2ecoli runs slower than upstream vEcoli, and the gap reproduces across two independently
-built v2ecoli configurations.
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[F-03].statement" data-edit-value="viva-ecoli-core runs slower than upstream vEcoli, and the gap reproduces across two independently
+built viva-ecoli-core configurations.
+" data-edit-multiline data-edit-label="Finding F-03">viva-ecoli-core runs slower than upstream vEcoli, and the gap reproduces across two independently
+built viva-ecoli-core configurations.
 </span>
             
             <span class="finding-chip">via <code>v2ecoli_tau_exceeds_vecoli</code></span>
@@ -979,7 +979,7 @@ built v2ecoli configurations.
             
             
             <div class="finding-evidence">
-              <strong>observed:</strong> +6.8 min (p = 0.047) and +5.6 min (p = 0.042) over vEcoli; the two v2ecoli arms do not differ (+1.2 min, p = 0.621) minutes · 
+              <strong>observed:</strong> +6.8 min (p = 0.047) and +5.6 min (p = 0.042) over vEcoli; the two viva-ecoli-core arms do not differ (+1.2 min, p = 0.621) minutes · 
               
               via test <a href="#bt-v2ecoli_tau_exceeds_vecoli" onclick="_gotoStudyTab('audit','bt-v2ecoli_tau_exceeds_vecoli');return false;"><code>v2ecoli_tau_exceeds_vecoli</code></a> · 
               
@@ -999,7 +999,7 @@ built v2ecoli configurations.
             
             
             
-            <div class="pass_if-band muted small" style="font-size:0.82em;padding:2px 10px">judged against <code>pass_if: both v2ecoli arms exceed vEcoli with p &lt; 0.05</code></div>
+            <div class="pass_if-band muted small" style="font-size:0.82em;padding:2px 10px">judged against <code>pass_if: both viva-ecoli-core arms exceed vEcoli with p &lt; 0.05</code></div>
             
             
             
@@ -1051,7 +1051,7 @@ cycling is the observable that discriminates between arms.
             
             
             <div class="finding-evidence">
-              <strong>observed:</strong> born at 2 -&gt; tau &lt;= 60.0 min (n = 83); born at 1 -&gt; tau &gt;= 60.1 min (n = 43); no overlap across 126 v2ecoli generations minutes · 
+              <strong>observed:</strong> born at 2 -&gt; tau &lt;= 60.0 min (n = 83); born at 1 -&gt; tau &gt;= 60.1 min (n = 43); no overlap across 126 viva-ecoli-core generations minutes · 
               
               via test <a href="#bt-oric_at_birth_separates_tau_at_CD" onclick="_gotoStudyTab('audit','bt-oric_at_birth_separates_tau_at_CD');return false;"><code>oric_at_birth_separates_tau_at_CD</code></a> · 
               
@@ -1871,8 +1871,8 @@ window that the arm&#39;s own calibration (44.0) and chromosome geometry (60.1) 
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: gens 4-21, pooled per arm: vEcoli 52.8 +/- 6.0 (+20 % vs 44.0); v2ecoli WITH
-59.5 +/- 7.2 (+35 %); v2ecoli reverted 58.4 +/- 6.7 (+33 %). No arm reaches 44.0.
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: gens 4-21, pooled per arm: vEcoli 52.8 +/- 6.0 (+20 % vs 44.0); viva-ecoli-core WITH
+59.5 +/- 7.2 (+35 %); viva-ecoli-core reverted 58.4 +/- 6.7 (+33 %). No arm reaches 44.0.
 At or above C+D: 11 % / 41 % / 39 % of generations.
 </code>
           
@@ -1968,7 +1968,7 @@ at two origins should not be forced past it. Tests the two tau populations for s
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: Exact separation over 126 v2ecoli generations: born at 2 -&gt; tau &lt;= 60.0 min (n = 83),
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: Exact separation over 126 viva-ecoli-core generations: born at 2 -&gt; tau &lt;= 60.0 min (n = 83),
 born at 1 -&gt; tau &gt;= 60.1 min (n = 43), no overlap. Holds across all 189 generations
 of all three arms (n = 140 / 49).
 </code>
@@ -2056,7 +2056,7 @@ pass_if: "max(tau | born at 2) \u003c min(tau | born at 1)"</pre>
         <button type="button" class="action-btn study-behavior-test-del" data-name="vecoli_v2ecoli_separate_completely" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The headline engine difference, stated as a rank separation rather than a mean contrast.
-Pools the two v2ecoli configurations against vEcoli -- justified because they do not differ
+Pools the two viva-ecoli-core configurations against vEcoli -- justified because they do not differ
 (see hydrolysis_revert_does_not_change_tau, p = 0.621) -- and asks whether the two engines&#39;
 per-seed lineages overlap at all, on doubling time and on clean origin doubling.
 </div>
@@ -2067,13 +2067,13 @@ per-seed lineages overlap at all, on doubling time and on clean origin doubling.
         
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: Complete rank separation on both observables, per-seed means over generations 4-21, with
-the two v2ecoli configurations pooled (justified: they do not differ, p = 0.621).
-tau -- vEcoli 50.4 / 52.3 / 55.5 vs v2ecoli 55.8 / 56.0 / 59.1 / 60.0 / 60.8 / 62.0 min;
-slowest vEcoli (55.5) still faster than fastest v2ecoli (55.8) -- a 0.3 min margin only,
+the two viva-ecoli-core configurations pooled (justified: they do not differ, p = 0.621).
+tau -- vEcoli 50.4 / 52.3 / 55.5 vs viva-ecoli-core 55.8 / 56.0 / 59.1 / 60.0 / 60.8 / 62.0 min;
+slowest vEcoli (55.5) still faster than fastest viva-ecoli-core (55.8) -- a 0.3 min margin only,
 so fragile. Mann-Whitney p = 0.0119,
 which is exactly 1 / C(9,3) -- the floor for this design, so it evidences ordering, not
-magnitude. clean 2-&gt;4 -- vEcoli 77.8 / 77.8 / 100.0 % vs v2ecoli 22.2 / 33.3 / 33.3 /
-38.9 / 50.0 / 72.2 %; worst vEcoli (77.8 %) still beats best v2ecoli (72.2 %) by 5.6
+magnitude. clean 2-&gt;4 -- vEcoli 77.8 / 77.8 / 100.0 % vs viva-ecoli-core 22.2 / 33.3 / 33.3 /
+38.9 / 50.0 / 72.2 %; worst vEcoli (77.8 %) still beats best viva-ecoli-core (72.2 %) by 5.6
 points -- the sturdier separation of the two, p = 0.0134. NOT separating: births at a single origin overlap at 16.7 %.
 </code>
           
@@ -2086,8 +2086,8 @@ points -- the sturdier separation of the two, p = 0.0134. NOT separating: births
       <details style="margin-top: 6px; font-size: 0.82em;">
         <summary class="muted" style="cursor: pointer;">Assertion</summary>
         
-        <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"description": "per-seed means, generations 4-21: max(vEcoli tau) vs min(v2ecoli tau), and min(vEcoli clean 2-\u003e4) vs max(v2ecoli clean 2-\u003e4)", "kind": "derived", "source": "calibration_series.json", "statistic": "complete_rank_separation"}
-pass_if: "the vEcoli and v2ecoli per-seed ranges do not overlap on either observable"</pre>
+        <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"description": "per-seed means, generations 4-21: max(vEcoli tau) vs min(viva-ecoli-core tau), and min(vEcoli clean 2-\u003e4) vs max(viva-ecoli-core clean 2-\u003e4)", "kind": "derived", "source": "calibration_series.json", "statistic": "complete_rank_separation"}
+pass_if: "the vEcoli and viva-ecoli-core per-seed ranges do not overlap on either observable"</pre>
       </details>
       
       
@@ -2159,7 +2159,7 @@ pass_if: "the vEcoli and v2ecoli per-seed ranges do not overlap on either observ
         
         <button type="button" class="action-btn study-behavior-test-del" data-name="v2ecoli_tau_exceeds_vecoli" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
-      <div style="margin-top: 6px; font-size: 0.95em;">Seed-level contrast of pooled doubling time between each v2ecoli arm and upstream vEcoli,
+      <div style="margin-top: 6px; font-size: 0.95em;">Seed-level contrast of pooled doubling time between each viva-ecoli-core arm and upstream vEcoli,
 on the 3 per-seed means per arm.
 </div>
       
@@ -2183,7 +2183,7 @@ under-powered at 3 seeds, and p = 0.058 on the gens 4-12 window.
         <summary class="muted" style="cursor: pointer;">Assertion</summary>
         
         <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"description": "difference in per-seed mean tau, generations 4-21, Student t-test (3 vs 3)", "kind": "derived", "source": "calibration_series.json", "statistic": "delta_tau_seed_level_ttest"}
-pass_if: "both v2ecoli arms exceed vEcoli with p \u003c 0.05"</pre>
+pass_if: "both viva-ecoli-core arms exceed vEcoli with p \u003c 0.05"</pre>
       </details>
       
       
@@ -2255,7 +2255,7 @@ pass_if: "both v2ecoli arms exceed vEcoli with p \u003c 0.05"</pre>
         
         <button type="button" class="action-btn study-behavior-test-del" data-name="hydrolysis_revert_does_not_change_tau" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
-      <div style="margin-top: 6px; font-size: 0.95em;">Contrast between the two v2ecoli configurations. Recorded to document that the gap is not an
+      <div style="margin-top: 6px; font-size: 0.95em;">Contrast between the two viva-ecoli-core configurations. Recorded to document that the gap is not an
 artefact of one build. This test cannot isolate the hydrolysis reaction -- see limitations.
 </div>
       
@@ -2266,7 +2266,7 @@ artefact of one build. This test cannot isolate the hydrolysis reaction -- see l
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: +1.2 min, p = 0.621 -- not significant, and expected by construction: the revert also
 drops the DnaA+ADP rate row, pinning DnaA-ATP at 99.85 %. Supports only the weak claim
-that the gap reproduces across two independently built v2ecoli configurations.
+that the gap reproduces across two independently built viva-ecoli-core configurations.
 </code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
@@ -2279,7 +2279,7 @@ that the gap reproduces across two independently built v2ecoli configurations.
         <summary class="muted" style="cursor: pointer;">Assertion</summary>
         
         <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"description": "difference in per-seed mean tau between the WITH and reverted arms, Student t-test", "kind": "derived", "source": "calibration_series.json", "statistic": "delta_tau_seed_level_ttest"}
-pass_if: "the two v2ecoli arms do not differ at p \u003c 0.05"</pre>
+pass_if: "the two viva-ecoli-core arms do not differ at p \u003c 0.05"</pre>
       </details>
       
       
@@ -2359,10 +2359,10 @@ pass_if: "the two v2ecoli arms do not differ at p \u003c 0.05"</pre>
         
         
           
-          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: Clean 2-&gt;4 origin doubling: vEcoli 86 %, v2ecoli WITH 51 %, reverted 49 %. Generations
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: Clean 2-&gt;4 origin doubling: vEcoli 86 %, viva-ecoli-core WITH 51 %, reverted 49 %. Generations
 born at a single origin rise from 10 % to 35 % / 33 %; never-initiating generations
 from 5 % to 14 % / 18 %. These are MEANS: unlike clean 2-&gt;4, the born-at-one share does
-not separate per seed (vEcoli 0.0-16.7 %, v2ecoli 16.7-61.1 %, touching at 16.7 %).
+not separate per seed (vEcoli 0.0-16.7 %, viva-ecoli-core 16.7-61.1 %, touching at 16.7 %).
 </code>
           
           <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: authored</code>
@@ -2623,56 +2623,56 @@ pass_if: "reported for all three arms"</pre>
     
     <div class="decide-section" style="margin-top:18px">
       <h3 class="overview-label">Conclusion</h3>
-      <div class="conclusion-md" style="background:#f8fafc;padding:12px;border-left:3px solid #94a3b8;border-radius:3px;font-size:0.9em;line-height:1.5" data-edit-kind="study" data-edit-field="conclusion" data-edit-value="The two engines do not overlap. Every v2ecoli lineage achieves clean 2 -&gt; 4 origin doubling
+      <div class="conclusion-md" style="background:#f8fafc;padding:12px;border-left:3px solid #94a3b8;border-radius:3px;font-size:0.9em;line-height:1.5" data-edit-kind="study" data-edit-field="conclusion" data-edit-value="The two engines do not overlap. Every viva-ecoli-core lineage achieves clean 2 -&gt; 4 origin doubling
 less often than every vEcoli lineage (22.2-72.2 % against 77.8-100.0 %, a 5.6-point margin),
-and every one of the three vEcoli lineages divides faster than every one of the six v2ecoli
+and every one of the three vEcoli lineages divides faster than every one of the six viva-ecoli-core
 lineages (50.4-55.5 min against 55.8-62.0 min) -- though that second separation has a margin
 of only 0.3 min and is therefore fragile, which is why the cycling statistic, not tau, carries
-the claim. The separation holds across two independently built v2ecoli
+the claim. The separation holds across two independently built viva-ecoli-core
 configurations that are indistinguishable from each other (p = 0.621), so it is a property of
-v2ecoli rather than of one build, and it does not depend on how DnaA nucleotide state is
+viva-ecoli-core rather than of one build, and it does not depend on how DnaA nucleotide state is
 handled. Both p-values sit at or near the floor for a 3-versus-6 design (1 / C(9,3) = 0.0119),
 which means the ORDERING is unambiguous while the MAGNITUDE -- nominally +6.8 min -- is not
 well estimated at this seed count.
 
 What separates the engines is origin cycling, not bulk growth. The tau distribution is bimodal
-by origin count rather than shifted: across 126 v2ecoli generations a cell born at two origins
+by origin count rather than shifted: across 126 viva-ecoli-core generations a cell born at two origins
 divides in 60.0 min or less and a cell born at one takes 60.1 min or more, with no overlap.
-v2ecoli loses roughly a third of its clean origin doublings relative to vEcoli, and those lost
+viva-ecoli-core loses roughly a third of its clean origin doublings relative to vEcoli, and those lost
 cycles are what the doubling-time gap is made of. The generations that skip initiation look
 healthy at 50-59 min; their daughters, born at a single origin, are the ones forced past C + D.
 One qualification: the SHARE of generations born at a single origin rises from 10 % to about
-34 % on the mean but does NOT separate per seed (vEcoli 0.0-16.7 %, v2ecoli 16.7-61.1 %,
+34 % on the mean but does NOT separate per seed (vEcoli 0.0-16.7 %, viva-ecoli-core 16.7-61.1 %,
 touching at 16.7 %), so the robust cycling statistic is clean 2 -&gt; 4, not births at one origin.
 
 Separately, and not to be confused with the above: neither engine reaches the 44.0 min both
-declare -- vEcoli misses by 20 %, v2ecoli by 35 %. That shortfall from target is inherited
+declare -- vEcoli misses by 20 %, viva-ecoli-core by 35 %. That shortfall from target is inherited
 from the shared calibration, since vEcoli contains no DnaA code at all. The shortfall is
-shared; the gap between the engines is v2ecoli&#39;s own.
-" data-edit-multiline data-edit-label="Conclusion"><p>The two engines do not overlap. Every v2ecoli lineage achieves clean 2 -&gt; 4 origin doubling
+shared; the gap between the engines is viva-ecoli-core&#39;s own.
+" data-edit-multiline data-edit-label="Conclusion"><p>The two engines do not overlap. Every viva-ecoli-core lineage achieves clean 2 -&gt; 4 origin doubling
 less often than every vEcoli lineage (22.2-72.2 % against 77.8-100.0 %, a 5.6-point margin),
-and every one of the three vEcoli lineages divides faster than every one of the six v2ecoli
+and every one of the three vEcoli lineages divides faster than every one of the six viva-ecoli-core
 lineages (50.4-55.5 min against 55.8-62.0 min) -- though that second separation has a margin
 of only 0.3 min and is therefore fragile, which is why the cycling statistic, not tau, carries
-the claim. The separation holds across two independently built v2ecoli
+the claim. The separation holds across two independently built viva-ecoli-core
 configurations that are indistinguishable from each other (p = 0.621), so it is a property of
-v2ecoli rather than of one build, and it does not depend on how DnaA nucleotide state is
+viva-ecoli-core rather than of one build, and it does not depend on how DnaA nucleotide state is
 handled. Both p-values sit at or near the floor for a 3-versus-6 design (1 / C(9,3) = 0.0119),
 which means the ORDERING is unambiguous while the MAGNITUDE -- nominally +6.8 min -- is not
 well estimated at this seed count.</p>
 <p>What separates the engines is origin cycling, not bulk growth. The tau distribution is bimodal
-by origin count rather than shifted: across 126 v2ecoli generations a cell born at two origins
+by origin count rather than shifted: across 126 viva-ecoli-core generations a cell born at two origins
 divides in 60.0 min or less and a cell born at one takes 60.1 min or more, with no overlap.
-v2ecoli loses roughly a third of its clean origin doublings relative to vEcoli, and those lost
+viva-ecoli-core loses roughly a third of its clean origin doublings relative to vEcoli, and those lost
 cycles are what the doubling-time gap is made of. The generations that skip initiation look
 healthy at 50-59 min; their daughters, born at a single origin, are the ones forced past C + D.
 One qualification: the SHARE of generations born at a single origin rises from 10 % to about
-34 % on the mean but does NOT separate per seed (vEcoli 0.0-16.7 %, v2ecoli 16.7-61.1 %,
+34 % on the mean but does NOT separate per seed (vEcoli 0.0-16.7 %, viva-ecoli-core 16.7-61.1 %,
 touching at 16.7 %), so the robust cycling statistic is clean 2 -&gt; 4, not births at one origin.</p>
 <p>Separately, and not to be confused with the above: neither engine reaches the 44.0 min both
-declare -- vEcoli misses by 20 %, v2ecoli by 35 %. That shortfall from target is inherited
+declare -- vEcoli misses by 20 %, viva-ecoli-core by 35 %. That shortfall from target is inherited
 from the shared calibration, since vEcoli contains no DnaA code at all. The shortfall is
-shared; the gap between the engines is v2ecoli's own.</p>
+shared; the gap between the engines is viva-ecoli-core's own.</p>
 </div>
     </div>
     
@@ -2700,7 +2700,7 @@ shared; the gap between the engines is v2ecoli's own.</p>
       <h3 class="overview-label">Limitations</h3>
       <p class="muted" style="margin:0 0 6px 0;font-size:0.85em">What this study explicitly does NOT validate (prevents overclaim).</p>
       <ul style="margin:0 0 0 18px;padding:0;font-size:0.93em">
-        <li style="margin:2px 0">3 seeds per arm. Both engine contrasts sit just inside p = 0.05 (0.047, 0.042). The direction is consistent across every seed, but this is below the replication floor a causal claim normally needs, so the gate on the contrast is a regression pin, not an acceptance criterion.</li><li style="margin:2px 0">The reverted arm is a whole-commit revert of c44e0132, not a one-reaction deletion. That commit also added a DnaA+ADP rate row that did not exist before it; without the row, DnaA+ADP is solved to equilibrium every tick and DnaA-ATP is pinned at 99.85 %. The WITH-vs-reverted null is therefore expected by construction and does not isolate the hydrolysis reaction.</li><li style="margin:2px 0">One medium only. Whether the inherited deficit appears in richer or poorer media is untested.</li><li style="margin:2px 0">The nine lineage runs are NOT emitter-persisted in this repository, so the dashboard reports runs_without_emitter. This is deliberate: the distilled per-tick parquet is 127 MB and lives in sibling checkouts, so only the 189 derived per-generation rows this study actually needs were vendored (15 KB, investigations/vecoli-v2ecoli-comparison/inputs/datasets/ calibration_series.json). Every figure and statistic regenerates from that file alone; scripts/extract_calibration_series.py regenerates the file itself from the original runs. The trade-off is that per-tick trajectories cannot be re-interrogated from this checkout.</li><li style="margin:2px 0">vEcoli&#39;s per-generation values come from its own distilled summaries rather than from a parquet file read by the same function. Both are derived from the per-tick series, so the source is consistent, but the code path differs.</li>
+        <li style="margin:2px 0">3 seeds per arm. Both engine contrasts sit just inside p = 0.05 (0.047, 0.042). The direction is consistent across every seed, but this is below the replication floor a causal claim normally needs, so the gate on the contrast is a regression pin, not an acceptance criterion.</li><li style="margin:2px 0">The reverted arm is a whole-commit revert of c44e0132, not a one-reaction deletion. That commit also added a DnaA+ADP rate row that did not exist before it; without the row, DnaA+ADP is solved to equilibrium every tick and DnaA-ATP is pinned at 99.85 %. The WITH-vs-reverted null is therefore expected by construction and does not isolate the hydrolysis reaction.</li><li style="margin:2px 0">One medium only. Whether the inherited deficit appears in richer or poorer media is untested.</li><li style="margin:2px 0">The nine lineage runs are NOT emitter-persisted in this repository, so the dashboard reports runs_without_emitter. This is deliberate: the distilled per-tick parquet is 127 MB and lives in sibling checkouts, so only the 189 derived per-generation rows this study actually needs were vendored (15 KB, investigations/whole-cell-model-comparison/inputs/datasets/ calibration_series.json). Every figure and statistic regenerates from that file alone; scripts/extract_calibration_series.py regenerates the file itself from the original runs. The trade-off is that per-tick trajectories cannot be re-interrogated from this checkout.</li><li style="margin:2px 0">vEcoli&#39;s per-generation values come from its own distilled summaries rather than from a parquet file read by the same function. Both are derived from the per-tick series, so the source is consistent, but the code path differs.</li>
       </ul>
     </div>
     
@@ -2748,8 +2748,8 @@ shared; the gap between the engines is v2ecoli's own.</p>
       
       <li style="display:flex;align-items:flex-start;gap:8px">
         <button type="button" class="action-btn study-finding-del" data-id="F-01" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
-        <span>vEcoli and v2ecoli separate completely in glucose minimal: no v2ecoli lineage is as fast as
-any vEcoli lineage, and no v2ecoli lineage cycles origins as cleanly as any vEcoli lineage.
+        <span>vEcoli and viva-ecoli-core separate completely in glucose minimal: no viva-ecoli-core lineage is as fast as
+any vEcoli lineage, and no viva-ecoli-core lineage cycles origins as cleanly as any vEcoli lineage.
  <span class="muted small">(confirms)</span></span>
       </li>
       
@@ -2762,8 +2762,8 @@ calibration, not introduced by v2ecoli.
       
       <li style="display:flex;align-items:flex-start;gap:8px">
         <button type="button" class="action-btn study-finding-del" data-id="F-03" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
-        <span>v2ecoli runs slower than upstream vEcoli, and the gap reproduces across two independently
-built v2ecoli configurations.
+        <span>viva-ecoli-core runs slower than upstream vEcoli, and the gap reproduces across two independently
+built viva-ecoli-core configurations.
  <span class="muted small">(partial)</span></span>
       </li>
       
@@ -2837,11 +2837,11 @@ daughters.
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "08769a91755cb5dbe1b11e0ef02078c399581bb8", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/08769a91755cb5dbe1b11e0ef02078c399581bb8", "branch": "main", "lockfile": "uv.lock@28be45b4b007", "generated_at": "2027-01-01 17:31 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-ecoli-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-ecoli-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-ecoli-studies", "repo_url": "https://github.com/vivarium-collective/viva-ecoli-studies", "commit": "e733f1921dbf43f15ad3b2cf2da23d01f7fd4995", "commit_url": "https://github.com/vivarium-collective/viva-ecoli-studies/commit/e733f1921dbf43f15ad3b2cf2da23d01f7fd4995", "branch": "main", "lockfile": "uv.lock@28be45b4b007", "generated_at": "2027-01-01 18:04 UTC"} };</script>
 <script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "cloud-run-progress.js", "loom-embed.js", "composite-card.js", "confirm-modal.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "vecoli-cmp-01-calibration-baseline";
-window.__STUDY_INVESTIGATION__ = "vecoli-v2ecoli-comparison";  // owning investigation (feedback save routing)
+window.__STUDY_INVESTIGATION__ = "whole-cell-model-comparison";  // owning investigation (feedback save routing)
 window._study = null;  // populated by _bootstrapStudy() in study-detail.js
 
 // Save handler for the Conditions → Model settings editable rows.
