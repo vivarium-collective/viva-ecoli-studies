@@ -140,10 +140,10 @@ acceptance_criteria:
   behavior: md-patch-returns-stable-area-per-lipid-thickness-diffusion
   classification: primary
   status: partial
-- study: m03-structure-grounded-footprints-crowding
-  behavior: im-om-protein-area-fraction-within-measured-25-40-percent
+- study: m03-im-om-crowding
+  behavior: im-om-crowding-reaches-measured-25-40-percent
   classification: primary
-  status: planned
+  status: partial
 - study: m04-spanning-complexes-asymmetry
   behavior: spanning-complexes-placed-with-correct-topology-and-om-lps-asymmetry
   classification: primary
@@ -155,6 +155,7 @@ acceptance_criteria:
 members:
 - m01-bilayer-geometry-lipid-census
 - m02-cg-patch-md-calibration
+- m03-im-om-crowding
 glossary:
 - term: Leaflet-resolved bilayer
   definition: |-
