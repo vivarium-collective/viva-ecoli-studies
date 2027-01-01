@@ -18,7 +18,7 @@ closure_summary: |
   emergent organization, fuller membrane proteome, crowding-aware protein diffusion.
 
 question: |
-  Does v2ecoli's simulated molecular census physically fit inside a real E. coli
+  Does viva-ecoli-core's simulated molecular census physically fit inside a real E. coli
   envelope at measured macromolecular crowding — and which packing method makes it
   fit like a real cell? If the counts the whole-cell model produces cannot be
   packed into the cell's actual volume without steric clashes, that is a structural
@@ -47,7 +47,7 @@ executive:
     anchored by the birth→pre-division baseline pack (s01).
   verdict: |
     THE SIMULATED CENSUS PHYSICALLY FITS. Packed into a real gram-negative envelope at
-    declared cell-cycle times, v2ecoli's molecular inventory occupies the cell at
+    declared cell-cycle times, viva-ecoli-core's molecular inventory occupies the cell at
     physiological crowding with NO steric over-fill — so the whole-cell model's abundances
     are structurally honest and are NOT falsified by geometry (this investigation's central
     falsifiable claim).
@@ -175,7 +175,7 @@ followups:
       Port the ecoli_3d package (build.py packing engine, pack_step.py EcoliPackStep,
       ecoli_structural composite, acceptance.py, viewers, publish) from the 3d-ecoli
       workspace into v2ecoli/structural/, registering v2ecoli.composites.ecoli_structural,
-      so this investigation is native to v2ecoli and 3d-ecoli can be archived. Keep it
+      so this investigation is native to viva-ecoli-core and 3d-ecoli can be archived. Keep it
       OUT of sms-ecoli's imported_investigations allow-list.
   - id: commit-golden-pack-fixture
     rationale: |

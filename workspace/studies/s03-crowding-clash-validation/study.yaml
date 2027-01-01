@@ -37,7 +37,7 @@ findings:
     pack-proxy volumes. See method below.
 
     MW-BASED RESULT (2026-11-01, full bulk census from the birth-state fixture; MW per species
-    from v2ecoli sim_data, all 16,321 species matched). Using partial specific volumes
+    from viva-ecoli-core sim_data, all 16,321 species matched). Using partial specific volumes
     (protein 0.73, RNA 0.53 cm³/g) and EXCLUDING metabolite + water submasses:
       - protein 165 fg, free RNA 13 fg → macromolecular volume 0.127 fL
       - OCCUPANCY 0.11 v/v, 154 mg/mL, in the 1.153 fL cell.
@@ -81,7 +81,7 @@ findings:
 method: |
   Corrected crowding method (to run next):
   1. Per-ingredient MOLECULAR volume via the partial specific volume: V ≈ 1.21 Å³/Da × MW,
-     with MW per species pulled from v2ecoli sim_data (bulk/complex masses) rather than the
+     with MW per species pulled from viva-ecoli-core sim_data (bulk/complex masses) rather than the
      pack's voxel proxy. (SASA/atomic volume from the deposited structure is the higher-fidelity
      alternative where a PDB/CIF is available.)
   2. Occupancy = Σ (count_i × V_i) / cytoplasm capsule volume (use the cytoplasm compartment,
@@ -122,7 +122,7 @@ followups:
     cytoplasmic-crowding comparison, which raises occupancy ~1.5× over the whole-cell volume.
 - id: mw-table-done
   rationale: |
-    DONE — per-species MW pulled from v2ecoli sim_data (out/cache/simData.cPickle,
+    DONE — per-species MW pulled from viva-ecoli-core sim_data (out/cache/simData.cPickle,
     bulk_molecules.bulk_data mass submasses); all 16,321 census species matched. Kept here as
     the provenance anchor for the MW-based volumes.
 - id: predivision-capsule-compartment-shape
