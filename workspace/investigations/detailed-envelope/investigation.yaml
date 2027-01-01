@@ -36,6 +36,9 @@ description: |
                                               D_lipid; the calibration constants for A
     m03  structure-grounded footprints     — OPM/AlphaFold transmembrane cross-sections;
          + IM/OM area crowding               leaflet-aware pack; true IM/OM area fraction
+         [protein-footprint half BUILT:      OPM_FOOTPRINTS.md + code/m03_opm_footprints.py;
+          midplane per-chain cross-sections   17 key proteins (OM median ~12.4, IM ~7.7 nm^2),
+          for 17 key membrane proteins]       confidence-flagged; pairs with membrane_budget (PR #1108)
     m04  spanning complexes + asymmetry    — divisome, SecYEG, respiratory chain/ATP synthase,
                                               AcrAB-TolC with correct topology; OM LPS asymmetry
     m05  membrane diffusion / function     — lateral diffusion + accessibility in the packed
