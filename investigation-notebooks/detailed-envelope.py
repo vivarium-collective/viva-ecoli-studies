@@ -300,3 +300,26 @@ STUDY_YAML = str(STUDY_DIR / "study.yaml")
 RUNS_DB = str(STUDY_DIR / "runs.db")
 
 print("No baseline composite declared for this study — nothing to build.")
+
+# ## Study: IM/OM protein-area crowding (`m03-im-om-crowding`)
+#
+# **Question.** What fraction of the E. coli inner- and outer-membrane area is occupied by integral membrane
+# proteins, and does a structure-grounded count reach the measured ~25-40% crowding? This is the
+# first quantitative payoff of the detailed-envelope pipeline: it combines the real membrane-protein
+# copy numbers (sim_data) with structure-grounded transmembrane footprints (OPM, study m03's
+# footprint piece) under an HONEST integral-vs-peripheral filter -- replacing s05's flat footprints
+# and its over-unity 3D-proxy occupancy with an analytical area budget.
+
+# ### Parameters
+
+# ### Run
+#
+# _Set `STEPS`, then run. Each composite is built live from its (edited) spec above and run; a composite whose module processes aren't implemented yet reports the error instead of crashing. Set `RERUN = False` to skip re-simulating._
+
+# === Study: m03-im-om-crowding ===
+STUDY = 'm03-im-om-crowding'
+STUDY_DIR = REPO / 'workspace/studies' / STUDY
+STUDY_YAML = str(STUDY_DIR / "study.yaml")
+RUNS_DB = str(STUDY_DIR / "runs.db")
+
+print("No baseline composite declared for this study — nothing to build.")
