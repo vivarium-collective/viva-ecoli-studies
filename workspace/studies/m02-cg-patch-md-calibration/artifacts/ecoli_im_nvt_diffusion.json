@@ -1,0 +1,22 @@
+{
+  "composition": "E. coli inner membrane PE/PG 75:25 (cardiolipin folded into PG; no CL itp)",
+  "phase": "dedicated NVT (barostat removed, box frozen at equilibrated area)",
+  "n_lipids": 128,
+  "n_POPE": 96,
+  "n_POPG": 32,
+  "n_per_leaflet": 64,
+  "temperature_K": 310.0,
+  "nvt_prod_ns": 8.0,
+  "area_per_lipid_nm2": 0.764,
+  "area_std_nm2": 0.018,
+  "bilayer_thickness_po4_nm": 1.714,
+  "msd_fit_window_ns": [
+    0.8,
+    4.78
+  ],
+  "D_lateral_nm2_per_ns": 0.0714,
+  "D_lateral_um2_per_s": 71.431,
+  "D_lateral_cm2_per_s": "7.14e-05",
+  "D_block_err_um2_per_s": 27.775,
+  "wall_s": 416.8
+}

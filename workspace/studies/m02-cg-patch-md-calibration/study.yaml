@@ -22,8 +22,9 @@ method: |
   The E. coli-composition refinement builds a mixed POPE:POPG 75:25 bilayer (same geometry and
   protocol) and runs it identically.
   (analysis: investigations/detailed-envelope/code/m02_pope_md.py [POPE baseline] +
-   m02b_ecoli_composition_md.py [PE/PG mix]; artifacts: pope_md_observables.json +
-   ecoli_im_md_observables.json; platform CPU, ~77 s each.)
+   m02b_ecoli_composition_md.py [PE/PG mix] + m02c_nvt_diffusion.py [dedicated NVT + the
+   over-expansion correction]; artifacts: pope_md_observables.json + ecoli_im_md_observables.json +
+   ecoli_im_nvt_diffusion.json; platform CPU, ~1-7 min each.)
 findings:
 - summary: |
     GO CONFIRMED 2027-01-01. The viva-genesis Martini + OpenMM pipeline builds and runs an E.
@@ -54,6 +55,27 @@ findings:
     same placement builds the mix; residues are written grouped so martini_openmm's sequential
     molecule mapping matches. This closes most of the composition caveat: PE + PG (~95% of the IM)
     are now real; cardiolipin and the LPS-asymmetric OM patch remain.
+- summary: |
+    DEDICATED NVT DIFFUSION PHASE 2027-01-01 (artifact ecoli_im_nvt_diffusion.json, script
+    m02c_nvt_diffusion.py) -- and an IMPORTANT CORRECTION it surfaced. The protocol the earlier
+    findings called for was implemented correctly: barostat-equilibrate, sample the MEAN leaflet
+    area over a 20-snapshot stretch, rescale+freeze the box at that mean, REMOVE the barostat, run
+    8 ns NVT (COM-removed), fit D over a linear window with a block-averaged error bar.
+    Running it revealed that the earlier area-per-lipid numbers (POPE 0.659, PE/PG 0.683) were a
+    PRE-EQUILIBRIUM TRANSIENT. Under proper (longer) equilibration the box-derived leaflet area of
+    this minimal lattice-built patch settles at 0.764 +/- 0.018 nm^2 -- ~15% ABOVE the experimental
+    E. coli value (~0.63-0.65 nm^2) -- i.e. the patch does not hold a physiological density. (The
+    reported 1.71 nm thickness is a metric artifact: it implies a halved lipid volume, which is
+    unphysical; the PO4 split-at-mean thickness estimator collapses as the membrane disorders. The
+    box-derived AREA is the trustworthy number.) D measured at this over-expanded area is ~71 um^2/s
+    (7e-5 cm^2/s), an OVERESTIMATE for the same reason.
+    CONCLUSION: the NVT protocol is sound, but the hand-rolled lattice builder is NOT calibration-
+    grade -- it over-expands. A trustworthy area/thickness/D needs a validated bilayer construction
+    (insane.py or CHARMM-GUI Martini Maker: packed tails, adequate hydration, proper equilibration)
+    run through this same NVT protocol. Until then, method A should ground its area-per-lipid on the
+    EXPERIMENTAL literature value (~0.65 nm^2), which method B is meant to CONFIRM, not on this
+    patch's transient. The m02 GO on MD FEASIBILITY stands; the confidence in the specific calibrated
+    VALUE is lowered to provisional.
 conditions:
 - name: pope-baseline
   note: Pure POPE (the ~75% E. coli inner-membrane lipid); the composition baseline.
@@ -64,10 +86,14 @@ acceptance_criteria:
   classification: primary
   status: partial
   note: |
-    Area-per-lipid and thickness are stable and physiological for both the POPE baseline
-    (0.659 nm^2 / 3.14 nm) and the E. coli PE/PG mix (0.683 nm^2 / 3.07 nm) -> PASS for those two.
-    Diffusion is order-right but not yet calibration-tight (needs the NVT phase). Composition now
-    covers PE + PG (~95% of the IM); cardiolipin and the LPS-asymmetric OM patch remain.
+    REVISED 2027-01-01 after the dedicated NVT phase. The MD pipeline runs and emits the right
+    OBSERVABLES (area, thickness, D) in ~minutes -> the feasibility GO stands. BUT the specific
+    VALUES are now provisional, not settled: the short-run area-per-lipid (0.659/0.683) was a
+    pre-equilibrium transient; proper equilibration of this hand-rolled lattice patch over-expands
+    to 0.764 +/- 0.018 nm^2 (box-derived), above the experimental ~0.65, so the builder is not
+    calibration-grade. Thickness estimator degrades as the membrane disorders; D at the over-
+    expanded area (~71 um^2/s) is an overestimate. PARTIAL: feasibility PASS, calibration-grade
+    values PENDING a validated bilayer construction (insane.py / CHARMM-GUI) + this NVT protocol.
 followups:
 - id: ecoli-composition-patch
   status: partial
@@ -78,16 +104,32 @@ followups:
     mixed-composition builder into viva_genesis.membranes.martini_bilayer (currently a standalone
     script in this investigation's code/) is the reuse followup.
 - id: dedicated-diffusion-phase
+  status: done
   rationale: |
-    Add a barostat-off NVT production (>=10 ns, COM-removed, block-averaged) at the equilibrated
-    area to turn the order-right diffusion into a calibration-grade D_lipid for m05.
+    DONE (m02c_nvt_diffusion.py): barostat-off NVT at the frozen mean area, COM-removed, windowed
+    fit + block error. It WORKED as a protocol but exposed that the lattice builder over-expands
+    (0.764 nm^2), so the D it returns (~71 um^2/s) is at an over-expanded state and not yet
+    calibration-grade. Superseded by build-validated-bilayer below.
+- id: build-validated-bilayer
+  rationale: |
+    Replace the hand-rolled lattice builder with a validated Martini bilayer construction (insane.py
+    or CHARMM-GUI Martini Maker: properly packed tails, adequate hydration, standard equilibration),
+    then run it through the existing NVT protocol. Only then are area-per-lipid / thickness / D
+    calibration-grade. This is the real unblock for a trustworthy method-B calibration.
 - id: calibrate-the-packer
   rationale: |
-    Feed the equilibrated area-per-lipid (0.66 nm^2) into method A's membrane ingredient as the
-    per-lipid area, so the whole-envelope pack inherits the MD-calibrated crowding.
+    Feed method A's membrane ingredient a per-lipid area. Until build-validated-bilayer lands, use
+    the EXPERIMENTAL literature value (~0.65 nm^2), NOT this patch's transient; method B is meant to
+    CONFIRM that value. (The engine spec already defaults APL to 0.66 nm^2, which is literature-
+    grounded, so the ~27M-lipid budget is defensible on that basis meanwhile.)
 conclusion_logic: |
-  Go/no-go decision for the investigation: GO. The MD pipeline is proven to return physiological
-  area-per-lipid and thickness for an E. coli lipid in ~77 s, which is the ground truth method A
-  needs; diffusion is order-right with a clear path to a tight value. Acceptance stays partial
-  until the composition is the full PE/PG/CL(+LPS) mix and the diffusion has its dedicated NVT
-  phase. This clears the investment in method A's parsimony membrane ingredient type.
+  Go/no-go for the investigation: GO on FEASIBILITY -- the MD pipeline builds, simulates and emits
+  the envelope observables (area, thickness, D) in minutes, which clears the investment in method
+  A's parsimony membrane ingredient. But the dedicated NVT phase (2027-01-01) lowered confidence in
+  the specific calibrated VALUES: the attractive short-run 0.66 nm^2 was a pre-equilibrium transient,
+  and this hand-rolled lattice patch over-expands to 0.764 nm^2 under proper equilibration, so it is
+  not calibration-grade. The honest state: method B's MACHINERY is proven; a trustworthy area/D
+  calibration is PENDING a validated bilayer construction (build-validated-bilayer). Method A
+  meanwhile grounds its per-lipid area on the experimental literature value (~0.65 nm^2, which
+  method B will confirm), not on this patch -- so the engine's ~27M-lipid budget stands on that
+  literature basis. Acceptance stays partial accordingly.
