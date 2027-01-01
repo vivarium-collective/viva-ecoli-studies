@@ -19,8 +19,11 @@ method: |
   production sampled every 500 steps. Area-per-lipid from the barostat-equilibrated box; bilayer
   thickness from the PO4 head-bead leaflet separation; lateral diffusion from a PBC-unwrapped,
   COM-drift-removed MSD of the PO4 beads (D = slope/4 over the late half).
-  (analysis: investigations/detailed-envelope/code/m02_pope_md.py;
-   artifact: artifacts/pope_md_observables.json; platform CPU, ~77 s wall.)
+  The E. coli-composition refinement builds a mixed POPE:POPG 75:25 bilayer (same geometry and
+  protocol) and runs it identically.
+  (analysis: investigations/detailed-envelope/code/m02_pope_md.py [POPE baseline] +
+   m02b_ecoli_composition_md.py [PE/PG mix]; artifacts: pope_md_observables.json +
+   ecoli_im_md_observables.json; platform CPU, ~77 s each.)
 findings:
 - summary: |
     GO CONFIRMED 2027-01-01. The viva-genesis Martini + OpenMM pipeline builds and runs an E.
@@ -39,23 +42,41 @@ findings:
       2. Diffusion needs a dedicated NVT phase. The membrane barostat's coordinate rescaling and
          the short (1 ns) window inflate the MSD ~4x; a trustworthy D_lipid needs the box frozen
          at the equilibrated area, COM-removed, over a longer (>=10 ns) production.
+- summary: |
+    E. coli COMPOSITION REFINEMENT 2027-01-01 (artifact ecoli_im_md_observables.json). A mixed
+    PE/PG bilayer at the E. coli inner-membrane composition (POPE:POPG 75:25 = 96:32 lipids;
+    cardiolipin's ~5% folded into PG because Martini 3 cardiolipin is not in the shipped
+    phospholipid library) ran under the same protocol, ~76 s:
+      - area-per-lipid    = 0.683 nm^2   (physiological; PG's larger head slightly raises it vs POPE 0.659)
+      - bilayer thickness = 3.07 nm
+      - lateral diffusion ~ 0.065 nm^2/ns = 6.5e-7 cm^2/s  (order-right, ~2x Martini-typical -- tighter than the POPE run)
+    POPE and POPG share an identical 12-bead layout (only the head differs, NH3 -> GL0), so the
+    same placement builds the mix; residues are written grouped so martini_openmm's sequential
+    molecule mapping matches. This closes most of the composition caveat: PE + PG (~95% of the IM)
+    are now real; cardiolipin and the LPS-asymmetric OM patch remain.
 conditions:
 - name: pope-baseline
-  note: Pure POPE (the ~75% E. coli inner-membrane lipid); the composition baseline before the PE/PG/CL mix.
+  note: Pure POPE (the ~75% E. coli inner-membrane lipid); the composition baseline.
+- name: ecoli-im-pe-pg
+  note: Mixed POPE:POPG 75:25 -- the E. coli inner-membrane composition (cardiolipin folded into PG; no CL itp).
 acceptance_criteria:
 - name: md-patch-returns-stable-area-per-lipid-thickness-diffusion
   classification: primary
   status: partial
   note: |
-    Area-per-lipid (0.659 nm^2) and thickness (3.14 nm) are stable and physiological -> PASS for
-    those two. Diffusion is order-right but not yet calibration-tight (needs the NVT phase). The
-    patch is pure POPE, not the full E. coli PE/PG/CL + LPS composition from m01.
+    Area-per-lipid and thickness are stable and physiological for both the POPE baseline
+    (0.659 nm^2 / 3.14 nm) and the E. coli PE/PG mix (0.683 nm^2 / 3.07 nm) -> PASS for those two.
+    Diffusion is order-right but not yet calibration-tight (needs the NVT phase). Composition now
+    covers PE + PG (~95% of the IM); cardiolipin and the LPS-asymmetric OM patch remain.
 followups:
 - id: ecoli-composition-patch
+  status: partial
   rationale: |
-    build_pope_bilayer is POPE-only. Extend it to the m01 composition (PE/PG/cardiolipin ~75/20/5
-    inner-membrane patch; an LPS-asymmetric outer-membrane patch) so the calibration matches the
-    real envelope, not just its dominant lipid.
+    DONE for PE/PG: a mixed POPE:POPG 75:25 inner-membrane patch now calibrates (area 0.683 nm^2).
+    REMAINING: add Martini 3 cardiolipin (its itp is not in the shipped phospholipid library) for
+    the true ~75/20/5 split, and build an LPS-asymmetric outer-membrane patch. Upstreaming the
+    mixed-composition builder into viva_genesis.membranes.martini_bilayer (currently a standalone
+    script in this investigation's code/) is the reuse followup.
 - id: dedicated-diffusion-phase
   rationale: |
     Add a barostat-off NVT production (>=10 ns, COM-removed, block-averaged) at the equilibrated
