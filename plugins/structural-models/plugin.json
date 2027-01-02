@@ -1,0 +1,15 @@
+{
+  "css": ["panel.css"],
+  "js": ["panel.js"],
+  "panels": [
+    {
+      "id": "structural-models",
+      "title": "Structural models",
+      "icon": "cell",
+      "group": "Structural",
+      "side": "left",
+      "mode": "page",
+      "entry": "StructuralModelsPanel"
+    }
+  ]
+}

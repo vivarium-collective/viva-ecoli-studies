@@ -1,0 +1,4484 @@
+{
+ "ingredients": {
+  "70S_ribosome": {
+   "display_name": "Active ribosome (70S, translating)",
+   "category": "Translation",
+   "count": 24200,
+   "structure": {
+    "db": "rcsb",
+    "id": "4YBB",
+    "fmt": "cif"
+   }
+  },
+  "30S_subunit": {
+   "display_name": "30S ribosomal subunit (free)",
+   "category": "Translation",
+   "count": 5442,
+   "structure": {
+    "db": "rcsb",
+    "id": "2AVY",
+    "fmt": "pdb"
+   }
+  },
+  "50S_subunit": {
+   "display_name": "50S ribosomal subunit (free)",
+   "category": "Translation",
+   "count": 5302,
+   "structure": {
+    "db": "rcsb",
+    "id": "2AW4",
+    "fmt": "pdb"
+   }
+  },
+  "rna_polymerase": {
+   "display_name": "RNA polymerase",
+   "category": "Transcription",
+   "count": 2306,
+   "structure": {
+    "db": "rcsb",
+    "id": "4YG2",
+    "fmt": "pdb"
+   }
+  },
+  "groel": {
+   "display_name": "GroEL/ES chaperonin",
+   "category": "Protein folding",
+   "count": 1500,
+   "structure": {
+    "db": "rcsb",
+    "id": "1AON",
+    "fmt": "pdb"
+   }
+  },
+  "EG10367-MONOMER": {
+   "display_name": "glyceraldehyde-3-phosphate dehydrogenase (GAPDH)",
+   "category": "Metabolism",
+   "count": 29591,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9B2"
+   }
+  },
+  "EG10544-MONOMER": {
+   "display_name": "murein lipoprotein",
+   "category": "Envelope",
+   "count": 289942,
+   "structure": {
+    "db": "alphafold",
+    "id": "P69776"
+   }
+  },
+  "EG50003-MONOMER": {
+   "display_name": "acyl carrier protein",
+   "category": "Metabolism",
+   "count": 150116,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6A8"
+   }
+  },
+  "EG10669-MONOMER": {
+   "display_name": "outer membrane protein A",
+   "category": "Envelope",
+   "count": 17321,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A910"
+   }
+  },
+  "EG11036-MONOMER": {
+   "display_name": "translation elongation factor Tu 1",
+   "category": "Translation",
+   "count": 76715,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0CE47"
+   }
+  },
+  "EG11384-MONOMER": {
+   "display_name": "alkyl hydroperoxide reductase, AhpC component",
+   "category": "Metabolism",
+   "count": 76434,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AE08"
+   }
+  },
+  "EG10673-MONOMER": {
+   "display_name": "DLP12 prophage; omptin family outer membrane protease OmpT",
+   "category": "Protein folding",
+   "count": 24154,
+   "structure": {
+    "db": "alphafold",
+    "id": "P09169"
+   }
+  },
+  "EG12204-MONOMER": {
+   "display_name": "transcription antiterminator and regulator of mRNA stability CspC",
+   "category": "Transcription",
+   "count": 44045,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9Y6"
+   }
+  },
+  "EG10308-MONOMER": {
+   "display_name": "type 1 fimbriae major subunit",
+   "category": "Envelope",
+   "count": 41115,
+   "structure": {
+    "db": "alphafold",
+    "id": "P04128"
+   }
+  },
+  "EG11037-MONOMER": {
+   "display_name": "translation elongation factor Tu 2",
+   "category": "Translation",
+   "count": 15254,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0CE48"
+   }
+  },
+  "EG50004-MONOMER": {
+   "display_name": "ribosome modulation factor",
+   "category": "Translation",
+   "count": 36055,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFW2"
+   }
+  },
+  "EG10684-MONOMER": {
+   "display_name": "peptidoglycan-associated outer membrane lipoprotein Pal",
+   "category": "Envelope",
+   "count": 17017,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A912"
+   }
+  },
+  "EG12117-MONOMER": {
+   "display_name": "outer membrane protein X",
+   "category": "Envelope",
+   "count": 26982,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A917"
+   }
+  },
+  "G7087-MONOMER": {
+   "display_name": "PTS system regulator TmaR",
+   "category": "Regulation",
+   "count": 26177,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8M6"
+   }
+  },
+  "G6763-MONOMER": {
+   "display_name": "PQQ-like domain-containing protein YncE",
+   "category": "Metabolism",
+   "count": 22433,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76116"
+   }
+  },
+  "EG10360-MONOMER": {
+   "display_name": "elongation factor G",
+   "category": "Translation",
+   "count": 22274,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6M8"
+   }
+  },
+  "G6823-MONOMER": {
+   "display_name": "Qin prophage; protein GnsB",
+   "category": "Metabolism",
+   "count": 17513,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77695"
+   }
+  },
+  "EG11003-MONOMER": {
+   "display_name": "trigger factor",
+   "category": "Protein folding",
+   "count": 17368,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A850"
+   }
+  },
+  "EG10504-MONOMER": {
+   "display_name": "translation initiation factor IF-1",
+   "category": "Translation",
+   "count": 16897,
+   "structure": {
+    "db": "alphafold",
+    "id": "P69222"
+   }
+  },
+  "EG10758-MONOMER": {
+   "display_name": "peptidyl-prolyl <i>cis-trans</i> isomerase B",
+   "category": "Protein folding",
+   "count": 12918,
+   "structure": {
+    "db": "alphafold",
+    "id": "P23869"
+   }
+  },
+  "EG10230-MONOMER": {
+   "display_name": "RNA polymerase-binding transcription factor DksA",
+   "category": "Transcription",
+   "count": 12636,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ABS1"
+   }
+  },
+  "EG11033-MONOMER": {
+   "display_name": "protein chain elongation factor EF-Ts",
+   "category": "Translation",
+   "count": 11018,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6P1"
+   }
+  },
+  "EG10155-MONOMER": {
+   "display_name": "Fe-catecholate outer membrane transporter CirA",
+   "category": "Envelope",
+   "count": 8024,
+   "structure": {
+    "db": "alphafold",
+    "id": "P17315"
+   }
+  },
+  "EG11277-MONOMER": {
+   "display_name": "<i>thr</i> operon leader peptide",
+   "category": "Metabolism",
+   "count": 10266,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD86"
+   }
+  },
+  "EG11508-MONOMER": {
+   "display_name": "ribosome-associated protein Sra",
+   "category": "Translation",
+   "count": 10142,
+   "structure": {
+    "db": "alphafold",
+    "id": "P68191"
+   }
+  },
+  "G6881-MONOMER": {
+   "display_name": "outer membrane lipoprotein SlyB",
+   "category": "Envelope",
+   "count": 9921,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A905"
+   }
+  },
+  "G7128-MONOMER": {
+   "display_name": "putative tagatose-1,6-bisphosphate aldolase 2 chaperone",
+   "category": "Protein folding",
+   "count": 9696,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0C8J8"
+   }
+  },
+  "G6414-MONOMER": {
+   "display_name": "Fe catecholate outer membrane transporter Fiu",
+   "category": "Envelope",
+   "count": 4909,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75780"
+   }
+  },
+  "EG10321-MONOMER": {
+   "display_name": "flagellar filament structural protein",
+   "category": "Motility",
+   "count": 7803,
+   "structure": {
+    "db": "alphafold",
+    "id": "P04949"
+   }
+  },
+  "EG10241-MONOMER": {
+   "display_name": "chaperone protein DnaK",
+   "category": "Protein folding",
+   "count": 7501,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6Y8"
+   }
+  },
+  "G7582-MONOMER": {
+   "display_name": "ubiquinone biosynthesis accessory factor UbiK",
+   "category": "Metabolism",
+   "count": 7397,
+   "structure": {
+    "db": "alphafold",
+    "id": "Q46868"
+   }
+  },
+  "EG12794-MONOMER": {
+   "display_name": "ribosome assembly factor YhbY",
+   "category": "Translation",
+   "count": 7220,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AGK4"
+   }
+  },
+  "EG12712-MONOMER": {
+   "display_name": "<i>S</i>-ribosylhomocysteine lyase",
+   "category": "Metabolism",
+   "count": 7135,
+   "structure": {
+    "db": "alphafold",
+    "id": "P45578"
+   }
+  },
+  "G7039-MONOMER": {
+   "display_name": "cystine ABC transporter periplasmic binding protein",
+   "category": "Envelope",
+   "count": 7106,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEM9"
+   }
+  },
+  "EG12043-MONOMER": {
+   "display_name": "DUF1414 domain-containing protein YejL",
+   "category": "Metabolism",
+   "count": 6549,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD24"
+   }
+  },
+  "G6240-MONOMER": {
+   "display_name": "nucleotide binding protein YajQ",
+   "category": "Metabolism",
+   "count": 6325,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8E7"
+   }
+  },
+  "EG12099-MONOMER": {
+   "display_name": "protein chain elongation factor EF-P",
+   "category": "Translation",
+   "count": 5887,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6N4"
+   }
+  },
+  "EG10335-MONOMER": {
+   "display_name": "ribosome-recycling factor",
+   "category": "Translation",
+   "count": 5717,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A805"
+   }
+  },
+  "EG10506-MONOMER": {
+   "display_name": "translation initiation factor IF-3",
+   "category": "Translation",
+   "count": 5645,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A707"
+   }
+  },
+  "G7522-MONOMER": {
+   "display_name": "protein YqgC",
+   "category": "Metabolism",
+   "count": 5566,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64570"
+   }
+  },
+  "G7312-MONOMER": {
+   "display_name": "putative oxidoreductase YfgD",
+   "category": "Metabolism",
+   "count": 5269,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76569"
+   }
+  },
+  "G6993-MONOMER": {
+   "display_name": "RutC family protein YoaB",
+   "category": "Metabolism",
+   "count": 5046,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEB7"
+   }
+  },
+  "G6623-MONOMER": {
+   "display_name": "flagellar brake protein YcgR",
+   "category": "Motility",
+   "count": 5037,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76010"
+   }
+  },
+  "EG12182-MONOMER": {
+   "display_name": "putative lipoprotein YajG",
+   "category": "Envelope",
+   "count": 5026,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADA5"
+   }
+  },
+  "G360-MONOMER": {
+   "display_name": "flagellar biosynthesis, initiation of hook assembly",
+   "category": "Motility",
+   "count": 5002,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75936"
+   }
+  },
+  "EG11545-MONOMER": {
+   "display_name": "flagellar hook-filament junction protein 2",
+   "category": "Motility",
+   "count": 5000,
+   "structure": {
+    "db": "alphafold",
+    "id": "P29744"
+   }
+  },
+  "G6151-MONOMER": {
+   "display_name": "CP4-6 prophage; protein YagN",
+   "category": "Metabolism",
+   "count": 4901,
+   "structure": {
+    "db": "alphafold",
+    "id": "P71297"
+   }
+  },
+  "EG11607-MONOMER": {
+   "display_name": "protein YciI",
+   "category": "Metabolism",
+   "count": 4881,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB55"
+   }
+  },
+  "G6833-MONOMER": {
+   "display_name": "Qin prophage; PF14282 family protein FlxA",
+   "category": "Metabolism",
+   "count": 4876,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77609"
+   }
+  },
+  "G6562-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FlgN",
+   "category": "Motility",
+   "count": 4806,
+   "structure": {
+    "db": "alphafold",
+    "id": "P43533"
+   }
+  },
+  "EG11096-MONOMER": {
+   "display_name": "Sec translocon accessory complex subunit YajC",
+   "category": "Metabolism",
+   "count": 4770,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADZ7"
+   }
+  },
+  "G7352-MONOMER": {
+   "display_name": "outer membrane protein assembly factor BamD",
+   "category": "Envelope",
+   "count": 4672,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AC02"
+   }
+  },
+  "EG10439-MONOMER": {
+   "display_name": "haemolysin expression-modulating protein Hha",
+   "category": "Metabolism",
+   "count": 4531,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACE3"
+   }
+  },
+  "G6093-MONOMER": {
+   "display_name": "outer membrane protein assembly factor BamA",
+   "category": "Envelope",
+   "count": 2585,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A940"
+   }
+  },
+  "EG11151-MONOMER": {
+   "display_name": "ribosome-associated inhibitor A",
+   "category": "Translation",
+   "count": 4365,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD49"
+   }
+  },
+  "EG11837-MONOMER": {
+   "display_name": "50S ribosomal subunit assembly factor BipA",
+   "category": "Translation",
+   "count": 4257,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0DTT0"
+   }
+  },
+  "EG12866-MONOMER": {
+   "display_name": "RNA chaperone ProQ",
+   "category": "Protein folding",
+   "count": 4183,
+   "structure": {
+    "db": "alphafold",
+    "id": "P45577"
+   }
+  },
+  "EG11280-MONOMER": {
+   "display_name": "<i>leu</i> operon leader peptide",
+   "category": "Metabolism",
+   "count": 4178,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD79"
+   }
+  },
+  "G7612-MONOMER": {
+   "display_name": "ribosome- and membrane-associated DUF883 domain-containing protein YqjD",
+   "category": "Translation",
+   "count": 4161,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64581"
+   }
+  },
+  "G7949-MONOMER": {
+   "display_name": "ferric-siderophore reductase FhuF",
+   "category": "Metabolism",
+   "count": 3960,
+   "structure": {
+    "db": "alphafold",
+    "id": "P39405"
+   }
+  },
+  "EG11782-MONOMER": {
+   "display_name": "SsrA-binding protein",
+   "category": "Metabolism",
+   "count": 3948,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A832"
+   }
+  },
+  "G6668-MONOMER": {
+   "display_name": "DUF2534 domain-containing protein YnaJ",
+   "category": "Metabolism",
+   "count": 3939,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64445"
+   }
+  },
+  "EG11581-MONOMER": {
+   "display_name": "hydroxycarboxylate dehydrogenase B",
+   "category": "Metabolism",
+   "count": 3841,
+   "structure": {
+    "db": "alphafold",
+    "id": "P30178"
+   }
+  },
+  "EG11355-MONOMER": {
+   "display_name": "RNA polymerase sigma factor FliA",
+   "category": "Transcription",
+   "count": 3832,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEM6"
+   }
+  },
+  "G366-MONOMER": {
+   "display_name": "putative peptidoglycan hydrolase FlgJ",
+   "category": "Metabolism",
+   "count": 3810,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75942"
+   }
+  },
+  "G6527-MONOMER": {
+   "display_name": "Fe(2+) transport system protein EfeO",
+   "category": "Metabolism",
+   "count": 3786,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB24"
+   }
+  },
+  "EG10570-MONOMER": {
+   "display_name": "methionine aminopeptidase",
+   "category": "Protein folding",
+   "count": 3782,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AE18"
+   }
+  },
+  "EG11356-MONOMER": {
+   "display_name": "DNA-binding transcriptional regulator FliZ",
+   "category": "Regulation",
+   "count": 3765,
+   "structure": {
+    "db": "alphafold",
+    "id": "P52627"
+   }
+  },
+  "G7173-MONOMER": {
+   "display_name": "tail-anchored inner membrane protein ElaB",
+   "category": "Envelope",
+   "count": 3751,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEH5"
+   }
+  },
+  "EG11388-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FliS",
+   "category": "Motility",
+   "count": 3674,
+   "structure": {
+    "db": "alphafold",
+    "id": "P26608"
+   }
+  },
+  "G6968-MONOMER": {
+   "display_name": "MltA-interacting protein",
+   "category": "Metabolism",
+   "count": 3666,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A908"
+   }
+  },
+  "EG11592-MONOMER": {
+   "display_name": "DUF493 domain-containing protein YbeD",
+   "category": "Metabolism",
+   "count": 3643,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8J4"
+   }
+  },
+  "EG10293-MONOMER": {
+   "display_name": "ferric enterobactin outer membrane transporter",
+   "category": "Envelope",
+   "count": 3575,
+   "structure": {
+    "db": "alphafold",
+    "id": "P05825"
+   }
+  },
+  "EG11389-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FliT",
+   "category": "Motility",
+   "count": 3564,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ABY2"
+   }
+  },
+  "EG10899-MONOMER": {
+   "display_name": "RNA polymerase subunit &omega;",
+   "category": "Transcription",
+   "count": 3531,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A800"
+   }
+  },
+  "G6396-MONOMER": {
+   "display_name": "multidrug efflux pump accessory protein AcrZ",
+   "category": "Envelope",
+   "count": 3391,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAW9"
+   }
+  },
+  "EG10666-MONOMER": {
+   "display_name": "transcription antitermination protein NusB",
+   "category": "Transcription",
+   "count": 3331,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A780"
+   }
+  },
+  "EG10841-MONOMER": {
+   "display_name": "flagellar filament capping protein",
+   "category": "Motility",
+   "count": 3331,
+   "structure": {
+    "db": "alphafold",
+    "id": "P24216"
+   }
+  },
+  "G7834-MONOMER": {
+   "display_name": "DUF4156 domain-containing lipoprotein YjeI",
+   "category": "Envelope",
+   "count": 3322,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AF70"
+   }
+  },
+  "EG12303-MONOMER": {
+   "display_name": "putative metal-dependent hydrolase YcfH",
+   "category": "Metabolism",
+   "count": 3277,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFQ7"
+   }
+  },
+  "G6312-MONOMER": {
+   "display_name": "DLP12 prophage; prophage lipoprotein BorD",
+   "category": "Envelope",
+   "count": 3245,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77330"
+   }
+  },
+  "EG10762-MONOMER": {
+   "display_name": "peptide chain release factor RF2",
+   "category": "Metabolism",
+   "count": 3164,
+   "structure": {
+    "db": "alphafold",
+    "id": "P07012"
+   }
+  },
+  "EG12252-MONOMER": {
+   "display_name": "cyclic di-GMP phosphodiesterase PdeH",
+   "category": "Metabolism",
+   "count": 3142,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37646"
+   }
+  },
+  "G7611-MONOMER": {
+   "display_name": "DUF1090 domain-containing protein YqjC",
+   "category": "Metabolism",
+   "count": 3084,
+   "structure": {
+    "db": "alphafold",
+    "id": "P42616"
+   }
+  },
+  "EG10667-MONOMER": {
+   "display_name": "transcription termination/antitermination factor NusG",
+   "category": "Transcription",
+   "count": 3064,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFG0"
+   }
+  },
+  "EG12298-MONOMER": {
+   "display_name": "divergent polysaccharide deacetylase domain-containing protein YibQ",
+   "category": "Metabolism",
+   "count": 3057,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37691"
+   }
+  },
+  "EG11113-MONOMER": {
+   "display_name": "modulator of FtsH protease",
+   "category": "Protein folding",
+   "count": 2918,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAC6"
+   }
+  },
+  "EG12404-MONOMER": {
+   "display_name": "DsrE/F sulfur relay family protein YchN",
+   "category": "Metabolism",
+   "count": 2814,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB52"
+   }
+  },
+  "EG12352-MONOMER": {
+   "display_name": "peptidyl-prolyl <i>cis-trans</i> isomerase C",
+   "category": "Protein folding",
+   "count": 2801,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9L5"
+   }
+  },
+  "G6757-MONOMER": {
+   "display_name": "DUF2526 domain-containing protein YdcY",
+   "category": "Metabolism",
+   "count": 2801,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64455"
+   }
+  },
+  "G7326-MONOMER": {
+   "display_name": "DNA-binding transcriptional dual regulator IscR",
+   "category": "Regulation",
+   "count": 2784,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AGK8"
+   }
+  },
+  "EG11894-MONOMER": {
+   "display_name": "putative thiosulfate sulfurtransferase",
+   "category": "Metabolism",
+   "count": 2768,
+   "structure": {
+    "db": "alphafold",
+    "id": "P33014"
+   }
+  },
+  "EG11682-MONOMER": {
+   "display_name": "phosphotransferase system enzyme IIA(Ntr)",
+   "category": "Metabolism",
+   "count": 2724,
+   "structure": {
+    "db": "alphafold",
+    "id": "P69829"
+   }
+  },
+  "G7014-MONOMER": {
+   "display_name": "copper-binding protein",
+   "category": "Metabolism",
+   "count": 2709,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AA57"
+   }
+  },
+  "EG10893-MONOMER": {
+   "display_name": "RNA polymerase subunit &alpha;",
+   "category": "Transcription",
+   "count": 2698,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A7Z4"
+   }
+  },
+  "EG11450-MONOMER": {
+   "display_name": "macrodomain Ori protein",
+   "category": "Metabolism",
+   "count": 2679,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADN2"
+   }
+  },
+  "G6268-MONOMER": {
+   "display_name": "chaperedoxin",
+   "category": "Metabolism",
+   "count": 2666,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77395"
+   }
+  },
+  "EG11784-MONOMER": {
+   "display_name": "stress-induced alternate pyruvate formate-lyase subunit",
+   "category": "Metabolism",
+   "count": 2646,
+   "structure": {
+    "db": "alphafold",
+    "id": "P68066"
+   }
+  },
+  "EG12394-MONOMER": {
+   "display_name": "methionine sulfoxide reductase B",
+   "category": "Metabolism",
+   "count": 2617,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A746"
+   }
+  },
+  "G7681-MONOMER": {
+   "display_name": "inner membrane protein YhcB",
+   "category": "Envelope",
+   "count": 2599,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADW3"
+   }
+  },
+  "EG12295-MONOMER": {
+   "display_name": "putative sulfurtransferase YibN",
+   "category": "Metabolism",
+   "count": 2596,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AG27"
+   }
+  },
+  "EG11967-MONOMER": {
+   "display_name": "flagellar hook-filament junction protein 1",
+   "category": "Motility",
+   "count": 2576,
+   "structure": {
+    "db": "alphafold",
+    "id": "P33235"
+   }
+  },
+  "EG12035-MONOMER": {
+   "display_name": "elongation factor protein EfpL",
+   "category": "Translation",
+   "count": 2533,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6N8"
+   }
+  },
+  "G6616-MONOMER": {
+   "display_name": "PF05166 family protein YcgL",
+   "category": "Metabolism",
+   "count": 2515,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB43"
+   }
+  },
+  "EG11137-MONOMER": {
+   "display_name": "putative transcriptional regulator YebC",
+   "category": "Regulation",
+   "count": 2512,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8A0"
+   }
+  },
+  "G7315-MONOMER": {
+   "display_name": "Ni/Co stress response protein YfgG",
+   "category": "Metabolism",
+   "count": 2473,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64545"
+   }
+  },
+  "G6841-MONOMER": {
+   "display_name": "DUF1283 domain-containing protein YnfB",
+   "category": "Metabolism",
+   "count": 2472,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76170"
+   }
+  },
+  "G7401-MONOMER": {
+   "display_name": "glutaredoxin-like protein NrdH",
+   "category": "Metabolism",
+   "count": 2446,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AC65"
+   }
+  },
+  "G369-MONOMER": {
+   "display_name": "anti-sigma factor for FliA (&sigma;<sup>28</sup>)",
+   "category": "Transcription",
+   "count": 2371,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEM4"
+   }
+  },
+  "G7532-MONOMER": {
+   "display_name": "putative Fe<sup>2+</sup>-trafficking protein",
+   "category": "Metabolism",
+   "count": 2364,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8P3"
+   }
+  },
+  "G7511-MONOMER": {
+   "display_name": "folate-binding protein YgfZ",
+   "category": "Metabolism",
+   "count": 2310,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADE8"
+   }
+  },
+  "G6359-MONOMER": {
+   "display_name": "glutamate/aspartate ABC transporter periplasmic binding protein",
+   "category": "Envelope",
+   "count": 2294,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37902"
+   }
+  },
+  "EG12428-MONOMER": {
+   "display_name": "<i>rho</i> operon leader peptide",
+   "category": "Metabolism",
+   "count": 2292,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADF3"
+   }
+  },
+  "G6438-MONOMER": {
+   "display_name": "glutathione <i>S</i>-transferase GstB",
+   "category": "Metabolism",
+   "count": 2282,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACA7"
+   }
+  },
+  "EG10299-MONOMER": {
+   "display_name": "ferric enterobactin esterase",
+   "category": "Metabolism",
+   "count": 2228,
+   "structure": {
+    "db": "alphafold",
+    "id": "P13039"
+   }
+  },
+  "G7593-MONOMER": {
+   "display_name": "NADPH-dependent Fe(3+)-chelate reductase",
+   "category": "Metabolism",
+   "count": 2219,
+   "structure": {
+    "db": "alphafold",
+    "id": "Q46871"
+   }
+  },
+  "G6194-MONOMER": {
+   "display_name": "DUF1471 domain-containing protein YahO",
+   "category": "Metabolism",
+   "count": 2198,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75694"
+   }
+  },
+  "EG11620-MONOMER": {
+   "display_name": "RNase II",
+   "category": "Metabolism",
+   "count": 2197,
+   "structure": {
+    "db": "alphafold",
+    "id": "P30850"
+   }
+  },
+  "EG10297-MONOMER": {
+   "display_name": "polysaccharide co-polymerase family protein FepE",
+   "category": "Metabolism",
+   "count": 2139,
+   "structure": {
+    "db": "alphafold",
+    "id": "P26266"
+   }
+  },
+  "G7068-MONOMER": {
+   "display_name": "putative transcriptional regulator YeeN",
+   "category": "Regulation",
+   "count": 2085,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8A2"
+   }
+  },
+  "G6158-MONOMER": {
+   "display_name": "DUF1440 domain-containing inner membrane protein YagU",
+   "category": "Envelope",
+   "count": 2009,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAA1"
+   }
+  },
+  "G6413-MONOMER": {
+   "display_name": "PKHD-type hydroxylase YbiX",
+   "category": "Metabolism",
+   "count": 1992,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75779"
+   }
+  },
+  "EG12868-MONOMER": {
+   "display_name": "protein YciN",
+   "category": "Metabolism",
+   "count": 1980,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB61"
+   }
+  },
+  "EG11659-MONOMER": {
+   "display_name": "lipoprotein YedD",
+   "category": "Envelope",
+   "count": 1971,
+   "structure": {
+    "db": "alphafold",
+    "id": "P31063"
+   }
+  },
+  "EG10608-MONOMER": {
+   "display_name": "dynamic cytoskeletal protein MreB",
+   "category": "Metabolism",
+   "count": 1970,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9X4"
+   }
+  },
+  "EG10226-MONOMER": {
+   "display_name": "DNA-binding transcriptional dual regulator DicA",
+   "category": "Regulation",
+   "count": 1933,
+   "structure": {
+    "db": "alphafold",
+    "id": "P06966"
+   }
+  },
+  "EG10861-MONOMER": {
+   "display_name": "RNase HII",
+   "category": "Metabolism",
+   "count": 1860,
+   "structure": {
+    "db": "alphafold",
+    "id": "P10442"
+   }
+  },
+  "G7767-MONOMER": {
+   "display_name": "periplasmic bacteriophage sensitivity protein DcrB",
+   "category": "Envelope",
+   "count": 1858,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEE1"
+   }
+  },
+  "G6422-MONOMER": {
+   "display_name": "L,D-transpeptidase LdtB",
+   "category": "Protein folding",
+   "count": 1857,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAX8"
+   }
+  },
+  "EG11391-MONOMER": {
+   "display_name": "osmotically inducible protein Y",
+   "category": "Metabolism",
+   "count": 1847,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFH8"
+   }
+  },
+  "G6934-MONOMER": {
+   "display_name": "cystine/sulfocysteine:cation symporter",
+   "category": "Metabolism",
+   "count": 1807,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77529"
+   }
+  },
+  "G6981-MONOMER": {
+   "display_name": "PF04226 family protein YeaQ",
+   "category": "Metabolism",
+   "count": 1803,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64485"
+   }
+  },
+  "EG10757-MONOMER": {
+   "display_name": "peptidyl-prolyl <i>cis-trans</i> isomerase A",
+   "category": "Protein folding",
+   "count": 1801,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFL3"
+   }
+  },
+  "EG11830-MONOMER": {
+   "display_name": "DUF1040 domain-containing protein YihD",
+   "category": "Metabolism",
+   "count": 1787,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADP9"
+   }
+  },
+  "G7147-MONOMER": {
+   "display_name": "peptidoglycan endopeptidase/peptidoglycan L,D-carboxypeptidase",
+   "category": "Protein folding",
+   "count": 1774,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFV4"
+   }
+  },
+  "EG10711-MONOMER": {
+   "display_name": "zinc ribbon domain-containing protein YjdM",
+   "category": "Metabolism",
+   "count": 1770,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFJ1"
+   }
+  },
+  "G7093-MONOMER": {
+   "display_name": "UTP:glucose-1-phosphate uridylyltransferase, low activity",
+   "category": "Metabolism",
+   "count": 1752,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAB6"
+   }
+  },
+  "EG10347-MONOMER": {
+   "display_name": "cell division protein FtsZ",
+   "category": "Metabolism",
+   "count": 1747,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9A6"
+   }
+  },
+  "EG11438-MONOMER": {
+   "display_name": "m<sup>7</sup>GTP pyrophosphatase",
+   "category": "Metabolism",
+   "count": 1724,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A729"
+   }
+  },
+  "EG10952-MONOMER": {
+   "display_name": "outer membrane protein assembly factor BamE",
+   "category": "Envelope",
+   "count": 1702,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A937"
+   }
+  },
+  "G6472-MONOMER": {
+   "display_name": "PF03966 family protein YcaR",
+   "category": "Metabolism",
+   "count": 1693,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAZ7"
+   }
+  },
+  "EG10302-MONOMER": {
+   "display_name": "ferrichrome outer membrane transporter/phage receptor",
+   "category": "Envelope",
+   "count": 1670,
+   "structure": {
+    "db": "alphafold",
+    "id": "P06971"
+   }
+  },
+  "EG12197-MONOMER": {
+   "display_name": "negative modulator of initiation of replication",
+   "category": "Nucleoid",
+   "count": 1667,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFY8"
+   }
+  },
+  "EG10597-MONOMER": {
+   "display_name": "Z-ring positioning protein MinD",
+   "category": "Metabolism",
+   "count": 1663,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEZ3"
+   }
+  },
+  "EG12336-MONOMER": {
+   "display_name": "DUF3461 domain-containing protein YaeH",
+   "category": "Metabolism",
+   "count": 1653,
+   "structure": {
+    "db": "alphafold",
+    "id": "P62768"
+   }
+  },
+  "G7396-MONOMER": {
+   "display_name": "Pmp3 family protein YqaE",
+   "category": "Metabolism",
+   "count": 1631,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AE42"
+   }
+  },
+  "EG11554-MONOMER": {
+   "display_name": "DNA-binding transcriptional repressor StpA with RNA chaperone activity",
+   "category": "Protein folding",
+   "count": 1629,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACG1"
+   }
+  },
+  "EG12857-MONOMER": {
+   "display_name": "DUF2279 domain-containing protein YfiM",
+   "category": "Metabolism",
+   "count": 1629,
+   "structure": {
+    "db": "alphafold",
+    "id": "P46126"
+   }
+  },
+  "EG10415-MONOMER": {
+   "display_name": "transcription elongation factor GreA",
+   "category": "Translation",
+   "count": 1618,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6W5"
+   }
+  },
+  "EG11181-MONOMER": {
+   "display_name": "bacterioferritin-associated ferredoxin",
+   "category": "Metabolism",
+   "count": 1617,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AE56"
+   }
+  },
+  "EG10760-MONOMER": {
+   "display_name": "tail-specific protease",
+   "category": "Protein folding",
+   "count": 1613,
+   "structure": {
+    "db": "alphafold",
+    "id": "P23865"
+   }
+  },
+  "G6541-MONOMER": {
+   "display_name": "chaperone protein YcdY",
+   "category": "Protein folding",
+   "count": 1596,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75915"
+   }
+  },
+  "EG10523-MONOMER": {
+   "display_name": "16S rRNA (A<sup>1518</sup>/A<sup>1519</sup>-<em>N</em><sup>6</sup>-dimethyltransferase",
+   "category": "Metabolism",
+   "count": 1583,
+   "structure": {
+    "db": "alphafold",
+    "id": "P06992"
+   }
+  },
+  "G357-MONOMER": {
+   "display_name": "flagellar basal body P-ring formation protein FlgA",
+   "category": "Motility",
+   "count": 1575,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75933"
+   }
+  },
+  "G7090-MONOMER": {
+   "display_name": "O-antigen co-polymerase",
+   "category": "Metabolism",
+   "count": 1573,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76372"
+   }
+  },
+  "EG12689-MONOMER": {
+   "display_name": "DUF1375 domain-containing lipoprotein YceK",
+   "category": "Envelope",
+   "count": 1572,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB31"
+   }
+  },
+  "EG11073-MONOMER": {
+   "display_name": "exodeoxyribonuclease III",
+   "category": "Metabolism",
+   "count": 1561,
+   "structure": {
+    "db": "alphafold",
+    "id": "P09030"
+   }
+  },
+  "G6474-MONOMER": {
+   "display_name": "peptidoglycan L,D-endopeptidase",
+   "category": "Protein folding",
+   "count": 1561,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB06"
+   }
+  },
+  "EG11199-MONOMER": {
+   "display_name": "flavoprotein MioC",
+   "category": "Metabolism",
+   "count": 1524,
+   "structure": {
+    "db": "alphafold",
+    "id": "P03817"
+   }
+  },
+  "G6450-MONOMER": {
+   "display_name": "DUF3828 domain-containing lipoprotein YbjP",
+   "category": "Envelope",
+   "count": 1510,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75818"
+   }
+  },
+  "G7012-MONOMER": {
+   "display_name": "DUF2511 domain-containing protein YebY",
+   "category": "Metabolism",
+   "count": 1509,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64506"
+   }
+  },
+  "G7395-MONOMER": {
+   "display_name": "K<sup>+</sup> binding protein",
+   "category": "Metabolism",
+   "count": 1504,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADE6"
+   }
+  },
+  "EG11097-MONOMER": {
+   "display_name": "HNH nuclease family protein YajD",
+   "category": "Metabolism",
+   "count": 1481,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAQ2"
+   }
+  },
+  "EG10598-MONOMER": {
+   "display_name": "Z-ring positioning protein MinE",
+   "category": "Metabolism",
+   "count": 1469,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A734"
+   }
+  },
+  "EG10292-MONOMER": {
+   "display_name": "ferric citrate regulator FecR",
+   "category": "Regulation",
+   "count": 1461,
+   "structure": {
+    "db": "alphafold",
+    "id": "P23485"
+   }
+  },
+  "EG11885-MONOMER": {
+   "display_name": "osmoregulated periplasmic glucans biosynthesis protein G",
+   "category": "Envelope",
+   "count": 1451,
+   "structure": {
+    "db": "alphafold",
+    "id": "P33136"
+   }
+  },
+  "EG11244-MONOMER": {
+   "display_name": "DUF541 domain-containing protein YggE",
+   "category": "Metabolism",
+   "count": 1437,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADS6"
+   }
+  },
+  "EG11153-MONOMER": {
+   "display_name": "ribosome maturation factor RimM",
+   "category": "Translation",
+   "count": 1428,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A7X6"
+   }
+  },
+  "EG10665-MONOMER": {
+   "display_name": "transcription termination/antitermination protein NusA",
+   "category": "Transcription",
+   "count": 1403,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFF6"
+   }
+  },
+  "EG11786-MONOMER": {
+   "display_name": "putative methyltransferase YfiF",
+   "category": "Metabolism",
+   "count": 1398,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AGJ5"
+   }
+  },
+  "EG11182-MONOMER": {
+   "display_name": "OsmC family protein YhfA",
+   "category": "Metabolism",
+   "count": 1396,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADX1"
+   }
+  },
+  "EG10977-MONOMER": {
+   "display_name": "stringent starvation protein A",
+   "category": "Metabolism",
+   "count": 1391,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACA3"
+   }
+  },
+  "EG11183-MONOMER": {
+   "display_name": "cell division protein DamX",
+   "category": "Metabolism",
+   "count": 1381,
+   "structure": {
+    "db": "alphafold",
+    "id": "P11557"
+   }
+  },
+  "EG10657-MONOMER": {
+   "display_name": "lipoprotein-28",
+   "category": "Envelope",
+   "count": 1362,
+   "structure": {
+    "db": "alphafold",
+    "id": "P04846"
+   }
+  },
+  "G6108-MONOMER": {
+   "display_name": "peptidoglycan <i>meso</i>-diaminopimelic acid protein amidase A",
+   "category": "Metabolism",
+   "count": 1348,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AA99"
+   }
+  },
+  "EG11494-MONOMER": {
+   "display_name": "endolytic murein transglycosylase",
+   "category": "Metabolism",
+   "count": 1346,
+   "structure": {
+    "db": "alphafold",
+    "id": "P28306"
+   }
+  },
+  "EG12879-MONOMER": {
+   "display_name": "putative RNA-binding protein YbcJ",
+   "category": "Metabolism",
+   "count": 1337,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAS7"
+   }
+  },
+  "G7744-MONOMER": {
+   "display_name": "molecular chaperone Hsp33",
+   "category": "Protein folding",
+   "count": 1337,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6Y5"
+   }
+  },
+  "EG11119-MONOMER": {
+   "display_name": "DUF177 domain-containing protein YceD",
+   "category": "Metabolism",
+   "count": 1319,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB28"
+   }
+  },
+  "EG11681-MONOMER": {
+   "display_name": "ribosome hibernation-promoting factor",
+   "category": "Translation",
+   "count": 1316,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFX0"
+   }
+  },
+  "EG12044-MONOMER": {
+   "display_name": "16S rRNA pseudouridine<sup>516</sup> synthase",
+   "category": "Metabolism",
+   "count": 1310,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AA43"
+   }
+  },
+  "G7883-MONOMER": {
+   "display_name": "DUF386 domain-containing toxin-antitoxin biofilm protein TabA",
+   "category": "Metabolism",
+   "count": 1301,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AF96"
+   }
+  },
+  "G7462-MONOMER": {
+   "display_name": "putative NADP(H)-dependent aldo-keto reductase Tas",
+   "category": "Metabolism",
+   "count": 1299,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9T4"
+   }
+  },
+  "EG11195-MONOMER": {
+   "display_name": "sugar phosphatase YidA",
+   "category": "Metabolism",
+   "count": 1290,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8Y5"
+   }
+  },
+  "G7513-MONOMER": {
+   "display_name": "<i>N</i><sup>4</sup>-acetylcytidine amidohydrolase",
+   "category": "Metabolism",
+   "count": 1284,
+   "structure": {
+    "db": "alphafold",
+    "id": "P67603"
+   }
+  },
+  "EG11323-MONOMER": {
+   "display_name": "PF03695 family protein YgfB",
+   "category": "Metabolism",
+   "count": 1283,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8C4"
+   }
+  },
+  "EG11008-MONOMER": {
+   "display_name": "Tol-Pal system periplasmic protein TolB",
+   "category": "Envelope",
+   "count": 1280,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A855"
+   }
+  },
+  "G6911-MONOMER": {
+   "display_name": "uncharacterized protein YdiH",
+   "category": "Metabolism",
+   "count": 1278,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64476"
+   }
+  },
+  "G7659-MONOMER": {
+   "display_name": "intermembrane phospholipid transport system - periplasmic binding protein",
+   "category": "Envelope",
+   "count": 1272,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADV7"
+   }
+  },
+  "EG10462-MONOMER": {
+   "display_name": "protease HtpX",
+   "category": "Protein folding",
+   "count": 1268,
+   "structure": {
+    "db": "alphafold",
+    "id": "P23894"
+   }
+  },
+  "EG11012-MONOMER": {
+   "display_name": "Ton complex subunit TonB",
+   "category": "Metabolism",
+   "count": 1264,
+   "structure": {
+    "db": "alphafold",
+    "id": "P02929"
+   }
+  },
+  "G7667-MONOMER": {
+   "display_name": "protein kinase-like domain-containing protein YrbL",
+   "category": "Metabolism",
+   "count": 1254,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64610"
+   }
+  },
+  "EG10983-MONOMER": {
+   "display_name": "Nus factor SuhB",
+   "category": "Metabolism",
+   "count": 1251,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADG4"
+   }
+  },
+  "G7191-MONOMER": {
+   "display_name": "putative Nudix hydrolase YfcD",
+   "category": "Metabolism",
+   "count": 1250,
+   "structure": {
+    "db": "alphafold",
+    "id": "P65556"
+   }
+  },
+  "G6860-MONOMER": {
+   "display_name": "DUF1471 domain-containing protein YdgH",
+   "category": "Metabolism",
+   "count": 1247,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76177"
+   }
+  },
+  "EG10306-MONOMER": {
+   "display_name": "ferric coprogen/ferric rhodotorulic acid outer membrane transporter",
+   "category": "Envelope",
+   "count": 1240,
+   "structure": {
+    "db": "alphafold",
+    "id": "P16869"
+   }
+  },
+  "G6363-MONOMER": {
+   "display_name": "PhoH-like protein",
+   "category": "Metabolism",
+   "count": 1232,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9K3"
+   }
+  },
+  "EG10856-MONOMER": {
+   "display_name": "RNase I",
+   "category": "Metabolism",
+   "count": 1230,
+   "structure": {
+    "db": "alphafold",
+    "id": "P21338"
+   }
+  },
+  "EG11820-MONOMER": {
+   "display_name": "protein YceI",
+   "category": "Metabolism",
+   "count": 1228,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8X2"
+   }
+  },
+  "EG10529-MONOMER": {
+   "display_name": "30S ribosomal subunit biogenesis factor LepA",
+   "category": "Translation",
+   "count": 1226,
+   "structure": {
+    "db": "alphafold",
+    "id": "P60785"
+   }
+  },
+  "G7009-MONOMER": {
+   "display_name": "DUF1480 domain-containing protein YebV",
+   "category": "Metabolism",
+   "count": 1222,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64503"
+   }
+  },
+  "G6622-MONOMER": {
+   "display_name": "lytic murein transglycosylase E",
+   "category": "Metabolism",
+   "count": 1220,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0C960"
+   }
+  },
+  "EG11505-MONOMER": {
+   "display_name": "DNA polymerase III subunit &theta;",
+   "category": "Nucleoid",
+   "count": 1215,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ABS8"
+   }
+  },
+  "G6633-MONOMER": {
+   "display_name": "DUF440 domain-containing protein YciU",
+   "category": "Metabolism",
+   "count": 1211,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8L7"
+   }
+  },
+  "EG12273-MONOMER": {
+   "display_name": "DUF3053 domain-containing protein YiaF",
+   "category": "Metabolism",
+   "count": 1208,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADK0"
+   }
+  },
+  "G6966-MONOMER": {
+   "display_name": "putative aldose 1-epimerase YeaD",
+   "category": "Metabolism",
+   "count": 1190,
+   "structure": {
+    "db": "alphafold",
+    "id": "P39173"
+   }
+  },
+  "G6973-MONOMER": {
+   "display_name": "mischarged aminoacyl-tRNA deacylase",
+   "category": "Translation",
+   "count": 1189,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64483"
+   }
+  },
+  "EG10048-MONOMER": {
+   "display_name": "diadenosine tetraphosphatase",
+   "category": "Metabolism",
+   "count": 1186,
+   "structure": {
+    "db": "alphafold",
+    "id": "P05637"
+   }
+  },
+  "EG11440-MONOMER": {
+   "display_name": "peptide deformylase",
+   "category": "Metabolism",
+   "count": 1159,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6K3"
+   }
+  },
+  "EG12854-MONOMER": {
+   "display_name": "cell division coordinator CpoB",
+   "category": "Metabolism",
+   "count": 1155,
+   "structure": {
+    "db": "alphafold",
+    "id": "P45955"
+   }
+  },
+  "EG12111-MONOMER": {
+   "display_name": "murein hydrolase activator NlpD",
+   "category": "Regulation",
+   "count": 1144,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADA3"
+   }
+  },
+  "G6964-MONOMER": {
+   "display_name": "DUF1315 domain-containing protein YeaC",
+   "category": "Metabolism",
+   "count": 1144,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76231"
+   }
+  },
+  "EG12297-MONOMER": {
+   "display_name": "murein hydrolase activator EnvC",
+   "category": "Regulation",
+   "count": 1141,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37690"
+   }
+  },
+  "G7200-MONOMER": {
+   "display_name": "PF08891 family protein YfcL",
+   "category": "Metabolism",
+   "count": 1134,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64540"
+   }
+  },
+  "G6903-MONOMER": {
+   "display_name": "fumarase D",
+   "category": "Metabolism",
+   "count": 1126,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACX5"
+   }
+  },
+  "G6475-MONOMER": {
+   "display_name": "hydroxyacylglutathione hydrolase GloC",
+   "category": "Metabolism",
+   "count": 1120,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75849"
+   }
+  },
+  "G6539-MONOMER": {
+   "display_name": "glyoxylate/hydroxypyruvate reductase A",
+   "category": "Metabolism",
+   "count": 1114,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75913"
+   }
+  },
+  "G7876-MONOMER": {
+   "display_name": "&gamma;-glutamylamine cyclotransferase family protein YtfP",
+   "category": "Metabolism",
+   "count": 1114,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AE48"
+   }
+  },
+  "G6337-MONOMER": {
+   "display_name": "nucleoside diphosphate kinase regulator",
+   "category": "Regulation",
+   "count": 1101,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFW4"
+   }
+  },
+  "EG11179-MONOMER": {
+   "display_name": "ribosome maturation factor RimP",
+   "category": "Translation",
+   "count": 1097,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8A8"
+   }
+  },
+  "G6932-MONOMER": {
+   "display_name": "hexitol phosphatase B",
+   "category": "Metabolism",
+   "count": 1092,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77247"
+   }
+  },
+  "G7252-MONOMER": {
+   "display_name": "DUF2502 domain-containing protein YpeC",
+   "category": "Metabolism",
+   "count": 1079,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64542"
+   }
+  },
+  "G6242-MONOMER": {
+   "display_name": "periplasmic folding chaperone",
+   "category": "Protein folding",
+   "count": 1076,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADY1"
+   }
+  },
+  "EG10611-MONOMER": {
+   "display_name": "P-loop NTPase family protein Mrp",
+   "category": "Metabolism",
+   "count": 1072,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AF08"
+   }
+  },
+  "EG11246-MONOMER": {
+   "display_name": "universal stress protein E",
+   "category": "Metabolism",
+   "count": 1069,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAC0"
+   }
+  },
+  "EG10423-MONOMER": {
+   "display_name": "DNA gyrase subunit A",
+   "category": "Nucleoid",
+   "count": 1066,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AES4"
+   }
+  },
+  "G7524-MONOMER": {
+   "display_name": "DUF179 domain-containing protein YqgE",
+   "category": "Metabolism",
+   "count": 1065,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8W5"
+   }
+  },
+  "EG11164-MONOMER": {
+   "display_name": "DUF1190 domain-containing protein YgiB",
+   "category": "Metabolism",
+   "count": 1063,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADT2"
+   }
+  },
+  "G7657-MONOMER": {
+   "display_name": "acid stress protein IbaG",
+   "category": "Metabolism",
+   "count": 1061,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9W6"
+   }
+  },
+  "EG11964-MONOMER": {
+   "display_name": "DUF2810 domain-containing protein YibL",
+   "category": "Metabolism",
+   "count": 1047,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADK8"
+   }
+  },
+  "G7002-MONOMER": {
+   "display_name": "PhoQ kinase inhibitor",
+   "category": "Metabolism",
+   "count": 1045,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64512"
+   }
+  },
+  "EG11338-MONOMER": {
+   "display_name": "acidic protein MsyB",
+   "category": "Metabolism",
+   "count": 1043,
+   "structure": {
+    "db": "alphafold",
+    "id": "P25738"
+   }
+  },
+  "G7211-MONOMER": {
+   "display_name": "phosphohistidine phosphatase SixA",
+   "category": "Metabolism",
+   "count": 1041,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76502"
+   }
+  },
+  "EG12875-MONOMER": {
+   "display_name": "outer membrane lipoprotein YbhC",
+   "category": "Envelope",
+   "count": 1039,
+   "structure": {
+    "db": "alphafold",
+    "id": "P46130"
+   }
+  },
+  "G6563-MONOMER": {
+   "display_name": "DUF2655 domain-containing protein YceQ",
+   "category": "Metabolism",
+   "count": 1031,
+   "structure": {
+    "db": "alphafold",
+    "id": "P62066"
+   }
+  },
+  "G7757-MONOMER": {
+   "display_name": "putative oxidoreductase YhhX",
+   "category": "Metabolism",
+   "count": 1031,
+   "structure": {
+    "db": "alphafold",
+    "id": "P46853"
+   }
+  },
+  "G6570-MONOMER": {
+   "display_name": "DUF1471 domain-containing multiple stress resistance outer membrane protein BhsA",
+   "category": "Envelope",
+   "count": 1030,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB40"
+   }
+  },
+  "EG12114-MONOMER": {
+   "display_name": "peptide chain release factor RF3",
+   "category": "Metabolism",
+   "count": 1029,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A7I4"
+   }
+  },
+  "G6702-MONOMER": {
+   "display_name": "lipoprotein implicated in Novobiocin resistance",
+   "category": "Envelope",
+   "count": 1028,
+   "structure": {
+    "db": "alphafold",
+    "id": "P52644"
+   }
+  },
+  "EG12311-MONOMER": {
+   "display_name": "accessory [Fe-S] cluster assembly protein IscX",
+   "category": "Metabolism",
+   "count": 1026,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0C0L9"
+   }
+  },
+  "EG11224-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FliO",
+   "category": "Motility",
+   "count": 1025,
+   "structure": {
+    "db": "alphafold",
+    "id": "P22586"
+   }
+  },
+  "G6276-MONOMER": {
+   "display_name": "DNA-binding transcriptional repressor AllR",
+   "category": "Regulation",
+   "count": 1021,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACN4"
+   }
+  },
+  "EG11779-MONOMER": {
+   "display_name": "tRNA m<sup>7</sup>G46 methyltransferase",
+   "category": "Translation",
+   "count": 1013,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8I5"
+   }
+  },
+  "G7746-MONOMER": {
+   "display_name": "RNA-binding protein YhgF",
+   "category": "Metabolism",
+   "count": 1013,
+   "structure": {
+    "db": "alphafold",
+    "id": "P46837"
+   }
+  },
+  "EG11178-MONOMER": {
+   "display_name": "30S ribosome binding factor",
+   "category": "Translation",
+   "count": 1008,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A7G2"
+   }
+  },
+  "G7559-MONOMER": {
+   "display_name": "UPF0114 family protein YqhA",
+   "category": "Metabolism",
+   "count": 1001,
+   "structure": {
+    "db": "alphafold",
+    "id": "P67244"
+   }
+  },
+  "EG11410-MONOMER": {
+   "display_name": "putative ribosome biogenesis factor YjgA",
+   "category": "Translation",
+   "count": 996,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8X0"
+   }
+  },
+  "G6499-MONOMER": {
+   "display_name": "putative HspQ acetyl donor",
+   "category": "Metabolism",
+   "count": 995,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75874"
+   }
+  },
+  "EG11203-MONOMER": {
+   "display_name": "GTP-binding protein YihA",
+   "category": "Metabolism",
+   "count": 992,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6P7"
+   }
+  },
+  "EG12434-MONOMER": {
+   "display_name": "putative signal transduction protein (SH3 domain)",
+   "category": "Metabolism",
+   "count": 991,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADT8"
+   }
+  },
+  "EG11977-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FliR",
+   "category": "Motility",
+   "count": 988,
+   "structure": {
+    "db": "alphafold",
+    "id": "P33135"
+   }
+  },
+  "EG11976-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FliQ",
+   "category": "Motility",
+   "count": 981,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AC07"
+   }
+  },
+  "G7823-MONOMER": {
+   "display_name": "regulator of diguanylate cyclase RdcB",
+   "category": "Regulation",
+   "count": 967,
+   "structure": {
+    "db": "alphafold",
+    "id": "P39267"
+   }
+  },
+  "EG10044-MONOMER": {
+   "display_name": "osmotically-inducible lipoprotein OsmE",
+   "category": "Envelope",
+   "count": 962,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADB1"
+   }
+  },
+  "EG12314-MONOMER": {
+   "display_name": "DNA gyrase inhibitor YacG",
+   "category": "Nucleoid",
+   "count": 961,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8H8"
+   }
+  },
+  "EG12433-MONOMER": {
+   "display_name": "23S rRNA pseudouridine<sup>2605</sup> synthase",
+   "category": "Metabolism",
+   "count": 960,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37765"
+   }
+  },
+  "G6259-MONOMER": {
+   "display_name": "DNA-binding transcriptional regulator YbaQ",
+   "category": "Regulation",
+   "count": 956,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9T6"
+   }
+  },
+  "EG10300-MONOMER": {
+   "display_name": "signal recognition particle protein component",
+   "category": "Metabolism",
+   "count": 954,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AGD7"
+   }
+  },
+  "G6587-MONOMER": {
+   "display_name": "e14 prophage; uncharacterized protein YmfI",
+   "category": "Metabolism",
+   "count": 949,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75972"
+   }
+  },
+  "G6954-MONOMER": {
+   "display_name": "5-hydroxy-CTP diphosphatase",
+   "category": "Metabolism",
+   "count": 944,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77788"
+   }
+  },
+  "G6362-MONOMER": {
+   "display_name": "endoribonuclease YbeY",
+   "category": "Metabolism",
+   "count": 941,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A898"
+   }
+  },
+  "EG11975-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FliP",
+   "category": "Motility",
+   "count": 939,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AC05"
+   }
+  },
+  "EG11569-MONOMER": {
+   "display_name": "lipopolysaccharide assembly protein LptD",
+   "category": "Metabolism",
+   "count": 932,
+   "structure": {
+    "db": "alphafold",
+    "id": "P31554"
+   }
+  },
+  "EG10956-MONOMER": {
+   "display_name": "S49 peptidase family protein",
+   "category": "Protein folding",
+   "count": 930,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AG14"
+   }
+  },
+  "EG11279-MONOMER": {
+   "display_name": "<i>pyrBI</i> operon leader peptide",
+   "category": "Metabolism",
+   "count": 926,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD83"
+   }
+  },
+  "EG12610-MONOMER": {
+   "display_name": "putative uncharacterized protein YabP",
+   "category": "Metabolism",
+   "count": 918,
+   "structure": {
+    "db": "alphafold",
+    "id": "P39221"
+   }
+  },
+  "EG10863-MONOMER": {
+   "display_name": "truncated RNase PH",
+   "category": "Metabolism",
+   "count": 914,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0CG19"
+   }
+  },
+  "G495-MONOMER": {
+   "display_name": "6-phospho-&beta;-glucosidase A",
+   "category": "Metabolism",
+   "count": 914,
+   "structure": {
+    "db": "alphafold",
+    "id": "Q46829"
+   }
+  },
+  "EG11268-MONOMER": {
+   "display_name": "10-formyltetrahydrofolate:L-methionyl-tRNA<sup>fMet</sup> <i>N</i>-formyltransferase",
+   "category": "Translation",
+   "count": 913,
+   "structure": {
+    "db": "alphafold",
+    "id": "P23882"
+   }
+  },
+  "EG10985-MONOMER": {
+   "display_name": "chaperone SurA",
+   "category": "Protein folding",
+   "count": 904,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ABZ6"
+   }
+  },
+  "G6097-MONOMER": {
+   "display_name": "modulator of Rho-dependent transcription termination",
+   "category": "Transcription",
+   "count": 904,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFW8"
+   }
+  },
+  "G7954-MONOMER": {
+   "display_name": "uncharacterized protein YjjY",
+   "category": "Metabolism",
+   "count": 902,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADD9"
+   }
+  },
+  "G7450-MONOMER": {
+   "display_name": "DUF446 domain-containing protein YqcC",
+   "category": "Metabolism",
+   "count": 900,
+   "structure": {
+    "db": "alphafold",
+    "id": "Q46919"
+   }
+  },
+  "EG11293-MONOMER": {
+   "display_name": "outer membrane lipoprotein LolB",
+   "category": "Envelope",
+   "count": 889,
+   "structure": {
+    "db": "alphafold",
+    "id": "P61320"
+   }
+  },
+  "EG12158-MONOMER": {
+   "display_name": "nucleoid-associated protein RdgC",
+   "category": "Nucleoid",
+   "count": 889,
+   "structure": {
+    "db": "alphafold",
+    "id": "P36767"
+   }
+  },
+  "EG11291-MONOMER": {
+   "display_name": "metalloprotease LoiP",
+   "category": "Protein folding",
+   "count": 886,
+   "structure": {
+    "db": "alphafold",
+    "id": "P25894"
+   }
+  },
+  "G7319-MONOMER": {
+   "display_name": "50S ribosomal subunit stability factor",
+   "category": "Translation",
+   "count": 876,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6P5"
+   }
+  },
+  "G7035-MONOMER": {
+   "display_name": "lipoprotein YecR",
+   "category": "Envelope",
+   "count": 869,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76308"
+   }
+  },
+  "EG12422-MONOMER": {
+   "display_name": "DUF1471 domain-containing protein YbiJ",
+   "category": "Metabolism",
+   "count": 865,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAX3"
+   }
+  },
+  "G7769-MONOMER": {
+   "display_name": "CP4-6 prophage; IS<i>5</i> transposase and trans-activator",
+   "category": "Regulation",
+   "count": 865,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0CE58"
+   }
+  },
+  "EG10696-MONOMER": {
+   "display_name": "aminopeptidase N",
+   "category": "Protein folding",
+   "count": 852,
+   "structure": {
+    "db": "alphafold",
+    "id": "P04825"
+   }
+  },
+  "EG11089-MONOMER": {
+   "display_name": "putative lipoprotein YacC",
+   "category": "Envelope",
+   "count": 846,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AA95"
+   }
+  },
+  "EG11256-MONOMER": {
+   "display_name": "anti-adaptor protein IraP",
+   "category": "Metabolism",
+   "count": 842,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAN9"
+   }
+  },
+  "G6423-MONOMER": {
+   "display_name": "ATP-binding protein YbiT",
+   "category": "Metabolism",
+   "count": 841,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9U3"
+   }
+  },
+  "EG12611-MONOMER": {
+   "display_name": "protein YabQ",
+   "category": "Metabolism",
+   "count": 840,
+   "structure": {
+    "db": "alphafold",
+    "id": "P39221"
+   }
+  },
+  "EG11916-MONOMER": {
+   "display_name": "DUF416 domain-containing protein YjaG",
+   "category": "Metabolism",
+   "count": 839,
+   "structure": {
+    "db": "alphafold",
+    "id": "P32680"
+   }
+  },
+  "EG12443-MONOMER": {
+   "display_name": "putative ribosome assembly factor YggL",
+   "category": "Translation",
+   "count": 835,
+   "structure": {
+    "db": "alphafold",
+    "id": "P38521"
+   }
+  },
+  "G6549-MONOMER": {
+   "display_name": "uncharacterized protein YmdA",
+   "category": "Metabolism",
+   "count": 833,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75917"
+   }
+  },
+  "EG11165-MONOMER": {
+   "display_name": "peptide&mdash;spermidine ligase YgiC",
+   "category": "Metabolism",
+   "count": 831,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADT5"
+   }
+  },
+  "EG10370-MONOMER": {
+   "display_name": "(<em>E</em>)-4-hydroxy-3-methylbut-2-enyl-diphosphate synthase (flavodoxin)",
+   "category": "Metabolism",
+   "count": 828,
+   "structure": {
+    "db": "alphafold",
+    "id": "P62620"
+   }
+  },
+  "EG11395-MONOMER": {
+   "display_name": "DUF1422 domain-containing inner membrane protein YijD",
+   "category": "Envelope",
+   "count": 827,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AF40"
+   }
+  },
+  "EG12042-MONOMER": {
+   "display_name": "protein YejG",
+   "category": "Metabolism",
+   "count": 822,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD21"
+   }
+  },
+  "EG11116-MONOMER": {
+   "display_name": "tRNA U34 hydroxylase TrhO",
+   "category": "Translation",
+   "count": 821,
+   "structure": {
+    "db": "alphafold",
+    "id": "P24188"
+   }
+  },
+  "EG11724-MONOMER": {
+   "display_name": "adenine:H<sup>+</sup> symporter",
+   "category": "Metabolism",
+   "count": 818,
+   "structure": {
+    "db": "alphafold",
+    "id": "P31466"
+   }
+  },
+  "G379-MONOMER": {
+   "display_name": "flagellar hook-length control protein",
+   "category": "Motility",
+   "count": 818,
+   "structure": {
+    "db": "alphafold",
+    "id": "P52614"
+   }
+  },
+  "EG12703-MONOMER": {
+   "display_name": "PF13993 family protein YccJ",
+   "category": "Metabolism",
+   "count": 816,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB14"
+   }
+  },
+  "G6403-MONOMER": {
+   "display_name": "Bax1-I family protein YbhL",
+   "category": "Metabolism",
+   "count": 816,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAC4"
+   }
+  },
+  "G6236-MONOMER": {
+   "display_name": "1-deoxyxylulose-5-phosphate synthase YajO",
+   "category": "Metabolism",
+   "count": 813,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77735"
+   }
+  },
+  "G7804-MONOMER": {
+   "display_name": "putative dienelactone hydrolase",
+   "category": "Metabolism",
+   "count": 813,
+   "structure": {
+    "db": "alphafold",
+    "id": "P56262"
+   }
+  },
+  "EG11381-MONOMER": {
+   "display_name": "surface composition regulator",
+   "category": "Regulation",
+   "count": 803,
+   "structure": {
+    "db": "alphafold",
+    "id": "P26649"
+   }
+  },
+  "EG11537-MONOMER": {
+   "display_name": "DUF480 domain-containing protein YceH",
+   "category": "Metabolism",
+   "count": 800,
+   "structure": {
+    "db": "alphafold",
+    "id": "P29217"
+   }
+  },
+  "EG12454-MONOMER": {
+   "display_name": "Cys-tRNA<sup>Pro</sup>/Cys-tRNA<sup>Cys</sup> deacylase YbaK",
+   "category": "Translation",
+   "count": 796,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAR3"
+   }
+  },
+  "EG10212-MONOMER": {
+   "display_name": "peptidyl-dipeptidase Dcp",
+   "category": "Protein folding",
+   "count": 785,
+   "structure": {
+    "db": "alphafold",
+    "id": "P24171"
+   }
+  },
+  "EG10634-MONOMER": {
+   "display_name": "UMP phosphatase",
+   "category": "Metabolism",
+   "count": 781,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AF24"
+   }
+  },
+  "G378-MONOMER": {
+   "display_name": "flagellar biosynthesis protein FliJ",
+   "category": "Motility",
+   "count": 778,
+   "structure": {
+    "db": "alphafold",
+    "id": "P52613"
+   }
+  },
+  "EG10780-MONOMER": {
+   "display_name": "thiosulfate sulfurtransferase PspE",
+   "category": "Metabolism",
+   "count": 769,
+   "structure": {
+    "db": "alphafold",
+    "id": "P23857"
+   }
+  },
+  "EG11147-MONOMER": {
+   "display_name": "putative reductase YffB",
+   "category": "Metabolism",
+   "count": 769,
+   "structure": {
+    "db": "alphafold",
+    "id": "P24178"
+   }
+  },
+  "G7510-MONOMER": {
+   "display_name": "FAD assembly factor",
+   "category": "Metabolism",
+   "count": 756,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64559"
+   }
+  },
+  "G7644-MONOMER": {
+   "display_name": "division and outer membrane stress-associated lipid-binding lipoprotein",
+   "category": "Envelope",
+   "count": 756,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64596"
+   }
+  },
+  "G7357-MONOMER": {
+   "display_name": "putative component of the Rsx system",
+   "category": "Metabolism",
+   "count": 753,
+   "structure": {
+    "db": "alphafold",
+    "id": "P52119"
+   }
+  },
+  "EG11344-MONOMER": {
+   "display_name": "tRNA-specific 2-thiouridylase",
+   "category": "Translation",
+   "count": 744,
+   "structure": {
+    "db": "alphafold",
+    "id": "P25745"
+   }
+  },
+  "G7266-MONOMER": {
+   "display_name": "porphyrinogen peroxidase",
+   "category": "Metabolism",
+   "count": 740,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76536"
+   }
+  },
+  "EG11255-MONOMER": {
+   "display_name": "ribosomal silencing factor RsfS",
+   "category": "Translation",
+   "count": 739,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAT6"
+   }
+  },
+  "EG10975-MONOMER": {
+   "display_name": "ATP-dependent RNA helicase SrmB",
+   "category": "Metabolism",
+   "count": 735,
+   "structure": {
+    "db": "alphafold",
+    "id": "P21507"
+   }
+  },
+  "EG12449-MONOMER": {
+   "display_name": "ribosomal protein L3 <i>N</i><sup>5</sup>-glutamine methyltransferase",
+   "category": "Translation",
+   "count": 733,
+   "structure": {
+    "db": "alphafold",
+    "id": "P39199"
+   }
+  },
+  "EG12624-MONOMER": {
+   "display_name": "putative DNA-binding transcriptional regulator YiaG",
+   "category": "Regulation",
+   "count": 730,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9V5"
+   }
+  },
+  "EG11360-MONOMER": {
+   "display_name": "putative glycoside hydrolase Bax",
+   "category": "Metabolism",
+   "count": 729,
+   "structure": {
+    "db": "alphafold",
+    "id": "P27297"
+   }
+  },
+  "G6568-MONOMER": {
+   "display_name": "PF05728 family protein YcfP",
+   "category": "Metabolism",
+   "count": 724,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8E1"
+   }
+  },
+  "EG12861-MONOMER": {
+   "display_name": "DUF2594 domain-containing protein YecF",
+   "category": "Metabolism",
+   "count": 722,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD07"
+   }
+  },
+  "EG11936-MONOMER": {
+   "display_name": "PF04237 family protein YjbR",
+   "category": "Metabolism",
+   "count": 716,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AF50"
+   }
+  },
+  "G7950-MONOMER": {
+   "display_name": "16S rRNA m<sup>2</sup>G1207 methyltransferase",
+   "category": "Metabolism",
+   "count": 713,
+   "structure": {
+    "db": "alphafold",
+    "id": "P39406"
+   }
+  },
+  "EG12440-MONOMER": {
+   "display_name": "UDP-<i>N</i>-acetylmuramate&mdash;L-alanyl-&gamma;-D-glutamyl-<i>meso</i>-2,6-diaminoheptanedioate ligase",
+   "category": "Metabolism",
+   "count": 711,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37773"
+   }
+  },
+  "EG10860-MONOMER": {
+   "display_name": "ribonuclease HI",
+   "category": "Metabolism",
+   "count": 697,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A7Y4"
+   }
+  },
+  "EG10651-MONOMER": {
+   "display_name": "endonuclease IV",
+   "category": "Metabolism",
+   "count": 694,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6C1"
+   }
+  },
+  "EG10600-MONOMER": {
+   "display_name": "cochaperonin GroES",
+   "category": "Protein folding",
+   "count": 682,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A6F9"
+   }
+  },
+  "G6844-MONOMER": {
+   "display_name": "DUF1161 domain-containing protein YnfD",
+   "category": "Metabolism",
+   "count": 680,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76172"
+   }
+  },
+  "G6737-MONOMER": {
+   "display_name": "DNA-binding transcriptional dual regulator YdcI",
+   "category": "Regulation",
+   "count": 679,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77171"
+   }
+  },
+  "EG10280-MONOMER": {
+   "display_name": "long-chain fatty acid outer membrane channel / bacteriophage T2 receptor",
+   "category": "Envelope",
+   "count": 671,
+   "structure": {
+    "db": "alphafold",
+    "id": "P10384"
+   }
+  },
+  "G7617-MONOMER": {
+   "display_name": "putative inner membrane protein",
+   "category": "Envelope",
+   "count": 665,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64590"
+   }
+  },
+  "G6638-MONOMER": {
+   "display_name": "DNA-binding transcriptional dual regulator YciT",
+   "category": "Regulation",
+   "count": 661,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76034"
+   }
+  },
+  "EG11433-MONOMER": {
+   "display_name": "methionine sulfoxide reductase A",
+   "category": "Metabolism",
+   "count": 656,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A744"
+   }
+  },
+  "EG10776-MONOMER": {
+   "display_name": "phage shock protein A",
+   "category": "Metabolism",
+   "count": 644,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFM6"
+   }
+  },
+  "G7172-MONOMER": {
+   "display_name": "signal transduction protein PmrD",
+   "category": "Metabolism",
+   "count": 644,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37590"
+   }
+  },
+  "EG11013-MONOMER": {
+   "display_name": "DNA topoisomerase I",
+   "category": "Nucleoid",
+   "count": 642,
+   "structure": {
+    "db": "alphafold",
+    "id": "P06612"
+   }
+  },
+  "G6565-MONOMER": {
+   "display_name": "outer membrane lipoprotein - activator of MrcB activity",
+   "category": "Regulation",
+   "count": 641,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AB38"
+   }
+  },
+  "EG11467-MONOMER": {
+   "display_name": "acyl-CoA thioesterase YigI",
+   "category": "Metabolism",
+   "count": 636,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADP2"
+   }
+  },
+  "EG11500-MONOMER": {
+   "display_name": "DNA polymerase III subunit &delta;'",
+   "category": "Nucleoid",
+   "count": 636,
+   "structure": {
+    "db": "alphafold",
+    "id": "P28631"
+   }
+  },
+  "G6555-MONOMER": {
+   "display_name": "DUF2770 domain-containing protein YceO",
+   "category": "Metabolism",
+   "count": 636,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64442"
+   }
+  },
+  "G6451-MONOMER": {
+   "display_name": "putative heavy metal binding protein YbjQ",
+   "category": "Metabolism",
+   "count": 632,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8C1"
+   }
+  },
+  "EG10011-MONOMER": {
+   "display_name": "DNA binding and peroxide stress response protein YaaA",
+   "category": "Metabolism",
+   "count": 628,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8I3"
+   }
+  },
+  "EG11214-MONOMER": {
+   "display_name": "DUF2501 domain-containing protein YjjA",
+   "category": "Metabolism",
+   "count": 626,
+   "structure": {
+    "db": "alphafold",
+    "id": "P18390"
+   }
+  },
+  "EG12438-MONOMER": {
+   "display_name": "2-succinyl-6-hydroxy-2,4-cyclohexadiene-1-carboxylate synthase",
+   "category": "Metabolism",
+   "count": 625,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37355"
+   }
+  },
+  "G7089-MONOMER": {
+   "display_name": "putative epimerase YeeZ",
+   "category": "Metabolism",
+   "count": 623,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AD12"
+   }
+  },
+  "G6569-MONOMER": {
+   "display_name": "DNA-binding transcriptional repressor ComR",
+   "category": "Regulation",
+   "count": 621,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75952"
+   }
+  },
+  "G7255-MONOMER": {
+   "display_name": "putative IS186/IS421 transposase",
+   "category": "Metabolism",
+   "count": 621,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0CF93"
+   }
+  },
+  "G7451-MONOMER": {
+   "display_name": "SecY-interacting protein",
+   "category": "Metabolism",
+   "count": 619,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8U0"
+   }
+  },
+  "EG11345-MONOMER": {
+   "display_name": "lysogenization regulator",
+   "category": "Regulation",
+   "count": 616,
+   "structure": {
+    "db": "alphafold",
+    "id": "P25746"
+   }
+  },
+  "G6938-MONOMER": {
+   "display_name": "HutD family protein Ves",
+   "category": "Metabolism",
+   "count": 613,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76214"
+   }
+  },
+  "EG12318-MONOMER": {
+   "display_name": "multicopper oxidase CueO",
+   "category": "Metabolism",
+   "count": 611,
+   "structure": {
+    "db": "alphafold",
+    "id": "P36649"
+   }
+  },
+  "G7683-MONOMER": {
+   "display_name": "DUF1471 domain-containing stress-induced protein YhcN",
+   "category": "Metabolism",
+   "count": 609,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64614"
+   }
+  },
+  "G7003-MONOMER": {
+   "display_name": "DNA-binding transcriptional repressor KdgR",
+   "category": "Regulation",
+   "count": 607,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76268"
+   }
+  },
+  "EG12717-MONOMER": {
+   "display_name": "stationary phase mismatch/uracil DNA glycosylase",
+   "category": "Metabolism",
+   "count": 604,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9H1"
+   }
+  },
+  "G7139-MONOMER": {
+   "display_name": "periplasmic protein involved in Ni/Co export",
+   "category": "Envelope",
+   "count": 602,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64534"
+   }
+  },
+  "EG11333-MONOMER": {
+   "display_name": "2-octaprenylphenol 6-hydroxylase",
+   "category": "Metabolism",
+   "count": 601,
+   "structure": {
+    "db": "alphafold",
+    "id": "P25535"
+   }
+  },
+  "G7574-MONOMER": {
+   "display_name": "BOF family protein YgiW",
+   "category": "Metabolism",
+   "count": 598,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ADU5"
+   }
+  },
+  "EG11601-MONOMER": {
+   "display_name": "protein SseB",
+   "category": "Metabolism",
+   "count": 595,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AFZ1"
+   }
+  },
+  "G7187-MONOMER": {
+   "display_name": "hexitol phosphatase A",
+   "category": "Metabolism",
+   "count": 594,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77625"
+   }
+  },
+  "G6361-MONOMER": {
+   "display_name": "CorC-HlyC family protein YbeX",
+   "category": "Metabolism",
+   "count": 592,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AE78"
+   }
+  },
+  "G7119-MONOMER": {
+   "display_name": "prophage P2 late control protein OgrK",
+   "category": "Metabolism",
+   "count": 590,
+   "structure": {
+    "db": "alphafold",
+    "id": "P37057"
+   }
+  },
+  "G7358-MONOMER": {
+   "display_name": "ribosome association toxin RatA",
+   "category": "Translation",
+   "count": 585,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AGL5"
+   }
+  },
+  "EG12101-MONOMER": {
+   "display_name": "Fe(2+) transport protein A",
+   "category": "Metabolism",
+   "count": 584,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEL3"
+   }
+  },
+  "EG10125-MONOMER": {
+   "display_name": "DNA-binding transcriptional dual regulator BolA",
+   "category": "Regulation",
+   "count": 579,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ABE2"
+   }
+  },
+  "G6250-MONOMER": {
+   "display_name": "PF09619 family lipoprotein YbaY",
+   "category": "Envelope",
+   "count": 577,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77717"
+   }
+  },
+  "G6904-MONOMER": {
+   "display_name": "L,D-transpeptidase LdtE",
+   "category": "Protein folding",
+   "count": 577,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76193"
+   }
+  },
+  "G6955-MONOMER": {
+   "display_name": "DUF1496 domain-containing protein YnjH",
+   "category": "Metabolism",
+   "count": 576,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76227"
+   }
+  },
+  "G6321-MONOMER": {
+   "display_name": "copper/silver export system periplasmic binding protein",
+   "category": "Envelope",
+   "count": 572,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77214"
+   }
+  },
+  "G6435-MONOMER": {
+   "display_name": "ribosomal protein S12 methylthiotransferase RimO",
+   "category": "Translation",
+   "count": 570,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEI4"
+   }
+  },
+  "G7324-MONOMER": {
+   "display_name": "scaffold protein for [Fe-S] cluster assembly",
+   "category": "Metabolism",
+   "count": 570,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACD4"
+   }
+  },
+  "EG12147-MONOMER": {
+   "display_name": "phosphorelay protein NPr",
+   "category": "Metabolism",
+   "count": 569,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9N0"
+   }
+  },
+  "EG11876-MONOMER": {
+   "display_name": "DUF406 domain-containing protein YiiS",
+   "category": "Metabolism",
+   "count": 566,
+   "structure": {
+    "db": "alphafold",
+    "id": "P32162"
+   }
+  },
+  "G7698-MONOMER": {
+   "display_name": "L-threonylcarbamoyladenylate synthase",
+   "category": "Metabolism",
+   "count": 566,
+   "structure": {
+    "db": "alphafold",
+    "id": "P45748"
+   }
+  },
+  "G7331-MONOMER": {
+   "display_name": "DNA-binding transcriptional dual regulator HcaR",
+   "category": "Regulation",
+   "count": 560,
+   "structure": {
+    "db": "alphafold",
+    "id": "Q47141"
+   }
+  },
+  "G6253-MONOMER": {
+   "display_name": "putative inner membrane protein",
+   "category": "Envelope",
+   "count": 556,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAS0"
+   }
+  },
+  "EG10246-MONOMER": {
+   "display_name": "membrane-bound lytic murein transglycosylase D",
+   "category": "Envelope",
+   "count": 552,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEZ7"
+   }
+  },
+  "G6618-MONOMER": {
+   "display_name": "putative metal-chelating domain-containing protein YcgN",
+   "category": "Metabolism",
+   "count": 547,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8L5"
+   }
+  },
+  "G7045-MONOMER": {
+   "display_name": "protein DsrB",
+   "category": "Metabolism",
+   "count": 547,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AEG8"
+   }
+  },
+  "EG10746-MONOMER": {
+   "display_name": "DNA polymerase I",
+   "category": "Nucleoid",
+   "count": 542,
+   "structure": {
+    "db": "alphafold",
+    "id": "P00582"
+   }
+  },
+  "G6887-MONOMER": {
+   "display_name": "putative oxidoreductase YdhF",
+   "category": "Metabolism",
+   "count": 538,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76187"
+   }
+  },
+  "G7448-MONOMER": {
+   "display_name": "putative flavodoxin YqcA",
+   "category": "Metabolism",
+   "count": 537,
+   "structure": {
+    "db": "alphafold",
+    "id": "P65367"
+   }
+  },
+  "EG12098-MONOMER": {
+   "display_name": "23S rRNA pseudouridine<sup>1911/1915/1917</sup> synthase",
+   "category": "Metabolism",
+   "count": 534,
+   "structure": {
+    "db": "alphafold",
+    "id": "P33643"
+   }
+  },
+  "EG11736-MONOMER": {
+   "display_name": "D-<i>glycero</i>-&beta;-D-<i>manno</i>-heptose-1,7-bisphosphate 7-phosphatase",
+   "category": "Metabolism",
+   "count": 532,
+   "structure": {
+    "db": "alphafold",
+    "id": "P63228"
+   }
+  },
+  "EG12176-MONOMER": {
+   "display_name": "DNA-binding transcriptional regulator DicD",
+   "category": "Regulation",
+   "count": 531,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0ACU7"
+   }
+  },
+  "EG12851-MONOMER": {
+   "display_name": "DUF1451 domain-containing protein YbeL",
+   "category": "Metabolism",
+   "count": 531,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AAT9"
+   }
+  },
+  "EG11022-MONOMER": {
+   "display_name": "tRNA m<sup>5</sup>U54 methyltransferase",
+   "category": "Translation",
+   "count": 530,
+   "structure": {
+    "db": "alphafold",
+    "id": "P23003"
+   }
+  },
+  "G6732-MONOMER": {
+   "display_name": "ATP-dependent 3'&rarr;5' RNA helicase HrpA",
+   "category": "Metabolism",
+   "count": 528,
+   "structure": {
+    "db": "alphafold",
+    "id": "P43329"
+   }
+  },
+  "EG11441-MONOMER": {
+   "display_name": "oligopeptidase A",
+   "category": "Protein folding",
+   "count": 525,
+   "structure": {
+    "db": "alphafold",
+    "id": "P27298"
+   }
+  },
+  "G7321-MONOMER": {
+   "display_name": "ancillary SecYEG translocon subunit",
+   "category": "Metabolism",
+   "count": 525,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76576"
+   }
+  },
+  "EG11082-MONOMER": {
+   "display_name": "ribonucleoside hydrolase RihC",
+   "category": "Metabolism",
+   "count": 523,
+   "structure": {
+    "db": "alphafold",
+    "id": "P22564"
+   }
+  },
+  "G6245-MONOMER": {
+   "display_name": "7-cyano-7-deazaguanine synthase",
+   "category": "Metabolism",
+   "count": 520,
+   "structure": {
+    "db": "alphafold",
+    "id": "P77756"
+   }
+  },
+  "EG11058-MONOMER": {
+   "display_name": "uracil-DNA glycosylase",
+   "category": "Metabolism",
+   "count": 517,
+   "structure": {
+    "db": "alphafold",
+    "id": "P12295"
+   }
+  },
+  "EG11776-MONOMER": {
+   "display_name": "esterase",
+   "category": "Metabolism",
+   "count": 517,
+   "structure": {
+    "db": "alphafold",
+    "id": "P75736"
+   }
+  },
+  "G7189-MONOMER": {
+   "display_name": "PF04217 family membrane protein YfbV",
+   "category": "Envelope",
+   "count": 510,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8D9"
+   }
+  },
+  "G7594-MONOMER": {
+   "display_name": "DNA-binding transcriptional repressor NfeR",
+   "category": "Regulation",
+   "count": 510,
+   "structure": {
+    "db": "alphafold",
+    "id": "P64588"
+   }
+  },
+  "EG11239-MONOMER": {
+   "display_name": "pyridoxal phosphate/fructose-1,6-bisphosphate phosphatase",
+   "category": "Metabolism",
+   "count": 509,
+   "structure": {
+    "db": "alphafold",
+    "id": "P21829"
+   }
+  },
+  "G7525-MONOMER": {
+   "display_name": "ribonuclease H-like domain-containing nuclease",
+   "category": "Metabolism",
+   "count": 508,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A8I1"
+   }
+  },
+  "EG11939-MONOMER": {
+   "display_name": "guanine/hypoxanthine transporter GhxP",
+   "category": "Envelope",
+   "count": 506,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0AF52"
+   }
+  },
+  "G7461-MONOMER": {
+   "display_name": "DUF903 domain-containing lipoprotein YgdR",
+   "category": "Envelope",
+   "count": 499,
+   "structure": {
+    "db": "alphafold",
+    "id": "P65294"
+   }
+  },
+  "G7118-MONOMER": {
+   "display_name": "tRNA wobble base hydroxylation protein TrhP",
+   "category": "Translation",
+   "count": 496,
+   "structure": {
+    "db": "alphafold",
+    "id": "P76403"
+   }
+  },
+  "EG11196-MONOMER": {
+   "display_name": "DUF937 domain-containing protein YidB",
+   "category": "Metabolism",
+   "count": 495,
+   "structure": {
+    "db": "alphafold",
+    "id": "P09996"
+   }
+  },
+  "CPLX0-8223": {
+   "display_name": "transcription antiterminator and regulator of RNA stability CspE",
+   "category": "Transcription",
+   "count": 99674
+  },
+  "CPLX0-7534": {
+   "display_name": "outer membrane porin F",
+   "category": "Envelope",
+   "count": 1515
+  },
+  "CPLX0-2021": {
+   "display_name": "DNA-binding transcriptional dual regulator HU",
+   "category": "Regulation",
+   "count": 39617
+  },
+  "CPLX0-7747": {
+   "display_name": "lipid hydroperoxide peroxidase",
+   "category": "Metabolism",
+   "count": 23677
+  },
+  "CPLX0-8256": {
+   "display_name": "HU&alpha;&alpha;",
+   "category": "Metabolism",
+   "count": 22459
+  },
+  "CPLX0-8585": {
+   "display_name": "universal stress protein A",
+   "category": "Metabolism",
+   "count": 4675
+  },
+  "CPLX0-7956": {
+   "display_name": "carbon storage regulator CsrA",
+   "category": "Regulation",
+   "count": 10859
+  },
+  "CPLX0-3956": {
+   "display_name": "50S ribosomal protein complex L8",
+   "category": "Translation",
+   "count": 3123
+  },
+  "CPLX0-1881": {
+   "display_name": "enamine/imine deaminase, redox-regulated chaperone",
+   "category": "Protein folding",
+   "count": 7222
+  },
+  "CPLX0-8192": {
+   "display_name": "nucleotide exchange factor GrpE",
+   "category": "Metabolism",
+   "count": 6641
+  },
+  "CPLX0-7686": {
+   "display_name": "cell division factor ZapB",
+   "category": "Metabolism",
+   "count": 5309
+  },
+  "CPLX0-7711": {
+   "display_name": "periplasmic chaperone Skp",
+   "category": "Protein folding",
+   "count": 5131
+  },
+  "CPLX0-7536": {
+   "display_name": "FKBP-type peptidyl-prolyl <i>cis-trans</I> isomerase SlyD",
+   "category": "Protein folding",
+   "count": 4915
+  },
+  "APORNAP-CPLX": {
+   "display_name": "RNA polymerase, core enzyme",
+   "category": "Transcription",
+   "count": 4681
+  },
+  "CPLX0-7682": {
+   "display_name": "[Fe-S] cluster carrier protein NfuA",
+   "category": "Metabolism",
+   "count": 4672
+  },
+  "CPLX0-3955": {
+   "display_name": "50S ribosomal subunit protein L7/L12 dimer",
+   "category": "Translation",
+   "count": 4375
+  },
+  "CPLX0-3923": {
+   "display_name": "putative monooxygenase YdhR",
+   "category": "Metabolism",
+   "count": 4195
+  },
+  "CPLX0-7521": {
+   "display_name": "carbonic anhydrase 2",
+   "category": "Metabolism",
+   "count": 3859
+  },
+  "CPLX0-8096": {
+   "display_name": "ribonuclease E inhibitor protein B",
+   "category": "Metabolism",
+   "count": 3697
+  },
+  "CPLX0-8619": {
+   "display_name": "nucleoside phosphorylase PpnP",
+   "category": "Metabolism",
+   "count": 3443
+  },
+  "CPLX0-7816": {
+   "display_name": "putative nucleoid-associated protein YbaB",
+   "category": "Nucleoid",
+   "count": 3125
+  },
+  "CPLX0-3301": {
+   "display_name": "DNA replication inhibitor CspD",
+   "category": "Nucleoid",
+   "count": 3063
+  },
+  "CPLX0-10157": {
+   "display_name": "peptidyl-prolyl <i>cis-trans</i> isomerase/OMP chaperone FkpA",
+   "category": "Protein folding",
+   "count": 2509
+  },
+  "CPLX0-3924": {
+   "display_name": "peptidyl-prolyl <i>cis-trans</i> isomerase FklB",
+   "category": "Protein folding",
+   "count": 2257
+  },
+  "CPLX0-7418": {
+   "display_name": "DNA-binding transcriptional repressor MprA",
+   "category": "Regulation",
+   "count": 1700
+  },
+  "CPLX0-8239": {
+   "display_name": "Grx4-IbaG complex",
+   "category": "Metabolism",
+   "count": 1646
+  },
+  "CPLX0-1541": {
+   "display_name": "5'-methylthioadenosine/<i>S</i>-adenosylhomocysteine nucleosidase",
+   "category": "Metabolism",
+   "count": 1487
+  },
+  "CPLX0-1321": {
+   "display_name": "HflK-HflC complex; regulator of FtsH protease",
+   "category": "Protein folding",
+   "count": 1057
+  },
+  "CPLX0-3141": {
+   "display_name": "putative quinol monooxygenase YgiN",
+   "category": "Metabolism",
+   "count": 1350
+  },
+  "CPLX0-8240": {
+   "display_name": "redox-responsive ATPase YchF",
+   "category": "Metabolism",
+   "count": 1303
+  },
+  "CPLX0-2641": {
+   "display_name": "chaperone protein HtpG",
+   "category": "Protein folding",
+   "count": 1272
+  },
+  "CPLX0-921": {
+   "display_name": "periplasmic chaperone, inhibitor of vertebrate C-type lysozyme",
+   "category": "Protein folding",
+   "count": 1237
+  },
+  "CPLX0-7942": {
+   "display_name": "Grx4-BolA complex",
+   "category": "Metabolism",
+   "count": 1217
+  },
+  "CPLX0-1461": {
+   "display_name": "Hfq",
+   "category": "Metabolism",
+   "count": 601
+  },
+  "CPLX0-3001": {
+   "display_name": "peptidase D",
+   "category": "Protein folding",
+   "count": 1153
+  },
+  "CPLX0-8156": {
+   "display_name": "CPLX0-8156",
+   "category": "Metabolism",
+   "count": 1150
+  },
+  "CPLX0-7853": {
+   "display_name": "Der GTPase-activating protein YihI",
+   "category": "Metabolism",
+   "count": 1142
+  },
+  "CPLX0-8217": {
+   "display_name": "free methionine-(<i>R</i>)-sulfoxide reductase",
+   "category": "Metabolism",
+   "count": 1077
+  },
+  "CPLX0-3521": {
+   "display_name": "polynucleotide phosphorylase",
+   "category": "Metabolism",
+   "count": 363
+  },
+  "CPLX0-8157": {
+   "display_name": "osmotically inducible peroxiredoxin OsmC",
+   "category": "Metabolism",
+   "count": 1047
+  },
+  "CPLX0-8536": {
+   "display_name": "regulator of diguanylate cyclase RdcA",
+   "category": "Regulation",
+   "count": 993
+  },
+  "CPLX0-7824": {
+   "display_name": "[Fe-S] cluster insertion protein SufA",
+   "category": "Metabolism",
+   "count": 984
+  },
+  "CPLX0-248": {
+   "display_name": "cysteine desulfurase IscS",
+   "category": "Metabolism",
+   "count": 974
+  },
+  "CPLX0-7817": {
+   "display_name": "glutaredoxin 4",
+   "category": "Metabolism",
+   "count": 915
+  },
+  "CPLX0-1341": {
+   "display_name": "SufBC<sub>2</sub>D Fe-S cluster scaffold complex",
+   "category": "Metabolism",
+   "count": 881
+  },
+  "CPLX0-3541": {
+   "display_name": "ATP-dependent RNA helicase RhlB",
+   "category": "Metabolism",
+   "count": 853
+  },
+  "CPLX0-7617": {
+   "display_name": "[Fe-S] cluster insertion protein ErpA",
+   "category": "Metabolism",
+   "count": 827
+  },
+  "FLAGELLAR-MOTOR-COMPLEX": {
+   "display_name": "flagellar basal body",
+   "category": "Motility",
+   "count": 825
+  },
+  "CPLX0-8185": {
+   "display_name": "PF10636 family protein YdiE",
+   "category": "Metabolism",
+   "count": 750
+  },
+  "CPLX0-7766": {
+   "display_name": "proofreading thioesterase in enterobactin biosynthesis",
+   "category": "Metabolism",
+   "count": 735
+  },
+  "CPLX0-3933": {
+   "display_name": "outer membrane protein assembly complex",
+   "category": "Envelope",
+   "count": 482
+  },
+  "CPLX0-7755": {
+   "display_name": "CPLX0-7755",
+   "category": "Metabolism",
+   "count": 719
+  },
+  "CPLX0-2441": {
+   "display_name": "transcription termination factor Rho",
+   "category": "Transcription",
+   "count": 382
+  },
+  "CPLX0-245": {
+   "display_name": "alkyl hydroperoxide reductase",
+   "category": "Metabolism",
+   "count": 177
+  },
+  "CPLX0-7668": {
+   "display_name": "putative oxidoreductase YdjA",
+   "category": "Metabolism",
+   "count": 680
+  },
+  "CPLX0-3954": {
+   "display_name": "CPLX0-3954",
+   "category": "Metabolism",
+   "count": 667
+  },
+  "CPLX0-12491": {
+   "display_name": "SufS-SufE complex",
+   "category": "Metabolism",
+   "count": 630
+  },
+  "CPLX0-3930": {
+   "display_name": "FlhDC DNA-binding transcriptional dual regulator",
+   "category": "Regulation",
+   "count": 627
+  },
+  "CPLX0-7964": {
+   "display_name": "outer membrane channel TolC",
+   "category": "Envelope",
+   "count": 375
+  },
+  "CPLX0-8182": {
+   "display_name": "N<sup>6</sup>-L-threonylcarbamoyladenine synthase",
+   "category": "Metabolism",
+   "count": 592
+  },
+  "CPLX0-8281": {
+   "display_name": "DUF945 domain-containing protein YdgA",
+   "category": "Metabolism",
+   "count": 572
+  },
+  "CPLX0-3934": {
+   "display_name": "GroEL-GroES chaperonin complex",
+   "category": "Protein folding",
+   "count": 2
+  },
+  "CPLX0-8252": {
+   "display_name": "D-alanyl-D-alanine carboxypeptidase DacA",
+   "category": "Protein folding",
+   "count": 550
+  },
+  "CPLX0-1962": {
+   "display_name": "3-hydroxy acid dehydrogenase YdfG",
+   "category": "Metabolism",
+   "count": 546
+  },
+  "CPLX0-8539": {
+   "display_name": "metalloprotease TldDE",
+   "category": "Protein folding",
+   "count": 545
+  },
+  "CPLX0-2361": {
+   "display_name": "DNA polymerase III, core enzyme",
+   "category": "Nucleoid",
+   "count": 534
+  },
+  "CPLX0-7420": {
+   "display_name": "tRNA Cm32/Um32 methyltransferase",
+   "category": "Translation",
+   "count": 516
+  },
+  "CPLX0-253": {
+   "display_name": "NADPH:quinone oxidoreductase MdaB",
+   "category": "Metabolism",
+   "count": 499
+  },
+  "CPLX0-1642": {
+   "display_name": "ribonuclease E inhibitor protein A",
+   "category": "Metabolism",
+   "count": 495
+  },
+  "CPLX0-303": {
+   "display_name": "fructose-1,6-bisphosphatase 2",
+   "category": "Metabolism",
+   "count": 490
+  },
+  "CPLX0-12620": {
+   "display_name": "[Fe-S] cluster biosynthesis chaperone/co-chaperone system",
+   "category": "Protein folding",
+   "count": 482
+  },
+  "CPLX0-7533": {
+   "display_name": "outer membrane porin C",
+   "category": "Envelope",
+   "count": 474
+  },
+  "CPLX0-3": {
+   "display_name": "replication restart protein PriB",
+   "category": "Nucleoid",
+   "count": 453
+  },
+  "CPLX0-7928": {
+   "display_name": "Qin prophage; antitoxin/DNA-binding transcriptional repressor RelB",
+   "category": "Regulation",
+   "count": 451
+  },
+  "CPLX0-8562": {
+   "display_name": "hexapeptide repeats-containing protein YrdA",
+   "category": "Metabolism",
+   "count": 448
+  },
+  "CPLX0-3761": {
+   "display_name": "&beta; sliding clamp",
+   "category": "Metabolism",
+   "count": 444
+  },
+  "CPLX0-7693": {
+   "display_name": "FMN dependent NADH:quinone oxidoreductase",
+   "category": "Metabolism",
+   "count": 437
+  },
+  "CPLX0-1821": {
+   "display_name": "oligoribonuclease",
+   "category": "Metabolism",
+   "count": 436
+  },
+  "CPLX0-10380": {
+   "display_name": "CPLX0-10380",
+   "category": "Metabolism",
+   "count": 431
+  },
+  "CPLX0-9749": {
+   "display_name": "CPLX0-9749",
+   "category": "Metabolism",
+   "count": 330
+  },
+  "CPLX0-7810": {
+   "display_name": "heme-containing peroxidase/deferrochelatase",
+   "category": "Metabolism",
+   "count": 415
+  },
+  "CPLX0-3681": {
+   "display_name": "CPLX0-3681",
+   "category": "Metabolism",
+   "count": 412
+  },
+  "CPLX0-8124": {
+   "display_name": "tRNA cytosine<sup>32</sup> 2-sulfurtransferase TtcA",
+   "category": "Translation",
+   "count": 409
+  },
+  "CPLX0-8053": {
+   "display_name": "SelB-L-selenocysteinyl-tRNA<sup>sec</sup>",
+   "category": "Translation",
+   "count": 406
+  },
+  "CPLX0-3281": {
+   "display_name": "RNase III",
+   "category": "Metabolism",
+   "count": 401
+  },
+  "CPLX0-7957": {
+   "display_name": "selenide, water dikinase",
+   "category": "Metabolism",
+   "count": 394
+  },
+  "CPLX0-7564": {
+   "display_name": "4-hydroxy-3-methylbut-2-enyl diphosphate reductase",
+   "category": "Metabolism",
+   "count": 388
+  },
+  "CPLX0-7627": {
+   "display_name": "large conductance mechanosensitive channel",
+   "category": "Metabolism",
+   "count": 381
+  },
+  "CPLX0-8112": {
+   "display_name": "50S ribosomal protein L16-arginine 3-hydroxylase",
+   "category": "Translation",
+   "count": 364
+  },
+  "CPLX0-7660": {
+   "display_name": "CPLX0-7660",
+   "category": "Metabolism",
+   "count": 363
+  },
+  "CPLX0-8191": {
+   "display_name": "chaperone protein DnaJ",
+   "category": "Protein folding",
+   "count": 349
+  },
+  "CPLX0-7922": {
+   "display_name": "nucleoid occlusion factor SlmA",
+   "category": "Nucleoid",
+   "count": 344
+  },
+  "CPLX0-12216": {
+   "display_name": "nucleoid-associated protein YejK",
+   "category": "Nucleoid",
+   "count": 342
+  },
+  "CPLX0-10367": {
+   "display_name": "PspABC complex",
+   "category": "Metabolism",
+   "count": 333
+  },
+  "CPLX0-7929": {
+   "display_name": "antitoxin/DNA-binding transcriptional repressor YefM",
+   "category": "Regulation",
+   "count": 333
+  },
+  "CPLX0-8095": {
+   "display_name": "CP4-57 prophage; RNase LS, toxin of the RnlAB toxin-antitoxin system",
+   "category": "Metabolism",
+   "count": 332
+  },
+  "CPLX0-8128": {
+   "display_name": "CPLX0-8128",
+   "category": "Metabolism",
+   "count": 323
+  },
+  "CPLX0-242": {
+   "display_name": "thiosulfate sulfurtransferase GlpE",
+   "category": "Metabolism",
+   "count": 322
+  },
+  "CPLX0-7538": {
+   "display_name": "cell division protein ZapA",
+   "category": "Metabolism",
+   "count": 319
+  },
+  "CPLX0-8587": {
+   "display_name": "universal stress protein D",
+   "category": "Metabolism",
+   "count": 319
+  },
+  "CPLX0-7913": {
+   "display_name": "tellurite methyltransferase",
+   "category": "Metabolism",
+   "count": 316
+  },
+  "CPLX0-7917": {
+   "display_name": "disulfide reductase / organic hydroperoxide reductase",
+   "category": "Protein folding",
+   "count": 314
+  },
+  "CPLX0-3721": {
+   "display_name": "ADP-sugar pyrophosphatase",
+   "category": "Metabolism",
+   "count": 304
+  },
+  "CPLX0-3501": {
+   "display_name": "7-cyano-7-deazaguanine reductase",
+   "category": "Metabolism",
+   "count": 300
+  },
+  "CPLX0-3950": {
+   "display_name": "tRNA m<sup>1</sup>G37 methyltransferase",
+   "category": "Translation",
+   "count": 300
+  },
+  "CPLX0-7726": {
+   "display_name": "23S rRNA m<sup>5</sup>C1962 methyltransferase",
+   "category": "Metabolism",
+   "count": 299
+  },
+  "SEC-SECRETION-CPLX": {
+   "display_name": "Sec Holo-Translocon",
+   "category": "Metabolism",
+   "count": 290
+  },
+  "CPLX0-3621": {
+   "display_name": "replicative DNA helicase",
+   "category": "Nucleoid",
+   "count": 73
+  },
+  "CPLX0-8251": {
+   "display_name": "amino acid racemase YgeA",
+   "category": "Metabolism",
+   "count": 281
+  },
+  "CPLX0-7974": {
+   "display_name": "RNA decapping hydrolase",
+   "category": "Metabolism",
+   "count": 279
+  },
+  "CPLX0-7888": {
+   "display_name": "glutamate&mdash;pyruvate aminotransferase AlaA",
+   "category": "Metabolism",
+   "count": 268
+  },
+  "TATABCE-CPLX": {
+   "display_name": "twin arginine protein translocation system",
+   "category": "Metabolism",
+   "count": 266
+  },
+  "CPLX0-8557": {
+   "display_name": "ATP-dependent RNA helicase DeaD",
+   "category": "Metabolism",
+   "count": 265
+  },
+  "CPLX0-244": {
+   "display_name": "CPLX0-244",
+   "category": "Metabolism",
+   "count": 260
+  },
+  "CPLX0-8254": {
+   "display_name": "D-alanyl-D-alanine carboxypeptidase DacC",
+   "category": "Protein folding",
+   "count": 257
+  },
+  "CPLX0-8616": {
+   "display_name": "murein tetrapeptide carboxypeptidase",
+   "category": "Protein folding",
+   "count": 252
+  },
+  "CPLX0-7727": {
+   "display_name": "16S rRNA m<sup>3</sup>U1498 methyltransferase",
+   "category": "Metabolism",
+   "count": 250
+  },
+  "CPLX0-1101": {
+   "display_name": "tRNA-guanine transglycosylase",
+   "category": "Translation",
+   "count": 244
+  },
+  "CPLX0-841": {
+   "display_name": "MazE antitoxin of the MazF-MazE toxin-antitoxin system / DNA-binding transcriptional repressor",
+   "category": "Regulation",
+   "count": 240
+  },
+  "CPLX0-7628": {
+   "display_name": "lipopolysaccharide transport system - outer membrane assembly complex",
+   "category": "Envelope",
+   "count": 235
+  },
+  "CPLX0-3939": {
+   "display_name": "universal stress protein G",
+   "category": "Metabolism",
+   "count": 234
+  },
+  "CPLX0-3948": {
+   "display_name": "inosine/xanthosine triphosphatase",
+   "category": "Metabolism",
+   "count": 234
+  },
+  "CPLX0-12610": {
+   "display_name": "IscS:TusA sulfurtransferase",
+   "category": "Metabolism",
+   "count": 233
+  },
+  "CPLX0-2681": {
+   "display_name": "ClpXP protease specificity-enhancing factor",
+   "category": "Protein folding",
+   "count": 233
+  },
+  "CPLX0-7998": {
+   "display_name": "RNase adaptor protein RapZ",
+   "category": "Metabolism",
+   "count": 233
+  },
+  "CPLX0-8045": {
+   "display_name": "molybdopterin molybdotransferase",
+   "category": "Metabolism",
+   "count": 231
+  },
+  "CPLX0-8188": {
+   "display_name": "Z-ring inhibitor complex MinCD",
+   "category": "Metabolism",
+   "count": 229
+  },
+  "CPLX0-3201": {
+   "display_name": "peptidoglycan DD-endopeptidase/peptidoglycan LD-endopeptidase",
+   "category": "Protein folding",
+   "count": 228
+  },
+  "CPLX0-3971": {
+   "display_name": "GDP-mannose hydrolase",
+   "category": "Metabolism",
+   "count": 227
+  },
+  "CPLX0-7787": {
+   "display_name": "DinJ-YafQ antitoxin/toxin complex / DNA-binding transcriptional repressor",
+   "category": "Regulation",
+   "count": 227
+  },
+  "CPLX0-8262": {
+   "display_name": "nucleotide 5'-monophosphate nucleosidase",
+   "category": "Metabolism",
+   "count": 227
+  },
+  "CPLX0-7973": {
+   "display_name": "cell division factor ZapD",
+   "category": "Metabolism",
+   "count": 226
+  },
+  "CPLX0-7887": {
+   "display_name": "glutamate&mdash;pyruvate aminotransferase AlaC",
+   "category": "Metabolism",
+   "count": 222
+  },
+  "CPLX0-246": {
+   "display_name": "L-cysteine desulfurase SufS",
+   "category": "Metabolism",
+   "count": 221
+  },
+  "CPLX0-3081": {
+   "display_name": "Xaa-Pro aminopeptidase",
+   "category": "Protein folding",
+   "count": 214
+  },
+  "CPLX0-11240": {
+   "display_name": "putative RNase adaptor protein YicC",
+   "category": "Metabolism",
+   "count": 119
+  },
+  "CPLX0-3581": {
+   "display_name": "D-aminoacyl-tRNA deacylase",
+   "category": "Translation",
+   "count": 207
+  },
+  "CPLX0-7667": {
+   "display_name": "NADPH-dependent aldehyde reductase YqhD",
+   "category": "Metabolism",
+   "count": 203
+  },
+  "CPLX0-7826": {
+   "display_name": "dITP/XTP pyrophosphatase",
+   "category": "Metabolism",
+   "count": 203
+  },
+  "CPLX0-8010": {
+   "display_name": "CPLX0-8010",
+   "category": "Metabolism",
+   "count": 196
+  },
+  "CPLX0-8248": {
+   "display_name": "phosphodiesterase YfcE",
+   "category": "Metabolism",
+   "count": 195
+  },
+  "CPLX0-1221": {
+   "display_name": "ADP-sugar diphosphatase NudE",
+   "category": "Metabolism",
+   "count": 194
+  },
+  "CPLX0-3943": {
+   "display_name": "CPLX0-3943",
+   "category": "Metabolism",
+   "count": 193
+  },
+  "CPLX0-8301": {
+   "display_name": "Ubi complex",
+   "category": "Metabolism",
+   "count": 192
+  },
+  "CPLX0-3461": {
+   "display_name": "ribonuclease E",
+   "category": "Metabolism",
+   "count": 179
+  },
+  "CPLX0-7977": {
+   "display_name": "CPLX0-7977",
+   "category": "Metabolism",
+   "count": 190
+  },
+  "CPLX0-1863": {
+   "display_name": "radiation resistance protein YbgI",
+   "category": "Metabolism",
+   "count": 187
+  },
+  "CPLX0-8271": {
+   "display_name": "CPLX0-8271",
+   "category": "Metabolism",
+   "count": 186
+  },
+  "CPLX0-7837": {
+   "display_name": "phosphoenolpyruvate synthetase regulatory protein",
+   "category": "Regulation",
+   "count": 183
+  },
+  "CPLX0-8106": {
+   "display_name": "nucleoside triphosphate pyrophosphatase YhdE",
+   "category": "Metabolism",
+   "count": 183
+  },
+  "lipid_im_outer": {
+   "display_name": "Inner membrane phospholipid (outer leaflet)",
+   "category": "Inner membrane",
+   "count": 120000
+  },
+  "lipid_im_inner": {
+   "display_name": "Inner membrane phospholipid (inner leaflet)",
+   "category": "Inner membrane",
+   "count": 120000
+  },
+  "lipid_om_outer": {
+   "display_name": "Outer membrane phospholipid (outer leaflet)",
+   "category": "Outer membrane",
+   "count": 120000
+  },
+  "lipid_om_inner": {
+   "display_name": "Outer membrane phospholipid (inner leaflet)",
+   "category": "Outer membrane",
+   "count": 120000
+  },
+  "replisome": {
+   "display_name": "Replisome \u2014 DNA polymerase III (active_replisome, at fork)",
+   "category": "Replication",
+   "count": 4,
+   "structure": {
+    "db": "rcsb",
+    "id": "2HPI",
+    "fmt": "pdb"
+   }
+  },
+  "oriC": {
+   "display_name": "oriC (origin of replication)",
+   "category": "Replication",
+   "count": 4
+  },
+  "terminus": {
+   "display_name": "terC (replication terminus)",
+   "category": "Replication",
+   "count": 2
+  },
+  "rna_segment": {
+   "display_name": "Nascent RNA (transcribing, on RNAP)",
+   "category": "Transcription",
+   "count": 211995,
+   "structure": {
+    "db": "rcsb",
+    "id": "1BNA",
+    "fmt": "pdb"
+   }
+  },
+  "rna_segment_free": {
+   "display_name": "Free mRNA (released, cytoplasmic)",
+   "category": "Transcription",
+   "count": 291040,
+   "structure": {
+    "db": "rcsb",
+    "id": "1BNA",
+    "fmt": "pdb"
+   }
+  },
+  "peptide_segment": {
+   "display_name": "Nascent peptide",
+   "category": "Translation",
+   "count": 431180,
+   "structure": {
+    "db": "rcsb",
+    "id": "1BNA",
+    "fmt": "pdb"
+   }
+  },
+  "ftsz_ring": {
+   "display_name": "FtsZ (Z-ring at septum)",
+   "category": "Division",
+   "count": 1747,
+   "structure": {
+    "db": "alphafold",
+    "id": "P0A9A6"
+   }
+  },
+  "dna_segment": {
+   "display_name": "Chromosomal DNA (B-form duplex)",
+   "category": "Nucleoid",
+   "count": 267754
+  },
+  "CPLX0-7452": {
+   "display_name": "flagellum",
+   "category": "Motility",
+   "count": 50
+  }
+ }
+}
