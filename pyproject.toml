@@ -41,6 +41,11 @@ dependencies = [
     # 3D structural packing viewer (pbg_parsimony/viewer/) — the "3D E. coli"
     # contributed viewer the workbench auto-discovers from this pbg-* dist.
     "pbg-parsimony",
+    # Structural-models selector plugin (workspace.yaml `plugins: [structural-models]`).
+    # Discovers every structural study's packing (viz/3d/*.pack.json) and lets you
+    # pick between them in a vendored parsimony viewer. Lives in this repo at
+    # plugins/viva-structural-models (resolved via [tool.uv.sources] below).
+    "viva-structural-models",
 ]
 
 [project.optional-dependencies]
@@ -89,6 +94,7 @@ spatio-flux = { git = "https://github.com/vivarium-collective/spatio-flux.git" }
 ecoli-sources = { git = "https://github.com/vivarium-collective/ecoli-sources.git", rev = "86607c4dff73f56a33844bf4941804827d14a190" }
 vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git" }
 viva-wholecell-explorer = { git = "https://github.com/vivarium-collective/viva-wholecell-explorer.git", tag = "v0.2.1" }
+viva-structural-models = { path = "plugins/viva-structural-models", editable = true }
 
 # override-dependencies is applied BEFORE the resolver fetches any URL, so it
 # forces every requirement for these git-sourced shared packages to one

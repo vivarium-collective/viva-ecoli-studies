@@ -1603,7 +1603,7 @@ wheels = [
 [[package]]
 name = "investigation-contracts"
 version = "0.2.0"
-source = { git = "https://github.com/vivarium-collective/investigation-contracts.git?branch=main#65c793fd231d952e49a9cfe4244797dadde1bedc" }
+source = { git = "https://github.com/vivarium-collective/investigation-contracts.git?rev=65c793fd231d952e49a9cfe4244797dadde1bedc#65c793fd231d952e49a9cfe4244797dadde1bedc" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "pydantic" },
@@ -4749,6 +4749,7 @@ dependencies = [
     { name = "pypdf" },
     { name = "pyyaml" },
     { name = "viva-discovery-engine" },
+    { name = "viva-structural-models" },
     { name = "viva-superpowers" },
     { name = "viva-wholecell-explorer" },
     { name = "vivarium-workbench", extra = ["chat", "compose-api-signin"] },
@@ -4776,6 +4777,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "viva-discovery-engine", specifier = ">=0.7.2" },
     { name = "viva-ecoli-core", marker = "extra == 'engine'", git = "https://github.com/vivarium-collective/viva-ecoli-core.git" },
+    { name = "viva-structural-models", editable = "plugins/viva-structural-models" },
     { name = "viva-superpowers", git = "https://github.com/vivarium-collective/viva-superpowers.git" },
     { name = "viva-wholecell-explorer", git = "https://github.com/vivarium-collective/viva-wholecell-explorer.git?tag=v0.2.1" },
     { name = "vivarium-workbench", extras = ["chat", "compose-api-signin"], git = "https://github.com/vivarium-collective/vivarium-workbench.git" },
@@ -4869,6 +4871,23 @@ dependencies = [
     { name = "pymunk" },
     { name = "viva-emitters" },
 ]
+
+[[package]]
+name = "viva-structural-models"
+version = "0.1.0"
+source = { editable = "plugins/viva-structural-models" }
+dependencies = [
+    { name = "fastapi" },
+    { name = "vivarium-workbench" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastapi" },
+    { name = "pytest", marker = "extra == 'dev'" },
+    { name = "vivarium-workbench" },
+]
+provides-extras = ["dev"]
 
 [[package]]
 name = "viva-superpowers"
