@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "viva-structural-models"
+version = "0.1.0"
+description = "A vivarium-workbench plugin."
+requires-python = ">=3.11"
+# This plugin is installed only as part of the viva-ecoli-studies workspace (a path
+# source in that repo's pyproject). Keep vivarium-workbench UNqualified here so the
+# parent repo's [tool.uv.sources] + override-dependencies pick the git source — a
+# git URL here would collide ("conflicting URLs for vivarium-workbench") at lock time.
+dependencies = [
+    "vivarium-workbench",
+    "fastapi",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.entry-points."vivarium_workbench.plugins"]
+structural-models = "viva_structural_models.plugin:StructuralModelsPlugin"
+
+[tool.setuptools]
+packages = ["viva_structural_models"]
+
+[tool.setuptools.package-data]
+# Recurse: the panel assets live in static/, the vendored parsimony viewer in static/viewer/.
+viva_structural_models = ["static/*", "static/viewer/*"]

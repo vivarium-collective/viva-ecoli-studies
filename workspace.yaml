@@ -41,6 +41,9 @@ datasets: []
 plugins:
   - viewers-bridge
   - viva-wholecell-explorer
+  # Structural-models selector: a "Structural models" page-panel that lists every
+  # study's parsimony packing (viz/3d/*.pack.json) and opens each in the viewer.
+  - structural-models
 expert_docs:
   - name: multiscale_bioprocess_roadmap
     title: Multiscale bioprocess upstream roadmap

@@ -1,0 +1,7 @@
+{
+  "_hosted": true,
+  "note": "Workbench 3D-viewer launcher trigger for the PRE-DIVISION state. The full parsimony pack (~153 MB) and LOD meshes are served from the hosted Cloudflare R2 viewer and archived in the private v2ecoli repo (structural/publish/). This file only marks that a 3D pack exists; the viewer renders the real data streamed from R2. Molecule counts are in ecoli_3d_division.meta.json.",
+  "viewer_url": "https://pub-eb913fbbdc584bd7add047c823570b13.r2.dev/viewer/index.html",
+  "pack_url": "https://pub-eb913fbbdc584bd7add047c823570b13.r2.dev/ecoli-3d/viz/3d/ecoli_3d_division.pack.json",
+  "state": "division"
+}
